@@ -1997,6 +1997,41 @@
   "branch_group": "Electronics and Communication"
  },
  {
+  "name": "Sujata Singh",
+  "name_note": "LinkedIn lists the 2001-2005 B.Tech under Jaypee University of Information Technology (Waknaghat). JUIT’s official alumni directory has no 2001-2005 class, so this is counted as JIIT Noida and the school tag is retained as a caveat.",
+  "name_inferred": false,
+  "role": "Deputy Manager - Interconnect",
+  "company": "Reliance Jio Infocomm Limited",
+  "location": "Mumbai, Maharashtra, India",
+  "branch": "Electronics and Communications",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "https://www.linkedin.com/in/sujata-singh-7019b410",
+  "photo_url": "https://www.linkedin.com/in/sujata-singh-7019b410",
+  "photo_source": "profile-link",
+  "lat": 18.9582,
+  "lng": 72.832,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "LinkedIn’s guest view redirected to sign-in. Degree dates, current role, company, location, and branch are from the public search-indexed profile, not a full profile view.",
+  "sources": [
+   {
+    "label": "JIIT Noida history",
+    "url": "https://www.jiit.ac.in/about-jiit"
+   },
+   {
+    "label": "JUIT Waknaghat history",
+    "url": "https://www.juit.ac.in/about-us/overview"
+   },
+   {
+    "label": "JUIT alumni directory, page with 2006 B.Tech alumni",
+    "url": "https://www.juit.ac.in/alumni/directory?page=55"
+   }
+  ],
+  "branch_label": "Electronics and Communications",
+  "branch_group": "Electronics and Communication"
+ },
+ {
   "name": "Sunny Darediya",
   "name_note": "His profile carries the degree under both school names, and 2001 - 2005 is visible on it, but the Jaypee entry's own text is masked to a signed-out view. The user confirmed him as a batchmate knowing that.",
   "name_inferred": false,
