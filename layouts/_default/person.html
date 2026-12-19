@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $p := .Params }}
+<article class="person">
+  <p class="back"><a href="{{ site.BaseURL }}">← All {{ len site.Data.alumni }} alumni</a></p>
+  <header class="person-head">
+    {{ if eq $p.photo_source "licdn" }}<img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))">{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
+    <div>
+      <h1>{{ $p.name }}{{ if $p.name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h1>
+      <p class="branch">
+        {{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
+        {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+      </p>
+      {{ with $p.role }}<p class="detail">{{ . }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}</p>{{ end }}
+      {{ with $p.location }}<p class="detail muted">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  <p class="person-actions">
+    {{ if $p.profile_url }}<a class="plink" href="{{ $p.profile_url }}" target="_blank" rel="noopener nofollow">Profile on LinkedIn</a>{{ end }}
+    <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ with $p.role }}{{ . }}{{ end }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}">Share this page</button>
+  </p>
+
+  {{ with $p.name_note }}<p class="note">{{ . }}</p>{{ end }}
+  {{ with $p.caveat }}<p class="note">{{ . }}</p>{{ end }}
+  {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
+
+  <section class="person-about">
+    <h2>Where this comes from</h2>
+    <p>Everything on this page is taken from public sources: the person's own public LinkedIn profile where there is one, and the notes above where the profile is ambiguous or missing. Nothing here comes from a class roster, and nothing was confirmed with the person.</p>
+    <p>The list this page belongs to is the JIIT Noida B.Tech 2001-2005 batch: a profile is included only when its education section itself shows Jaypee Institute of Information Technology, Noida, with 2001 to 2005. Jaypee University of Information Technology at Waknaghat, and JIIT master's degrees from 2005 onward, are left out.</p>
+    <p class="muted">Corrections and removals: open an issue on the repository, or use the Contribute link in the page menu.</p>
+  </section>
+</article>
+{{ end }}

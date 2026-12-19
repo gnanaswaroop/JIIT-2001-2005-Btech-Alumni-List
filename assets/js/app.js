@@ -246,3 +246,31 @@
 
     applyView();
 })();
+
+// Share button on a person page: the native share sheet where the browser has
+// one, otherwise copy the link and say so.
+(function () {
+    var button = document.querySelector('[data-share]');
+    if (!button) return;
+    button.addEventListener('click', function () {
+        var data = {
+            title: button.getAttribute('data-share-title') || document.title,
+            text: button.getAttribute('data-share-text') || '',
+            url: location.href
+        };
+        if (navigator.share) {
+            navigator.share(data).catch(function () {});
+            return;
+        }
+        var done = function () {
+            var was = button.textContent;
+            button.textContent = 'Link copied';
+            setTimeout(function () { button.textContent = was; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(location.href).then(done, function () {});
+        } else {
+            window.prompt('Copy this link', location.href);
+        }
+    });
+})();
