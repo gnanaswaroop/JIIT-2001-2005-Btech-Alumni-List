@@ -1,0 +1,14 @@
+{{/* One page per person, built from the same data the list uses. */}}
+{{ $seen := dict }}
+{{ range site.Data.alumni }}
+  {{ $slug := .name | anchorize }}
+  {{ if index $seen $slug }}
+    {{ $n := add (index $seen $slug) 1 }}
+    {{ $seen = merge $seen (dict $slug $n) }}
+    {{ $slug = printf "%s-%d" $slug $n }}
+  {{ else }}
+    {{ $seen = merge $seen (dict $slug 1) }}
+  {{ end }}
+  {{ $params := merge . (dict "slug" $slug) }}
+  {{ $.AddPage (dict "path" $slug "title" .name "params" $params "layout" "person") }}
+{{ end }}
