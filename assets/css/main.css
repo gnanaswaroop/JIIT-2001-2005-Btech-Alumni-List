@@ -76,3 +76,16 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .page-menu-list { position: absolute; right: 0; margin-top: 6px; min-width: 214px; display: flex; flex-direction: column; padding: 6px; background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; box-shadow: 0 6px 18px rgba(28, 26, 23, 0.08); }
 .page-menu-list a { padding: 8px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .page-menu-list a:hover { background: var(--raised); color: var(--ink); }
+
+/* Wide screens: the map becomes a sticky sidebar and the list runs in two
+   columns, so the page is about half as tall without changing any type. */
+@media (min-width: 1150px) {
+  .wrap { max-width: 1360px; display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .head { grid-column: 1 / -1; }
+  .map-block { grid-column: 1; grid-row: 2 / span 2; position: sticky; top: 16px; margin: 0; }
+  .controls { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .list { grid-column: 2; grid-row: 3; columns: 2; column-gap: 40px; }
+  .row { padding: 10px 0; break-inside: avoid; }
+  .name { font-size: 15px; }
+  .note { font-size: 11.5px; }
+}
