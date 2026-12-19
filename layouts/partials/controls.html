@@ -8,15 +8,27 @@
 {{ $groups = $groups | uniq | sort }}
 {{ $letters = $letters | uniq | sort }}
 <section class="controls">
-  <label class="search-label" for="search">Search by name, company or city</label>
-  <input id="search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
-  <div class="chips" role="group" aria-label="Filter by branch">
-    <button class="chip is-on" data-branch="">All branches</button>
-    {{ range $groups }}
-      <button class="chip" data-branch="{{ . }}">{{ . }}</button>
-    {{ end }}
-    <button class="chip" data-branch="__none">Not recorded</button>
-  </div>
+  <details class="filters" id="filters">
+    <summary class="filters-toggle">
+      <span class="filters-name">Filters</span>
+      <span class="filters-count" id="filters-count" hidden></span>
+    </summary>
+    <div class="filters-body">
+      <label class="search-label" for="search">Search by name, company or city</label>
+      <input id="search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
+      <div class="chips" role="group" aria-label="Filter by branch">
+        <button class="chip is-on" data-branch="">All branches</button>
+        {{ range $groups }}
+          {{ if eq . "Electronics and Electrical" }}
+            <button class="chip" data-branch="{{ . }}" title="Electronics and Communication Engineering" aria-label="Electronics and Communication Engineering">ECE</button>
+          {{ else }}
+            <button class="chip" data-branch="{{ . }}">{{ . }}</button>
+          {{ end }}
+        {{ end }}
+        <button class="chip" data-branch="__none">Not recorded</button>
+      </div>
+    </div>
+  </details>
   <div class="az" role="group" aria-label="Jump to a letter">
     {{ range $letters }}<button class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
   </div>

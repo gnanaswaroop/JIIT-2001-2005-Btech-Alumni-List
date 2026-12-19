@@ -12,6 +12,6 @@
     "JIIT Noida was affiliated to Uttar Pradesh Technical University until it became a deemed university in November 2004, so some of the first batch record the affiliating university rather than the institute. Where that applies, the row says so and does not claim the profile names Jaypee.",
     "Where a company or a branch is not shown, the profile does not display it. Names are as each profile displays them; three surnames completed from other public records are marked as inferred. Photo links point at LinkedIn's own image hosts and may expire or stop loading off-site."
   ],
-  "map_note": "One pin per person, at the city their profile states. Where a profile names only a country, state or metro area, the pin sits at that area's centre and is drawn hollow. Nothing here is a street address.",
+  "map_note": "One pin per person, at the city their profile states. Where a profile names only a country, state or metro area, the pin sits at that area's centre and is drawn hollow. Nothing here is a street address. Where a cluster stands for places that all sit in one metro area, it is named for the metro; where they do not, it says how many places it covers.",
   "licence": "No licence has been chosen for this repository. That is the owner's decision; nothing here grants one."
 }

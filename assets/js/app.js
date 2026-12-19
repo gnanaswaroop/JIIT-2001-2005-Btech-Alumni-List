@@ -1,3 +1,22 @@
+// Shared between the list and the map, so both narrow to the same people.
+var JIIT = { filter: { query: '', branch: '', keys: null } };
+
+// Search and branch alone: this is what the map draws.
+JIIT.matchesSearch = function (text, branchValue) {
+    var query = JIIT.filter.query;
+    var branch = JIIT.filter.branch;
+    var matchesQuery = !query || (text || '').indexOf(query) !== -1;
+    var matchesBranch = !branch || (branch === '__none' ? branchValue === '' : branchValue === branch);
+    return matchesQuery && matchesBranch;
+};
+
+// What the list shows: the same, plus a place picked on the map if there is one.
+JIIT.matches = function (text, branchValue, key) {
+    if (!JIIT.matchesSearch(text, branchValue)) return false;
+    if (JIIT.filter.keys && JIIT.filter.keys.indexOf(key) === -1) return false;
+    return true;
+};
+
 (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
     var search = document.getElementById('search');
@@ -9,18 +28,47 @@
 
     function apply() {
         var count = 0;
+        JIIT.filter.query = query;
+        JIIT.filter.branch = branch;
         rows.forEach(function (row) {
-            var text = row.getAttribute('data-search') || '';
-            var rowBranch = row.getAttribute('data-branch') || '';
-            var matchesQuery = !query || text.indexOf(query) !== -1;
-            var matchesBranch = !branch || (branch === '__none' ? rowBranch === '' : rowBranch === branch);
-            var visible = matchesQuery && matchesBranch;
+            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '');
             row.hidden = !visible;
             if (visible) count++;
         });
         if (shown) shown.textContent = count === rows.length ? String(rows.length) : count + ' of ' + rows.length;
         if (empty) empty.hidden = count > 0;
+        updateFilters();
+        document.dispatchEvent(new Event('listfilter'));
     }
+
+    // The filters sit behind one closed control, so the page reads as the list
+    // and the map first. The control says what is on, and opens itself when
+    // something is applied - from a tap, a shared link or a map pick.
+    var filtersBox = document.getElementById('filters');
+    var filtersCount = document.getElementById('filters-count');
+
+    function activeFilters() {
+        var active = [];
+        if (query) active.push('search');
+        if (branch) active.push('branch');
+        if (JIIT.filter.keys && JIIT.filter.keys.length) active.push('map');
+        return active;
+    }
+
+    function updateFilters() {
+        var active = activeFilters();
+        if (filtersCount) {
+            filtersCount.textContent = active.length ? String(active.length) : '';
+            filtersCount.hidden = !active.length;
+        }
+        if (filtersBox) {
+            filtersBox.classList.toggle('has-active', active.length > 0);
+            if (active.length) filtersBox.open = true;
+        }
+    }
+
+    JIIT.updateFilters = updateFilters;
+    JIIT.apply = apply;
 
     if (search) {
         search.addEventListener('input', function (event) {
@@ -95,20 +143,56 @@
             if (isNaN(lat) || isNaN(lng)) return;
             var key = lat.toFixed(3) + ',' + lng.toFixed(3);
             var place = circle.getAttribute('data-place') || '';
+            var metro = circle.getAttribute('data-metro') || '';
             var region = circle.getAttribute('data-region') === '1';
             var spot = byKey[key];
             if (spot) {
                 spot.people.push(circle);
                 spot.region = spot.region && region;
+                if (!spot.metro && metro) spot.metro = metro;
                 if (spot.labels.indexOf(place) === -1) spot.labels.push(place);
             } else {
                 var point = project(lat, lng);
-                spot = byKey[key] = { x: point.x, y: point.y, region: region, labels: [place], people: [circle] };
+                spot = byKey[key] = { x: point.x, y: point.y, region: region, metro: metro, labels: [place], people: [circle] };
                 places.push(spot);
             }
         });
         places.sort(function (a, b) { return b.people.length - a.people.length; });
     })();
+
+    function shortPlace(label) {
+        return String(label || '').split(',')[0].trim();
+    }
+
+    // One name for a set of places: the metro if they all sit in the same one,
+    // the place itself if there is only one, otherwise nothing and the caller
+    // says how many places it covers.
+    function nameForPlaces(list) {
+        if (list.length === 1) return shortPlace(list[0].labels.join(' / '));
+        var metro = list[0].metro || '';
+        if (!metro) return '';
+        for (var i = 1; i < list.length; i++) {
+            if ((list[i].metro || '') !== metro) return '';
+        }
+        return metro;
+    }
+
+    function visiblePeople(place) {
+        return place.people.filter(function (circle) {
+            return JIIT.matchesSearch(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '');
+        });
+    }
+
+    function keysOf(cluster) {
+        var keys = [];
+        cluster.places.forEach(function (place) {
+            visiblePeople(place).forEach(function (circle) {
+                var key = circle.getAttribute('data-key') || '';
+                if (keys.indexOf(key) === -1) keys.push(key);
+            });
+        });
+        return keys;
+    }
 
     var staticPins = svg.querySelector('.pins');
     if (staticPins) staticPins.style.display = 'none';
@@ -161,12 +245,65 @@
         applyView();
     }
 
+    var picked = null;
+
+    var pill = document.createElement('div');
+    pill.className = 'map-pick';
+    pill.innerHTML = '<span class="map-pick-count"></span><button type="button">Clear</button>';
+    pill.hidden = true;
+    frame.appendChild(pill);
+    var pillCount = pill.querySelector('.map-pick-count');
+    pill.querySelector('button').addEventListener('click', function () { clearPick(); });
+
+    var pickedName = '';
+    var pickedPlaces = 0;
+
+    function updatePill() {
+        if (!picked || !picked.length) {
+            pill.hidden = true;
+            return;
+        }
+        var howMany = picked.length === 1 ? '1 person' : picked.length + ' people';
+        var text;
+        if (pickedName) text = pickedName + ' \u00b7 ' + howMany;
+        else if (pickedPlaces > 1) text = howMany + ' in ' + pickedPlaces + ' places';
+        else text = howMany + ' from the map';
+        pillCount.textContent = text;
+        pill.hidden = false;
+    }
+
+    function pick(keys, list) {
+        picked = keys.slice();
+        pickedName = list ? nameForPlaces(list) : '';
+        pickedPlaces = list ? list.length : 0;
+        JIIT.filter.keys = picked;
+        JIIT.fromMap = true;
+        JIIT.apply();
+        JIIT.fromMap = false;
+        updatePill();
+        if (JIIT.updateFilters) JIIT.updateFilters();
+    }
+
+    function clearPick() {
+        if (!picked) return;
+        picked = null;
+        pickedName = '';
+        pickedPlaces = 0;
+        JIIT.filter.keys = null;
+        JIIT.fromMap = true;
+        JIIT.apply();
+        JIIT.fromMap = false;
+        updatePill();
+        if (JIIT.updateFilters) JIIT.updateFilters();
+    }
+
     function render() {
         var width = boxWidth();
         var height = width / 2;
         var scale = width / view.w;
         var clusters = [];
         places.forEach(function (place) {
+            if (!visiblePeople(place).length) return;
             var sx = (place.x - view.x0) * scale;
             var sy = (place.y - view.y0) * scale;
             if (sx < -30 || sy < -30 || sx > width + 30 || sy > height + 30) return;
@@ -180,11 +317,32 @@
 
         overlay.innerHTML = '';
         clusters.forEach(function (cluster) {
-            var total = cluster.places.reduce(function (n, p) { return n + p.people.length; }, 0);
+            var total = cluster.places.reduce(function (n, p) { return n + visiblePeople(p).length; }, 0);
             var spot = cluster.places[0];
-            var single = cluster.places.length === 1 && spot.people.length === 1;
-            var label = cluster.places.length === 1
-                ? spot.labels.join(' / ') + ', ' + total + (total === 1 ? ' person' : ' people')
+            var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
+            var named = nameForPlaces(cluster.places);
+            var otherPlaces = 0;
+            if (!named) {
+                // A cluster that is mostly one metro still gets named for it,
+                // with the odd place outside it said out loud.
+                var byMetro = {};
+                cluster.places.forEach(function (place) {
+                    if (!place.metro) return;
+                    (byMetro[place.metro] = byMetro[place.metro] || []).push(place);
+                });
+                var bestMetro = '';
+                var bestPeople = 0;
+                Object.keys(byMetro).forEach(function (name) {
+                    var n = byMetro[name].reduce(function (a, place) { return a + visiblePeople(place).length; }, 0);
+                    if (n > bestPeople) { bestPeople = n; bestMetro = name; }
+                });
+                if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
+                    named = bestMetro;
+                    otherPlaces = cluster.places.length - byMetro[bestMetro].length;
+                }
+            }
+            var label = named
+                ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
                 : total + ' people in ' + cluster.places.length + ' places';
             var button = document.createElement('button');
             button.type = 'button';
@@ -196,9 +354,21 @@
             button.innerHTML = single
                 ? '<span class="map-pin-dot"></span>'
                 : '<span class="map-pin-count">' + total + '</span>';
+            var clusterKeys = keysOf(cluster);
+            var isPicked = picked && picked.length === clusterKeys.length &&
+                clusterKeys.every(function (key) { return picked.indexOf(key) !== -1; });
+            if (isPicked) button.classList.add('is-picked');
             button.addEventListener('click', function () {
-                if (single && view.w < W - 0.5) return;
+                if (isPicked) {
+                    clearPick();
+                    return;
+                }
+                if (single && view.w < W - 0.5) {
+                    pick(clusterKeys, cluster.places);
+                    return;
+                }
                 fitPlaces(cluster.places);
+                pick(clusterKeys, cluster.places);
             });
             overlay.appendChild(button);
         });
@@ -213,8 +383,9 @@
     }
 
     zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
-    zoomOutButton.addEventListener('click', function () { zoomAt(1 / 1.8, 0.5, 0.5); });
+    zoomOutButton.addEventListener('click', function () { clearPick(); zoomAt(1 / 1.8, 0.5, 0.5); });
     resetButton.addEventListener('click', function () {
+        clearPick();
         view = { x0: 0, y0: 0, w: W };
         applyView();
     });
@@ -236,6 +407,7 @@
     frame.addEventListener('wheel', function (event) {
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
+        if (event.deltaY > 0) clearPick();
         zoomAt(event.deltaY < 0 ? 1.25 : 0.8, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     }, { passive: false });
     frame.addEventListener('dblclick', function (event) {
@@ -243,6 +415,22 @@
         zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     });
     window.addEventListener('resize', render);
+
+    // When the list narrows, the map narrows with it. If the people left are
+    // outside the current view, go back to the whole world so they are visible.
+    document.addEventListener('listfilter', function () {
+        if (JIIT.fromMap) {
+            applyView();
+            return;
+        }
+        var outside = places.some(function (place) {
+            if (!visiblePeople(place).length) return false;
+            return place.x < view.x0 || place.x > view.x0 + view.w ||
+                place.y < view.y0 || place.y > view.y0 + view.w / 2;
+        });
+        if (outside) view = { x0: 0, y0: 0, w: W };
+        applyView();
+    });
 
     applyView();
 })();
