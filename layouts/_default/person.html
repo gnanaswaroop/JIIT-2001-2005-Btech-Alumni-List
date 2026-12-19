@@ -10,7 +10,7 @@
         {{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
         {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
       </p>
-      {{ with $p.role }}<p class="detail">{{ . }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}</p>{{ end }}
+      {{ $role := $p.role }}{{ $company := $p.company }}{{ if eq $company "Not stated on the profile" }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
       {{ with $p.location }}<p class="detail muted">{{ . }}</p>{{ end }}
     </div>
   </header>

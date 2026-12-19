@@ -88,6 +88,30 @@
   "branch_group": ""
  },
  {
+  "name": "Abhishek Santosh Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology"
+ },
+ {
   "name": "Abhishek Singh",
   "name_note": "",
   "name_inferred": false,
@@ -108,6 +132,54 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science"
+ },
+ {
+  "name": "Abhishek Srivastava",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "HCL Comnet, Noida",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Adarsh Joshi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Quark",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Quark. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
  },
  {
   "name": "Aditya Agarwal",
@@ -132,6 +204,30 @@
   "branch_group": "Computer Science"
  },
  {
+  "name": "Aditya Chauhan",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Bharti",
+  "location": "Not stated on the record",
+  "branch": "Not stated on the record",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Not stated on the record as placed with Bharti. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Not stated on the record",
+  "branch_group": ""
+ },
+ {
   "name": "Aditya Kothari",
   "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; he started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
   "name_inferred": false,
@@ -154,6 +250,30 @@
   "branch_group": ""
  },
  {
+  "name": "Ajay Dhingra",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Quark",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Quark. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
   "name": "Akhilesh Jaiswal",
   "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. A second profile, linkedin.com/in/akhilesh-jaiswal-a8763415, shows the same degree and years from Bhopal; the user approved this profile, so only this one is here.",
   "name_inferred": false,
@@ -174,6 +294,30 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Akshay Jitendra Deuskar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
  },
  {
   "name": "Alekh Singh",
@@ -255,7 +399,7 @@
   "location": "France",
   "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "profile",
+  "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -322,6 +466,54 @@
   "branch_group": "Electronics and Electrical"
  },
  {
+  "name": "Anjuri Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Interra IT",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Interra IT. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
+ },
+ {
+  "name": "Ankit Batra",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Accenture",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
   "name": "Ankit Garg",
   "name_note": "",
   "name_inferred": false,
@@ -341,6 +533,54 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Ankur Goyal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Accenture",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
+ },
+ {
+  "name": "Ankur Jain",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Accenture",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
  },
  {
@@ -388,6 +628,54 @@
   "branch_group": "Electronics and Electrical"
  },
  {
+  "name": "Anshul Bhardwaj",
+  "name_note": "JIIT's placement page spells this name two ways, 'Anshul BhardwaJ' and 'Anshul Bhradwaj'.",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Anshuman Johari",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infogain",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
+ },
+ {
   "name": "Anubha Gupta",
   "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; she began an MS at UT Dallas in 2008 and her first job was at TCS from December 2005.",
   "name_inferred": false,
@@ -406,6 +694,30 @@
   "no_profile": false,
   "caveat": "",
   "sources": [],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology"
+ },
+ {
+  "name": "Anuj Agnihotri",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology"
  },
@@ -454,6 +766,54 @@
   "branch_group": "Electronics and Electrical"
  },
  {
+  "name": "Anurag Kumar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Hughes Escorts, Gurgaon",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Hughes Escorts, Gurgaon. The same page also lists Essel Shyam Communication (shortlisted). No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Anurag Sethi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
+ },
+ {
   "name": "Apoorva Srivastava",
   "name_note": "The profile shows Apoorva S. The surname comes from a PlayStation staff record for Apoorva Srivastava that carries this profile's own LinkedIn ID (832651152) under a full-name URL with the same security, risk and compliance title, and from an alumni directory listing Apoorva Srivastava with JIIT 2001-2005 electronics and communications and the same UMass MBA.",
   "name_inferred": true,
@@ -476,6 +836,30 @@
   "branch_group": "Electronics and Electrical"
  },
  {
+  "name": "Ashish Raina",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "vCustomer",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science"
+ },
+ {
   "name": "Ashutosh Sharma",
   "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, but the entry's own location line says Noida. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
@@ -496,6 +880,30 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Ateeq Khushboo",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Infosys",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology"
  },
  {
   "name": "Atul Gupta",
@@ -540,6 +948,54 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology"
+ },
+ {
+  "name": "Avijit Nanda",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Nucleus Software",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Nucleus Software. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
+  "name": "Bandan Das",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Bharti",
+  "location": "Not stated on the record",
+  "branch": "Not stated on the record",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Not stated on the record as placed with Bharti. No profile or photo is on record; there is no address on the record.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Not stated on the record",
+  "branch_group": ""
  },
  {
   "name": "Bhavana Tripathi",
@@ -1409,7 +1865,7 @@
   "location": "United States",
   "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "profile",
+  "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
