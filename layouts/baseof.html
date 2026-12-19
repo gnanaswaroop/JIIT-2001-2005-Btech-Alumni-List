@@ -29,6 +29,13 @@
 </head>
 <body>
 <main class="wrap">
+<details class="page-menu">
+  <summary aria-label="More">&#8943;</summary>
+  <div class="page-menu-list">
+    <a href="https://github.com/gnanaswaroop/JIIT-2001-2005-Btech-Alumni-List">Contribute</a>
+    <a href="https://github.com/gnanaswaroop/JIIT-2001-2005-Btech-Alumni-List/blob/main/DATA-NOTES.md">How the list is compiled</a>
+  </div>
+</details>
 {{ block "main" . }}{{ end }}
 </main>
 {{ $js := resources.Get "js/app.js" | minify | fingerprint }}
