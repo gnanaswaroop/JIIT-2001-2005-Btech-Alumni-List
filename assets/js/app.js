@@ -66,3 +66,183 @@
         });
     });
 })();
+
+// The map: pins that share a spot pile into one numbered cluster, and clicking
+// a cluster zooms in until the pins it stood for separate.
+(function () {
+    var frame = document.querySelector('[data-map]');
+    if (!frame) return;
+    var svg = frame.querySelector('svg');
+    var circles = Array.prototype.slice.call(frame.querySelectorAll('circle.pin'));
+    if (!svg || !circles.length) return;
+
+    var W = 1000;
+    var H = 500;
+    var MIN_W = 40;
+    var CLUSTER_PX = 28;
+    var view = { x0: 0, y0: 0, w: W };
+
+    function project(lat, lng) {
+        return { x: ((lng + 180) / 360) * W, y: ((90 - lat) / 180) * H };
+    }
+
+    var places = [];
+    (function () {
+        var byKey = {};
+        circles.forEach(function (circle) {
+            var lat = parseFloat(circle.getAttribute('data-lat'));
+            var lng = parseFloat(circle.getAttribute('data-lng'));
+            if (isNaN(lat) || isNaN(lng)) return;
+            var key = lat.toFixed(3) + ',' + lng.toFixed(3);
+            var place = circle.getAttribute('data-place') || '';
+            var region = circle.getAttribute('data-region') === '1';
+            var spot = byKey[key];
+            if (spot) {
+                spot.people.push(circle);
+                spot.region = spot.region && region;
+                if (spot.labels.indexOf(place) === -1) spot.labels.push(place);
+            } else {
+                var point = project(lat, lng);
+                spot = byKey[key] = { x: point.x, y: point.y, region: region, labels: [place], people: [circle] };
+                places.push(spot);
+            }
+        });
+        places.sort(function (a, b) { return b.people.length - a.people.length; });
+    })();
+
+    var staticPins = svg.querySelector('.pins');
+    if (staticPins) staticPins.style.display = 'none';
+
+    var overlay = document.createElement('div');
+    overlay.className = 'map-pins';
+    frame.appendChild(overlay);
+
+    var zoom = document.createElement('div');
+    zoom.className = 'map-zoom';
+    zoom.innerHTML = '<button type="button" aria-label="Zoom in">+</button>' +
+        '<button type="button" aria-label="Zoom out">&minus;</button>' +
+        '<button type="button" aria-label="Show the whole world">Reset</button>';
+    frame.appendChild(zoom);
+    var zoomInButton = zoom.children[0];
+    var zoomOutButton = zoom.children[1];
+    var resetButton = zoom.children[2];
+
+    function boxWidth() { return frame.clientWidth || 600; }
+
+    function clamp(next) {
+        var w = Math.min(W, Math.max(MIN_W, next.w));
+        var h = w / 2;
+        return {
+            w: w,
+            x0: Math.min(W - w, Math.max(0, next.x0)),
+            y0: Math.min(H - h, Math.max(0, next.y0))
+        };
+    }
+
+    function zoomAt(factor, fx, fy) {
+        var cx = view.x0 + fx * view.w;
+        var cy = view.y0 + fy * (view.w / 2);
+        var w = Math.min(W, Math.max(MIN_W, view.w / factor));
+        view = clamp({ w: w, x0: cx - fx * w, y0: cy - fy * (w / 2) });
+        applyView();
+    }
+
+    function fitPlaces(group) {
+        var xs = group.map(function (p) { return p.x; });
+        var ys = group.map(function (p) { return p.y; });
+        var minX = Math.min.apply(null, xs);
+        var maxX = Math.max.apply(null, xs);
+        var minY = Math.min.apply(null, ys);
+        var maxY = Math.max.apply(null, ys);
+        var padX = Math.max((maxX - minX) * 0.4, 8);
+        var padY = Math.max((maxY - minY) * 0.4, 8);
+        var w = Math.max((maxX - minX) + 2 * padX, ((maxY - minY) + 2 * padY) * 2);
+        view = clamp({ w: w, x0: (minX + maxX) / 2 - w / 2, y0: (minY + maxY) / 2 - w / 4 });
+        applyView();
+    }
+
+    function render() {
+        var width = boxWidth();
+        var height = width / 2;
+        var scale = width / view.w;
+        var clusters = [];
+        places.forEach(function (place) {
+            var sx = (place.x - view.x0) * scale;
+            var sy = (place.y - view.y0) * scale;
+            if (sx < -30 || sy < -30 || sx > width + 30 || sy > height + 30) return;
+            var near = null;
+            for (var i = 0; i < clusters.length; i++) {
+                if (Math.hypot(clusters[i].x - sx, clusters[i].y - sy) < CLUSTER_PX) { near = clusters[i]; break; }
+            }
+            if (near) near.places.push(place);
+            else clusters.push({ x: sx, y: sy, places: [place] });
+        });
+
+        overlay.innerHTML = '';
+        clusters.forEach(function (cluster) {
+            var total = cluster.places.reduce(function (n, p) { return n + p.people.length; }, 0);
+            var spot = cluster.places[0];
+            var single = cluster.places.length === 1 && spot.people.length === 1;
+            var label = cluster.places.length === 1
+                ? spot.labels.join(' / ') + ', ' + total + (total === 1 ? ' person' : ' people')
+                : total + ' people in ' + cluster.places.length + ' places';
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
+            button.style.left = (cluster.x / width) * 100 + '%';
+            button.style.top = (cluster.y / height) * 100 + '%';
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            button.innerHTML = single
+                ? '<span class="map-pin-dot"></span>'
+                : '<span class="map-pin-count">' + total + '</span>';
+            button.addEventListener('click', function () {
+                if (single && view.w < W - 0.5) return;
+                fitPlaces(cluster.places);
+            });
+            overlay.appendChild(button);
+        });
+    }
+
+    function applyView() {
+        svg.setAttribute('viewBox', view.x0 + ' ' + view.y0 + ' ' + view.w + ' ' + (view.w / 2));
+        var atWorld = view.w >= W - 0.5;
+        resetButton.disabled = atWorld;
+        zoomOutButton.disabled = atWorld;
+        render();
+    }
+
+    zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
+    zoomOutButton.addEventListener('click', function () { zoomAt(1 / 1.8, 0.5, 0.5); });
+    resetButton.addEventListener('click', function () {
+        view = { x0: 0, y0: 0, w: W };
+        applyView();
+    });
+
+    var drag = null;
+    frame.addEventListener('pointerdown', function (event) {
+        if (event.target.closest('button')) return;
+        drag = { px: event.clientX, py: event.clientY, x0: view.x0, y0: view.y0 };
+        if (frame.setPointerCapture) frame.setPointerCapture(event.pointerId);
+    });
+    frame.addEventListener('pointermove', function (event) {
+        if (!drag) return;
+        var perPixel = view.w / Math.max(boxWidth(), 1);
+        view = clamp({ w: view.w, x0: drag.x0 - (event.clientX - drag.px) * perPixel, y0: drag.y0 - (event.clientY - drag.py) * perPixel });
+        applyView();
+    });
+    frame.addEventListener('pointerup', function () { drag = null; });
+    frame.addEventListener('pointercancel', function () { drag = null; });
+    frame.addEventListener('wheel', function (event) {
+        event.preventDefault();
+        var rect = frame.getBoundingClientRect();
+        zoomAt(event.deltaY < 0 ? 1.25 : 0.8, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    }, { passive: false });
+    frame.addEventListener('dblclick', function (event) {
+        var rect = frame.getBoundingClientRect();
+        zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    });
+    window.addEventListener('resize', render);
+
+    applyView();
+})();
