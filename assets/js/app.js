@@ -1,12 +1,20 @@
 // Shared between the list and the map, so both narrow to the same people.
-var JIIT = { filter: { query: '', branch: '' } };
+var JIIT = { filter: { query: '', branch: '', keys: null } };
 
-JIIT.matches = function (text, branchValue) {
+// Search and branch alone: this is what the map draws.
+JIIT.matchesSearch = function (text, branchValue) {
     var query = JIIT.filter.query;
     var branch = JIIT.filter.branch;
     var matchesQuery = !query || (text || '').indexOf(query) !== -1;
     var matchesBranch = !branch || (branch === '__none' ? branchValue === '' : branchValue === branch);
     return matchesQuery && matchesBranch;
+};
+
+// What the list shows: the same, plus a place picked on the map if there is one.
+JIIT.matches = function (text, branchValue, key) {
+    if (!JIIT.matchesSearch(text, branchValue)) return false;
+    if (JIIT.filter.keys && JIIT.filter.keys.indexOf(key) === -1) return false;
+    return true;
 };
 
 (function () {
@@ -23,7 +31,7 @@ JIIT.matches = function (text, branchValue) {
         JIIT.filter.query = query;
         JIIT.filter.branch = branch;
         rows.forEach(function (row) {
-            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '');
+            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '');
             row.hidden = !visible;
             if (visible) count++;
         });
@@ -31,6 +39,8 @@ JIIT.matches = function (text, branchValue) {
         if (empty) empty.hidden = count > 0;
         document.dispatchEvent(new Event('listfilter'));
     }
+
+    JIIT.apply = apply;
 
     if (search) {
         search.addEventListener('input', function (event) {
@@ -122,8 +132,19 @@ JIIT.matches = function (text, branchValue) {
 
     function visiblePeople(place) {
         return place.people.filter(function (circle) {
-            return JIIT.matches(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '');
+            return JIIT.matchesSearch(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '');
         });
+    }
+
+    function keysOf(cluster) {
+        var keys = [];
+        cluster.places.forEach(function (place) {
+            visiblePeople(place).forEach(function (circle) {
+                var key = circle.getAttribute('data-key') || '';
+                if (keys.indexOf(key) === -1) keys.push(key);
+            });
+        });
+        return keys;
     }
 
     var staticPins = svg.querySelector('.pins');
@@ -177,6 +198,44 @@ JIIT.matches = function (text, branchValue) {
         applyView();
     }
 
+    var picked = null;
+
+    var pill = document.createElement('div');
+    pill.className = 'map-pick';
+    pill.innerHTML = '<span class="map-pick-count"></span><button type="button">Clear</button>';
+    pill.hidden = true;
+    frame.appendChild(pill);
+    var pillCount = pill.querySelector('.map-pick-count');
+    pill.querySelector('button').addEventListener('click', function () { clearPick(); });
+
+    function updatePill() {
+        if (!picked || !picked.length) {
+            pill.hidden = true;
+            return;
+        }
+        pillCount.textContent = picked.length + (picked.length === 1 ? ' person from the map' : ' people from the map');
+        pill.hidden = false;
+    }
+
+    function pick(keys) {
+        picked = keys.slice();
+        JIIT.filter.keys = picked;
+        JIIT.fromMap = true;
+        JIIT.apply();
+        JIIT.fromMap = false;
+        updatePill();
+    }
+
+    function clearPick() {
+        if (!picked) return;
+        picked = null;
+        JIIT.filter.keys = null;
+        JIIT.fromMap = true;
+        JIIT.apply();
+        JIIT.fromMap = false;
+        updatePill();
+    }
+
     function render() {
         var width = boxWidth();
         var height = width / 2;
@@ -213,9 +272,21 @@ JIIT.matches = function (text, branchValue) {
             button.innerHTML = single
                 ? '<span class="map-pin-dot"></span>'
                 : '<span class="map-pin-count">' + total + '</span>';
+            var clusterKeys = keysOf(cluster);
+            var isPicked = picked && picked.length === clusterKeys.length &&
+                clusterKeys.every(function (key) { return picked.indexOf(key) !== -1; });
+            if (isPicked) button.classList.add('is-picked');
             button.addEventListener('click', function () {
-                if (single && view.w < W - 0.5) return;
+                if (isPicked) {
+                    clearPick();
+                    return;
+                }
+                if (single && view.w < W - 0.5) {
+                    pick(clusterKeys);
+                    return;
+                }
                 fitPlaces(cluster.places);
+                pick(clusterKeys);
             });
             overlay.appendChild(button);
         });
@@ -230,8 +301,9 @@ JIIT.matches = function (text, branchValue) {
     }
 
     zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
-    zoomOutButton.addEventListener('click', function () { zoomAt(1 / 1.8, 0.5, 0.5); });
+    zoomOutButton.addEventListener('click', function () { clearPick(); zoomAt(1 / 1.8, 0.5, 0.5); });
     resetButton.addEventListener('click', function () {
+        clearPick();
         view = { x0: 0, y0: 0, w: W };
         applyView();
     });
@@ -253,6 +325,7 @@ JIIT.matches = function (text, branchValue) {
     frame.addEventListener('wheel', function (event) {
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
+        if (event.deltaY > 0) clearPick();
         zoomAt(event.deltaY < 0 ? 1.25 : 0.8, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     }, { passive: false });
     frame.addEventListener('dblclick', function (event) {
@@ -264,6 +337,10 @@ JIIT.matches = function (text, branchValue) {
     // When the list narrows, the map narrows with it. If the people left are
     // outside the current view, go back to the whole world so they are visible.
     document.addEventListener('listfilter', function () {
+        if (JIIT.fromMap) {
+            applyView();
+            return;
+        }
         var outside = places.some(function (place) {
             if (!visiblePeople(place).length) return false;
             return place.x < view.x0 || place.x > view.x0 + view.w ||
