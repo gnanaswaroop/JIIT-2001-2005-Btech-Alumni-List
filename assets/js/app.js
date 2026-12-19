@@ -291,8 +291,28 @@ JIIT.matches = function (text, branchValue, key) {
             var spot = cluster.places[0];
             var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
             var named = nameForPlaces(cluster.places);
+            var otherPlaces = 0;
+            if (!named) {
+                // A cluster that is mostly one metro still gets named for it,
+                // with the odd place outside it said out loud.
+                var byMetro = {};
+                cluster.places.forEach(function (place) {
+                    if (!place.metro) return;
+                    (byMetro[place.metro] = byMetro[place.metro] || []).push(place);
+                });
+                var bestMetro = '';
+                var bestPeople = 0;
+                Object.keys(byMetro).forEach(function (name) {
+                    var n = byMetro[name].reduce(function (a, place) { return a + visiblePeople(place).length; }, 0);
+                    if (n > bestPeople) { bestPeople = n; bestMetro = name; }
+                });
+                if (bestMetro && total > 0 && bestPeople / total >= 0.7) {
+                    named = bestMetro;
+                    otherPlaces = cluster.places.length - byMetro[bestMetro].length;
+                }
+            }
             var label = named
-                ? named + ', ' + total + (total === 1 ? ' person' : ' people')
+                ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
                 : total + ' people in ' + cluster.places.length + ' places';
             var button = document.createElement('button');
             button.type = 'button';
