@@ -521,11 +521,11 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Profile supplied by the list's owner on 20 December 2026 and confirmed by him. It shows Principal Software Engineer at Accenture from January 2005 to January 2008, and Accenture is the company on his placement record, so he also fits the 2005 or 2006 first-job test. The profile shows no Jaypee line, so the link rests on his confirmation.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
