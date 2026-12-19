@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $people := site.Data.alumni }}
+{{ $meta := site.Data.meta }}
+{{ $noBranch := 0 }}
+{{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
+<header class="head">
+  <p class="kicker">{{ $meta.kicker }}</p>
+  <h1>{{ $meta.title }}</h1>
+  <p class="counts"><span id="shown">{{ len $people }}</span> of {{ len $people }} profiles · {{ $noBranch }} without a branch recorded · updated {{ $meta.updated }}</p>
+  <p class="scan">{{ $meta.scan_note }}</p>
+</header>
+
+{{ partial "map.html" (dict "people" $people "world" site.Data.world "note" $meta.map_note) }}
+
+{{ partial "controls.html" (dict "people" $people) }}
+
+<section class="list" id="list" aria-label="The list">
+  {{ range $people }}{{ partial "row.html" . }}{{ end }}
+  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+</section>
+
+<section class="collected">
+  <details>
+    <summary>How this was collected</summary>
+    {{ range $meta.collected }}<p>{{ . }}</p>{{ end }}
+    <p class="muted">{{ $meta.licence }}</p>
+  </details>
+</section>
+{{ end }}

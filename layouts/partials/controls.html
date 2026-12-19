@@ -1,0 +1,23 @@
+{{ $people := .people }}
+{{ $groups := slice }}
+{{ $letters := slice }}
+{{ range $people }}
+  {{ with .branch_group }}{{ $groups = $groups | append . }}{{ end }}
+  {{ $letters = $letters | append (substr .name 0 1 | upper) }}
+{{ end }}
+{{ $groups = $groups | uniq | sort }}
+{{ $letters = $letters | uniq | sort }}
+<section class="controls">
+  <label class="search-label" for="search">Search by name, company or city</label>
+  <input id="search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
+  <div class="chips" role="group" aria-label="Filter by branch">
+    <button class="chip is-on" data-branch="">All branches</button>
+    {{ range $groups }}
+      <button class="chip" data-branch="{{ . }}">{{ . }}</button>
+    {{ end }}
+    <button class="chip" data-branch="__none">Not recorded</button>
+  </div>
+  <div class="az" role="group" aria-label="Jump to a letter">
+    {{ range $letters }}<button class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
+  </div>
+</section>
