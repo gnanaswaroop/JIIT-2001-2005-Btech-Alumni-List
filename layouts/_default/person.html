@@ -12,6 +12,7 @@
       </p>
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if eq $company "Not stated on the profile" }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
       {{ with $p.location }}<p class="detail muted">{{ . }}</p>{{ end }}
+      {{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
     </div>
   </header>
 
