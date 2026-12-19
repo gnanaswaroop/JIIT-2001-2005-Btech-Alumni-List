@@ -134,30 +134,6 @@
   "branch_group": "Computer Science"
  },
  {
-  "name": "Abhishek Srivastava",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "HCL Comnet, Noida",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
- },
- {
   "name": "Adarsh Joshi",
   "name_note": "",
   "name_inferred": false,
@@ -466,30 +442,6 @@
   "branch_group": "Electronics and Electrical"
  },
  {
-  "name": "Anjuri Gupta",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Interra IT",
-  "location": "Not stated on the record",
-  "branch": "Computer Science",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Interra IT. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
- },
- {
   "name": "Ankit Batra",
   "name_note": "",
   "name_inferred": false,
@@ -763,30 +715,6 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
- },
- {
-  "name": "Anurag Kumar",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Hughes Escorts, Gurgaon",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Hughes Escorts, Gurgaon. The same page also lists Essel Shyam Communication (shortlisted). No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
  },
  {
@@ -1168,30 +1096,6 @@
   ]
  },
  {
-  "name": "Charvni Verma",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "HCL Comnet, Noida",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
- },
- {
   "name": "Chirag Gupta",
   "name_note": "",
   "name_inferred": false,
@@ -1212,30 +1116,6 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology"
- },
- {
-  "name": "Deepak Kr. Singhal",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Conexant, Noida",
-  "location": "Not stated on the record",
-  "branch": "Not stated on the record",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Not stated on the record as placed with Conexant, Noida. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Not stated on the record",
-  "branch_group": ""
  },
  {
   "name": "Deepika Jain",
@@ -1944,30 +1824,6 @@
   "branch_group": "Electronics and Electrical"
  },
  {
-  "name": "Kamaljeet Singh",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "HCL Technologies, Noida",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Technologies, Noida. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
- },
- {
   "name": "Karan Bhatia",
   "name_note": "The profile shows Karan B. The surname comes from Emeritus's own careers site, which names Karan Bhatia in its India online-certifications team, and from a business listing showing Karan Bhatia as VP of Marketing at Emeritus, Mumbai, the same role, company and city as this profile.",
   "name_inferred": true,
@@ -2153,30 +2009,6 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science"
- },
- {
-  "name": "Mitesh Chandra",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Appin Research Labs, New Delhi",
-  "location": "Not stated on the record",
-  "branch": "Not stated on the record",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Not stated on the record as placed with Appin Research Labs, New Delhi. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Not stated on the record",
-  "branch_group": ""
  },
  {
   "name": "Mohit Kalra",
@@ -2815,30 +2647,6 @@
   "branch_group": "Computer Science"
  },
  {
-  "name": "Priyanka Kanwar",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Bharti",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Bharti. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
- },
- {
   "name": "Priyanshu Bahuguna",
   "name_note": "",
   "name_inferred": false,
@@ -3118,30 +2926,6 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science"
- },
- {
-  "name": "Rohan Sharma",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "HCL Technologies, Noida",
-  "location": "Not stated on the record",
-  "branch": "Not stated on the record",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Not stated on the record as placed with HCL Technologies, Noida. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Not stated on the record",
-  "branch_group": ""
  },
  {
   "name": "Rohit Rawat",
