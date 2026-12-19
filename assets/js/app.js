@@ -37,9 +37,37 @@ JIIT.matches = function (text, branchValue, key) {
         });
         if (shown) shown.textContent = count === rows.length ? String(rows.length) : count + ' of ' + rows.length;
         if (empty) empty.hidden = count > 0;
+        updateFilters();
         document.dispatchEvent(new Event('listfilter'));
     }
 
+    // The filters sit behind one closed control, so the page reads as the list
+    // and the map first. The control says what is on, and opens itself when
+    // something is applied - from a tap, a shared link or a map pick.
+    var filtersBox = document.getElementById('filters');
+    var filtersCount = document.getElementById('filters-count');
+
+    function activeFilters() {
+        var active = [];
+        if (query) active.push('search');
+        if (branch) active.push('branch');
+        if (JIIT.filter.keys && JIIT.filter.keys.length) active.push('map');
+        return active;
+    }
+
+    function updateFilters() {
+        var active = activeFilters();
+        if (filtersCount) {
+            filtersCount.textContent = active.length ? String(active.length) : '';
+            filtersCount.hidden = !active.length;
+        }
+        if (filtersBox) {
+            filtersBox.classList.toggle('has-active', active.length > 0);
+            if (active.length) filtersBox.open = true;
+        }
+    }
+
+    JIIT.updateFilters = updateFilters;
     JIIT.apply = apply;
 
     if (search) {
@@ -253,6 +281,7 @@ JIIT.matches = function (text, branchValue, key) {
         JIIT.apply();
         JIIT.fromMap = false;
         updatePill();
+        if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
     function clearPick() {
@@ -265,6 +294,7 @@ JIIT.matches = function (text, branchValue, key) {
         JIIT.apply();
         JIIT.fromMap = false;
         updatePill();
+        if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
     function render() {
