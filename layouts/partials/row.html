@@ -1,5 +1,6 @@
 <article class="row" id="p-{{ .name | anchorize }}"
   data-name="{{ .name }}"
+  data-key="{{ .name }}|{{ .location }}"
   data-branch="{{ .branch_group }}"
   data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
   <div class="row-head">
