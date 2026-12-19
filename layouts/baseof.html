@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.Title }}</title>
 <meta name="description" content="{{ site.Params.description }}">
+{{- $count := len site.Data.alumni }}
+{{- $shareTitle := "JIIT 2001-2005 B.Tech alumni directory" }}
+{{- $shareText := printf "%d alumni of the JIIT Noida B.Tech 2001-2005 batch: where they work, what they do and where they live, from public profiles, on a world map." $count }}
+{{- $shareImage := "og.png" | absURL }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $shareTitle }}">
+<meta property="og:title" content="{{ $shareTitle }}">
+<meta property="og:description" content="{{ $shareText }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $shareImage }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $shareTitle }}: {{ $count }} alumni plotted on a world map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $shareTitle }}">
+<meta name="twitter:description" content="{{ $shareText }}">
+<meta name="twitter:image" content="{{ $shareImage }}">
+<meta name="twitter:image:alt" content="{{ $shareTitle }}: {{ $count }} alumni plotted on a world map">
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
