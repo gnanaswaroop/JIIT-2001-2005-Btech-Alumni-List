@@ -6,6 +6,8 @@
   {{ $letters = $letters | append (substr .name 0 1 | upper) }}
 {{ end }}
 {{ $groups = $groups | uniq | sort }}
+{{ $stale := 0 }}
+{{ range $people }}{{ if .out_of_date }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
 {{ $letters = $letters | uniq | sort }}
 <section class="controls">
   <details class="filters" id="filters">
@@ -27,6 +29,12 @@
         {{ end }}
         <button class="chip" data-branch="__none">Not recorded</button>
       </div>
+      {{ if gt $stale 0 }}
+      <div class="chips" role="group" aria-label="Filter by how current the record is">
+        <button class="chip is-on" data-stale="">Any record</button>
+        <button class="chip" data-stale="1">Out of date ({{ $stale }})</button>
+      </div>
+      {{ end }}
     </div>
   </details>
   <div class="az" role="group" aria-label="Jump to a letter">

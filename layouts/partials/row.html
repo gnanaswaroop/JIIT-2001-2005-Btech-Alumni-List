@@ -2,6 +2,7 @@
   data-name="{{ .name }}"
   data-key="{{ .name }}|{{ .location }}"
   data-branch="{{ .branch_group }}"
+  data-stale="{{ if .out_of_date }}1{{ end }}"
   data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
   <div class="row-head">
     <div class="who">
@@ -16,6 +17,7 @@
   </p>
   {{ $role := .role }}{{ $company := .company }}{{ if eq $company "Not stated on the profile" }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
   {{ with .location }}<p class="detail muted">{{ . }}</p>{{ end }}
+  {{ with .out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
   {{ with .name_note }}<p class="note">{{ . }}</p>{{ end }}
   {{ with .caveat }}<p class="note">{{ . }}</p>{{ end }}
   {{ if .no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}

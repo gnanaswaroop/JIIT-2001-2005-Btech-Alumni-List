@@ -1,18 +1,20 @@
 // Shared between the list and the map, so both narrow to the same people.
-var JIIT = { filter: { query: '', branch: '', keys: null } };
+var JIIT = { filter: { query: '', branch: '', stale: '', keys: null } };
 
 // Search and branch alone: this is what the map draws.
-JIIT.matchesSearch = function (text, branchValue) {
+JIIT.matchesSearch = function (text, branchValue, staleValue) {
     var query = JIIT.filter.query;
     var branch = JIIT.filter.branch;
+    var stale = JIIT.filter.stale;
     var matchesQuery = !query || (text || '').indexOf(query) !== -1;
     var matchesBranch = !branch || (branch === '__none' ? branchValue === '' : branchValue === branch);
-    return matchesQuery && matchesBranch;
+    var matchesStale = !stale || (staleValue || '') === stale;
+    return matchesQuery && matchesBranch && matchesStale;
 };
 
 // What the list shows: the same, plus a place picked on the map if there is one.
-JIIT.matches = function (text, branchValue, key) {
-    if (!JIIT.matchesSearch(text, branchValue)) return false;
+JIIT.matches = function (text, branchValue, key, staleValue) {
+    if (!JIIT.matchesSearch(text, branchValue, staleValue)) return false;
     if (JIIT.filter.keys && JIIT.filter.keys.indexOf(key) === -1) return false;
     return true;
 };
@@ -20,18 +22,21 @@ JIIT.matches = function (text, branchValue, key) {
 (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
     var search = document.getElementById('search');
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-branch]'));
+    var staleChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-stale]'));
     var shown = document.getElementById('shown');
     var empty = document.getElementById('empty');
     var query = '';
     var branch = '';
+    var stale = '';
 
     function apply() {
         var count = 0;
         JIIT.filter.query = query;
         JIIT.filter.branch = branch;
+        JIIT.filter.stale = stale;
         rows.forEach(function (row) {
-            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '');
+            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '', row.getAttribute('data-stale') || '');
             row.hidden = !visible;
             if (visible) count++;
         });
@@ -51,6 +56,7 @@ JIIT.matches = function (text, branchValue, key) {
         var active = [];
         if (query) active.push('search');
         if (branch) active.push('branch');
+        if (stale) active.push('record');
         if (JIIT.filter.keys && JIIT.filter.keys.length) active.push('map');
         return active;
     }
@@ -86,11 +92,21 @@ JIIT.matches = function (text, branchValue, key) {
         });
     });
 
+    staleChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            staleChips.forEach(function (other) { other.classList.remove('is-on'); });
+            chip.classList.add('is-on');
+            stale = chip.getAttribute('data-stale') || '';
+            apply();
+        });
+    });
+
     // A filtered view is shareable: ?branch=Information%20Technology&q=noida
     (function () {
         var params = new URLSearchParams(window.location.search);
         var wantedBranch = params.get('branch');
         var wantedQuery = params.get('q');
+        var wantedStale = params.get('stale');
         if (wantedQuery) {
             query = wantedQuery.trim().toLowerCase();
             if (search) search.value = wantedQuery;
@@ -101,7 +117,13 @@ JIIT.matches = function (text, branchValue, key) {
                 chip.classList.toggle('is-on', (chip.getAttribute('data-branch') || '') === branch);
             });
         }
-        if (wantedQuery || wantedBranch !== null) apply();
+        if (wantedStale) {
+            stale = wantedStale;
+            staleChips.forEach(function (chip) {
+                chip.classList.toggle('is-on', (chip.getAttribute('data-stale') || '') === stale);
+            });
+        }
+        if (wantedQuery || wantedBranch !== null || wantedStale) apply();
     })();
 
     Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
@@ -179,7 +201,7 @@ JIIT.matches = function (text, branchValue, key) {
 
     function visiblePeople(place) {
         return place.people.filter(function (circle) {
-            return JIIT.matchesSearch(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '');
+            return JIIT.matchesSearch(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '', circle.getAttribute('data-stale') || '');
         });
     }
 
