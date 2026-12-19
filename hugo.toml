@@ -1,7 +1,7 @@
 # This must match where the site is served: https://<username>.github.io/<repo-name>/
 baseURL = "https://gnanaswaroop.github.io/JIIT-2001-2005-Btech-Alumni-List/"
 languageCode = "en-gb"
-title = "JIIT 2001-2005 alumni profiles"
+title = "JIIT alumni for 2001 to 2005 B.Tech"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
 
 [params]
