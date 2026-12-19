@@ -2,19 +2,21 @@
 {{ $world := .world }}
 <section class="map-block" aria-label="Where everyone is">
   <h2>Where everyone is</h2>
-  <svg class="map" viewBox="0 0 {{ $world.width }} {{ $world.height }}" role="img" aria-label="World map with one pin per person">
-    <g class="land">
-      {{ range $world.paths }}<path d="{{ . }}"></path>{{ end }}
-    </g>
-    <g class="pins">
-      {{ range $people }}
-        {{ if .lat }}
-        {{ $x := div (mul (add .lng 180.0) 1000.0) 360.0 }}
-        {{ $y := div (mul (sub 90.0 .lat) 500.0) 180.0 }}
-        <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ if .region_pin }}2.6{{ else }}2.2{{ end }}" class="{{ if .region_pin }}pin region{{ else }}pin city{{ end }}"><title>{{ .name }} — {{ .location }}</title></circle>
+  <div class="map-frame" data-map>
+    <svg class="map" viewBox="0 0 {{ $world.width }} {{ $world.height }}" role="img" aria-label="World map of where alumni are">
+      <g class="land">
+        {{ range $world.paths }}<path d="{{ . }}"></path>{{ end }}
+      </g>
+      <g class="pins">
+        {{ range $people }}
+          {{ if .lat }}
+          {{ $x := div (mul (add .lng 180.0) 1000.0) 360.0 }}
+          {{ $y := div (mul (sub 90.0 .lat) 500.0) 180.0 }}
+          <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ if .region_pin }}2.6{{ else }}2.2{{ end }}" class="{{ if .region_pin }}pin region{{ else }}pin city{{ end }}" data-lat="{{ .lat }}" data-lng="{{ .lng }}" data-place="{{ .location }}" data-region="{{ if .region_pin }}1{{ else }}0{{ end }}"><title>{{ .name }} — {{ .location }}</title></circle>
+          {{ end }}
         {{ end }}
-      {{ end }}
-    </g>
-  </svg>
+      </g>
+    </svg>
+  </div>
   <p class="note muted">{{ .note }}</p>
 </section>
