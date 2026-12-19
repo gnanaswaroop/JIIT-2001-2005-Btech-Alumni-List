@@ -6,8 +6,7 @@
 <header class="head">
   <p class="kicker">{{ $meta.kicker }}</p>
   <h1>{{ $meta.title }}</h1>
-  <p class="counts"><span id="shown">{{ len $people }}</span> of {{ len $people }} profiles · {{ $noBranch }} without a branch recorded · updated {{ $meta.updated }}</p>
-  <p class="scan">{{ $meta.scan_note }}</p>
+  <p class="counts"><span id="shown">{{ len $people }}</span> {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }} · {{ $noBranch }} without a branch recorded{{ end }} · updated {{ $meta.updated_short }}</p>
 </header>
 
 {{ partial "map.html" (dict "people" $people "world" site.Data.world "note" $meta.map_note) }}

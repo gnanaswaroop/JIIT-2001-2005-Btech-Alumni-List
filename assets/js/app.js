@@ -18,7 +18,7 @@
             row.hidden = !visible;
             if (visible) count++;
         });
-        if (shown) shown.textContent = String(count);
+        if (shown) shown.textContent = count === rows.length ? String(rows.length) : count + ' of ' + rows.length;
         if (empty) empty.hidden = count > 0;
     }
 
