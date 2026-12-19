@@ -1,3 +1,14 @@
+// Shared between the list and the map, so both narrow to the same people.
+var JIIT = { filter: { query: '', branch: '' } };
+
+JIIT.matches = function (text, branchValue) {
+    var query = JIIT.filter.query;
+    var branch = JIIT.filter.branch;
+    var matchesQuery = !query || (text || '').indexOf(query) !== -1;
+    var matchesBranch = !branch || (branch === '__none' ? branchValue === '' : branchValue === branch);
+    return matchesQuery && matchesBranch;
+};
+
 (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
     var search = document.getElementById('search');
@@ -9,17 +20,16 @@
 
     function apply() {
         var count = 0;
+        JIIT.filter.query = query;
+        JIIT.filter.branch = branch;
         rows.forEach(function (row) {
-            var text = row.getAttribute('data-search') || '';
-            var rowBranch = row.getAttribute('data-branch') || '';
-            var matchesQuery = !query || text.indexOf(query) !== -1;
-            var matchesBranch = !branch || (branch === '__none' ? rowBranch === '' : rowBranch === branch);
-            var visible = matchesQuery && matchesBranch;
+            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '');
             row.hidden = !visible;
             if (visible) count++;
         });
         if (shown) shown.textContent = String(count);
         if (empty) empty.hidden = count > 0;
+        document.dispatchEvent(new Event('listfilter'));
     }
 
     if (search) {
@@ -110,6 +120,12 @@
         places.sort(function (a, b) { return b.people.length - a.people.length; });
     })();
 
+    function visiblePeople(place) {
+        return place.people.filter(function (circle) {
+            return JIIT.matches(circle.getAttribute('data-search'), circle.getAttribute('data-branch') || '');
+        });
+    }
+
     var staticPins = svg.querySelector('.pins');
     if (staticPins) staticPins.style.display = 'none';
 
@@ -167,6 +183,7 @@
         var scale = width / view.w;
         var clusters = [];
         places.forEach(function (place) {
+            if (!visiblePeople(place).length) return;
             var sx = (place.x - view.x0) * scale;
             var sy = (place.y - view.y0) * scale;
             if (sx < -30 || sy < -30 || sx > width + 30 || sy > height + 30) return;
@@ -180,9 +197,9 @@
 
         overlay.innerHTML = '';
         clusters.forEach(function (cluster) {
-            var total = cluster.places.reduce(function (n, p) { return n + p.people.length; }, 0);
+            var total = cluster.places.reduce(function (n, p) { return n + visiblePeople(p).length; }, 0);
             var spot = cluster.places[0];
-            var single = cluster.places.length === 1 && spot.people.length === 1;
+            var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
             var label = cluster.places.length === 1
                 ? spot.labels.join(' / ') + ', ' + total + (total === 1 ? ' person' : ' people')
                 : total + ' people in ' + cluster.places.length + ' places';
@@ -243,6 +260,18 @@
         zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     });
     window.addEventListener('resize', render);
+
+    // When the list narrows, the map narrows with it. If the people left are
+    // outside the current view, go back to the whole world so they are visible.
+    document.addEventListener('listfilter', function () {
+        var outside = places.some(function (place) {
+            if (!visiblePeople(place).length) return false;
+            return place.x < view.x0 || place.x > view.x0 + view.w ||
+                place.y < view.y0 || place.y > view.y0 + view.w / 2;
+        });
+        if (outside) view = { x0: 0, y0: 0, w: W };
+        applyView();
+    });
 
     applyView();
 })();
