@@ -306,7 +306,7 @@ JIIT.matches = function (text, branchValue, key) {
                     var n = byMetro[name].reduce(function (a, place) { return a + visiblePeople(place).length; }, 0);
                     if (n > bestPeople) { bestPeople = n; bestMetro = name; }
                 });
-                if (bestMetro && total > 0 && bestPeople / total >= 0.7) {
+                if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
                     named = bestMetro;
                     otherPlaces = cluster.places.length - byMetro[bestMetro].length;
                 }
