@@ -115,20 +115,39 @@ JIIT.matches = function (text, branchValue, key) {
             if (isNaN(lat) || isNaN(lng)) return;
             var key = lat.toFixed(3) + ',' + lng.toFixed(3);
             var place = circle.getAttribute('data-place') || '';
+            var metro = circle.getAttribute('data-metro') || '';
             var region = circle.getAttribute('data-region') === '1';
             var spot = byKey[key];
             if (spot) {
                 spot.people.push(circle);
                 spot.region = spot.region && region;
+                if (!spot.metro && metro) spot.metro = metro;
                 if (spot.labels.indexOf(place) === -1) spot.labels.push(place);
             } else {
                 var point = project(lat, lng);
-                spot = byKey[key] = { x: point.x, y: point.y, region: region, labels: [place], people: [circle] };
+                spot = byKey[key] = { x: point.x, y: point.y, region: region, metro: metro, labels: [place], people: [circle] };
                 places.push(spot);
             }
         });
         places.sort(function (a, b) { return b.people.length - a.people.length; });
     })();
+
+    function shortPlace(label) {
+        return String(label || '').split(',')[0].trim();
+    }
+
+    // One name for a set of places: the metro if they all sit in the same one,
+    // the place itself if there is only one, otherwise nothing and the caller
+    // says how many places it covers.
+    function nameForPlaces(list) {
+        if (list.length === 1) return shortPlace(list[0].labels.join(' / '));
+        var metro = list[0].metro || '';
+        if (!metro) return '';
+        for (var i = 1; i < list.length; i++) {
+            if ((list[i].metro || '') !== metro) return '';
+        }
+        return metro;
+    }
 
     function visiblePeople(place) {
         return place.people.filter(function (circle) {
@@ -208,17 +227,27 @@ JIIT.matches = function (text, branchValue, key) {
     var pillCount = pill.querySelector('.map-pick-count');
     pill.querySelector('button').addEventListener('click', function () { clearPick(); });
 
+    var pickedName = '';
+    var pickedPlaces = 0;
+
     function updatePill() {
         if (!picked || !picked.length) {
             pill.hidden = true;
             return;
         }
-        pillCount.textContent = picked.length + (picked.length === 1 ? ' person from the map' : ' people from the map');
+        var howMany = picked.length === 1 ? '1 person' : picked.length + ' people';
+        var text;
+        if (pickedName) text = pickedName + ' \u00b7 ' + howMany;
+        else if (pickedPlaces > 1) text = howMany + ' in ' + pickedPlaces + ' places';
+        else text = howMany + ' from the map';
+        pillCount.textContent = text;
         pill.hidden = false;
     }
 
-    function pick(keys) {
+    function pick(keys, list) {
         picked = keys.slice();
+        pickedName = list ? nameForPlaces(list) : '';
+        pickedPlaces = list ? list.length : 0;
         JIIT.filter.keys = picked;
         JIIT.fromMap = true;
         JIIT.apply();
@@ -229,6 +258,8 @@ JIIT.matches = function (text, branchValue, key) {
     function clearPick() {
         if (!picked) return;
         picked = null;
+        pickedName = '';
+        pickedPlaces = 0;
         JIIT.filter.keys = null;
         JIIT.fromMap = true;
         JIIT.apply();
@@ -259,8 +290,9 @@ JIIT.matches = function (text, branchValue, key) {
             var total = cluster.places.reduce(function (n, p) { return n + visiblePeople(p).length; }, 0);
             var spot = cluster.places[0];
             var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
-            var label = cluster.places.length === 1
-                ? spot.labels.join(' / ') + ', ' + total + (total === 1 ? ' person' : ' people')
+            var named = nameForPlaces(cluster.places);
+            var label = named
+                ? named + ', ' + total + (total === 1 ? ' person' : ' people')
                 : total + ' people in ' + cluster.places.length + ' places';
             var button = document.createElement('button');
             button.type = 'button';
@@ -282,11 +314,11 @@ JIIT.matches = function (text, branchValue, key) {
                     return;
                 }
                 if (single && view.w < W - 0.5) {
-                    pick(clusterKeys);
+                    pick(clusterKeys, cluster.places);
                     return;
                 }
                 fitPlaces(cluster.places);
-                pick(clusterKeys);
+                pick(clusterKeys, cluster.places);
             });
             overlay.appendChild(button);
         });
