@@ -8,7 +8,7 @@
 {{- $pageDesc := site.Params.description }}
 {{- $shareTitle := "JIIT 2001-2005 B.Tech alumni directory" }}
 {{- $shareText := printf "%d alumni of the JIIT Noida B.Tech 2001-2005 batch: where they work, what they do and where they live, from public profiles, on a world map." $count }}
-{{- $shareImage := "og.png" | absURL }}
+{{- $shareImage := "og.png" | absURL | replaceRE "^http://" "https://" }}
 {{- $shareAlt := printf "%s: %d alumni plotted on a world map" $shareTitle $count }}
 {{- $canonical := replaceRE "^http://" "https://" .Permalink }}
 {{- with .Params.slug }}
@@ -20,7 +20,7 @@
   {{- with $.Params.location }}{{ $bits = $bits | append . }}{{ end }}
   {{- $shareText = delimit $bits " · " }}
   {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText . }}{{ end }}
-  {{- $shareImage = printf "preview/%s.png" $.Params.slug | absURL }}
+  {{- $shareImage = printf "preview/%s.png" $.Params.slug | absURL | replaceRE "^http://" "https://" }}
   {{- $shareAlt = printf "%s, JIIT Noida B.Tech 2001-2005" $.Params.name }}
   {{- $pageDesc = $shareText }}
 {{- end }}
