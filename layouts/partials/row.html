@@ -1,0 +1,21 @@
+<article class="row" id="p-{{ .name | anchorize }}"
+  data-name="{{ .name }}"
+  data-branch="{{ .branch_group }}"
+  data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
+  <div class="row-head">
+    <div class="who">
+      {{ if eq .photo_source "licdn" }}<img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))">{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+      <h3 class="name">{{ .name }}{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
+    </div>
+    {{ if .profile_url }}<a class="plink" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow">Profile</a>{{ end }}
+  </div>
+  <p class="branch">
+    {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
+    {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+  </p>
+  {{ with .role }}<p class="detail">{{ . }}{{ with $.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}</p>{{ end }}
+  {{ with .location }}<p class="detail muted">{{ . }}</p>{{ end }}
+  {{ with .name_note }}<p class="note">{{ . }}</p>{{ end }}
+  {{ with .caveat }}<p class="note">{{ . }}</p>{{ end }}
+  {{ if .no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
+</article>

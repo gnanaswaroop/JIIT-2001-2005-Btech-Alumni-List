@@ -1,0 +1,12 @@
+# This must match where the site is served: https://<username>.github.io/<repo-name>/
+baseURL = "https://gnanaswaroop.github.io/JIIT-2001-2005-Btech-Alumni-List/"
+languageCode = "en-gb"
+title = "JIIT 2001-2005 alumni profiles"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+
+[params]
+  description = "Public LinkedIn profiles of Jaypee Institute of Information Technology, Noida, B.Tech 2001-2005."
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
