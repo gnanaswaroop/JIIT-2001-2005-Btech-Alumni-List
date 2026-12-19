@@ -706,6 +706,33 @@
   "branch_group": ""
  },
  {
+  "name": "Dr. Pratika Dayal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "Associate Professor & Rosalind Franklin Fellow",
+  "company": "Kapteyn Astronomical Institute",
+  "location": "Netherlands",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "lat": 52.1326,
+  "lng": 4.2913,
+  "region_pin": true,
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT names her in its own Alumni Meet 2024 awards list as 2005 (B.Tech-ECE), not a profile she filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's page.",
+  "sources": [
+   {
+    "label": "JIIT alumni page",
+    "url": "https://www.jiit.ac.in/alumni/proud-moments"
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical"
+ },
+ {
   "name": "Dr. Rishabh Jain",
   "name_note": "",
   "name_inferred": false,
