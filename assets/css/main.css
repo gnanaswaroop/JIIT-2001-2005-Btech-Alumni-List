@@ -20,6 +20,7 @@ body {
 .kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 28px; line-height: 1.15; }
 h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .counts { margin: 0 0 4px; font-size: 13.5px; color: var(--ink-2); }
 .scan { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .muted { color: var(--ink-3); }
@@ -58,7 +59,7 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .map-frame { position: relative; touch-action: none; }
 .map-frame .map { cursor: grab; }
 .map-frame .map:active { cursor: grabbing; }
-.map-pins { position: absolute; inset: 0; pointer-events: none; }
+.map-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .map-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; }
 .map-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--raised); }
 .map-pin.region .map-pin-dot { width: 8px; height: 8px; background: transparent; border: 1.4px solid var(--accent); box-shadow: none; }
@@ -69,6 +70,28 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
 
+/* The card a pin opens: the people at that place, anchored on the pin. */
+.map-card { position: absolute; z-index: 5; width: 340px; max-width: calc(100% - 24px); background: var(--page); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: 0 14px 38px rgba(28, 26, 23, 0.18); overflow: hidden; }
+.map-card[hidden] { display: none; }
+.map-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 12px 8px 14px; }
+.map-card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.map-card-sub { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+.map-card-close { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 18px; line-height: 1; color: var(--ink-3); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.map-card-close:hover { background: var(--raised); color: var(--ink); }
+.map-card-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.map-card-rows { list-style: none; margin: 0; padding: 0; }
+.map-card-row { padding: 9px 14px; border-top: 1px solid var(--hairline); }
+.map-card-who { display: flex; align-items: center; gap: 8px; }
+.map-card-who .avatar { width: 26px; height: 26px; font-size: 11px; }
+.map-card-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; }
+.map-card-name a { color: inherit; text-decoration: none; }
+.map-card-name a:hover { text-decoration: underline; }
+.map-card-line { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-card-line.muted { color: var(--ink-3); }
+.map-card-all { display: block; width: 100%; padding: 11px 14px; font: inherit; font-size: 13px; font-weight: 600; text-align: left; color: var(--ink); background: var(--raised); border: 0; border-top: 1px solid var(--hairline); cursor: pointer; }
+.map-card-all:hover { background: #eae7e0; }
+.map-card-all:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
 .page-menu { position: absolute; top: 12px; right: 10px; }
 .page-menu summary { list-style: none; cursor: pointer; width: 30px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--ink-3); font-size: 18px; line-height: 1; }
 .page-menu summary::-webkit-details-marker { display: none; }
@@ -77,17 +100,30 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .page-menu-list a { padding: 8px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .page-menu-list a:hover { background: var(--raised); color: var(--ink); }
 
-/* Wide screens: the map becomes a sticky sidebar and the list runs in two
-   columns, so the page is about half as tall without changing any type. */
+/* Wide screens: the map runs the full width of the page and the list follows
+   it in three columns. Three columns keep each row at the width it had beside
+   the old sidebar (about 416px against 434px), so only the page gets shorter. */
 @media (min-width: 1150px) {
-  .wrap { max-width: 1360px; display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 40px; align-items: start; }
-  .head { grid-column: 1 / -1; }
-  .map-block { grid-column: 1; grid-row: 2 / span 2; position: sticky; top: 16px; margin: 0; }
-  .controls { grid-column: 2; grid-row: 2; margin-top: 0; }
-  .list { grid-column: 2; grid-row: 3; columns: 2; column-gap: 40px; }
+  .wrap { max-width: 1360px; }
+  .map-block { margin: 18px 0 24px; }
+  .list { columns: 3; column-gap: 40px; }
   .row { padding: 10px 0; break-inside: avoid; }
   .name { font-size: 15px; }
   .note { font-size: 11.5px; }
+}
+
+/* Narrow screens: the map runs edge to edge, so the page opens on it. */
+@media (max-width: 759px) {
+  .map-block { margin-left: -16px; margin-right: -16px; }
+  .map-block h2 { padding: 0 16px; }
+  .map { border-radius: 0; }
+  .map-note { padding: 0 16px; }
+  /* On a phone the card sits under the map in the page flow, full width, so the
+     map stays whole above it and nothing floats over the note or the filters. */
+  .map-card { position: static; width: auto; max-width: none; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
+  .map-card-head { padding: 12px 16px 8px; }
+  .map-card-row { padding: 9px 16px; }
+  .map-card-all { padding: 11px 16px; }
 }
 
 /* Person pages: one page per alumnus, reached from the name in the list. */
