@@ -101,11 +101,15 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Name match only, on a profile-copy site rather than LinkedIn: that page shows no education block and does not carry the middle name Santosh. What connects him is the name and a first job at Infosys, Pune, from August 2005. The 2005 placement page lists him as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "Profile copy on siliconindia",
+    "url": "https://www.siliconindia.com/profiles/abhishek-gupta-NL13cQ2z.html"
    }
   ],
   "branch_label": "Information Technology",
@@ -190,22 +194,26 @@
   "role": "",
   "company": "Bharti",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Electronics & Communication",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/aditya-chauhan-2155a9a",
+  "photo_url": "https://linkedin.com/in/aditya-chauhan-2155a9a",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with Bharti; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Electronics & Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Bharti.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/aditya-chauhan-2155a9a"
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Electronics & Communication",
+  "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -238,21 +246,25 @@
   "role": "",
   "company": "Quark",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "ECE",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ajaydhingra",
+  "photo_url": "https://linkedin.com/in/ajaydhingra",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Quark. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B Tech, ECE at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Quark.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/ajaydhingra"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "ECE",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -509,11 +521,11 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Profile supplied by the list's owner on 20 December 2026 and confirmed by him. It shows Principal Software Engineer at Accenture from January 2005 to January 2008, and Accenture is the company on his placement record, so he also fits the 2005 or 2006 first-job test. The profile shows no Jaypee line, so the link rests on his confirmation.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -794,22 +806,26 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ashish-raina1",
+  "photo_url": "https://linkedin.com/in/ashish-raina1",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/ashish-raina1"
    }
   ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -915,15 +931,19 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/avijit-nanda",
+  "photo_url": "https://linkedin.com/in/avijit-nanda",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Nucleus Software. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "A directory copy of his profile lists Jaypee Institute of Information Technology, B.Tech, with no years, and his first job was Senior Software Engineer at Nucleus Software from January 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists him as placed with Nucleus Software.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/avijit-nanda"
    }
   ],
   "branch_label": "Electronics and Communication",
@@ -938,22 +958,26 @@
   "role": "",
   "company": "Bharti",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Electronics and Communications",
   "branch_manual": "",
-  "branch_source": "institution",
+  "branch_source": "profile",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with Bharti; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"BTech, Electronics and Communications, Jaypee University of Information Technology (2001-2005)\". The 2005 placement page lists them as placed with Bharti.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "Public copy of their LinkedIn profile",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Electronics and Communications",
+  "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -1016,15 +1040,19 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/biping",
+  "photo_url": "https://linkedin.com/in/biping",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "LinkedIn profile shows a Jaypee B.Tech in Computer Science with no years on the line, and his first job was Software Engineer at Infosys from September 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists him as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/biping"
    }
   ],
   "branch_label": "Computer Science",
@@ -1039,47 +1067,55 @@
   "role": "",
   "company": "HCL Technologies, Noida",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electronics and Communications",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/bobby-rajput-907aa620",
+  "photo_url": "https://linkedin.com/in/bobby-rajput-907aa620",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Technologies, Noida. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Electronics and Communications at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with HCL Technologies, Noida.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/bobby-rajput-907aa620"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
  {
   "name": "C. Ravi Kiran",
-  "name_note": "",
+  "name_note": "His LinkedIn profile runs under the name Ravikiran C.",
   "name_inferred": false,
   "role": "",
   "company": "Hughes Escorts, Gurgaon",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electrical Electronics and Communications Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ravikiranc",
+  "photo_url": "https://linkedin.com/in/ravikiranc",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Hughes Escorts, Gurgaon. The same page also lists HCL Technologies, Noida. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Electrical Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Hughes Escorts, Gurgaon.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/ravikiranc"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electrical Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -1162,22 +1198,26 @@
   "role": "",
   "company": "Syncata",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/deepikajain",
+  "photo_url": "https://linkedin.com/in/deepikajain",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Syncata. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTech., Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Syncata.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/deepikajain"
    }
   ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -1214,21 +1254,25 @@
   "role": "",
   "company": "Infosys",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electrical, Electronics and Communications Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/dhawal-jauhari-37aab61b",
+  "photo_url": "https://linkedin.com/in/dhawal-jauhari-37aab61b",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B-Tech, Electrical, Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/dhawal-jauhari-37aab61b"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -1438,21 +1482,25 @@
   "role": "",
   "company": "Birlasoft",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electronics and Communications Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ehsan25ali",
+  "photo_url": "https://linkedin.com/in/ehsan25ali",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Birlasoft. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (BTech), Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Birlasoft.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/ehsan25ali"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -1467,15 +1515,19 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
+  "photo_url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Profile matched by name and confirmed by the list's owner on 20 December 2026. The profile does not show a Jaypee line and its earliest dated role is 2023, so the link rests on his confirmation rather than a stated degree. The 2005 placement page lists her as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520"
    }
   ],
   "branch_label": "Computer Science",
@@ -1789,7 +1841,7 @@
  },
  {
   "name": "Juhi Sethi",
-  "name_note": "",
+  "name_note": "Her LinkedIn profile runs under the name Juhi Sethi Sharma.",
   "name_inferred": false,
   "role": "",
   "company": "Accenture",
@@ -1797,15 +1849,19 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/juhisethisharma",
+  "photo_url": "https://linkedin.com/in/juhisethisharma",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "A directory copy of her profile lists a Jaypee B.Tech with no years, and her first job was Senior Software Analyst at Accenture from June 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists her as placed with Accenture.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/juhisethisharma"
    }
   ],
   "branch_label": "Computer Science",
@@ -1846,22 +1902,26 @@
   "role": "",
   "company": "HCL Comnet",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/jyoti-saini-6b60b829",
+  "photo_url": "https://linkedin.com/in/jyoti-saini-6b60b829",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with HCL Comnet; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.), Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with HCL Comnet.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/jyoti-saini-6b60b829"
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -1969,21 +2029,25 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "ECE",
   "branch_manual": "",
-  "branch_source": "institution",
+  "branch_source": "profile",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists Hughes Escorts, Gurgaon, Appnetix. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"Jaypee University of Information Technology, BTech, ECE, January 2001 to January 2005\". The 2005 placement page lists them as placed with vCustomer.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "Public copy of their LinkedIn profile",
+    "url": null
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "ECE",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -2182,15 +2246,19 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
+  "photo_url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists IIHT. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Name match only: his profile carries no Jaypee or JIIT line at all, and his education shows a Masters in Computer Engineering. What connects him is the name and a first job as Validation Lead at Merck from August 2005, which is not the company the placement page names. The 2005 placement page lists him as placed with vCustomer.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/naveen-vemulapalli-0122b713"
    }
   ],
   "branch_label": "Electronics and Communication",
@@ -2208,15 +2276,19 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://www.linkedin.com/in/bneelima",
+  "photo_url": "https://www.linkedin.com/in/bneelima",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Quark. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Profile supplied by the list's owner on 20 December 2026 and confirmed by him. The candidate page did not tie this URL to her, so the link rests on his confirmation rather than a stated Jaypee line. The 2005 placement page lists her as placed with Quark.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/bneelima"
    }
   ],
   "branch_label": "Computer Science",
@@ -2327,23 +2399,27 @@
  },
  {
   "name": "P. Vishnu Chaitanya",
-  "name_note": "",
+  "name_note": "His LinkedIn profile runs under the name Chaitanya Ravi.",
   "name_inferred": false,
   "role": "",
   "company": "Nature Soft",
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ravi-chaitanya",
+  "photo_url": "https://linkedin.com/in/ravi-chaitanya",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Nature Soft. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTech, Computer Science at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Nature Soft.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/ravi-chaitanya"
    }
   ],
   "branch_label": "Computer Science",
@@ -2423,26 +2499,30 @@
  },
  {
   "name": "Payal Gupta",
-  "name_note": "",
+  "name_note": "Her LinkedIn profile runs under the name Payal Gupta Kaushik.",
   "name_inferred": false,
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Computer Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213",
+  "photo_url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. The same page also lists Nucleus Software. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology - BTech, Computer Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213"
    }
   ],
-  "branch_label": "Computer Science",
+  "branch_label": "Computer Engineering",
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -2580,16 +2660,20 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/prtandon",
+  "photo_url": "https://linkedin.com/in/prtandon",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Syncata. The same page also lists Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B. Tech. Computer Science at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Syncata.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/prtandon"
    }
   ],
   "branch_label": "Computer Science",
@@ -2833,21 +2917,25 @@
   "role": "",
   "company": "Infosys",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electronics and Communications Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
+  "branch_source": "profile",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"Jaypee University of Information Technology, Bachelor of Technology (B.Tech.), Electronics and Communications Engineering, January 2001 to January 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "Public copy of their LinkedIn profile",
+    "url": null
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -2910,16 +2998,20 @@
   "location": "Not stated on the record",
   "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/imraju",
+  "photo_url": "https://linkedin.com/in/imraju",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTECH Electronics and Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/imraju"
    }
   ],
   "branch_label": "Electronics and Communication",
@@ -2934,21 +3026,25 @@
   "role": "",
   "company": "Infosys",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Computer Science & Engineering",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/iraks",
+  "photo_url": "https://linkedin.com/in/iraks",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology Computer Science & Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/iraks"
    }
   ],
-  "branch_label": "Computer Science",
+  "branch_label": "Computer Science & Engineering",
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -3180,21 +3276,25 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
+  "branch": "Electronics & Communication",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/santoshreeray",
+  "photo_url": "https://linkedin.com/in/santoshreeray",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists Hughes Escorts, Gurgaon. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Electronics & Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/santoshreeray"
    }
   ],
-  "branch_label": "Electronics and Communication",
+  "branch_label": "Electronics & Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
@@ -3252,16 +3352,20 @@
   "location": "Not stated on the record",
   "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/saurabhgangwal",
+  "photo_url": "https://linkedin.com/in/saurabhgangwal",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/saurabhgangwal"
    }
   ],
   "branch_label": "Information Technology",
@@ -3375,15 +3479,19 @@
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/shikha-gupta-8a35bb6",
+  "photo_url": "https://linkedin.com/in/shikha-gupta-8a35bb6",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infogain. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Their LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 but does not name a branch, so the branch stays as the placement page has it. The 2005 placement page lists them as placed with Infogain.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/shikha-gupta-8a35bb6"
    }
   ],
   "branch_label": "Information Technology",
@@ -3398,22 +3506,26 @@
   "role": "",
   "company": "Nucleus Software",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/shruti-raman-4502735",
+  "photo_url": "https://linkedin.com/in/shruti-raman-4502735",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with Nucleus Software; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTECH(IT), Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Nucleus Software.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/shruti-raman-4502735"
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current"
  },
@@ -3474,16 +3586,20 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/siddhartha-gupta1983",
+  "photo_url": "https://linkedin.com/in/siddhartha-gupta1983",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Computer Science at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/siddhartha-gupta1983"
    }
   ],
   "branch_label": "Computer Science",
@@ -3866,16 +3982,20 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
+  "photo_url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Interra IT. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Interra IT.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214"
    }
   ],
   "branch_label": "Computer Science",
@@ -3915,15 +4035,19 @@
   "branch": "",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
+  "profile_url": "https://linkedin.com/in/varun-shinde-cx",
+  "photo_url": "https://linkedin.com/in/varun-shinde-cx",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with HCL Technologies, Noida; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Their LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 but does not name a branch, so the branch stays as the placement page has it. The 2005 placement page lists them as placed with HCL Technologies, Noida.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://linkedin.com/in/varun-shinde-cx"
    }
   ],
   "branch_label": "",
