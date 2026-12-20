@@ -3,7 +3,7 @@
 <article class="person">
   <p class="back"><a href="{{ site.BaseURL }}">← All {{ len site.Data.alumni }} alumni</a></p>
   <header class="person-head">
-    {{ if eq $p.photo_source "licdn" }}<img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))">{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
+    {{ if eq $p.photo_source "licdn" }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))"></button>{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
     <div>
       <h1>{{ $p.name }}{{ if $p.name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h1>
       <p class="branch">
@@ -18,7 +18,15 @@
 
   <p class="person-actions">
     {{ if $p.profile_url }}<a class="plink" href="{{ $p.profile_url }}" target="_blank" rel="noopener nofollow">Profile on LinkedIn</a>{{ end }}
+    {{ $need := slice }}
+    {{ if not $p.profile_url }}{{ $need = $need | append "a link to their LinkedIn profile" }}{{ end }}
+    {{ if ne $p.photo_source "licdn" }}{{ $need = $need | append "a photo, or the LinkedIn profile the photo is on" }}{{ end }}
+    {{ if not $p.branch_group }}{{ $need = $need | append "the branch they studied" }}{{ end }}
+    {{ if $p.out_of_date }}{{ $need = $need | append "what they are doing now" }}{{ end }}
+    {{ $needText := "Tell us what is wrong on this row and what it should say." }}
+    {{ if $need }}{{ $needText = printf "Please send %s." (delimit $need ", ") }}{{ end }}
     <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ with $p.role }}{{ . }}{{ end }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
+    <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "persons/%s/" $p.slug | absURL | replaceRE "^http://" "https://" }}" data-fix-need="{{ $needText }}">Fix this info</a>
   </p>
 
   {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
