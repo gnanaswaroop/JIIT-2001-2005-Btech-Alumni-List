@@ -24,6 +24,7 @@
   <p class="branch">
     {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
     {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+    {{ if eq .branch_source "owner" }}<span class="badge">link checked by the owner</span>{{ end }}
   </p>
   {{ $role := .role }}{{ $company := .company }}{{ if eq $company "Not stated on the profile" }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
   {{ with .location }}<p class="detail muted">{{ . }}</p>{{ end }}

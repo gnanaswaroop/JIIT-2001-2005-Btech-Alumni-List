@@ -520,12 +520,12 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
+  "branch_source": "owner",
   "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
   "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Profile supplied by the list's owner on 20 December 2026 and confirmed by him. It shows Principal Software Engineer at Accenture from January 2005 to January 2008, and Accenture is the company on his placement record, so he also fits the 2005 or 2006 first-job test. The profile shows no Jaypee line, so the link rests on his confirmation.",
+  "caveat": "Profile supplied by the list's owner on 20 December 2026 and checked by him by hand; the URL is his. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Accenture, and the role stays unstated. The link rests on his check rather than on anything the site read.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1034,9 +1034,9 @@
   "name": "Bipin Gupta",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Infosys",
-  "location": "Not stated on the record",
+  "role": "Application Development Manager",
+  "company": "JPMorgan Chase & Co.",
+  "location": "Singapore",
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
@@ -1044,7 +1044,7 @@
   "photo_url": "https://linkedin.com/in/biping",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "LinkedIn profile shows a Jaypee B.Tech in Computer Science with no years on the line, and his first job was Software Engineer at Infosys from September 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists him as placed with Infosys.",
+  "caveat": "Public view of the LinkedIn profile, read on 20 December 2026: it shows the name Bipin Gupta, Singapore, JPMorgan Chase & Co., and the role line Application Development Manager. The public view masks the education section, so no Jaypee line is visible there and the branch stays as the institution record has it. The case for this row is the name match plus the 2005 placement page, which lists him as placed with Infosys, and Infosys also appears on the profile.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1056,9 +1056,7 @@
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "branch_group": "Computer Science"
  },
  {
   "name": "Bobby Rajput",
@@ -1196,8 +1194,8 @@
   "name_note": "",
   "name_inferred": false,
   "role": "",
-  "company": "Syncata",
-  "location": "Not stated on the record",
+  "company": "Snap-on Business Solutions",
+  "location": "Noida, Uttar Pradesh, India",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "profile",
@@ -1217,9 +1215,7 @@
    }
   ],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "branch_group": "Information Technology"
  },
  {
   "name": "Deepshika Goel",
@@ -2275,12 +2271,12 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "institution",
+  "branch_source": "owner",
   "profile_url": "https://www.linkedin.com/in/bneelima",
   "photo_url": "https://www.linkedin.com/in/bneelima",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Profile supplied by the list's owner on 20 December 2026 and confirmed by him. The candidate page did not tie this URL to her, so the link rests on his confirmation rather than a stated Jaypee line. The 2005 placement page lists her as placed with Quark.",
+  "caveat": "Profile supplied by the list's owner on 20 December 2026 and checked by him by hand; the URL is his. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Quark, and the role stays unstated. The name stays as the record has it, Neelima B, because the profile could not be opened to read a fuller one. The link rests on his check rather than on anything the site read.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
