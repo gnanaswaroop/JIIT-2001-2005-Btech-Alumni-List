@@ -54,6 +54,7 @@
   </div>
 </details>
 {{ block "main" . }}{{ end }}
+<noscript><p class="note">The "Fix this info" links need JavaScript to open a correction mail. Without it, use Contribute in the page menu to send us the correction.</p></noscript>
 </main>
 {{ $js := resources.Get "js/app.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

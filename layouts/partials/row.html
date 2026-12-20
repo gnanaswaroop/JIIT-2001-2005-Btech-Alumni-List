@@ -6,10 +6,20 @@
   data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
   <div class="row-head">
     <div class="who">
-      {{ if eq .photo_source "licdn" }}<img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))">{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+      {{ if eq .photo_source "licdn" }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
       <h3 class="name"><a class="person-link" href="{{ printf "persons/%s/" (.name | anchorize) | relURL }}">{{ .name }}</a>{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
     </div>
-    {{ if .profile_url }}<a class="plink" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow">Profile</a>{{ end }}
+    <div class="row-links">
+      {{ if .profile_url }}<a class="plink" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow">Profile</a>{{ end }}
+      {{ $need := slice }}
+      {{ if not .profile_url }}{{ $need = $need | append "a link to their LinkedIn profile" }}{{ end }}
+      {{ if ne .photo_source "licdn" }}{{ $need = $need | append "a photo, or the LinkedIn profile the photo is on" }}{{ end }}
+      {{ if not .branch_group }}{{ $need = $need | append "the branch they studied" }}{{ end }}
+      {{ if .out_of_date }}{{ $need = $need | append "what they are doing now" }}{{ end }}
+      {{ $needText := "Tell us what is wrong on this row and what it should say." }}
+      {{ if $need }}{{ $needText = printf "Please send %s." (delimit $need ", ") }}{{ end }}
+      <a class="plink fixinfo" data-fix-info data-fix-name="{{ .name }}" data-fix-branch="{{ .branch_group }}" data-fix-page="{{ printf "persons/%s/" (.name | anchorize) | absURL | replaceRE "^http://" "https://" }}" data-fix-need="{{ $needText }}">Fix this info</a>
+    </div>
   </div>
   <p class="branch">
     {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}

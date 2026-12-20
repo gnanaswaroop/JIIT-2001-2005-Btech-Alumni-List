@@ -141,6 +141,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 // a cluster zooms in until the pins it stood for separate.
 (function () {
     var frame = document.querySelector('[data-map]');
+    var mapBlock = document.querySelector('.map-block');
     if (!frame) return;
     var svg = frame.querySelector('svg');
     var circles = Array.prototype.slice.call(frame.querySelectorAll('circle.pin'));
@@ -268,41 +269,185 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     var picked = null;
-
-    var pill = document.createElement('div');
-    pill.className = 'map-pick';
-    pill.innerHTML = '<span class="map-pick-count"></span><button type="button">Clear</button>';
-    pill.hidden = true;
-    frame.appendChild(pill);
-    var pillCount = pill.querySelector('.map-pick-count');
-    pill.querySelector('button').addEventListener('click', function () { clearPick(); });
-
     var pickedName = '';
     var pickedPlaces = 0;
+    var pickedPin = null;
 
-    function updatePill() {
-        if (!picked || !picked.length) {
-            pill.hidden = true;
-            return;
+    // The list rows are the single rendering of a person, so the card borrows
+    // them instead of describing people a second time.
+    var rowByKey = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.row'), function (row) {
+        rowByKey[row.getAttribute('data-key') || ''] = row;
+    });
+
+    var card = document.createElement('div');
+    card.className = 'map-card';
+    card.hidden = true;
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'People at this place');
+    card.innerHTML = '<div class="map-card-head"><div><h3 class="map-card-title"></h3><p class="map-card-sub"></p></div>' +
+        '<button type="button" class="map-card-close" aria-label="Close">\u00d7</button></div>' +
+        '<ul class="map-card-rows"></ul>' +
+        '<button type="button" class="map-card-all"></button>';
+    frame.appendChild(card);
+    var cardTitle = card.querySelector('.map-card-title');
+    var cardSub = card.querySelector('.map-card-sub');
+    var cardRows = card.querySelector('.map-card-rows');
+    var cardAll = card.querySelector('.map-card-all');
+    card.querySelector('.map-card-close').addEventListener('click', function () { clearPick(); });
+
+    // The card's link takes the reader to the list it already filtered, rather
+    // than opening a second view of the same people.
+    cardAll.addEventListener('click', function () {
+        // The list is already filtered to these people; only the card steps out
+        // of the way, and it steps out first so the page has settled when the
+        // list is measured for the scroll.
+        card.hidden = true;
+        var list = document.getElementById('list');
+        if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !card.hidden) clearPick();
+    });
+
+    function cardRowFor(row) {
+        var li = document.createElement('li');
+        li.className = 'map-card-row';
+        var who = document.createElement('div');
+        who.className = 'map-card-who';
+        var photo = row.querySelector('img.avatar');
+        if (photo) {
+            var img = photo.cloneNode(false);
+            img.removeAttribute('loading');
+            img.alt = '';
+            who.appendChild(img);
+        } else {
+            var initials = document.createElement('span');
+            initials.className = 'avatar avatar-initials';
+            initials.setAttribute('aria-hidden', 'true');
+            initials.textContent = (row.getAttribute('data-name') || '').charAt(0);
+            who.appendChild(initials);
         }
-        var howMany = picked.length === 1 ? '1 person' : picked.length + ' people';
-        var text;
-        if (pickedName) text = pickedName + ' \u00b7 ' + howMany;
-        else if (pickedPlaces > 1) text = howMany + ' in ' + pickedPlaces + ' places';
-        else text = howMany + ' from the map';
-        pillCount.textContent = text;
-        pill.hidden = false;
+        var name = document.createElement('span');
+        name.className = 'map-card-name';
+        var nameCell = row.querySelector('.name');
+        name.innerHTML = nameCell ? nameCell.innerHTML : (row.getAttribute('data-name') || '');
+        who.appendChild(name);
+        var profile = row.querySelector('a.plink');
+        if (profile) {
+            var link = profile.cloneNode(true);
+            link.textContent = 'Profile';
+            who.appendChild(link);
+        }
+        li.appendChild(who);
+        var branch = row.querySelector('.branch');
+        if (branch && branch.textContent.trim()) {
+            var branchLine = document.createElement('p');
+            branchLine.className = 'map-card-line';
+            branchLine.innerHTML = branch.innerHTML;
+            li.appendChild(branchLine);
+        }
+        // One role line, the way the row renders it. The place is what the card
+        // is about, so the row's location line would only repeat the title.
+        var detail = row.querySelector('.detail:not(.muted)') || row.querySelector('.detail');
+        if (detail && detail.textContent.trim()) {
+            var line = document.createElement('p');
+            line.className = 'map-card-line muted';
+            line.innerHTML = detail.innerHTML;
+            li.appendChild(line);
+        }
+        return li;
     }
 
-    function pick(keys, list) {
+    // A phone has no room to float a card over the map, so there the card drops
+    // into the page under the map and pushes the filters and the list down.
+    function placeCard() {
+        if (!mapBlock) return;
+        var phone = frame.clientWidth < 640;
+        if (phone) {
+            if (card.parentNode !== mapBlock) mapBlock.insertBefore(card, frame.nextSibling);
+        } else if (card.parentNode !== frame) {
+            frame.appendChild(card);
+        }
+    }
+
+    function positionCard() {
+        if (!pickedPin) return;
+        var width = frame.clientWidth;
+        if (width < 640) {
+            card.style.left = '';
+            card.style.top = '';
+            return;
+        }
+        var height = frame.clientHeight;
+        var cardWidth = card.offsetWidth;
+        var cardHeight = card.offsetHeight;
+        // A rebuild can leave the stored button off the page; the card then
+        // anchors on the middle of the map instead of the top left corner.
+        var onPage = pickedPin.isConnected;
+        var pinX = onPage ? pickedPin.offsetLeft : width / 2;
+        var pinY = onPage ? pickedPin.offsetTop : height / 2;
+        var left;
+        var top;
+        if (width < 640) {
+            // Phone: the card sits over the map, centred on the pin, and may
+            // run past the bottom edge rather than move the page.
+            left = Math.min(Math.max(12, pinX - cardWidth / 2), width - cardWidth - 12);
+            top = pinY + 24;
+            if (top + cardHeight > height - 10) top = Math.max(10, pinY - cardHeight - 24);
+        } else {
+            left = pinX + 26;
+            if (left + cardWidth > width - 12) left = pinX - cardWidth - 26;
+            left = Math.max(12, left);
+            top = Math.min(Math.max(12, pinY - cardHeight / 2), height - cardHeight - 12);
+            if (height - cardHeight - 12 < 12) top = 12;
+        }
+        card.style.left = Math.round(left) + 'px';
+        card.style.top = Math.round(top) + 'px';
+    }
+
+    function buildCard() {
+        if (!picked || !picked.length) {
+            card.hidden = true;
+            return;
+        }
+        var people = [];
+        picked.forEach(function (key) {
+            var row = rowByKey[key];
+            if (row && !row.hidden) people.push(row);
+        });
+        var total = people.length;
+        var places = pickedPlaces || 1;
+        cardTitle.textContent = pickedName || (places + (places === 1 ? ' location' : ' locations'));
+        cardSub.textContent = total + (total === 1 ? ' person' : ' people') + ' \u00b7 ' +
+            places + (places === 1 ? ' location' : ' locations');
+        cardRows.innerHTML = '';
+        people.slice(0, 4).forEach(function (row) {
+            cardRows.appendChild(cardRowFor(row));
+        });
+        cardAll.textContent = 'See all ' + total + ' in the list \u2193';
+        card.hidden = false;
+        placeCard();
+        positionCard();
+    }
+
+    function pick(keys, list, pin, name) {
         picked = keys.slice();
-        pickedName = list ? nameForPlaces(list) : '';
-        pickedPlaces = list ? list.length : 0;
+        pickedName = name || (list ? nameForPlaces(list) : '');
+        // Places are the locations people name, not the dots on the map: two
+        // spellings of one city share a dot but are two places to a reader.
+        pickedPlaces = 0;
+        (list || []).forEach(function (place) { pickedPlaces += (place.labels || []).length || 1; });
+        pickedPin = pin || null;
         JIIT.filter.keys = picked;
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
-        updatePill();
+        // The pins are rebuilt here so the one that was clicked takes its
+        // picked state, and so pickedPin points at the button on the page.
+        render();
+        buildCard();
         if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
@@ -311,11 +456,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         picked = null;
         pickedName = '';
         pickedPlaces = 0;
+        pickedPin = null;
         JIIT.filter.keys = null;
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
-        updatePill();
+        render();
+        card.hidden = true;
         if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
@@ -376,21 +523,43 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             button.innerHTML = single
                 ? '<span class="map-pin-dot"></span>'
                 : '<span class="map-pin-count">' + total + '</span>';
-            var clusterKeys = keysOf(cluster);
-            var isPicked = picked && picked.length === clusterKeys.length &&
-                clusterKeys.every(function (key) { return picked.indexOf(key) !== -1; });
-            if (isPicked) button.classList.add('is-picked');
+            // A cluster named for a metro opens that metro, not the stray
+            // places that happen to sit close to it on the map.
+            var pickPlaces = cluster.places;
+            var pickName = named;
+            if (named && bestMetro && named === bestMetro) {
+                var inMetro = cluster.places.filter(function (place) { return (place.metro || '') === bestMetro; });
+                if (inMetro.length) pickPlaces = inMetro;
+            }
+            var pickKeys = keysOf({ places: pickPlaces });
+            var isPicked = picked && picked.length === pickKeys.length &&
+                pickKeys.every(function (key) { return picked.indexOf(key) !== -1; });
+            if (isPicked) {
+                button.classList.add('is-picked');
+                pickedPin = button;
+                // While its card is open the pin counts what the card shows, so
+                // pin, card and list agree. Closed, it goes back to the whole
+                // pixel cluster.
+                if (pickKeys.length !== total) {
+                    var pickedLabel = named
+                        ? named + ', ' + pickKeys.length + (pickKeys.length === 1 ? ' person' : ' people')
+                        : pickKeys.length + ' people in ' + pickPlaces.length + ' places';
+                    if (!single) button.innerHTML = '<span class="map-pin-count">' + pickKeys.length + '</span>';
+                    button.setAttribute('aria-label', pickedLabel);
+                    button.title = pickedLabel;
+                }
+            }
             button.addEventListener('click', function () {
                 if (isPicked) {
                     clearPick();
                     return;
                 }
                 if (single && view.w < W - 0.5) {
-                    pick(clusterKeys, cluster.places);
+                    pick(pickKeys, pickPlaces, button, pickName);
                     return;
                 }
                 fitPlaces(cluster.places);
-                pick(clusterKeys, cluster.places);
+                pick(pickKeys, pickPlaces, button, pickName);
             });
             overlay.appendChild(button);
         });
@@ -436,7 +605,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var rect = frame.getBoundingClientRect();
         zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     });
-    window.addEventListener('resize', render);
+    window.addEventListener('resize', function () {
+        render();
+        placeCard();
+        if (picked) positionCard();
+    });
 
     // When the list narrows, the map narrows with it. If the people left are
     // outside the current view, go back to the whole world so they are visible.
@@ -452,6 +625,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         });
         if (outside) view = { x0: 0, y0: 0, w: W };
         applyView();
+        buildCard();
     });
 
     applyView();
@@ -482,5 +656,101 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         } else {
             window.prompt('Copy this link', location.href);
         }
+    });
+})();
+
+// "Fix this info": opens a correction mail to Instinct with the row's details
+// already filled in. The address is put together here from pieces, so it is
+// not written anywhere in the page or in the repository.
+(function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-fix-info]'));
+    if (!links.length) return;
+    var parts = ['5saa8w', 'mail', 'instinct', 'com'];
+    var address = parts[0] + '@' + parts.slice(1).join('.');
+    links.forEach(function (link) {
+        var name = link.getAttribute('data-fix-name') || '';
+        var branch = link.getAttribute('data-fix-branch') || 'not recorded';
+        var page = link.getAttribute('data-fix-page') || location.href;
+        var need = link.getAttribute('data-fix-need') || 'Tell us what is wrong on this row and what it should say.';
+        var subject = 'Correction: ' + name + ' - JIIT 2001-2005 alumni list';
+        var body = 'Hello,\n\n' +
+            'I would like to correct this entry in the JIIT 2001-2005 B.Tech alumni list.\n\n' +
+            'Name: ' + name + '\n' +
+            'Branch: ' + branch + '\n' +
+            'Page: ' + page + '\n\n' +
+            need + '\n\n' +
+            'Thanks,\n';
+        link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+})();
+
+// Photo lightbox: a thumbnail opens larger over the page, and the page stays
+// where it was. The thumbnail is a button, so a click never follows a link.
+(function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+    if (!buttons.length) return;
+    var box = null;
+    var image = null;
+    var closeButton = null;
+    var opener = null;
+
+    function build() {
+        box = document.createElement('div');
+        box.className = 'lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', 'Photo');
+        box.hidden = true;
+        box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo">\u00d7</button><img class="lightbox-img" alt="">';
+        document.body.appendChild(box);
+        image = box.querySelector('.lightbox-img');
+        closeButton = box.querySelector('.lightbox-close');
+        closeButton.addEventListener('click', close);
+        box.addEventListener('click', function (event) {
+            if (event.target === box) close();
+        });
+    }
+
+    // One control inside the dialog, so Tab and Shift+Tab both stay on it.
+    function onKey(event) {
+        if (event.key === 'Escape' || event.key === 'Esc') {
+            event.preventDefault();
+            close();
+            return;
+        }
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            closeButton.focus();
+        }
+    }
+
+    function open(button) {
+        var thumb = button.querySelector('img');
+        if (!thumb || !thumb.complete || !thumb.naturalWidth) return;
+        if (!box) build();
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = button.getAttribute('data-lightbox-alt') || '';
+        opener = button;
+        box.hidden = false;
+        document.documentElement.classList.add('lightbox-open');
+        closeButton.focus();
+        document.addEventListener('keydown', onKey);
+    }
+
+    function close() {
+        if (!box || box.hidden) return;
+        box.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('lightbox-open');
+        document.removeEventListener('keydown', onKey);
+        if (opener && opener.focus) opener.focus();
+    }
+
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            open(button);
+        });
     });
 })();
