@@ -179,3 +179,15 @@ html.lightbox-open { overflow: hidden; }
 .filters-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; border-radius: 999px; background: var(--accent); color: #fff; }
 .filters.has-active .filters-toggle { border-color: var(--accent); color: var(--ink); }
 .filters-body { padding: 12px 0 2px; }
+
+/* Where they went: the person page's career path, newest first back to Jaypee. */
+.career-block { margin: 22px 0 6px; border-top: 1px solid var(--hairline); padding-top: 16px; }
+.career-h { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.career { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.career-stop { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.career-co { font-weight: 600; color: var(--ink); }
+.career-role { color: var(--ink-2); }
+.career-when { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.career-record .career-co { font-weight: 500; color: var(--ink-2); }
+.career-jp .career-co { color: var(--accent); }
+.career-note, .career-empty { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; }
