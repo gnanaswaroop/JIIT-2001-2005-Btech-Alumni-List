@@ -51,6 +51,10 @@ jobs:
                   page = os.path.join(root, name)
                   rel = os.path.relpath(page, site)
                   text = open(page, encoding='utf-8', errors='ignore').read()
+                  # Links built by a page's own JavaScript are not static links and
+                  # cannot be resolved against the filesystem: strip script and style
+                  # blocks first so their template strings are not read as hrefs.
+                  text = re.sub(r'<(script|style)\b.*?</\1>', '', text, flags=re.S | re.I)
                   for m in re.finditer(r'<(?:a|link|script|img)\b[^>]*?\b(?:href|src)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', text, re.I):
                       value = next(g for g in m.groups() if g is not None)
                       v = html.unescape(value).strip()
