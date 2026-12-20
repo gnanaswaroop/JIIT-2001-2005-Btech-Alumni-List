@@ -33,34 +33,42 @@
 
   {{ $career := dict }}
   {{ range site.Data.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}
-  {{ $path := $career.path }}
-  <section class="career-block" aria-label="Where they went">
-    <h2 class="career-h">Where they went</h2>
-    {{ if not $path }}
+  {{ $tl := $career.timeline }}
+  {{ $dated := false }}
+  {{ range $tl }}{{ if and (ne .kind "record") (not .closing) }}{{ $dated = true }}{{ end }}{{ end }}
+  <section class="career-block" aria-label="Timeline">
+    <h2 class="career-h">What they have done</h2>
+    {{ if not $tl }}
     <p class="career-empty">No company on the record for this person.</p>
-    {{ else if eq (len $path) 1 }}
-    <p class="career-empty">One employer on the record: <strong>{{ (index $path 0).co }}</strong>. There is no dated path beyond that.</p>
+    {{ else if not $dated }}
+    {{ $rec := "" }}
+    {{ range $tl }}{{ if eq .kind "record" }}{{ $rec = .co }}{{ end }}{{ end }}
+    <p class="career-empty">{{ if $rec }}One employer on the record: <strong>{{ $rec }}</strong>. There is no dated path beyond that.{{ else }}Nothing beyond the Jaypee degree is on the record for this person.{{ end }}</p>
     {{ else }}
-    {{ $dated := where $path "from" "!=" "" }}
-    {{ $record := where $path "from" "" }}
     <ol class="career">
-      {{ range $idx := seq (sub (len $dated) 1) -1 0 }}
-      {{ $s := index $dated $idx }}
-      <li class="career-stop">
-        <span class="career-co">{{ $s.co }}</span>
-        {{ if and (eq $s.co $company) $role }}<span class="career-role">{{ $role }}</span>{{ end }}
-        <span class="career-when">{{ $s.from }}{{ with $s.to }} &ndash; {{ . }}{{ end }}</span>
+      {{ range $tl }}
+      {{ if eq .kind "work" }}
+      <li class="career-stop career-work">
+        <span class="career-co">{{ .co }}</span>
+        {{ if and (eq .co $company) $role }}<span class="career-role">{{ $role }}</span>{{ end }}
+        {{ if .from }}<span class="career-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span>{{ end }}
       </li>
-      {{ end }}
-      {{ range $record }}
+      {{ else if eq .kind "education" }}
+      <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
+        <span class="career-lead">Studied at</span>
+        <span class="career-co">{{ .co }}</span>
+        {{ if or .qual .field }}<span class="career-role">{{ with .qual }}{{ . }}{{ end }}{{ if and .qual .field }}, {{ end }}{{ with .field }}{{ . }}{{ end }}</span>{{ end }}
+        {{ if .from }}<span class="career-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span>{{ end }}
+      </li>
+      {{ else if eq .kind "record" }}
       <li class="career-stop career-record">
         <span class="career-co">{{ .co }}</span>
         <span class="career-when">on the record</span>
       </li>
       {{ end }}
-      <li class="career-stop career-jp"><span class="career-co">Jaypee Institute of Information Technology</span><span class="career-when">2001 &ndash; 2005</span></li>
+      {{ end }}
     </ol>
-    <p class="career-note">Newest first, back to Jaypee. Dates come from a public profile or directory; a stop marked on the record is the company the list itself carries.</p>
+    <p class="career-note">Newest first, back to the Jaypee B.Tech. Dates come from a public profile or directory; a stop marked on the record is the company the list itself carries, not a dated job.</p>
     {{ end }}
   </section>
 

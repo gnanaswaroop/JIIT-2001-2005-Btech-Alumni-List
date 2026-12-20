@@ -1,16 +1,150 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
+ "outside": [
+  {
+   "name": "Ved Parveen Arya",
+   "status": "proposed",
+   "source": "alumnius.net Jaypee 2005 graduates page",
+   "why": "Education line states the batch. Not on the 172 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "UBS",
+     "qual": "",
+     "field": "",
+     "from": "2007-09",
+     "to": "2009-10"
+    },
+    {
+     "kind": "work",
+     "co": "Bank of America",
+     "qual": "",
+     "field": "",
+     "from": "2009-10",
+     "to": "2015-03"
+    },
+    {
+     "kind": "work",
+     "co": "JPMorgan Chase & Co.",
+     "qual": "",
+     "field": "",
+     "from": "2015-04",
+     "to": "2015-09"
+    },
+    {
+     "kind": "work",
+     "co": "UBS",
+     "qual": "",
+     "field": "",
+     "from": "2015-09",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee University of Information Technology",
+     "qual": "B.E.",
+     "field": "Electronics & Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Aman Kant",
+   "status": "weaker",
+   "source": "alumnius.net, 2006 tab",
+   "why": "Two Jaypee lines that conflict: 2002 - 2006 and 2001 - 2005, B.Tech Biotechnology. Biotechnology is not a branch on the record at all, and the two ranges cannot both be right.",
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Creades Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-04",
+     "to": "2006-07"
+    },
+    {
+     "kind": "work",
+     "co": "BioXcel Corporation",
+     "qual": "",
+     "field": "",
+     "from": "2006-06",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee University of Information Technology",
+     "qual": "B.Tech",
+     "field": "Biotechnology",
+     "from": "2002",
+     "to": "2006",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "people": 172,
+  "companies": 130,
+  "withTimeline": 23,
+  "withEducation": 7,
+  "withWork": 24,
+  "withLegacyPath": 22
+ },
  "people": [
   {
    "name": "Aakanksha Gagrani",
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/aakanksha-gagrani-1b196a15",
    "branch": "Computer Science",
+   "current": {
+    "co": "Microsoft",
+    "from": "2013-01"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Microsoft",
+     "qual": "",
+     "field": "",
+     "from": "2013-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "",
+     "field": "",
+     "from": "2009-09",
+     "to": "2011-08"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "2007-08",
+     "to": "2009-08"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Infosys",
-     "from": "2007-08",
-     "to": "2009-08",
+     "co": "Microsoft",
+     "from": "2013-01",
+     "to": "now",
      "tag": ""
     },
     {
@@ -20,9 +154,9 @@
      "tag": ""
     },
     {
-     "co": "Microsoft",
-     "from": "2013-01",
-     "to": "now",
+     "co": "Infosys",
+     "from": "2007-08",
+     "to": "2009-08",
      "tag": ""
     }
    ]
@@ -32,6 +166,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/aarti-panwar-51a0b2154",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "JPMorgan Chase & Co.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "JPMorgan Chase & Co.",
@@ -46,6 +201,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/abhishek-anand-04a52b8",
    "branch": "Computer Science Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -53,6 +221,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/abhishekasthana83",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -60,6 +241,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -74,17 +276,57 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/abhishek-singh-84b09b19",
    "branch": "Computer Science and Engineering",
-   "path": [
+   "current": {
+    "co": "Apple Inc.",
+    "from": "2014-10"
+   },
+   "timeline": [
     {
-     "co": "Infosys",
-     "from": "2005-08",
-     "to": "2014-10",
-     "tag": ""
+     "kind": "work",
+     "co": "Apple Inc.",
+     "qual": "",
+     "field": "",
+     "from": "2014-10",
+     "to": "now"
     },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "2005-08",
+     "to": "2014-10"
+    },
+    {
+     "kind": "record",
+     "co": "Oracle",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
     {
      "co": "Apple Inc.",
      "from": "2014-10",
      "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Infosys",
+     "from": "2005-08",
+     "to": "2014-10",
      "tag": ""
     },
     {
@@ -100,6 +342,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Quark",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Quark",
@@ -114,6 +377,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/aditya-agarwal-215a19141",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Fresh Gravity",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Fresh Gravity",
@@ -128,6 +412,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/aditya-chauhan-2155a9a",
    "branch": "Electronics & Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Bharti Airtel",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics & Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Bharti Airtel",
@@ -142,11 +447,68 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/aditya-kothari",
    "branch": "",
+   "current": {
+    "co": "SpiderCloud Wireless, Inc",
+    "from": "2010-09"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "SpiderCloud Wireless, Inc",
+     "qual": "",
+     "field": "",
+     "from": "2010-09",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "UtopiaCompression Corporation",
+     "qual": "",
+     "field": "",
+     "from": "2008-05",
+     "to": "2010-09"
+    },
+    {
+     "kind": "education",
+     "co": "University of Southern California",
+     "qual": "M.S.",
+     "field": "Electrical Engineer",
+     "from": "2007",
+     "to": "2008",
+     "source": "profile"
+    },
+    {
+     "kind": "work",
+     "co": "VirtualWire Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-05",
+     "to": "2007-06"
+    },
+    {
+     "kind": "record",
+     "co": "Apple Inc.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engg.",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "VirtualWire Technologies",
-     "from": "2005-05",
-     "to": "2007-06",
+     "co": "SpiderCloud Wireless, Inc",
+     "from": "2010-09",
+     "to": "now",
      "tag": ""
     },
     {
@@ -156,9 +518,9 @@
      "tag": ""
     },
     {
-     "co": "SpiderCloud Wireless, Inc",
-     "from": "2010-09",
-     "to": "now",
+     "co": "VirtualWire Technologies",
+     "from": "2005-05",
+     "to": "2007-06",
      "tag": ""
     },
     {
@@ -174,6 +536,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/ajaydhingra",
    "branch": "ECE",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Quark",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "ECE",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Quark",
@@ -188,6 +571,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/akhilesh-jaiswal-643b9717",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B tech",
+     "field": "ECE",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -195,6 +591,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -209,11 +626,51 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/alekhsingh",
    "branch": "Information Technology",
+   "current": {
+    "co": "PwC",
+    "from": "2013-10"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "PwC",
+     "qual": "",
+     "field": "",
+     "from": "2013-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Wipro Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2007-05",
+     "to": "2013-10"
+    },
+    {
+     "kind": "work",
+     "co": "HCL Comnet Limited",
+     "qual": "",
+     "field": "",
+     "from": "2005-06",
+     "to": "2007-05"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "HCL Comnet Limited",
-     "from": "2005-06",
-     "to": "2007-05",
+     "co": "PwC",
+     "from": "2013-10",
+     "to": "now",
      "tag": ""
     },
     {
@@ -223,9 +680,9 @@
      "tag": ""
     },
     {
-     "co": "PwC",
-     "from": "2013-10",
-     "to": "now",
+     "co": "HCL Comnet Limited",
+     "from": "2005-06",
+     "to": "2007-05",
      "tag": ""
     }
    ]
@@ -235,6 +692,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ami-bhushan",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Walmart Global Tech India",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Walmart Global Tech India",
@@ -249,6 +727,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Kings College London",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Kings College London",
@@ -263,6 +762,19 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -270,6 +782,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/amit-kumar-sinha-b6060819",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -277,6 +802,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/amit-sinha-193a1512a",
    "branch": "Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Reliance Jio Infocomm Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Reliance Jio Infocomm Limited",
@@ -291,6 +837,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture",
@@ -305,6 +872,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ankitgarg00",
    "branch": "Electronics and Communications",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Nuvama Private",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Nuvama Private",
@@ -319,6 +907,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ankurgoyal-ai",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture",
@@ -333,6 +942,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture",
@@ -347,6 +977,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/itsankur",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Adobe",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Adobe",
@@ -361,6 +1012,30 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ankur-shrotri-36731110",
    "branch": "Electronics and Communication",
+   "current": {
+    "co": "Rohde & Schwarz",
+    "from": "2010-07"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Rohde & Schwarz",
+     "qual": "",
+     "field": "",
+     "from": "2010-07",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Rohde & Schwarz",
@@ -375,6 +1050,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -389,6 +1085,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infogain",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infogain",
@@ -403,23 +1120,76 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/anubha-gupta-3b521815",
    "branch": "Information Technology",
+   "current": {
+    "co": "BMC Software",
+    "from": "2011-12"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "BMC Software",
+     "qual": "",
+     "field": "",
+     "from": "2011-12",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Research In Motion",
+     "qual": "",
+     "field": "",
+     "from": "2010-01",
+     "to": "2011-12"
+    },
+    {
+     "kind": "work",
+     "co": "Sabre Holdings",
+     "qual": "",
+     "field": "",
+     "from": "2009-06",
+     "to": "2009-08"
+    },
+    {
+     "kind": "education",
+     "co": "The University of Texas at Dallas",
+     "qual": "MS",
+     "field": "Computer Science",
+     "from": "2008",
+     "to": "2010",
+     "source": "profile"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "",
+     "field": "",
+     "from": "2005-12",
+     "to": "2008-07"
+    },
+    {
+     "kind": "record",
+     "co": "ServiceNow",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B. Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Tata Consultancy Services",
-     "from": "2005-12",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "University of Texas at Dallas",
-     "from": "2008-09",
-     "to": "2009-05",
-     "tag": ""
-    },
-    {
-     "co": "Sabre Holdings",
-     "from": "2009-06",
-     "to": "2009-08",
+     "co": "BMC Software",
+     "from": "2011-12",
+     "to": "now",
      "tag": ""
     },
     {
@@ -429,9 +1199,15 @@
      "tag": ""
     },
     {
-     "co": "BMC Software",
-     "from": "2011-12",
-     "to": "now",
+     "co": "Sabre Holdings",
+     "from": "2009-06",
+     "to": "2009-08",
+     "tag": ""
+    },
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2005-12",
+     "to": "2008-07",
      "tag": ""
     },
     {
@@ -447,6 +1223,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -461,6 +1258,30 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rastogianupam",
    "branch": "Electronics and Communication",
+   "current": {
+    "co": "Tavant",
+    "from": "2021-07"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Tavant",
+     "qual": "",
+     "field": "",
+     "from": "2021-07",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Tavant",
@@ -475,6 +1296,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/anuragbanerjee",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "LightFury Games",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "LightFury Games",
@@ -489,6 +1331,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -503,17 +1366,76 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/apoorva-s-832651152",
    "branch": "Electronics and Communications Engineering",
-   "path": [
+   "current": {
+    "co": "Sony Network Entertainment Int'l (SNEI)",
+    "from": "2014-12"
+   },
+   "timeline": [
     {
-     "co": "Asta CRS, Inc.",
-     "from": "2008-12",
-     "to": "2009-02",
-     "tag": ""
+     "kind": "work",
+     "co": "Sony Network Entertainment Int'l (SNEI)",
+     "qual": "",
+     "field": "",
+     "from": "2014-12",
+     "to": "now"
     },
     {
+     "kind": "work",
+     "co": "PwC",
+     "qual": "",
+     "field": "",
+     "from": "2012-10",
+     "to": "2014-11"
+    },
+    {
+     "kind": "work",
      "co": "Ernst and Young",
+     "qual": "",
+     "field": "",
      "from": "2009-09",
-     "to": "2012-09",
+     "to": "2012-09"
+    },
+    {
+     "kind": "work",
+     "co": "Asta CRS, Inc.",
+     "qual": "",
+     "field": "",
+     "from": "2008-12",
+     "to": "2009-02"
+    },
+    {
+     "kind": "education",
+     "co": "University of Massachusetts Boston",
+     "qual": "Master of Business Administration (MBA)",
+     "field": "IT, Finance",
+     "from": "2007",
+     "to": "2009",
+     "source": "profile"
+    },
+    {
+     "kind": "record",
+     "co": "Coupang",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "Bachelors of Technology",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Sony Network Entertainment Int'l (SNEI)",
+     "from": "2014-12",
+     "to": "now",
      "tag": ""
     },
     {
@@ -523,9 +1445,15 @@
      "tag": ""
     },
     {
-     "co": "Sony Network Entertainment Int'l (SNEI)",
-     "from": "2014-12",
-     "to": "now",
+     "co": "Ernst and Young",
+     "from": "2009-09",
+     "to": "2012-09",
+     "tag": ""
+    },
+    {
+     "co": "Asta CRS, Inc.",
+     "from": "2008-12",
+     "to": "2009-02",
      "tag": ""
     },
     {
@@ -541,6 +1469,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/ashish-raina1",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -555,6 +1504,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ashutosh-sharma-568a81b",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "DLF",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "DLF",
@@ -569,6 +1539,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -583,6 +1574,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/atul-gupta-1725936",
    "branch": "Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Gunship Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Gunship Technologies",
@@ -597,6 +1609,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/atul-singh-60648930",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -604,6 +1629,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/avijit-nanda",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Nucleus Software",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Nucleus Software",
@@ -618,11 +1664,68 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communications",
+   "current": {
+    "co": "Red Hat",
+    "from": "2013-04"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Red Hat",
+     "qual": "",
+     "field": "",
+     "from": "2013-04",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Yale University",
+     "qual": "",
+     "field": "",
+     "from": "2011-11",
+     "to": "2013-04",
+     "source": "profile-experience"
+    },
+    {
+     "kind": "work",
+     "co": "Stratus Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2008-08",
+     "to": "2011-10"
+    },
+    {
+     "kind": "work",
+     "co": "Naturesoft",
+     "qual": "",
+     "field": "",
+     "from": "2006-01",
+     "to": "2006-01"
+    },
+    {
+     "kind": "record",
+     "co": "Bharti Airtel",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Naturesoft",
-     "from": "2006-01",
-     "to": "2006-01",
+     "co": "Red Hat",
+     "from": "2013-04",
+     "to": "now",
      "tag": ""
     },
     {
@@ -632,15 +1735,9 @@
      "tag": ""
     },
     {
-     "co": "Yale University",
-     "from": "2011-11",
-     "to": "2013-04",
-     "tag": ""
-    },
-    {
-     "co": "Red Hat",
-     "from": "2013-04",
-     "to": "now",
+     "co": "Naturesoft",
+     "from": "2006-01",
+     "to": "2006-01",
      "tag": ""
     },
     {
@@ -656,6 +1753,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/bhavana-tripathi-531721359",
    "branch": "Electrical and Electronics Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "NSTRAT LLC",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical and Electronics Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "NSTRAT LLC",
@@ -670,16 +1788,48 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/bhawana-bajaj-7553001b",
    "branch": "Electronics and Communication Engineering",
+   "current": {
+    "co": "Ford Motor Company",
+    "from": "2011-11"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Atos Syntel",
+     "qual": "",
+     "field": "",
+     "from": "2018-11",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Ford Motor Company",
+     "qual": "",
+     "field": "",
+     "from": "2011-11",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Ford Motor Company",
-     "from": "2011-11",
+     "co": "Atos Syntel",
+     "from": "2018-11",
      "to": "now",
      "tag": ""
     },
     {
-     "co": "Atos Syntel",
-     "from": "2018-11",
+     "co": "Ford Motor Company",
+     "from": "2011-11",
      "to": "now",
      "tag": ""
     }
@@ -690,6 +1840,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/biping",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "JPMorgan Chase & Co.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "JPMorgan Chase & Co.",
@@ -704,6 +1875,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/bobby-rajput-907aa620",
    "branch": "Electronics and Communications",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Technologies",
@@ -718,6 +1910,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/ravikiranc",
    "branch": "Electrical Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Hughes Escorts",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Hughes Escorts",
@@ -732,17 +1945,68 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ravi-chaitanya",
    "branch": "Computer Science",
-   "path": [
+   "current": {
+    "co": "Bloomberg",
+    "from": "2009-02"
+   },
+   "timeline": [
     {
-     "co": "CA Technologies",
-     "from": "2005-01",
-     "to": "2007-08",
-     "tag": ""
+     "kind": "work",
+     "co": "Bloomberg",
+     "qual": "",
+     "field": "",
+     "from": "2009-02",
+     "to": "now"
     },
     {
-     "co": "Stony Brook University",
-     "from": "2007-08",
-     "to": "2008-12",
+     "kind": "work",
+     "co": "Lehman Brothers",
+     "qual": "",
+     "field": "",
+     "from": "2008-05",
+     "to": "2008-07"
+    },
+    {
+     "kind": "education",
+     "co": "State University of New York at Stony Brook",
+     "qual": "MS",
+     "field": "Computer Science",
+     "from": "2007",
+     "to": "2008",
+     "source": "profile"
+    },
+    {
+     "kind": "work",
+     "co": "CA Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-06",
+     "to": "2007-08"
+    },
+    {
+     "kind": "work",
+     "co": "CA Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-01",
+     "to": "2007-08"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "BTech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Bloomberg",
+     "from": "2009-02",
+     "to": "now",
      "tag": ""
     },
     {
@@ -752,9 +2016,15 @@
      "tag": ""
     },
     {
-     "co": "Bloomberg",
-     "from": "2009-02",
-     "to": "now",
+     "co": "CA Technologies",
+     "from": "2005-06",
+     "to": "2007-08",
+     "tag": ""
+    },
+    {
+     "co": "CA Technologies",
+     "from": "2005-01",
+     "to": "2007-08",
      "tag": ""
     }
    ]
@@ -764,6 +2034,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Cognizant Technology Solutions",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Cognizant Technology Solutions",
@@ -778,6 +2069,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/echirag",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Monzo",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Monzo",
@@ -792,6 +2104,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/deepikajain",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Snap-on Business Solutions",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Snap-on Business Solutions",
@@ -806,6 +2139,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Satyam",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Satyam",
@@ -820,6 +2174,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/dhawal-jauhari-37aab61b",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -834,6 +2209,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -848,6 +2244,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/dhruvchd",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "IBM",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "IBM",
@@ -862,6 +2279,36 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/dipti-kalia-71081217",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "San Jose State University",
+     "qual": "M.S",
+     "field": "Computer Engg",
+     "from": "2005",
+     "to": "2007",
+     "source": "profile"
+    },
+    {
+     "kind": "record",
+     "co": "Apple Inc.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "BTech",
+     "field": "Computer Engineering and Science Delhi Public School (Vasant Kunj)",
+     "from": "2000",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Apple Inc.",
@@ -876,6 +2323,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -890,6 +2358,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Kapteyn Astronomical Institute",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Kapteyn Astronomical Institute",
@@ -904,6 +2393,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "University of Southern California",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "University of Southern California",
@@ -918,6 +2428,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/dushyanm",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -925,17 +2448,46 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
-   "path": [
+   "current": null,
+   "timeline": [
     {
-     "co": "Naturesoft",
-     "from": "2005-01",
-     "to": "2006-07",
-     "tag": ""
+     "kind": "work",
+     "co": "HCL Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2006-07",
+     "to": "2007-12"
     },
+    {
+     "kind": "work",
+     "co": "Naturesoft",
+     "qual": "",
+     "field": "",
+     "from": "2005-01",
+     "to": "2006-07"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
     {
      "co": "HCL Technologies",
      "from": "2006-07",
      "to": "2007-12",
+     "tag": ""
+    },
+    {
+     "co": "Naturesoft",
+     "from": "2005-01",
+     "to": "2006-07",
      "tag": ""
     }
    ]
@@ -945,6 +2497,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/ehsan25ali",
    "branch": "Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Birlasoft",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Birlasoft",
@@ -959,6 +2532,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -973,6 +2567,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gaurav-gaur-1a97756",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "NTT DATA North America",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "NTT DATA North America",
@@ -987,6 +2602,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1001,6 +2637,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infogain",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infogain",
@@ -1015,6 +2672,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gauravmittal84",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Irdeto",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Irdeto",
@@ -1029,6 +2707,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gaurav-rathore-0a417321",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Lumen Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Lumen Technologies",
@@ -1043,6 +2742,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gulatigautam",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "American Express",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "American Express",
@@ -1057,6 +2777,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gouravagarwal",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Neo Wealth and Asset Management",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Neo Wealth and Asset Management",
@@ -1071,6 +2812,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/harshsaraogi",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Howden",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Howden",
@@ -1085,6 +2847,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/himanshu-mehndiratta-3ba47014",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "YAVICA",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "YAVICA",
@@ -1099,6 +2882,19 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -1106,23 +2902,89 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/isha-jain-691a9012",
    "branch": "Information Technology",
+   "current": {
+    "co": "Pearson Education",
+    "from": "2014-08"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Pearson Education",
+     "qual": "",
+     "field": "",
+     "from": "2014-08",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Samsung Telecommunications America",
+     "qual": "",
+     "field": "",
+     "from": "2013-06",
+     "to": "2014-08"
+    },
+    {
+     "kind": "work",
+     "co": "Dell Services",
+     "qual": "",
+     "field": "",
+     "from": "2010-11",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "Dell International Services Pvt Ltd",
+     "qual": "",
+     "field": "",
+     "from": "2010-11",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "LimeLabs India Pvt. Ltd.",
+     "qual": "",
+     "field": "",
+     "from": "2008-08",
+     "to": "2010-11"
+    },
+    {
+     "kind": "work",
+     "co": "Scicom Technologies (An SAIC Company)",
+     "qual": "",
+     "field": "",
+     "from": "2006-12",
+     "to": "2008-08"
+    },
+    {
+     "kind": "work",
+     "co": "Lenovo India Pvt. Ltd.",
+     "qual": "",
+     "field": "",
+     "from": "2005-11",
+     "to": "2006-12"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B-Tech",
+     "field": "Information Technology Cambridge School, Noida",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Lenovo India Pvt. Ltd.",
-     "from": "2005-11",
-     "to": "2006-12",
+     "co": "Pearson Education",
+     "from": "2014-08",
+     "to": "now",
      "tag": ""
     },
     {
-     "co": "Scicom Technologies (An SAIC Company)",
-     "from": "2006-12",
-     "to": "2008-08",
-     "tag": ""
-    },
-    {
-     "co": "LimeLabs India Pvt. Ltd.",
-     "from": "2008-08",
-     "to": "2010-11",
+     "co": "Samsung Telecommunications America",
+     "from": "2013-06",
+     "to": "2014-08",
      "tag": ""
     },
     {
@@ -1138,15 +3000,21 @@
      "tag": ""
     },
     {
-     "co": "Samsung Telecommunications America",
-     "from": "2013-06",
-     "to": "2014-08",
+     "co": "LimeLabs India Pvt. Ltd.",
+     "from": "2008-08",
+     "to": "2010-11",
      "tag": ""
     },
     {
-     "co": "Pearson Education",
-     "from": "2014-08",
-     "to": "now",
+     "co": "Scicom Technologies (An SAIC Company)",
+     "from": "2006-12",
+     "to": "2008-08",
+     "tag": ""
+    },
+    {
+     "co": "Lenovo India Pvt. Ltd.",
+     "from": "2005-11",
+     "to": "2006-12",
      "tag": ""
     }
    ]
@@ -1156,6 +3024,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Broadcom India",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Broadcom India",
@@ -1170,6 +3059,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/jaya-jha-b828399",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture Strategy & Consulting",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture Strategy & Consulting",
@@ -1184,6 +3094,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/juhisethisharma",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture",
@@ -1198,6 +3129,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Comnet Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Comnet Limited",
@@ -1212,6 +3164,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/jyoti-saini-6b60b829",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Comnet Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Comnet Limited",
@@ -1226,23 +3199,75 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/kalyan-chaitanya-6aa8298",
    "branch": "Electronics and Communication",
+   "current": {
+    "co": "Cognizant Technology Solutions",
+    "from": "2024-11"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Cognizant Technology Solutions",
+     "qual": "",
+     "field": "",
+     "from": "2024-11",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Invesco Ltd.",
+     "qual": "",
+     "field": "",
+     "from": "2015-09",
+     "to": "2024-08"
+    },
+    {
+     "kind": "work",
+     "co": "Tech Mahindra",
+     "qual": "",
+     "field": "",
+     "from": "2013-08",
+     "to": "2015-09"
+    },
+    {
+     "kind": "work",
+     "co": "Deloitte",
+     "qual": "",
+     "field": "",
+     "from": "2008-08",
+     "to": "2010-05"
+    },
+    {
+     "kind": "work",
+     "co": "Mahindra Satyam BPO",
+     "qual": "",
+     "field": "",
+     "from": "2005-06",
+     "to": "2007-08"
+    },
+    {
+     "kind": "record",
+     "co": "Tata Consultancy Services",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Mahindra Satyam BPO",
-     "from": "2005-06",
-     "to": "2007-08",
-     "tag": ""
-    },
-    {
-     "co": "Deloitte",
-     "from": "2008-08",
-     "to": "2010-05",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2013-08",
-     "to": "2015-09",
+     "co": "Cognizant Technology Solutions",
+     "from": "2024-11",
+     "to": "now",
      "tag": ""
     },
     {
@@ -1252,9 +3277,21 @@
      "tag": ""
     },
     {
-     "co": "Cognizant Technology Solutions",
-     "from": "2024-11",
-     "to": "now",
+     "co": "Tech Mahindra",
+     "from": "2013-08",
+     "to": "2015-09",
+     "tag": ""
+    },
+    {
+     "co": "Deloitte",
+     "from": "2008-08",
+     "to": "2010-05",
+     "tag": ""
+    },
+    {
+     "co": "Mahindra Satyam BPO",
+     "from": "2005-06",
+     "to": "2007-08",
      "tag": ""
     },
     {
@@ -1270,6 +3307,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/connect-karanbhatia",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Emeritus",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Emeritus",
@@ -1284,6 +3342,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Colruyt India",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Colruyt India",
@@ -1298,6 +3377,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1312,6 +3412,27 @@
    "status": "record",
    "url": "",
    "branch": "ECE",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "ECE",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1326,6 +3447,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Nucleus Software",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Nucleus Software",
@@ -1340,6 +3482,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/manish-yadav-5b774024",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Publicis Sapient",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Publicis Sapient",
@@ -1354,6 +3517,38 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/mansij",
    "branch": "Information Technology",
+   "current": {
+    "co": "Birlasoft",
+    "from": "2007-03"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Birlasoft",
+     "qual": "",
+     "field": "",
+     "from": "2007-03",
+     "to": "now"
+    },
+    {
+     "kind": "record",
+     "co": "Mastercard",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "BTech",
+     "field": "IT",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Birlasoft",
@@ -1374,6 +3569,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/manu-gupta-it",
    "branch": "Computer Science and Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -1381,17 +3589,49 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/mkyl",
    "branch": "Electronics and Telecommunication",
-   "path": [
+   "current": {
+    "co": "KPMG",
+    "from": "2014-09"
+   },
+   "timeline": [
     {
-     "co": "HCL Tech ISD",
-     "from": "2005-06",
-     "to": "2014-09",
-     "tag": ""
+     "kind": "work",
+     "co": "KPMG",
+     "qual": "",
+     "field": "",
+     "from": "2014-09",
+     "to": "now"
     },
+    {
+     "kind": "work",
+     "co": "HCL Tech ISD",
+     "qual": "",
+     "field": "",
+     "from": "2005-06",
+     "to": "2014-09"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B. Tech",
+     "field": "Electronics and Telecommunications",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
     {
      "co": "KPMG",
      "from": "2014-09",
      "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "HCL Tech ISD",
+     "from": "2005-06",
+     "to": "2014-09",
      "tag": ""
     }
    ]
@@ -1401,6 +3641,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/mohit-sharma-8093761b",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -1408,6 +3661,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Comnet Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Comnet Limited",
@@ -1422,6 +3696,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/nakulsaxena",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "reMarkable",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "reMarkable",
@@ -1436,6 +3731,27 @@
    "status": "unresolved",
    "url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1450,6 +3766,27 @@
    "status": "unresolved",
    "url": "https://www.linkedin.com/in/bneelima",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Quark",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Quark",
@@ -1464,6 +3801,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/jainneha05",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Google Cloud (Google)",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Google Cloud (Google)",
@@ -1478,6 +3836,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Satyam",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Satyam",
@@ -1492,6 +3871,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1506,6 +3906,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/nitin-sharma-b0a3496b",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Warner Bros. Discovery",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Warner Bros. Discovery",
@@ -1520,6 +3941,27 @@
    "status": "unresolved",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Naturesoft",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Naturesoft",
@@ -1534,6 +3976,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "NIIT Smartserve",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "NIIT Smartserve",
@@ -1548,6 +4011,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/partha-pratim-nayak-244430230",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Spotline, Inc.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Spotline, Inc.",
@@ -1562,6 +4046,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/pavani-regulagedda-45535034",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Dubai Holding",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Dubai Holding",
@@ -1576,6 +4081,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213",
    "branch": "Computer Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1590,17 +4116,55 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
-   "path": [
+   "current": null,
+   "timeline": [
     {
-     "co": "Interra Information Technologies",
-     "from": "2005-01",
-     "to": "2007-09",
-     "tag": ""
+     "kind": "education",
+     "co": "University of California, Santa Cruz (Extension)",
+     "qual": "Certificate in Project and Program Management",
+     "field": "",
+     "from": "2013",
+     "to": "2014",
+     "source": "profile"
     },
+    {
+     "kind": "work",
+     "co": "UnitedHealth Group",
+     "qual": "",
+     "field": "",
+     "from": "2007-09",
+     "to": "2014-01"
+    },
+    {
+     "kind": "work",
+     "co": "Interra Information Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-01",
+     "to": "2007-09"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "Bachelor of Technology (B.Tech.)",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
     {
      "co": "UnitedHealth Group",
      "from": "2007-09",
      "to": "2014-01",
+     "tag": ""
+    },
+    {
+     "co": "Interra Information Technologies",
+     "from": "2005-01",
+     "to": "2007-09",
      "tag": ""
     }
    ]
@@ -1610,17 +4174,59 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/prabhat-mishra-6920a17",
    "branch": "Electronics and Communication",
-   "path": [
+   "current": {
+    "co": "Publicis Sapient",
+    "from": "2006-03"
+   },
+   "timeline": [
     {
-     "co": "Tata Teleservices Ltd",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
+     "kind": "work",
+     "co": "Publicis Sapient",
+     "qual": "",
+     "field": "",
+     "from": "2006-03",
+     "to": "now"
     },
     {
+     "kind": "work",
+     "co": "Tejas Networks",
+     "qual": "",
+     "field": "",
+     "from": "2006-01",
+     "to": "2006-02"
+    },
+    {
+     "kind": "work",
      "co": "Visuals Art",
+     "qual": "",
+     "field": "",
      "from": "2005-06",
-     "to": "2006-01",
+     "to": "2006-01"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Teleservices Ltd",
+     "qual": "",
+     "field": "",
+     "from": "2005-01",
+     "to": "2005-05"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "Bachelor's degree",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Publicis Sapient",
+     "from": "2006-03",
+     "to": "now",
      "tag": ""
     },
     {
@@ -1630,9 +4236,15 @@
      "tag": ""
     },
     {
-     "co": "Publicis Sapient",
-     "from": "2006-03",
-     "to": "now",
+     "co": "Visuals Art",
+     "from": "2005-06",
+     "to": "2006-01",
+     "tag": ""
+    },
+    {
+     "co": "Tata Teleservices Ltd",
+     "from": "2005-01",
+     "to": "2005-05",
      "tag": ""
     }
    ]
@@ -1642,6 +4254,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/pradeep-singh-0789b54a",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Cognizant Technology Solutions",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Cognizant Technology Solutions",
@@ -1656,6 +4289,19 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -1663,6 +4309,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/pnpandey",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "TELUS Digital",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "TELUS Digital",
@@ -1677,6 +4344,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/prtandon",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Syncata",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Syncata",
@@ -1691,11 +4379,59 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/praveenrathee",
    "branch": "Information Technology",
+   "current": {
+    "co": "S&P Dow Jones Indices",
+    "from": "2014-06"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "S&P Dow Jones Indices",
+     "qual": "",
+     "field": "",
+     "from": "2014-06",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "TRN Systems, Inc",
+     "qual": "",
+     "field": "",
+     "from": "2013-11",
+     "to": "2014-05"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "2005-09",
+     "to": "2013-10"
+    },
+    {
+     "kind": "record",
+     "co": "Capital One",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech.",
+     "field": "Information Technology Sribaba Mastnath Public School",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2013-10",
+     "co": "S&P Dow Jones Indices",
+     "from": "2014-06",
+     "to": "now",
      "tag": ""
     },
     {
@@ -1705,9 +4441,9 @@
      "tag": ""
     },
     {
-     "co": "S&P Dow Jones Indices",
-     "from": "2014-06",
-     "to": "now",
+     "co": "Infosys",
+     "from": "2005-09",
+     "to": "2013-10",
      "tag": ""
     },
     {
@@ -1723,6 +4459,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/praveen-samudrala-83831627",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Tata Consultancy Services",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Tata Consultancy Services",
@@ -1737,6 +4494,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/praveen-verma-870b536",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Qualcomm",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Qualcomm",
@@ -1751,6 +4529,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "SAP",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "SAP",
@@ -1765,6 +4564,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/prerna-gupta-00281422",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Wipro Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Wipro Technologies",
@@ -1779,6 +4599,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/priyankagupta3",
    "branch": "Computer Software Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Netflix",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Software Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Netflix",
@@ -1793,6 +4634,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/priyanshubahuguna",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Tavant",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Tavant",
@@ -1807,6 +4669,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rachana-chokkapu-37a8273",
    "branch": "Computer Science and Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Deloitte",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Deloitte",
@@ -1821,6 +4704,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rachna-agarwal-she-her-974172158",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "RBS",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "RBS",
@@ -1835,6 +4739,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1849,6 +4774,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1863,6 +4809,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rajeev-kumar-itilv3-%C2%AE-agmp-iim-a-csm-aws-certified-9a742015",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "ANDREW an Amphenol company",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "ANDREW an Amphenol company",
@@ -1877,6 +4844,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "SAP Labs India",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "SAP Labs India",
@@ -1891,6 +4879,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/imraju",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1905,6 +4914,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/iraks",
    "branch": "Computer Science & Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science & Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -1919,6 +4949,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1933,23 +4984,63 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ravirikanc",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": {
+    "co": "Semtech",
+    "from": "2012-09"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Semtech",
+     "qual": "",
+     "field": "",
+     "from": "2012-09",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Cognizant Technology Solutions",
+     "qual": "",
+     "field": "",
+     "from": "2006-01",
+     "to": "2012-09"
+    },
+    {
+     "kind": "work",
+     "co": "HCL Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-02",
+     "to": "2006-01"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "Bachelor of Technology (B.Tech.)",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "HCL Technologies",
-     "from": "2005-02",
-     "to": "2006-01",
+     "co": "Semtech",
+     "from": "2012-09",
+     "to": "now",
      "tag": ""
     },
     {
      "co": "Cognizant Technology Solutions",
      "from": "2006-01",
-     "to": "now",
+     "to": "2012-09",
      "tag": ""
     },
     {
-     "co": "Semtech",
-     "from": "2012-09",
-     "to": "now",
+     "co": "HCL Technologies",
+     "from": "2005-02",
+     "to": "2006-01",
      "tag": ""
     }
    ]
@@ -1959,6 +5050,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -1973,6 +5085,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rohitrawat9",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -1980,6 +5105,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/roopali-gupta-84759295",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Sun Microsystems",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Sun Microsystems",
@@ -1994,6 +5140,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/roopali-malhotra22",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "TELUS Health",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "TELUS Health",
@@ -2008,6 +5175,27 @@
    "status": "unresolved",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2022,6 +5210,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/salilmittal",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Reliance Jio Infocomm Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Reliance Jio Infocomm Limited",
@@ -2036,6 +5245,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Kronos",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Kronos",
@@ -2050,6 +5280,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/santoshreeray",
    "branch": "Electronics & Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics & Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -2064,6 +5315,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/saurabh-chaturvedi-phd-8217816",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Jaypee Institute of Information Technology",
@@ -2078,6 +5350,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/saurabh-chaturvedi-5a55b513",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Cadence Design Systems",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Cadence Design Systems",
@@ -2092,6 +5385,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/saurabhgangwal",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2106,6 +5420,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2120,6 +5455,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/setugarg",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Walmart",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Walmart",
@@ -2134,6 +5490,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/shashank-gupta-5990779",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Alcatel-Lucent",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Alcatel-Lucent",
@@ -2148,6 +5525,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2162,6 +5560,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/shikha-gupta-8a35bb6",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infogain",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infogain",
@@ -2176,6 +5595,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/shruti-raman-4502735",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Nucleus Software",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Nucleus Software",
@@ -2190,6 +5630,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/shruti-singh-6363797",
    "branch": "Computer Science and Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Microsoft",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Microsoft",
@@ -2204,6 +5665,27 @@
    "status": "record",
    "url": "",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2218,6 +5700,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/siddhartha-gupta1983",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Infosys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Infosys",
@@ -2232,6 +5735,19 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/siddheshwar",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": []
   },
   {
@@ -2239,6 +5755,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/sidharth-kaushik-687b904",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Interra Information Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Interra Information Technologies",
@@ -2253,11 +5790,51 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/sudhakar-muyida-3a3b771b1",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": {
+    "co": "Vodafone",
+    "from": "2021-09"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Vodafone",
+     "qual": "",
+     "field": "",
+     "from": "2021-09",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Communications",
+     "qual": "",
+     "field": "",
+     "from": "2007-07",
+     "to": "2015-08"
+    },
+    {
+     "kind": "work",
+     "co": "Bharti Airtel",
+     "qual": "",
+     "field": "",
+     "from": "2005-04",
+     "to": "2007-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Bharti Airtel",
-     "from": "2005-04",
-     "to": "2007-06",
+     "co": "Vodafone",
+     "from": "2021-09",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2267,9 +5844,9 @@
      "tag": ""
     },
     {
-     "co": "Vodafone",
-     "from": "2021-09",
-     "to": "now",
+     "co": "Bharti Airtel",
+     "from": "2005-04",
+     "to": "2007-06",
      "tag": ""
     }
    ]
@@ -2279,6 +5856,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/sujata-singh-7019b410",
    "branch": "Electronics and Communications",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Reliance Jio Infocomm Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Reliance Jio Infocomm Limited",
@@ -2293,11 +5891,59 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/sunny-darediya-34b5384",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": {
+    "co": "Datacert",
+    "from": "2011-10"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Wolters Kluwer",
+     "qual": "",
+     "field": "",
+     "from": "2011-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Datacert",
+     "qual": "",
+     "field": "",
+     "from": "2011-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Nucleus Software",
+     "qual": "",
+     "field": "",
+     "from": "2005-01",
+     "to": "2008-10"
+    },
+    {
+     "kind": "record",
+     "co": "Texas Southern University",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech.",
+     "field": "ECE",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
    "path": [
     {
-     "co": "Nucleus Software",
-     "from": "2005-01",
-     "to": "2008-10",
+     "co": "Wolters Kluwer",
+     "from": "2011-10",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2307,9 +5953,9 @@
      "tag": ""
     },
     {
-     "co": "Wolters Kluwer",
-     "from": "2011-10",
-     "to": "now",
+     "co": "Nucleus Software",
+     "from": "2005-01",
+     "to": "2008-10",
      "tag": ""
     },
     {
@@ -2325,6 +5971,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/sushmitbiswas",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Tech Mahindra",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Tech Mahindra",
@@ -2339,6 +6006,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/gnanaswaroop",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "ServiceNow",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "ServiceNow",
@@ -2353,6 +6041,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/tarangz",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Dell Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Dell Technologies",
@@ -2367,6 +6076,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/tauseef-khan-ai",
    "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "ElevenLabs",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "ElevenLabs",
@@ -2381,17 +6111,49 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
-   "path": [
+   "current": {
+    "co": "Empire Safety Council",
+    "from": "2009-11"
+   },
+   "timeline": [
     {
-     "co": "Nucleus Software",
-     "from": "2005-07",
-     "to": "2007-01",
-     "tag": ""
+     "kind": "work",
+     "co": "Empire Safety Council",
+     "qual": "",
+     "field": "",
+     "from": "2009-11",
+     "to": "now"
     },
+    {
+     "kind": "work",
+     "co": "Nucleus Software",
+     "qual": "",
+     "field": "",
+     "from": "2005-07",
+     "to": "2007-01"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B. Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
     {
      "co": "Empire Safety Council",
      "from": "2009-11",
      "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Nucleus Software",
+     "from": "2005-07",
+     "to": "2007-01",
      "tag": ""
     }
    ]
@@ -2401,6 +6163,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "vCustomer",
@@ -2415,6 +6198,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/ujjwal-wadhwa",
    "branch": "Electrical, Electronics and Communications Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Marsh",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electrical, Electronics and Communications Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Marsh",
@@ -2429,6 +6233,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/umeshtiwari3",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Salesforce",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Salesforce",
@@ -2443,6 +6268,27 @@
    "status": "record",
    "url": "",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Interra Information Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Interra Information Technologies",
@@ -2457,6 +6303,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/jainvaibhavkumar",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Synopsys",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Synopsys",
@@ -2471,6 +6338,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Interra Information Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Interra Information Technologies",
@@ -2485,6 +6373,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/varun-mahajan007",
    "branch": "Electronics and Communications",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Commonwealth Bank",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communications",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Commonwealth Bank",
@@ -2499,6 +6408,27 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/varun-shinde-cx",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Technologies",
@@ -2513,6 +6443,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/varun-singh-4552a7107",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "SBI Life Insurance Co. Ltd.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "SBI Life Insurance Co. Ltd.",
@@ -2527,6 +6478,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "HCL Comnet Limited",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "HCL Comnet Limited",
@@ -2541,6 +6513,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Accenture",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Accenture",
@@ -2555,17 +6548,59 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/vikas-chauhan-b5578324b",
    "branch": "Information Technology",
-   "path": [
+   "current": {
+    "co": "AlertEnterprise",
+    "from": "2008-09"
+   },
+   "timeline": [
     {
-     "co": "SAP Labs",
-     "from": "2005-07",
-     "to": "2008-09",
-     "tag": ""
+     "kind": "work",
+     "co": "AlertEnterprise",
+     "qual": "",
+     "field": "",
+     "from": "2008-09",
+     "to": "now"
     },
     {
+     "kind": "work",
+     "co": "Virsa Systems",
+     "qual": "",
+     "field": "",
+     "from": "2005-11",
+     "to": "2007-08"
+    },
+    {
+     "kind": "work",
      "co": "HCL Technologies",
+     "qual": "",
+     "field": "",
      "from": "2005-08",
-     "to": "2005-11",
+     "to": "2005-11"
+    },
+    {
+     "kind": "work",
+     "co": "SAP Labs",
+     "qual": "",
+     "field": "",
+     "from": "2005-07",
+     "to": "2008-09"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.TECH",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "AlertEnterprise",
+     "from": "2008-09",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2575,9 +6610,15 @@
      "tag": ""
     },
     {
-     "co": "AlertEnterprise",
-     "from": "2008-09",
-     "to": "now",
+     "co": "HCL Technologies",
+     "from": "2005-08",
+     "to": "2005-11",
+     "tag": ""
+    },
+    {
+     "co": "SAP Labs",
+     "from": "2005-07",
+     "to": "2008-09",
      "tag": ""
     }
    ]
@@ -2587,6 +6628,27 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Interra Information Technologies",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Interra Information Technologies",
@@ -2601,6 +6663,27 @@
    "status": "record",
    "url": "",
    "branch": "",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Mastek",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Mastek",
@@ -2615,6 +6698,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/vishant-tyagi-b50b2022",
    "branch": "Electronics and Communication Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Apple Inc.",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Apple Inc.",
@@ -2629,6 +6733,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/mr-vivek-mishra",
    "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Capital One",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Capital One",
@@ -2643,6 +6768,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/vivek-sheel-singh-202690b",
    "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Microsoft",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Microsoft",
@@ -2657,6 +6803,27 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/yogendrasinh",
    "branch": "Computer Science and Engineering",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "record",
+     "co": "Light & Wonder",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
    "path": [
     {
      "co": "Light & Wonder",
@@ -3097,10 +7264,6 @@
    "count": 1
   },
   {
-   "name": "Stony Brook University",
-   "count": 1
-  },
-  {
    "name": "Stratus Technologies",
    "count": 1
   },
@@ -3153,10 +7316,6 @@
    "count": 1
   },
   {
-   "name": "University of Texas at Dallas",
-   "count": 1
-  },
-  {
    "name": "UtopiaCompression Corporation",
    "count": 1
   },
@@ -3193,67 +7352,8 @@
    "count": 1
   },
   {
-   "name": "Yale University",
-   "count": 1
-  },
-  {
    "name": "YAVICA",
    "count": 1
   }
- ],
- "outside": [
-  {
-   "name": "Ved Parveen Arya",
-   "status": "proposed",
-   "source": "alumnius.net Jaypee 2005 graduates page",
-   "evidence": "Jaypee University of Information Technology, 2001 - 2005, B.E. Electronics & Communication; New York; UBS Sep 2007 - Oct 2009, Bank of America Oct 2009 - Mar 2015, JPMorgan Apr - Sep 2015, UBS Sep 2015 - present",
-   "why": "Education line states the batch. Not on the 172 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
-   "path": [
-    {
-     "co": "UBS",
-     "from": "2007-09",
-     "to": "2009-10"
-    },
-    {
-     "co": "Bank of America",
-     "from": "2009-10",
-     "to": "2015-03"
-    },
-    {
-     "co": "JPMorgan Chase",
-     "from": "2015-04",
-     "to": "2015-09"
-    },
-    {
-     "co": "UBS",
-     "from": "2015-09",
-     "to": "now"
-    }
-   ]
-  },
-  {
-   "name": "Aman Kant",
-   "status": "weaker",
-   "source": "alumnius.net, 2006 tab",
-   "evidence": "Two Jaypee lines that conflict: 2002 - 2006 and 2001 - 2005, B.Tech Biotechnology; Creades Technologies Apr 2005 - Jul 2006, BioXcel Jun 2006 - Apr 2011",
-   "why": "Not on the 172. Biotechnology is not a branch on the record at all, and the two education year ranges cannot both be right.",
-   "path": [
-    {
-     "co": "Creades Technologies",
-     "from": "2005-04",
-     "to": "2006-07"
-    },
-    {
-     "co": "BioXcel Corporation",
-     "from": "2006-06",
-     "to": "now"
-    }
-   ]
-  }
- ],
- "stats": {
-  "people": 172,
-  "companies": 133,
-  "withPath": 22
- }
+ ]
 }
