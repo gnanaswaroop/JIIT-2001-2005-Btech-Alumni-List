@@ -21,7 +21,7 @@ jobs:
       BASE_PATH: /JIIT-2001-2005-Btech-Alumni-List
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
