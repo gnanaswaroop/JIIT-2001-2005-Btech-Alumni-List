@@ -18,16 +18,13 @@
 
   <p class="person-actions">
     {{ if $p.profile_url }}<a class="plink" href="{{ $p.profile_url }}" target="_blank" rel="noopener nofollow">Profile on LinkedIn</a>{{ end }}
-    <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ with $p.role }}{{ . }}{{ end }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}">Share this page</button>
+    <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ with $p.role }}{{ . }}{{ end }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
   </p>
 
   {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
 
-  <section class="person-about">
-    <h2>Where this comes from</h2>
-    <p>Everything on this page is taken from public sources: the person's own public LinkedIn profile where there is one. Nothing here comes from a class roster, and nothing was confirmed with the person.</p>
-    <p>The list this page belongs to is the JIIT Noida B.Tech 2001-2005 batch: a profile is included when the profile's education section shows Jaypee Institute of Information Technology, Noida, with 2001 to 2005, or, where no Jaypee line is shown, when the name matches a 2005 batch record and the profile's first job starts in 2005 or 2006. Jaypee University of Information Technology at Waknaghat, and JIIT master's degrees from 2005 onward, are left out.</p>
-    <p class="muted">Corrections and removals: open an issue on the repository, or use the Contribute link in the page menu.</p>
-  </section>
+  {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
+  {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
+  <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ (time.AsTime site.Data.meta.updated_iso).Format "January 2006" }}.</p>
 </article>
 {{ end }}
