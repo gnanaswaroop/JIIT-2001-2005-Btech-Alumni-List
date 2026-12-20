@@ -2402,12 +2402,12 @@
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "profile",
-  "profile_url": "https://linkedin.com/in/ravi-chaitanya",
-  "photo_url": "https://linkedin.com/in/ravi-chaitanya",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": false,
-  "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTech, Computer Science at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Nature Soft.",
+  "no_profile": true,
+  "caveat": "Unresolved: the LinkedIn URL this row used to carry is Chaitanya Ravi's profile, a different person, so it has been removed and no profile or photo is on record for this row. The branch and employer come from JIIT's own campus placement page for the 2005 batch, which lists this student under Computer Science as placed with Nature Soft. There is no address on the record.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
