@@ -1,0 +1,91 @@
+name: PR build and link check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUGO_VERSION: 0.140.2
+      BASE_URL: https://pr-check.invalid/JIIT-2001-2005-Btech-Alumni-List/
+      BASE_PATH: /JIIT-2001-2005-Btech-Alumni-List
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Install Hugo CLI
+        run: |
+          wget -O "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+      - name: Build with Hugo
+        run: hugo --minify --baseURL "$BASE_URL"
+      - name: Check internal links in the built site
+        run: |
+          python3 - "$PWD/public" "$BASE_PATH" "pr-check.invalid" <<'PY'
+          import os, re, sys, html
+          from urllib.parse import urlsplit, unquote
+
+          site = sys.argv[1]
+          prefix = sys.argv[2].rstrip('/') if len(sys.argv) > 2 else ''
+          host = sys.argv[3] if len(sys.argv) > 3 else 'pr-check.invalid'
+
+          missing = {}
+          checked = 0
+
+          for root, dirs, files in os.walk(site):
+              for name in files:
+                  if not name.endswith('.html'):
+                      continue
+                  page = os.path.join(root, name)
+                  rel = os.path.relpath(page, site)
+                  text = open(page, encoding='utf-8', errors='ignore').read()
+                  for m in re.finditer(r'<(?:a|link|script|img)\b[^>]*?\b(?:href|src)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', text, re.I):
+                      value = next(g for g in m.groups() if g is not None)
+                      v = html.unescape(value).strip()
+                      if not v or v.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:')):
+                          continue
+                      parts = urlsplit(v)
+                      if parts.scheme in ('http', 'https'):
+                          if parts.netloc != host:
+                              continue          # external: not our business
+                          path = parts.path
+                      elif parts.scheme:
+                          continue
+                      else:
+                          path = parts.path
+                          if not path:
+                              continue          # same-page fragment
+                          if not path.startswith('/'):
+                              base = os.path.dirname(rel)
+                              path = '/' + os.path.normpath(os.path.join(base, path)).replace('\\', '/').lstrip('/')
+                      if prefix and path.startswith(prefix):
+                          path = path[len(prefix):] or '/'
+                      target = os.path.normpath(os.path.join(site, unquote(path).lstrip('/')))
+                      if unquote(path).endswith('/'):
+                          target = os.path.join(target, 'index.html')
+                      elif os.path.isdir(target):
+                          target = os.path.join(target, 'index.html')
+                      checked += 1
+                      if not os.path.exists(target):
+                          missing.setdefault(v, []).append(rel)
+
+          print('checked %d internal links in %d pages' % (checked, sum(1 for r, d, f in os.walk(site) for n in f if n.endswith('.html'))))
+          if missing:
+              print('\n%d broken internal links:' % len(missing))
+              for url, pages in sorted(missing.items())[:20]:
+                  print('  %s  (on %s%s)' % (url, pages[0], '' if len(pages) == 1 else ' and %d more' % (len(pages) - 1)))
+              sys.exit(1)
+          print('no broken internal links')
+          PY
