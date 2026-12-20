@@ -21,8 +21,6 @@
     <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ with $p.role }}{{ . }}{{ end }}{{ with $p.company }}{{ if and . (ne . "Not stated on the profile") }} · {{ . }}{{ end }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
   </p>
 
-  {{ with $p.name_note }}<p class="note">{{ . }}</p>{{ end }}
-  {{ with $p.caveat }}<p class="note">{{ . }}</p>{{ end }}
   {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
 
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
