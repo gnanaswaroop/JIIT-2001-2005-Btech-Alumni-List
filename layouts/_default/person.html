@@ -34,17 +34,18 @@
   {{ $career := dict }}
   {{ range site.Data.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}
   {{ $tl := $career.timeline }}
-  {{ $dated := false }}
-  {{ range $tl }}{{ if and (ne .kind "record") (not .closing) }}{{ $dated = true }}{{ end }}{{ end }}
+  {{ $content := 0 }}
+  {{ range $tl }}{{ if not .closing }}{{ $content = add $content 1 }}{{ end }}{{ end }}
   <section class="career-block" aria-label="Timeline">
     <h2 class="career-h">What they have done</h2>
     {{ if not $tl }}
     <p class="career-empty">No company on the record for this person.</p>
-    {{ else if not $dated }}
-    {{ $rec := "" }}
-    {{ range $tl }}{{ if eq .kind "record" }}{{ $rec = .co }}{{ end }}{{ end }}
-    <p class="career-empty">{{ if $rec }}One employer on the record: <strong>{{ $rec }}</strong>. There is no dated path beyond that.{{ else }}Nothing beyond the Jaypee degree is on the record for this person.{{ end }}</p>
+    {{ else if eq $content 0 }}
+    <p class="career-empty">Nothing beyond the Jaypee degree is on the record for this person.</p>
     {{ else }}
+    {{ $rec := "" }}
+    {{ range $tl }}{{ if and (eq .kind "record") (not .closing) }}{{ $rec = .co }}{{ end }}{{ end }}
+    {{ if and (eq $content 1) $rec }}<p class="career-empty">One employer on the record: <strong>{{ $rec }}</strong>. There is no dated path beyond that.</p>{{ end }}
     <ol class="career">
       {{ range $tl }}
       {{ if eq .kind "work" }}
