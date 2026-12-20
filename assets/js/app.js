@@ -484,3 +484,99 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         }
     });
 })();
+
+// "Fix this info": opens a correction mail to Instinct with the row's details
+// already filled in. The address is put together here from pieces, so it is
+// not written anywhere in the page or in the repository.
+(function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-fix-info]'));
+    if (!links.length) return;
+    var parts = ['5saa8w', 'mail', 'instinct', 'com'];
+    var address = parts[0] + '@' + parts.slice(1).join('.');
+    links.forEach(function (link) {
+        var name = link.getAttribute('data-fix-name') || '';
+        var branch = link.getAttribute('data-fix-branch') || 'not recorded';
+        var page = link.getAttribute('data-fix-page') || location.href;
+        var need = link.getAttribute('data-fix-need') || 'Tell us what is wrong on this row and what it should say.';
+        var subject = 'Correction: ' + name + ' - JIIT 2001-2005 alumni list';
+        var body = 'Hello,\n\n' +
+            'I would like to correct this entry in the JIIT 2001-2005 B.Tech alumni list.\n\n' +
+            'Name: ' + name + '\n' +
+            'Branch: ' + branch + '\n' +
+            'Page: ' + page + '\n\n' +
+            need + '\n\n' +
+            'Thanks,\n';
+        link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+})();
+
+// Photo lightbox: a thumbnail opens larger over the page, and the page stays
+// where it was. The thumbnail is a button, so a click never follows a link.
+(function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+    if (!buttons.length) return;
+    var box = null;
+    var image = null;
+    var closeButton = null;
+    var opener = null;
+
+    function build() {
+        box = document.createElement('div');
+        box.className = 'lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', 'Photo');
+        box.hidden = true;
+        box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo">\u00d7</button><img class="lightbox-img" alt="">';
+        document.body.appendChild(box);
+        image = box.querySelector('.lightbox-img');
+        closeButton = box.querySelector('.lightbox-close');
+        closeButton.addEventListener('click', close);
+        box.addEventListener('click', function (event) {
+            if (event.target === box) close();
+        });
+    }
+
+    // One control inside the dialog, so Tab and Shift+Tab both stay on it.
+    function onKey(event) {
+        if (event.key === 'Escape' || event.key === 'Esc') {
+            event.preventDefault();
+            close();
+            return;
+        }
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            closeButton.focus();
+        }
+    }
+
+    function open(button) {
+        var thumb = button.querySelector('img');
+        if (!thumb || !thumb.complete || !thumb.naturalWidth) return;
+        if (!box) build();
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = button.getAttribute('data-lightbox-alt') || '';
+        opener = button;
+        box.hidden = false;
+        document.documentElement.classList.add('lightbox-open');
+        closeButton.focus();
+        document.addEventListener('keydown', onKey);
+    }
+
+    function close() {
+        if (!box || box.hidden) return;
+        box.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('lightbox-open');
+        document.removeEventListener('keydown', onKey);
+        if (opener && opener.focus) opener.focus();
+    }
+
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            open(button);
+        });
+    });
+})();
