@@ -19,6 +19,7 @@
 | `profile_url` | The public LinkedIn profile. Empty for the two people known only from JIIT's own pages. |
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
 | `photo_source` | `licdn` when `photo_url` is an image on LinkedIn's hosts, `profile-link` when it falls back to the profile URL. |
+| photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |

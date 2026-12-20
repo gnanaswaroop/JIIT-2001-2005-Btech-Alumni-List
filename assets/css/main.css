@@ -96,12 +96,15 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .person-head { display: flex; gap: 1.1rem; align-items: flex-start; }
 .person-photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
 .person-head h1 { margin: 0 0 0.35rem; font-size: 1.6rem; line-height: 1.2; }
-.person-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1.4rem 0; }
-.person-actions .share { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
-.person-actions .share:hover { background: rgba(0,0,0,0.06); }
-.person-about { margin-top: 2rem; border-top: 1px solid rgba(0,0,0,0.12); padding-top: 1.2rem; }
-.person-about h2 { font-size: 1rem; margin: 0 0 0.6rem; }
-.person-about p { font-size: 0.9rem; line-height: 1.55; }
+.person-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 1.2rem 0 0.8rem; }
+.person-actions .plink { font-size: 0.85rem; }
+.person-actions .share { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.82rem; line-height: 1; padding: 0.45rem 0.75rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--raised); color: var(--ink-2); cursor: pointer; }
+.person-actions .share:hover { background: #eae7e0; border-color: #cfc9bd; color: var(--ink); }
+.person-actions .share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.person-actions .share-icon { width: 13px; height: 13px; flex: none; }
+.person-source { margin: 0.4rem 0 0; font-size: 0.82rem; color: var(--ink-3); }
+.person-source a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.person-source a:hover { color: var(--ink); border-bottom-color: currentColor; }
 .person-link { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
 .person-link:hover, .person-link:focus { border-bottom-color: currentColor; }
 
