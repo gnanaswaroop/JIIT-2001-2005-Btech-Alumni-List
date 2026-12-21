@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{ $p := .Params }}
-{{ partial "site-header.html" (dict "link" true) }}
+{{ $b := index site.Data.batches $p.batch }}
+{{ partial "site-header.html" (dict "link" true "home" (printf "%s/" $p.batch | relURL) "meta" $b.meta "people" $b.alumni) }}
 <article class="person">
-  <a class="card-close" href="{{ site.BaseURL }}" data-card-close aria-label="Close and return to the list">&times;</a>
+  <a class="card-close" href="{{ printf "%s/" $p.batch | relURL }}" data-card-close aria-label="Close and return to the list">&times;</a>
   <header class="person-head">
     {{ if eq $p.photo_source "licdn" }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))"></button>{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
     <div>
@@ -19,14 +20,14 @@
 
   <p class="person-actions">
     {{ if $p.profile_url }}{{ partial "linkedin.html" (dict "url" $p.profile_url) }}{{ end }}
-    <button type="button" class="share" data-share data-share-url="{{ .Permalink }}" data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
-    <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "persons/%s/" $p.slug | absURL | replaceRE "^http://" "https://" }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
+    <button type="button" class="share" data-share data-share-url="{{ .Permalink }}" data-share-title="{{ $p.name }} · {{ $b.meta.title }}" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
+    <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "%s/persons/%s/" $p.batch $p.slug | absURL | replaceRE "^http://" "https://" }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
   </p>
 
   {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
 
   {{ $career := dict }}
-  {{ range site.Data.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}
+  {{ range $b.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}
   {{ $tl := $career.timeline }}
   {{ $undated := slice }}
   {{ $dated := slice }}
@@ -75,6 +76,6 @@
 
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
   {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
-  <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ (time.AsTime site.Data.meta.updated_iso).Format "January 2006" }}.</p>
+  <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ (time.AsTime $b.meta.updated_iso).Format "January 2006" }}.</p>
 </article>
 {{ end }}

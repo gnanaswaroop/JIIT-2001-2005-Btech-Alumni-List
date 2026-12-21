@@ -1,0 +1,17 @@
+{{/* One page per batch, and one page per person in each batch, built from the batch's own data. */}}
+{{ range $id, $b := site.Data.batches }}
+  {{ $.AddPage (dict "path" $id "title" $b.meta.title "params" (dict "batch" $id) "layout" "batch") }}
+  {{ $seen := dict }}
+  {{ range $b.alumni }}
+    {{ $slug := .name | anchorize }}
+    {{ if index $seen $slug }}
+      {{ $n := add (index $seen $slug) 1 }}
+      {{ $seen = merge $seen (dict $slug $n) }}
+      {{ $slug = printf "%s-%d" $slug $n }}
+    {{ else }}
+      {{ $seen = merge $seen (dict $slug 1) }}
+    {{ end }}
+    {{ $params := merge . (dict "slug" $slug "batch" $id) }}
+    {{ $.AddPage (dict "path" (printf "%s/persons/%s" $id $slug) "title" .name "params" $params "layout" "person") }}
+  {{ end }}
+{{ end }}

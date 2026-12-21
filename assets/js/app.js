@@ -692,7 +692,7 @@ function initFixInfo(root) {
             if (value) now.push('  ' + field[1] + ': ' + value);
         });
         if (!now.length) now.push('  (nothing recorded yet)');
-        var body = 'Correction for this row in the JIIT 2001-2005 alumni list.\n\n' +
+        var body = 'Correction for this row in the JIIT alumni directories.\n\n' +
             'Row: ' + name + '\n' +
             'Page: ' + page + '\n\n' +
             'Now on the page:\n' + now.join('\n') + '\n\n' +

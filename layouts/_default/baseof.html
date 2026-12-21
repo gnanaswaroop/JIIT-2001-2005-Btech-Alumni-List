@@ -3,31 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $count := len site.Data.alumni }}
+{{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
+{{- $b := dict }}{{ with $batch }}{{ $b = index site.Data.batches . }}{{ end }}
 {{- $pageTitle := site.Title }}
 {{- $pageDesc := site.Params.description }}
-{{- $shareTitle := "JIIT 2001-2005 B.Tech alumni directory" }}
-{{- $shareText := printf "%d alumni of the JIIT Noida B.Tech 2001-2005 batch: where they work, what they do and where they live, from public profiles, on a world map." $count }}
+{{- $shareTitle := site.Title }}
+{{- $shareText := site.Params.description }}
 {{- $shareImage := "og.png" | absURL | replaceRE "^http://" "https://" }}
-{{- $shareAlt := printf "%s: %d alumni plotted on a world map" $shareTitle $count }}
+{{- $shareAlt := printf "%s: a world map of where alumni are" site.Title }}
 {{- $canonical := replaceRE "^http://" "https://" .Permalink }}
+{{- with $batch }}
+  {{- $count := len $b.alumni }}
+  {{- $pageTitle = $b.meta.title }}
+  {{- $shareTitle = $b.meta.title }}
+  {{- $shareText = printf "%d alumni of %s: where they work, what they do and where they live, from public profiles, on a world map." $count $b.meta.rule }}
+  {{- $pageDesc = $shareText }}
+  {{- $shareAlt = printf "%s: %d alumni plotted on a world map" $shareTitle $count }}
+{{- end }}
 {{- with .Params.slug }}
-  {{- $pageTitle = printf "%s · %s" $.Params.name site.Title }}
-  {{- $shareTitle = printf "%s · JIIT 2001-2005 alumni profiles" $.Params.name }}
+  {{- $pageTitle = printf "%s · %s" $.Params.name $b.meta.title }}
+  {{- $shareTitle = printf "%s · %s" $.Params.name $b.meta.title }}
   {{- $bits := slice }}
   {{- with $.Params.role }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- with $.Params.company }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- with $.Params.location }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- $shareText = delimit $bits " · " }}
   {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText . }}{{ end }}
-  {{- $shareImage = printf "preview/%s.png" $.Params.slug | absURL | replaceRE "^http://" "https://" }}
-  {{- $shareAlt = printf "%s, JIIT Noida B.Tech 2001-2005" $.Params.name }}
+  {{- $shareImage = printf "preview/%s/%s.png" $.Params.batch $.Params.slug | absURL | replaceRE "^http://" "https://" }}
+  {{- $shareAlt = printf "%s, %s" $.Params.name $b.meta.rule }}
   {{- $pageDesc = $shareText }}
 {{- end }}
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
 <meta property="og:type" content="{{ if .Params.slug }}profile{{ else }}website{{ end }}">
-<meta property="og:site_name" content="JIIT 2001-2005 B.Tech alumni directory">
+<meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $shareTitle }}">
 <meta property="og:description" content="{{ $shareText }}">
 <meta property="og:url" content="{{ $canonical }}">

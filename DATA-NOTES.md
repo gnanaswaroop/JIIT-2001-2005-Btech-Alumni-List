@@ -1,6 +1,6 @@
 # Data notes
 
-`data/alumni.json` is an array of objects, one per person. `alumni.csv` at the repository root is the same data as a spreadsheet export; it sits outside `data/` because Hugo reads every file in that folder as site data. The page is generated from it; editing this file is the only way to change the list.
+Each batch has its own `data/batches/<batch>/alumni.json`, an array of objects, one per person. `exports/<batch>/alumni.csv` is the same data as a spreadsheet export; it sits outside `data/` because Hugo reads every file in that folder as site data. A batch's page is generated from its own `alumni.json`, and editing that file is the only way to change the list for that batch.
 
 ## Fields
 
@@ -28,7 +28,7 @@
 
 ## Adding a person
 
-Append an object to `data/alumni.json` with the fields above. Minimum: `name`, `location`, `lat`, `lng`, and either `profile_url` or a `caveat` explaining the source. Set `branch_source` to `profile` only if the profile itself shows the branch.
+Append an object to `data/batches/<batch>/alumni.json` with the fields above. Minimum: `name`, `location`, `lat`, `lng`, and either `profile_url` or a `caveat` explaining the source. Set `branch_source` to `profile` only if the profile itself shows the branch.
 
 ## Confidence markers, at a glance
 

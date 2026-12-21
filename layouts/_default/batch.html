@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $batch := .Params.batch }}
+{{ $b := index site.Data.batches $batch }}
+{{ $people := $b.alumni }}
+{{ $meta := $b.meta }}
+{{ partial "site-header.html" (dict "link" false "meta" $meta "people" $people) }}
+
+{{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
+
+{{ partial "controls.html" (dict "people" $people) }}
+
+<section class="list" id="list" aria-label="The list">
+  {{ range $people }}{{ partial "row.html" (dict "person" . "batch" $batch) }}{{ end }}
+  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+</section>
+
+<div class="person-card" id="person-card" hidden>
+  <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
+    <div class="person-card-body"></div>
+  </div>
+</div>
+
+<section class="collected">
+  <details>
+    <summary>How this was collected</summary>
+    {{ range $meta.collected }}<p>{{ . }}</p>{{ end }}
+    <p class="muted">{{ $meta.licence }}</p>
+  </details>
+</section>
+{{ end }}

@@ -1,30 +1,17 @@
 {{ define "main" }}
-{{ $people := site.Data.alumni }}
-{{ $meta := site.Data.meta }}
-{{ $noBranch := 0 }}
-{{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
-{{ partial "site-header.html" (dict "link" false) }}
+<header class="head">
+  <p class="kicker">Public profiles</p>
+  <h1>JIIT alumni directories</h1>
+  <p class="counts">Choose a batch.</p>
+</header>
 
-{{ partial "map.html" (dict "people" $people "world" site.Data.world "note" $meta.map_note) }}
-
-{{ partial "controls.html" (dict "people" $people) }}
-
-<section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" . }}{{ end }}
-  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
-</section>
-
-<div class="person-card" id="person-card" hidden>
-  <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
-    <div class="person-card-body"></div>
-  </div>
-</div>
-
-<section class="collected">
-  <details>
-    <summary>How this was collected</summary>
-    {{ range $meta.collected }}<p>{{ . }}</p>{{ end }}
-    <p class="muted">{{ $meta.licence }}</p>
-  </details>
+<section class="batches" aria-label="Batches">
+  {{ range $id, $b := site.Data.batches }}
+  <a class="batch-card" href="{{ printf "%s/" $id | relURL }}">
+    <h2>{{ $b.meta.title }}</h2>
+    <p class="detail muted">{{ $b.meta.rule }}</p>
+    <p class="detail muted">{{ len $b.alumni }} {{ if eq (len $b.alumni) 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
+  </a>
+  {{ end }}
 </section>
 {{ end }}

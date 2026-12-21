@@ -299,3 +299,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .person-card { padding: 0; }
   .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 20px 16px 18px; }
 }
+.batches { display: grid; gap: 12px; margin: 24px 0; }
+.batch-card { display: block; padding: 18px 20px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-pick); }
+.batch-card:hover, .batch-card:focus { background: var(--surface-hover); }
+.batch-card h2 { margin: 0 0 4px; font-size: 20px; }
