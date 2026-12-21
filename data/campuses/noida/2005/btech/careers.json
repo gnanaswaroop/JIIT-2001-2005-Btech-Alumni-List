@@ -87,7 +87,7 @@
   }
  ],
  "stats": {
-  "people": 170,
+  "people": 169,
   "companies": 117,
   "withTimeline": 168,
   "withEducation": 58,
@@ -15087,81 +15087,7 @@
      "tag": ""
     }
    ]
-  },
-  {
-   "name": "Saurabh Chaturvedi",
-   "status": "confirmed",
-   "url": "https://www.linkedin.com/in/saurabh-chaturvedi-5a55b513",
-   "branch": "Electronics and Communication Engineering",
-   "current": {
-    "co": "Cadence",
-    "from": ""
-   },
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "Planetcast Media Services Limited",
-     "qual": "Hub and RF Engineer",
-     "field": "",
-     "from": "2005-06",
-     "to": "2006-07"
-    },
-    {
-     "kind": "work",
-     "co": "Cadence",
-     "qual": "Consultant",
-     "field": "",
-     "from": "",
-     "to": "now"
-    },
-    {
-     "kind": "education",
-     "co": "Guru Gobind Singh Indraprastha University",
-     "qual": "M.Tech",
-     "field": "VLSI Design",
-     "from": "2006",
-     "to": "2008",
-     "source": "profile"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication Engineering",
-     "from": "2001",
-     "to": "2005",
-     "source": "record",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Planetcast Media Services Limited",
-     "from": "2005-06",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Cadence",
-     "from": "",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Guru Gobind Singh Indraprastha University",
-     "from": "2006",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
-   ]
-  },
-  {
+  },  {
    "name": "Saurabh Gangwal",
    "status": "confirmed",
    "url": "https://linkedin.com/in/saurabhgangwal",
