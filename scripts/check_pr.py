@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from decimal import Decimal
 
 OWNER = "gnanaswaroop"
 TRUSTED = {OWNER, "instinct-agent-swaroop"}
@@ -97,6 +98,44 @@ def text_findings(text):
         yield "people-finder link"
 
 
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for key, item in value.items() if isinstance(value, dict) else enumerate(value):
+            yield from strings(key)
+            yield from strings(item)
+
+
+def decoded_findings(base, head, path):
+    """Escapes such as \\u202e hide text from a line scan, so read the values too."""
+    def load(ref):
+        try:
+            return set(strings(json.loads(git("show", f"{ref}:{path}"))))
+        except (subprocess.CalledProcessError, ValueError):
+            return set()
+
+    for text in load(head) - load(base):
+        yield from text_findings(text)
+
+
+def history_findings(base, head):
+    """Something added and removed again inside the branch is still in its history."""
+    for commit in git("rev-list", "--no-merges", f"{base}..{head}").split():
+        changed = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", f"{commit}^", commit)
+        for path in filter(None, changed.split("\0")):
+            if git("diff", "--numstat", "--no-renames", f"{commit}^", commit, "--", path).startswith("-\t-"):
+                continue
+            for number, line in added_lines(f"{commit}^", commit, path):
+                for rule in text_findings(line):
+                    yield path, number, rule, commit[:8]
+
+
+def escape(text, in_property=False):
+    text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return text.replace(":", "%3A").replace(",", "%2C") if in_property else text
+
+
 def data_findings(base, head, path):
     """Field checks on the people files: city-level places and coarse pins."""
     def load(ref):
@@ -127,7 +166,7 @@ def data_findings(base, head, path):
             if value == old.get(key) or value is None:
                 continue
             yield 0, "map pin changed"
-            if not isinstance(value, (int, float)) or len(repr(value).partition(".")[2]) > 4:
+            if not isinstance(value, (int, float)) or Decimal(repr(value)).as_tuple().exponent < -4:
                 yield 0, "precise coordinates"
         for key in set(row) - set(old):
             if re.search(r"(?i)phone|mobile|address|e-?mail|gps|birth|dob", key):
@@ -175,15 +214,27 @@ def main():
                 soft += [(path, number, rule) for rule, pattern in CODE_RULES if re.search(pattern, line)]
             if path.startswith(".github/workflows/") and re.search(r"\buses:", line):
                 soft.append((path, number, "GitHub Action added or changed"))
+        if path.endswith(".json"):
+            blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
         if re.match(r"data/.*/alumni\.json$", path):
             for number, rule in data_findings(base, head, path):
                 # A moved pin is for the owner to look at, not a fault in itself.
-                (soft if rule == "map pin changed" else blocked).append((path, number, rule))
+                (warned if rule == "map pin changed" else blocked).append((path, number, rule))
+
+    # What the final diff no longer shows but an earlier commit still holds.
+    current = {(path, rule) for path, _, rule in blocked}
+    for path, number, rule, commit in history_findings(base, head):
+        if (path, rule) not in current:
+            blocked.append((path, number, f"{rule} in the history, commit {commit}"))
 
     for label, found in (("error", blocked), ("warning", warned)):
         for path, number, rule in sorted(set(found)):
-            at = f"file={path},line={number}" if number and "/" in path else ""
-            print(f"::{label} {at}::{rule}: {path}" + (f" line {number}" if number else ""))
+            # A file name can itself hold the thing being blocked: do not repeat it.
+            private = any(True for _ in text_findings(path))
+            shown = "(file name withheld)" if private else path
+            at = f"file={escape(path, True)},line={number}" if number and "/" in path and not private else ""
+            line = f" line {number}" if number else ""
+            print(f"::{label} {at}::{escape(f'{rule}: {shown}{line}')}")
     if author and author not in TRUSTED:
         print("::notice::Author is not on the trusted list: merge by hand only, never automatically.")
     print(f"{len(set(blocked))} blocking, {len(set(warned))} to look at")
