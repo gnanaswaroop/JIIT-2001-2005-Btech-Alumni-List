@@ -38,13 +38,11 @@
       <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
       <p class="branch"><span class="branch-label">Branch</span>
         <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
-        {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+        
       </p>
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}{{ with $tenure }} · {{ . }}{{ end }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-      {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
-      {{ if $p.name_inferred }}{{ with $p.name_note }}<p class="detail muted name-note">{{ . }}</p>{{ end }}{{ end }}
-      {{ with $p.updated_at }}<p class="detail muted updated"><span class="status status-{{ $p.status }}">{{ $p.status_label }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}
+                  {{ with $p.updated_at }}<p class="detail muted updated"><span class="status {{ if eq $p.status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq $p.status "verified" }}Verified{{ else }}Not verified{{ end }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}
     </div>
   </header>
 
@@ -54,8 +52,7 @@
     <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $p.slug | absURL | replaceRE "^http://" "https://" }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
   </p>
 
-  {{ if $p.no_profile }}<p class="note">No profile link on record.</p>{{ end }}
-
+  
   {{ $tl := $career.timeline }}
   {{ $undatedWork := slice }}
   {{ $dated := slice }}
@@ -82,7 +79,7 @@
       {{ range $undatedWork }}
       <li class="career-stop career-work career-undated">
         <span class="career-when">Current job</span>
-        <span class="career-body"><span class="career-co">{{ .co }}</span> <span class="career-chip">unconfirmed</span>{{ if $staleJob }} <span class="career-chip career-chip-warn">may be out of date</span>{{ end }}</span>
+        <span class="career-body"><span class="career-co">{{ .co }}</span> </span>
       </li>
       {{ end }}
       {{ $workOnly := where $dated "kind" "work" }}
