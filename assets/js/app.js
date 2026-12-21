@@ -940,6 +940,25 @@ initLightbox(document);
         return 'Bulk review: ' + n + (n === 1 ? ' row' : ' rows') + ', ' + list.getAttribute('data-batch');
     }
 
+    // A profile has to be a linkedin.com/in address; anything else is refused
+    // here rather than sent as a link we cannot use.
+    var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
+
+    function tidyProfile(value) {
+        var v = value.trim().replace(/\s+/g, '');
+        if (!v) return '';
+        if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        return v.replace(/^https:\/\/(?!www\.)/i, 'https://www.').replace(/^http:/i, 'https:');
+    }
+
+    function badProfile(row) {
+        var field = row.querySelector('.review-profile');
+        if (!field) return '';
+        var value = field.value.trim();
+        if (!value || value === field.getAttribute('data-was')) return '';
+        return PROFILE.test(value) ? '' : row.getAttribute('data-name');
+    }
+
     function message() {
         var right = [];
         var wrong = [];
@@ -949,7 +968,17 @@ initLightbox(document);
                 right.push(line);
             } else {
                 var note = row.querySelector('.review-note').value.trim();
-                wrong.push(line + '\n  Should say: ' + (note || '(not given)'));
+                var branchPick = row.querySelector('.review-pick');
+                var profile = row.querySelector('.review-profile');
+                var parts = [line];
+                if (branchPick && branchPick.value !== branchPick.getAttribute('data-was')) {
+                    parts.push('  Branch: ' + (branchPick.value || '(not recorded)'));
+                }
+                if (profile && profile.value.trim() && profile.value.trim() !== profile.getAttribute('data-was')) {
+                    parts.push('  Profile: ' + tidyProfile(profile.value));
+                }
+                parts.push('  Should say: ' + (note || '(not given)'));
+                wrong.push(parts.join('\n'));
             }
         });
         var out = ['Bulk review for ' + list.getAttribute('data-batch')];
@@ -974,7 +1003,7 @@ initLightbox(document);
             other.setAttribute('aria-pressed', 'false');
         });
         button.setAttribute('aria-pressed', was ? 'false' : 'true');
-        row.querySelector('.review-note').hidden = verdictOf(row) !== 'wrong';
+        row.querySelector('.review-fix').hidden = verdictOf(row) !== 'wrong';
         update();
     });
 
@@ -1027,6 +1056,12 @@ initLightbox(document);
     });
 
     send.addEventListener('click', function () {
+        var bad = marked().filter(function (row) { return verdictOf(row) === 'wrong' && badProfile(row); });
+        if (bad.length) {
+            status.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
+            bad[0].querySelector('.review-profile').focus();
+            return;
+        }
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
         var link = head + encodeURIComponent(message());
         if (link.length <= MAX_LINK) {
