@@ -334,7 +334,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var nameCell = row.querySelector('.name');
         name.innerHTML = nameCell ? nameCell.innerHTML : (row.getAttribute('data-name') || '');
         who.appendChild(name);
-        var profile = row.querySelector('a.plink');
+        var profile = row.querySelector('a.person-link');
         if (profile) {
             var link = profile.cloneNode(true);
             link.textContent = 'Profile';
