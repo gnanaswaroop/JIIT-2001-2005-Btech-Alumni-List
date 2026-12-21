@@ -21,7 +21,7 @@ ALUMNI = "data/campuses/noida/2005/btech/alumni.json"
 CAREERS = "data/campuses/noida/2005/btech/careers.json"
 
 
-STAMPS = ("updated_at", "status", "status_label")
+STAMPS = ("updated_at", "status", "status_label", "last_source")
 
 
 def git(*args):
@@ -56,30 +56,48 @@ def history(path):
 
 
 def last_change_per_row(path, key=None):
-    """name -> ISO timestamp of the last commit that changed that row's object."""
+    """name -> (ISO timestamp, label of the source that commit added, if exactly one)."""
     changed = {}
     for sha, when, old, new in history(path):
         now, before = rows_at(sha, new, key), rows_at(f"{sha}^", old, key)
         for name, row in now.items():
             if before.get(name) != row:
-                changed[name] = when
+                added = sources_added(before.get(name) or {}, row)
+                changed[name] = (when, added)
     return changed
 
 
+def source_label(source):
+    return str(source.get("label") or source.get("url") or "").strip()
+
+
+def sources_added(before, after):
+    """The label of the one source the commit added, or "" when it added none or several."""
+    seen = {source_label(s) for s in (before.get("sources") or []) if isinstance(s, dict)}
+    new = [source_label(s) for s in (after.get("sources") or []) if isinstance(s, dict)]
+    added = [label for label in new if label and label not in seen]
+    return added[0] if len(added) == 1 else ""
+
+
 def status_for(row, person):
-    sources = " ".join(str(s.get("label", "")) for s in (row.get("sources") or []) if isinstance(s, dict)).lower()
+    """Status follows whatever the row's current role rests on.
+
+    LinkedIn is the primary source and everything else is secondary, so:
+      - a current role confirmed from the person's own profile is verified
+      - a current role from anything else is unverified
+      - out of date is only for a row with no current role at all, where the
+        placement record is the whole of what we know
+    """
+    timeline = (person or {}).get("timeline") or []
+    has_current = any(
+        t.get("kind") == "work" and str(t.get("to", "")).lower() == "now" for t in timeline
+    )
     career_status = (person or {}).get("status", "")
-    # The page hides a row's out-of-date note when the career timeline shows the same current employer.
-    now = [t.get("co") for t in (person or {}).get("timeline", []) if t.get("kind") == "work" and t.get("to") == "now"]
-    header_current = bool(now and row.get("company") and now[-1] == row.get("company"))
-    if career_status == "record" or (row.get("out_of_date") and not header_current):
+    if not has_current and career_status == "record":
         return "out_of_date", "Out of date"
-    if "copy" in sources:
-        return "unverified", "Unverified"
-    if "linkedin profile" in sources or row.get("photo_source") in ("licdn", "socialtap.dev") or row.get("branch_source") == "profile":
+    if career_status == "confirmed":
         return "verified", "Verified"
     return "unverified", "Unverified"
-
 
 
 def span(text, name):
@@ -128,8 +146,10 @@ def put_fields(text, name, row):
     obj = re.sub(r',\n\s*"updated_at": "[^"]*"', "", obj)
     obj = re.sub(r',\n\s*"status": "[^"]*"', "", obj)
     obj = re.sub(r',\n\s*"status_label": "[^"]*"', "", obj)
-    fields = (',\n  "updated_at": %s,\n  "status": %s,\n  "status_label": %s\n '
-              % (json.dumps(row["updated_at"]), json.dumps(row["status"]), json.dumps(row["status_label"])))
+    obj = re.sub(r',\n\s*"last_source": "[^"]*"', "", obj)
+    fields = (',\n  "updated_at": %s,\n  "status": %s,\n  "status_label": %s,\n  "last_source": %s\n '
+              % (json.dumps(row["updated_at"]), json.dumps(row["status"]), json.dumps(row["status_label"]),
+                 json.dumps(row.get("last_source", ""))))
     obj = obj[: obj.rstrip().rfind("}")].rstrip() + fields + "}"
     return text[:lo] + obj + text[hi:]
 
@@ -148,9 +168,12 @@ def main():
     counts = {}
     for row in alumni:
         name = row.get("name")
-        stamps = [t for t in (alumni_when.get(name), careers_when.get(name)) if t]
+        here, there = alumni_when.get(name), careers_when.get(name)
+        stamps = [t[0] for t in (here, there) if t]
         if stamps:
             row["updated_at"] = max(stamps)
+        # the source behind that change, when the commit that made it added exactly one
+        row["last_source"] = here[1] if here else ""
         slug, label = status_for(row, people.get(name))
         row["status"] = slug
         row["status_label"] = label
