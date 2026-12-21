@@ -1295,7 +1295,7 @@
   "lat": 34.0522,
   "lng": -118.2437,
   "region_pin": false,
-  "also_known_as": "Ravikiran Chittum",
+  "also_known_as": ["Ravikiran Chittum"],
   "updated_at": "2026-12-21T17:19:27+05:30",
   "status": "verified",
   "status_label": "Verified"
@@ -2130,7 +2130,7 @@
   "lat": 32.7792,
   "lng": -96.8089,
   "region_pin": true,
-  "also_known_as": "Juhi Sethi Sharma",
+  "also_known_as": ["Juhi Sethi Sharma"],
   "updated_at": "2026-12-21T17:19:27+05:30",
   "status": "verified",
   "status_label": "Verified"
@@ -2925,7 +2925,7 @@
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
-  "also_known_as": "Payal Gupta Kaushik",
+  "also_known_as": ["Payal Gupta Kaushik"],
   "updated_at": "2026-12-21T17:19:27+05:30",
   "status": "verified",
   "status_label": "Verified"
