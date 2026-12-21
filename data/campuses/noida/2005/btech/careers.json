@@ -6539,14 +6539,6 @@
      "to": "now"
     },
     {
-     "kind": "record",
-     "co": "Infosys",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
@@ -6575,12 +6567,6 @@
      "from": "2014-11",
      "to": "now",
      "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     },
     {
      "co": "Jaypee Institute of Information Technology",
@@ -10485,14 +10471,6 @@
      "to": "2008-10"
     },
     {
-     "kind": "record",
-     "co": "Quark",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
@@ -10551,12 +10529,6 @@
      "from": "2007-10",
      "to": "2008-10",
      "tag": ""
-    },
-    {
-     "co": "Quark",
-     "from": "",
-     "to": "",
-     "tag": "record"
     },
     {
      "co": "Jaypee Institute of Information Technology",
@@ -18343,14 +18315,6 @@
      "to": "2010-11"
     },
     {
-     "kind": "record",
-     "co": "Interra Information Technologies",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
@@ -18379,12 +18343,6 @@
      "from": "2008-11",
      "to": "2010-11",
      "tag": ""
-    },
-    {
-     "co": "Interra Information Technologies",
-     "from": "",
-     "to": "",
-     "tag": "record"
     },
     {
      "co": "Jaypee Institute of Information Technology",
