@@ -189,10 +189,12 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 /* Person pages: one page per alumnus, reached from the name in the list. */
 .person { max-width: 720px; position: relative; }
 .person .back { margin: 0 0 1.5rem; font-size: 0.9rem; }
-.person-head { display: flex; gap: 1.1rem; align-items: flex-start; }
-.person-photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-.person-head h1 { margin: 0 0 0.35rem; font-size: 1.6rem; line-height: 1.2; }
-.person-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 1.2rem 0 0.8rem; }
+.person-head { display: flex; gap: 0.85rem; align-items: flex-start; padding-right: 2.6rem; }
+.person-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; }
+.person-head h1 { margin: 0 0 0.1rem; font-size: 1.34rem; line-height: 1.15; letter-spacing: -0.01em; }
+.person-head .branch { margin: 0 0 1px; font-size: 12.5px; line-height: 1.35; }
+.person-head .detail { font-size: 12.8px; line-height: 1.4; }
+.person-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.85rem 0 0.6rem; }
 .person-actions .plink { font-size: 0.85rem; }
 .share { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.82rem; line-height: 1; padding: 0.45rem 0.75rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--raised); color: var(--ink-2); cursor: pointer; text-decoration: none; }
 .share:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--ink); }
@@ -297,7 +299,10 @@ html.lightbox-open { overflow: hidden; }
 html.card-open, html.card-open body { overflow: hidden; }
 @media (max-width: 640px) {
   .person-card { padding: 0; }
-  .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 20px 16px 18px; }
+  .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 14px 14px 16px; }
+  .person-head { gap: 0.7rem; padding-right: 2.4rem; }
+  .person-photo { width: 52px; height: 52px; font-size: 1.3rem; }
+  .person-head h1 { font-size: 1.16rem; }
 }
 .batches { display: grid; gap: 12px; margin: 24px 0; }
 .batch-card { display: block; padding: 18px 20px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-pick); }
@@ -321,3 +326,7 @@ html.card-open, html.card-open body { overflow: hidden; }
 .how li { margin-bottom: 4px; }
 .card-close-icon { display: block; width: 12px; height: 12px; margin: auto; flex: none; }
 .unofficial { margin-top: 6px; font-style: italic; }
+
+/* The branch and the time in the current role, called out on the card. */
+.branch-label { display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.35rem; }
+.branch-value { color: var(--ink-2); }
