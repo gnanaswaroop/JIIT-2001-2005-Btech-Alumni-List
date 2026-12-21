@@ -1,21 +1,46 @@
 {{ define "main" }}
 {{ $home := site.Data.shared.home }}
-
-<header class="head">
-  <h1>{{ $home.title }}</h1>
-  <p class="counts">{{ $home.intro }}</p>
-  <p class="counts unofficial">{{ $home.unofficial }}</p>
-  <p class="counts"><a href="https://www.jiit.ac.in/">Official website of Jaypee Institute of Information Technology</a></p>
-  <p class="about-link"><a href="{{ "about/" | relURL }}">About this list, and how to fix a row <span aria-hidden="true">&rarr;</span></a></p>
-</header>
-
+{{/* The newest batch, across campuses, feeds the button and the map card. */}}
+{{ $latest := dict "year" "" }}
+{{ $campuses := 0 }}
 {{ range $cid, $cam := site.Data.campuses }}
-  <h2 class="campus-h"><a href="{{ printf "%s/" $cid | relURL }}">{{ $cam.campus.label }}</a></h2>
-  <ul class="simple-list">
-    {{ range $y, $b := $cam }}{{ if ne $y "campus" }}
-      {{ $n := 0 }}{{ range $cc, $c := $b }}{{ if ne $cc "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
-      <li><a href="{{ printf "%s/%s/" $cid $y | relURL }}">Batch of {{ $y }}</a> <span class="muted">{{ $n }} alumni</span></li>
-    {{ end }}{{ end }}
-  </ul>
+  {{ $campuses = add $campuses 1 }}
+  {{ range $y, $b := $cam }}{{ if and (ne $y "campus") (gt $y $latest.year) }}{{ $latest = dict "year" $y "campus" $cid "label" $cam.campus.label "data" $b }}{{ end }}{{ end }}
 {{ end }}
+{{ $pins := slice }}
+{{ range $cc, $c := $latest.data }}{{ if ne $cc "meta" }}{{ range $c.alumni }}{{ $pins = $pins | append . }}{{ end }}{{ end }}{{ end }}
+{{ $latestURL := printf "%s/%s/" $latest.campus $latest.year | relURL }}
+
+<section class="hero">
+  <div>
+    <p class="kicker">Independent alumni directory</p>
+    <h1 class="display">{{ $home.title }}</h1>
+    <p class="lede">{{ $home.intro }}</p>
+    <p><a class="btn" href="{{ $latestURL }}">Open the {{ $latest.year }} batch <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+  <figure class="atlas">
+    <figcaption class="atlas-head"><span>Alumni atlas</span><span>{{ $latest.label }} / {{ $latest.year }}</span></figcaption>
+    {{ partial "atlas.html" $pins }}
+    <p class="atlas-foot"><span>Locations listed in public profiles</span><a href="{{ $latestURL }}">View batch <span aria-hidden="true">&#8599;</span></a></p>
+  </figure>
+</section>
+
+<div class="section-head">
+  <h2 class="section-title">Browse by campus</h2>
+  <p class="eyebrow">{{ printf "%02d" $campuses }} {{ if eq $campuses 1 }}campus{{ else }}campuses{{ end }}</p>
+</div>
+{{ range $cid, $cam := site.Data.campuses }}
+  {{ range $y, $b := $cam }}{{ if ne $y "campus" }}
+    {{ $n := 0 }}{{ range $cc, $c := $b }}{{ if ne $cc "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
+    <article class="tile">
+      <p class="year" aria-hidden="true">{{ $y }}</p>
+      <div class="tile-body">
+        <h3><a href="{{ printf "%s/" $cid | relURL }}">{{ $cam.campus.label }}</a></h3>
+        <p>Batch of {{ $y }} · {{ $n }} alumni</p>
+      </div>
+      <a class="arrow-link" href="{{ printf "%s/%s/" $cid $y | relURL }}">Browse {{ $y }} <span aria-hidden="true">&rarr;</span></a>
+    </article>
+  {{ end }}{{ end }}
+{{ end }}
+<p class="notice">{{ $home.unofficial }} See the <a href="https://www.jiit.ac.in/">official website of Jaypee Institute of Information Technology</a>.</p>
 {{ end }}

@@ -9,35 +9,26 @@
 {{ $stale := 0 }}
 {{ range $people }}{{ if .out_of_date }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
 {{ $letters = $letters | uniq | sort }}
-<section class="controls">
-  <details class="filters" id="filters">
-    <summary class="filters-toggle">
-      <span class="filters-name">Filters</span>
-      <span class="filters-count" id="filters-count" hidden></span>
-    </summary>
-    <div class="filters-body">
-      <label class="search-label visually-hidden" for="search">Search by name, company or city</label>
-      <input id="search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
-      <div class="chips" role="group" aria-label="Filter by branch">
-        <button class="chip is-on" data-branch="">All branches</button>
-        {{ range $groups }}
-          {{ if eq . "Electronics and Electrical" }}
-            <button class="chip" data-branch="{{ . }}" title="Electronics and Communication Engineering" aria-label="Electronics and Communication Engineering">ECE</button>
-          {{ else }}
-            <button class="chip" data-branch="{{ . }}">{{ . }}</button>
-          {{ end }}
-        {{ end }}
-        <button class="chip" data-branch="__none">Not recorded</button>
-      </div>
-      {{ if gt $stale 0 }}
-      <div class="chips" role="group" aria-label="Filter by how current the record is">
-        <button class="chip is-on" data-stale="">Any record</button>
-        <button class="chip" data-stale="1">Out of date ({{ $stale }})</button>
-      </div>
-      {{ end }}
-    </div>
-  </details>
+<section class="controls" aria-label="Search and filter">
+  <div class="filter-row">
+    <label class="visually-hidden" for="search">Search by name, company or city</label>
+    <input id="search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
+    <label class="visually-hidden" for="branch-filter">Filter by branch</label>
+    <select id="branch-filter" class="select">
+      <option value="">All branches</option>
+      {{ range $groups }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      <option value="__none">Not recorded</option>
+    </select>
+    {{ if gt $stale 0 }}
+    <label class="visually-hidden" for="stale-filter">Filter by how current the record is</label>
+    <select id="stale-filter" class="select">
+      <option value="">Any record</option>
+      <option value="1">Out of date ({{ $stale }})</option>
+    </select>
+    {{ end }}
+  </div>
   <div class="az" role="group" aria-label="Jump to a letter">
-    {{ range $letters }}<button class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
+    <span class="az-label">Jump to:</span>
+    {{ range $letters }}<button type="button" class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
   </div>
 </section>

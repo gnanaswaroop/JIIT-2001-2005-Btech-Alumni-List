@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $cam := index site.Data.campuses $p.campus }}
+{{ $b := index $cam $p.batch }}
+{{ $branches := slice }}
+{{ $people := slice }}
+{{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ range $c.alumni }}{{ $people = $people | append . }}{{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ $branches = $branches | uniq | sort }}
+{{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
+<header class="head">
+  <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
+  <h1>Confirm details in bulk</h1>
+  <p class="lede">Mark the rows you know about as right, or say what should change. Send puts them all into one email to the Instinct mailbox, which you check and send from your own mail app. Nothing is saved on this site.</p>
+</header>
+
+<section class="controls" aria-label="Narrow the rows">
+  <div class="filter-row">
+    <label class="visually-hidden" for="review-search">Search by name, company or city</label>
+    <input id="review-search" class="search" type="search" autocomplete="off" placeholder="Search by name, company or city">
+    <label class="visually-hidden" for="review-branch">Filter by branch</label>
+    <select id="review-branch" class="select">
+      <option value="">All branches</option>
+      {{ range $branches }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      <option value="__none">Not recorded</option>
+    </select>
+  </div>
+</section>
+
+<noscript><p class="notice">Bulk review needs JavaScript. Without it, use Contribute at the top of the page.</p></noscript>
+
+<div class="review-list" id="review" data-batch="{{ $b.meta.title }}">
+  {{ range $people }}
+  {{ $slug := .name | anchorize }}
+  {{ $bits := slice }}
+  {{ range slice .role .company .location }}{{ if and . (not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named"))) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  <div class="review-row" data-name="{{ .name }}" data-branch="{{ .branch_group }}" data-now="{{ delimit (append $bits (slice (.branch_group | default "branch not recorded"))) " | " }}" data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
+    <div class="review-who">
+      <h2 class="name"><a class="person-link" href="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $slug | relURL }}" target="_blank" rel="noopener">{{ .name }}</a></h2>
+      <p class="branch">{{ .branch_group | default "Branch not recorded" }}</p>
+      {{ with $bits }}<p class="detail">{{ delimit . " · " }}</p>{{ end }}
+    </div>
+    <div class="verdict" role="group" aria-label="Verdict for {{ .name }}">
+      <button type="button" data-verdict="ok" aria-pressed="false">Correct</button>
+      <button type="button" data-verdict="wrong" aria-pressed="false">Needs a change</button>
+    </div>
+    <label class="visually-hidden" for="note-{{ $slug }}">What should change for {{ .name }}</label>
+    <textarea class="review-note" id="note-{{ $slug }}" maxlength="500" placeholder="What should it say? A profile link helps." hidden></textarea>
+  </div>
+  {{ end }}
+</div>
+
+<div class="review-bar">
+  <p id="review-status" aria-live="polite">Nothing marked yet.</p>
+  <div class="review-actions">
+    <button type="button" class="btn btn-ghost" id="review-copy" disabled>Copy message</button>
+    <button type="button" class="btn" id="review-send" disabled>Send</button>
+  </div>
+</div>
+{{ end }}
