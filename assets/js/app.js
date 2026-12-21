@@ -583,7 +583,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     var drag = null;
     frame.addEventListener('pointerdown', function (event) {
-        if (event.target.closest('button')) return;
+        // Links and buttons inside the frame (the pin card's Profile link, for
+        // one) must keep their own click. Capturing the pointer here would send
+        // the click to the frame instead of the link.
+        if (event.target.closest('button, a')) {
+            drag = null;
+            return;
+        }
         drag = { px: event.clientX, py: event.clientY, x0: view.x0, y0: view.y0 };
         if (frame.setPointerCapture) frame.setPointerCapture(event.pointerId);
     });
