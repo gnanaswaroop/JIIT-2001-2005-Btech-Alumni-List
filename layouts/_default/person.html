@@ -88,36 +88,25 @@
       {{ range $dated }}
       {{ if eq .kind "work" }}{{ $wi = add $wi 1 }}{{ end }}
       {{ if eq .kind "work" }}
-      {{/* consecutive roles at one company with adjacent or overlapping windows read as one stop */}}
+      {{/* Neighbouring roles at one company read as one stop, whatever the gaps between them.
+           An entry with no company name is never joined: there is nothing to say they match. */}}
       {{ $isHead := true }}
-      {{ if gt $wi 0 }}
-        {{ $prevW := index $workOnly (sub $wi 1) }}
-        {{ if eq $prevW.co .co }}
-          {{ $joined := false }}
-          {{ if eq $prevW.to "now" }}{{ $joined = true }}{{ else if and $prevW.to .to }}{{ $joined = ge (partial "ym.html" .to) (sub (partial "ym.html" $prevW.from) 1) }}{{ end }}
-          {{ if $joined }}{{ $isHead = false }}{{ end }}
-        {{ end }}
-      {{ end }}
+      {{ if gt $wi 0 }}{{ $prevW := index $workOnly (sub $wi 1) }}{{ if and .co (eq $prevW.co .co) }}{{ $isHead = false }}{{ end }}{{ end }}
       {{ if not $isHead }}
       {{ else }}
       {{ $titles := slice . }}
       {{ $co := .co }}
       {{ $lastFrom := .from }}
-      {{ $chainTo := .to }}
-      {{ $prevFrom := .from }}
-      {{ $prevTo := .to }}
       {{ range $j, $f := $workOnly }}
         {{ if le $j $wi }}{{ continue }}{{ end }}
-        {{ $joined := false }}
-        {{ if eq $f.co $co }}
-          {{ if eq $prevTo "now" }}{{ $joined = true }}{{ else if and $prevTo $f.to }}{{ $joined = ge (partial "ym.html" $f.to) (sub (partial "ym.html" $prevFrom) 1) }}{{ end }}
-        {{ end }}
-        {{ if not $joined }}{{ break }}{{ end }}
+        {{ if not (and $co (eq $f.co $co)) }}{{ break }}{{ end }}
         {{ $titles = $titles | append $f }}
         {{ $lastFrom = $f.from }}
-        {{ $prevFrom = $f.from }}
-        {{ $prevTo = $f.to }}
       {{ end }}
+      {{/* The stop ends when its last role does. "now" wins; with the newest role's end
+           unknown, no end is claimed. */}}
+      {{ $end := .to }}
+      {{ range $titles }}{{ if eq .to "now" }}{{ $end = "now" }}{{ else if and $end (ne $end "now") (gt .to $end) }}{{ $end = .to }}{{ end }}{{ end }}
       {{ if eq (len $titles) 1 }}
       <li class="career-stop career-work">
         <span class="career-when">{{ if .from }}{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}{{ else }}No dates{{ end }}</span>
@@ -125,7 +114,7 @@
       </li>
       {{ else }}
       <li class="career-stop career-work career-group">
-        <span class="career-when">{{ partial "when.html" $lastFrom }} &ndash; {{ if $chainTo }}{{ partial "when.html" $chainTo }}{{ else }}{{ partial "when.html" $prevTo }}{{ end }}</span>
+        <span class="career-when">{{ partial "when.html" $lastFrom }}{{ with $end }} &ndash; {{ partial "when.html" . }}{{ end }}</span>
         <span class="career-body"><span class="career-co">{{ .co }}</span>
           <span class="career-titles">
             {{ range $titles }}<span class="career-title"><span class="career-title-when">{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}</span> <span class="career-role">{{ .qual }}</span></span>{{ end }}
