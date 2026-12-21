@@ -18,7 +18,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `branch_source` | `profile` when the branch came from the profile or a public copy of one, `institution` when it came from JIIT's own placement record, `manual` when it came from `branch_manual`, `owner` when the owner checked the link. A hand-added tag is badged "tagged by hand" on the row so it is never mistaken for something a source said. |
 | `profile_url` | The public LinkedIn profile. Empty for the two people known only from JIIT's own pages. |
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
-| `photo_source` | `licdn` when `photo_url` is an image on LinkedIn's hosts, `profile-link` when it falls back to the profile URL. |
+| `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
