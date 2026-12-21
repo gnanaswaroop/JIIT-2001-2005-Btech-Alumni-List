@@ -5,13 +5,19 @@
 {{ $branches := slice }}
 {{ range $k, $v := site.Data.shared.branches }}{{ $branches = $branches | append $k }}{{ end }}
 {{ $people := slice }}
-{{ range partial "batch-people.html" $b }}{{ $people = $people | append . }}{{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}{{ end }}
+{{ $careerStatus := dict }}
+{{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ range $c.careers.people }}{{ $careerStatus = merge $careerStatus (dict .name (.status | default "")) }}{{ end }}{{ end }}{{ end }}
+{{ $hidden := 0 }}
+{{ range partial "batch-people.html" $b }}
+  {{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}
+  {{ if eq (index $careerStatus .name | default "") "confirmed" }}{{ $hidden = add $hidden 1 }}{{ else }}{{ $people = $people | append . }}{{ end }}
+{{ end }}
 {{ $branches = $branches | uniq | sort }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
 <header class="head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
   <h1>Confirm details in bulk</h1>
-  <p class="lede">Mark the rows you know about as right, or say what should change. Send puts them all into one email to the Instinct mailbox, which you check and send from your own mail app. Nothing is saved on this site.</p>
+  <p class="lede">Only rows that are not confirmed appear here: {{ len $people }} of {{ add (len $people) $hidden }} in this batch. A confirmed row already has a profile to refresh from, so it needs nothing from you. Mark the rows you know about as right, or say what should change. Send puts them all into one email to the Instinct mailbox, which you check and send from your own mail app. Nothing is saved on this site.</p>
 </header>
 
 <section class="controls" aria-label="Narrow the rows">
