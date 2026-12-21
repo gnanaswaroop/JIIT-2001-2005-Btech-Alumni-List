@@ -31,14 +31,19 @@
 
 <p class="stats-link"><a href="{{ printf "%s/%s/stats/" $p.campus $p.batch | relURL }}">How much of this batch is confirmed →</a></p>
 
-{{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
+<div class="split">
+  <div class="split-map">
+    {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
+  </div>
+  <div class="split-list">
+    {{ partial "controls.html" (dict "people" $people) }}
 
-{{ partial "controls.html" (dict "people" $people) }}
-
-<section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
-  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
-</section>
+    <section class="list" id="list" aria-label="The list">
+      {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
+      <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+    </section>
+  </div>
+</div>
 
 <div class="person-card" id="person-card" hidden>
   <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">

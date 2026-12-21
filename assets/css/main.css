@@ -162,14 +162,20 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .page-menu-list a { padding: 8px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .page-menu-list a:hover { background: var(--raised); color: var(--ink); }
 
-/* Wide screens: the map runs the full width of the page and the list follows
-   it in three columns. Three columns keep each row at the width it had beside
-   the old sidebar (about 416px against 434px), so only the page gets shorter. */
+/* Desktop: the map and the list sit side by side. The map stays in view on the
+   left while the list scrolls on the right, so filtering and looking at the
+   map happen on the same screen. Below this width they stack, as on a tablet. */
+@media (min-width: 1024px) {
+  .wrap { max-width: 1240px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .split-map { position: sticky; top: 16px; }
+  .split-map .map-block { margin: 18px 0 0; }
+  .split-list { min-width: 0; }
+  .split-list .controls { margin-top: 18px; }
+}
+
 @media (min-width: 1150px) {
-  .wrap { max-width: 1360px; }
-  .map-block { margin: 18px 0 24px; }
-  .list { columns: 3; column-gap: 40px; }
-  .row { padding: 10px 0; break-inside: avoid; }
+  .row { padding: 10px 0; }
   .name { font-size: 15px; }
   .note { font-size: 11.5px; }
 }
