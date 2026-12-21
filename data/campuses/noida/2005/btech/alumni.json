@@ -1329,7 +1329,7 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://linkedin.com/in/dhawal-jauhari-37aab61b",
-  "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEiE2IQtubnOQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1612109704991?e=2147483647&v=beta&t=v-Y5xOJYu_zdKmUIq3BCZssiS2qLy1soxUDCN176WwM",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQHZqbd1DY275Q/profile-displayphoto-scale_200_200/B4DaKR_1.qIgAc-/0/1797745763539?e=1799280000&v=beta&t=ItjTfC8igYKL094xE7-64C2tyDx01sQ2zIrUcHcx82w",
   "photo_source": "licdn",
   "no_profile": false,
   "caveat": "Branch from their own LinkedIn profile: the education section reads \"B-Tech, Electrical, Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
@@ -3443,7 +3443,8 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical"
- }, {
+ },
+ {
   "name": "Saurabh Gangwal",
   "name_note": "",
   "name_inferred": false,
