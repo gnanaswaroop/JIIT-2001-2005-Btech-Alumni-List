@@ -911,10 +911,10 @@
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
+  "photo_source": "socialtap.dev",
   "no_profile": false,
-  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials.",
+  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1388,13 +1388,13 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://www.linkedin.com/in/dhruvchd",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHJiufZhVu1Nw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517713578136?e=1799280000&v=beta&t=H8bed_boZnQEfPiQBXpsS4iEe3iqEmFiMyC-YRnaeik",
+  "photo_source": "socialtap.dev",
   "lat": 30.7333,
   "lng": 76.7794,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
+  "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology"
@@ -2006,13 +2006,13 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://www.linkedin.com/in/kalyan-chaitanya-6aa8298",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEtlgaGf4-w2g/profile-displayphoto-crop_800_800/B4DaDUE11JKgAI-/0/1790264436505?e=1799280000&v=beta&t=X-W1O-3Rv__33MdQjJxiVCC3pOGJLOXO_kQJPqe9IBg",
+  "photo_source": "socialtap.dev",
   "lat": 17.4065,
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
+  "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
@@ -3443,7 +3443,8 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical"
- }, {
+ },
+ {
   "name": "Saurabh Gangwal",
   "name_note": "",
   "name_inferred": false,
