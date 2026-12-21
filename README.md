@@ -1,6 +1,6 @@
 # JIIT alumni directories
 
-A Hugo site that lists public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida. People are grouped by **batch**, which is the graduation year (the first batch is 2005). Inside a batch, people are grouped by **course** (the first course is B.Tech; M.Tech, MBA, BBA and others can be added the same way). Everything on the page is generated from the files under `data/batches/`.
+A Hugo site that lists public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida. People are grouped by **batch**, which is the graduation year (the first batch is 2005). Inside a batch, people are grouped by **course** (the first course is B.Tech; M.Tech, MBA, BBA and others can be added the same way). Everything on the page is generated from the files under `data/campuses/`.
 
 ## The one line to edit
 
@@ -41,13 +41,12 @@ Then, once, in the repository: Settings, Pages, Source, **GitHub Actions**. Afte
 
 ```
 hugo.toml                          site config, including baseURL
-data/batches/<year>/meta.json              the batch's title, intro, "how this was collected" text
-data/batches/<year>/<course>/course.json   the course's label, e.g. "B.Tech"
-data/batches/<year>/<course>/alumni.json   the people in that course - the file to edit to change their list
-data/batches/<year>/<course>/careers.json  career timelines for those people
+data/campuses/<campus>/<year>/meta.json              the batch's title, intro, "how this was collected" text
+data/campuses/<campus>/<year>/<course>/course.json   the course's label, e.g. "B.Tech"
+data/campuses/<campus>/<year>/<course>/alumni.json   the people in that course - the file to edit to change their list
+data/campuses/<campus>/<year>/<course>/careers.json  career timelines for those people
 data/shared/world.json                     world land outlines for the map (Natural Earth 1:110m, public domain)
 data/shared/metro.json                     maps place names to a metro area for the map
-exports/<year>/<course>/alumni.csv         the same people as a spreadsheet export (outside data/, which Hugo reads as data)
 content/_content.gotmpl                    builds a page for each batch and each person in every course of it
 layouts/index.html                 the home page: the list of batches
 layouts/_default/batch.html        one batch: header, map, controls, list
@@ -55,7 +54,7 @@ layouts/_default/person.html       one person's page
 layouts/partials/map.html          the map
 layouts/partials/controls.html     search, branch chips, A-Z strip
 layouts/partials/row.html          one person in the list
-static/preview/<year>/             one preview image per person, per batch
+static/preview/<campus>/<year>/             one preview image per person, per batch
 assets/css/main.css                styles
 assets/js/app.js                   search, branch filter, A-Z jump
 .github/workflows/hugo.yml         build and deploy to GitHub Pages
@@ -64,10 +63,9 @@ DATA-NOTES.md                      what every field means, and how to add a pers
 
 ## Adding a batch
 
-1. A new graduation year: create `data/batches/<year>/meta.json`, copying `data/batches/2005/meta.json`.
-2. A new course in a year: create `data/batches/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
-3. Add the preview images under `static/preview/<year>/`, one per person, named by the person's slug.
-4. Optionally export the course to `exports/<year>/<course>/alumni.csv`.
+1. A new graduation year: create `data/campuses/<campus>/<year>/meta.json`, copying `data/campuses/noida/2005/meta.json`.
+2. A new course in a year: create `data/campuses/<campus>/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
+3. Add the preview images under `static/preview/<campus>/<year>/`, one per person, named by the person's slug.
 
 The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Years are listed in folder-name order.
 
