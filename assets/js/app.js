@@ -660,26 +660,41 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 })();
 
 // "Fix this info": opens a correction mail to Instinct with the row's details
-// already filled in. The address is put together here from pieces, so it is
-// not written anywhere in the page or in the repository.
+// already filled in, so the sender only has to say what should change. The
+// address is put together here from pieces, so it is not written anywhere in
+// the page or in the repository.
 (function () {
     var links = Array.prototype.slice.call(document.querySelectorAll('[data-fix-info]'));
     if (!links.length) return;
     var parts = ['5saa8w', 'mail', 'instinct', 'com'];
     var address = parts[0] + '@' + parts.slice(1).join('.');
+    var fields = [
+        ['data-fix-role', 'Role'],
+        ['data-fix-company', 'Company'],
+        ['data-fix-location', 'Location'],
+        ['data-fix-branch', 'Branch']
+    ];
     links.forEach(function (link) {
-        var name = link.getAttribute('data-fix-name') || '';
-        var branch = link.getAttribute('data-fix-branch') || 'not recorded';
+        var name = (link.getAttribute('data-fix-name') || '').trim();
         var page = link.getAttribute('data-fix-page') || location.href;
-        var need = link.getAttribute('data-fix-need') || 'Tell us what is wrong on this row and what it should say.';
-        var subject = 'Correction: ' + name + ' - JIIT 2001-2005 alumni list';
-        var body = 'Hello,\n\n' +
-            'I would like to correct this entry in the JIIT 2001-2005 B.Tech alumni list.\n\n' +
-            'Name: ' + name + '\n' +
-            'Branch: ' + branch + '\n' +
+        var now = [];
+        fields.forEach(function (field) {
+            var value = (link.getAttribute(field[0]) || '').trim();
+            if (value) now.push('  ' + field[1] + ': ' + value);
+        });
+        if (!now.length) now.push('  (nothing recorded yet)');
+        var body = 'Correction for this row in the JIIT 2001-2005 alumni list.\n\n' +
+            'Row: ' + name + '\n' +
             'Page: ' + page + '\n\n' +
-            need + '\n\n' +
-            'Thanks,\n';
+            'Now on the page:\n' + now.join('\n') + '\n\n' +
+            'Should say:\n' +
+            '  Role:\n' +
+            '  Company:\n' +
+            '  Location:\n' +
+            '  Anything else:\n\n' +
+            'A LinkedIn profile link is the most useful thing to send. Anything else is fine too: a company page, a screenshot, or a sentence in your own words. There is no format to follow.\n\n' +
+            'Send as many corrections as you like in one message, and you can come back to this page any time for more.';
+        var subject = 'Correction for ' + name;
         link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 })();
