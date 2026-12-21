@@ -31,6 +31,48 @@
 
   {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
 
+  {{ $career := dict }}
+  {{ range site.Data.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}
+  {{ $tl := $career.timeline }}
+  {{ $rec := "" }}
+  {{ $dated := false }}
+  {{ range $tl }}
+    {{ if and (eq .kind "record") (not .closing) }}{{ $rec = .co }}{{ end }}
+    {{ if and (not .closing) (ne .kind "record") }}{{ $dated = true }}{{ end }}
+  {{ end }}
+  <section class="career-block" aria-label="Timeline">
+    <h2 class="career-h">What they have done</h2>
+    {{ if not $tl }}
+    <p class="career-empty">No company on the record for this person.</p>
+    {{ else }}
+    {{ if $rec }}
+    {{ if $dated }}
+    <p class="career-record-note"><span class="career-lead">On the record, with no dates:</span> <strong>{{ $rec }}</strong>, which the list names but cannot place on the timeline.</p>
+    {{ else }}
+    <p class="career-empty">One employer on the record: <strong>{{ $rec }}</strong>, with no dated path beyond it.</p>
+    {{ end }}
+    {{ else if not $dated }}
+    <p class="career-empty">Nothing beyond the Jaypee degree is on the record for this person.</p>
+    {{ end }}
+    <ol class="career">
+      {{ range $tl }}
+      {{ if eq .kind "work" }}
+      <li class="career-stop career-work">
+        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ end }}</span>
+        <span class="career-body"><span class="career-co">{{ .co }}</span>{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}</span>
+      </li>
+      {{ else if eq .kind "education" }}
+      <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
+        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ end }}</span>
+        <span class="career-body"><span class="career-lead">Studied at</span> <span class="career-co">{{ .co }}</span>{{ if or .qual .field }} <span class="career-role">{{ with .qual }}{{ . }}{{ end }}{{ if and .qual .field }}, {{ end }}{{ with .field }}{{ . }}{{ end }}</span>{{ end }}</span>
+      </li>
+      {{ end }}
+      {{ end }}
+    </ol>
+    <p class="career-note">Dates come from a public profile or directory.</p>
+    {{ end }}
+  </section>
+
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
   {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
   <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ (time.AsTime site.Data.meta.updated_iso).Format "January 2006" }}.</p>
