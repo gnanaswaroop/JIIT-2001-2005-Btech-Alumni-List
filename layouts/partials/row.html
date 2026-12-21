@@ -36,5 +36,11 @@
     <a class="row-more" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }} aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>
     {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn"><img class="share-icon li-img" src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="16" height="16" alt="" onerror="this.style.display=&#39;none&#39;"><span>LinkedIn</span></a>{{ end }}
   </div>
+  {{ if .needsReview }}
+  {{ $bits := slice }}{{ range slice $role $company $location }}{{ with . }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  <div class="row-edit" data-role="{{ $role }}" data-company="{{ $company }}" data-location="{{ $location }}" data-profile="{{ .profile_url }}" data-now="{{ delimit (append (.branch_group | default "branch not recorded") $bits) " | " }}">
+    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" hidden>Edit</button>
+  </div>
+  {{ end }}
 </article>
 {{ end }}

@@ -2,24 +2,14 @@
 {{ $p := .Params }}
 {{ $cam := index site.Data.campuses $p.campus }}
 {{ $b := index $cam $p.batch }}
-{{ $branches := slice }}
-{{ range $k, $v := site.Data.shared.branches }}{{ $branches = $branches | append $k }}{{ end }}
-{{ $people := slice }}
-{{ $careerStatus := dict }}
-{{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ range $c.careers.people }}{{ $careerStatus = merge $careerStatus (dict .name (.status | default "")) }}{{ end }}{{ end }}{{ end }}
-{{ $hidden := 0 }}
-{{ range partial "batch-people.html" $b }}
-  {{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}
-  {{ $confirmed := eq (index $careerStatus .name | default "") "confirmed" }}
-  {{ $missing := or (not .profile_url) (not .branch_group) (not (index $careerStatus .name)) }}
-  {{ if or (not $confirmed) $missing }}{{ $people = $people | append . }}{{ else }}{{ $hidden = add $hidden 1 }}{{ end }}
-{{ end }}
-{{ $branches = $branches | uniq | sort }}
+{{ $everyone := partial "batch-people.html" $b }}
+{{ $branches := partial "branch-names.html" $everyone }}
+{{ $people := where $everyone "needsReview" true }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
 <header class="head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
   <h1>Confirm details in bulk</h1>
-  <p class="lede">These are the {{ len $people }} rows of {{ add (len $people) $hidden }} in this batch that need something. A row appears when its career is not confirmed, or when it has no profile link, no branch recorded, or no career entry at all. Mark the rows you know about as right, or say what should change. Send puts them all into one email to the Instinct mailbox, which you check and send from your own mail app. Nothing is saved on this site.</p>
+  <p class="lede">Confirmed cards are taken as correct. These are the {{ len $people }} of {{ len $everyone }} that are not yet complete. Press Edit on a card, change what is wrong and Save: that opens an email to the Instinct mailbox with your change, which you send from your own mail app. To send several at once, edit them all and use Send at the bottom. Nothing is saved on this site.</p>
 </header>
 
 <section class="controls" aria-label="Narrow the rows">
@@ -35,45 +25,11 @@
   </div>
 </section>
 
-<noscript><p class="notice">Bulk review needs JavaScript. Without it, use Contribute at the top of the page.</p></noscript>
+<noscript><p class="notice">Editing needs JavaScript. Without it, use Contribute at the top of the page.</p></noscript>
 
-<div class="review-list list" id="review" data-batch="{{ $b.meta.title }}">
+<div class="review-list list" id="review" data-batch="{{ $b.meta.title }}" data-branches="{{ delimit $branches "|" }}">
   <div class="list-head" aria-hidden="true"><span>Alum</span><span>Career</span><span>Location</span><span>Profile</span></div>
-  {{ range $people }}
-  {{ $slug := .slug }}
-  {{ $bits := slice }}
-  {{ range slice .role .company .location }}{{ if and . (not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named"))) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
-  {{ $bg := .branch_group }}
-  <div class="review-row" data-name="{{ .name }}" data-branch="{{ .branch_group }}" data-now="{{ delimit (append $bits (slice (.branch_group | default "branch not recorded"))) " | " }}" data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
-    {{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch "newTab" true) }}
-    <div class="review-controls">
-      <div class="verdict" role="group" aria-label="Verdict for {{ .name }}">
-        <button type="button" data-verdict="ok" aria-pressed="false">Correct</button>
-        <button type="button" data-verdict="wrong" aria-pressed="false">Needs a change</button>
-      </div>
-      <div class="review-fix" hidden>
-        <div class="review-fields">
-          <div class="review-field">
-            <label for="branch-{{ $slug }}">Branch</label>
-            <select class="select review-pick" id="branch-{{ $slug }}" data-was="{{ .branch_group }}">
-              <option value="">Not recorded</option>
-              {{ range $branches }}<option value="{{ . }}"{{ if eq . $bg }} selected{{ end }}>{{ . }}</option>{{ end }}
-            </select>
-          </div>
-          {{ if not .profile_url }}
-          <div class="review-field">
-            <label for="profile-{{ $slug }}">LinkedIn profile</label>
-            <input class="search review-profile" id="profile-{{ $slug }}" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="linkedin.com/in/…" value="" data-was="">
-          </div>
-          {{ end }}
-        </div>
-        <label for="note-{{ $slug }}">What should change?</label>
-        <textarea class="review-note" id="note-{{ $slug }}" maxlength="500" placeholder="Say what the row should say instead."></textarea>
-        <p class="review-hint">Branch{{ if not .profile_url }} and profile are{{ else }} is{{ end }} only sent when you change {{ if not .profile_url }}them{{ else }}it{{ end }}.{{ if not .profile_url }} A profile has to be a linkedin.com/in address.{{ end }} Send puts everything in one email to the Instinct mailbox; nothing is saved on this site.</p>
-      </div>
-    </div>
-  </div>
-  {{ end }}
+  {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch "newTab" true) }}{{ end }}
 </div>
 
 <div id="review-fallback" hidden>
@@ -81,11 +37,11 @@
   <textarea id="review-text" class="review-note" rows="10" readonly></textarea>
 </div>
 
-<div class="review-bar">
-  <p id="review-status" aria-live="polite">Nothing marked yet.</p>
+<div class="review-bar" id="review-bar" hidden>
+  <p id="review-status" aria-live="polite"></p>
   <div class="review-actions">
-    <button type="button" class="btn btn-ghost" id="review-copy" disabled>Copy message</button>
-    <button type="button" class="btn" id="review-send" disabled>Send</button>
+    <button type="button" class="btn btn-ghost" id="review-copy">Copy message</button>
+    <button type="button" class="btn" id="review-send">Send all</button>
   </div>
 </div>
 {{ end }}
