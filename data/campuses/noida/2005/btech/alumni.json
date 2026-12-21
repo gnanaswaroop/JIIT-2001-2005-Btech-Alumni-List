@@ -500,10 +500,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-21T19:55:01+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "LinkedIn profile"
  },
  {
   "name": "Amit Kumar Sinha",
@@ -616,8 +616,8 @@
   "name": "Ankur Goyal",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Accenture",
+  "role": "Senior Director - AI Product Management",
+  "company": "Microsoft",
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
@@ -635,7 +635,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date_note": "2005 record, not current",
+  "out_of_date_note": "",
   "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
