@@ -944,6 +944,12 @@ initLightbox(document);
         return node;
     }
 
+    function dropCopies() {
+        Array.prototype.forEach.call(document.querySelectorAll('.by-hand'), function (box) { box.remove(); });
+        var fallback = document.getElementById('review-fallback');
+        if (fallback) fallback.hidden = true;
+    }
+
     function build(row) {
         var box = row.querySelector('.row-edit');
         var id = row.id;
@@ -1010,7 +1016,7 @@ initLightbox(document);
                 return;
             }
             var name = row.getAttribute('data-name');
-            send('Correction: ' + name + ', ' + batch, message([row], 'Correction for ' + batch), [row], said, form);
+            send('Correction: ' + name + ', ' + batch, message([row], 'Correction for ' + batch), said, form);
         });
         cancel.addEventListener('click', function () {
             // Not form.reset(): a select would fall back to its first option, not the card's own.
@@ -1018,6 +1024,8 @@ initLightbox(document);
                 control.value = control.getAttribute('data-was');
             });
             form.hidden = true;
+            said.textContent = hint;
+            dropCopies();
             var open = box.querySelector('.edit-open');
             open.setAttribute('aria-expanded', 'false');
             open.focus();
@@ -1025,7 +1033,9 @@ initLightbox(document);
         });
         form.addEventListener('input', function (event) {
             // An earlier warning no longer describes what is typed now.
-            if (!event.target.classList.contains('by-hand')) said.textContent = hint;
+            if (event.target.classList.contains('by-hand')) return;
+            said.textContent = hint;
+            dropCopies();
             update();
         });
         form.addEventListener('change', update);
@@ -1073,6 +1083,9 @@ initLightbox(document);
         });
         if (!bad.length) return false;
         said.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
+        bad[0].hidden = false;
+        bad[0].querySelector('.edit-form').hidden = false;
+        bad[0].querySelector('.edit-open').setAttribute('aria-expanded', 'true');
         bad[0].querySelector('.edit-form [data-key="Profile"]').focus();
         return true;
     }
@@ -1100,6 +1113,7 @@ initLightbox(document);
             box.setAttribute('aria-label', 'Copy this and email it');
             home.appendChild(box);
         }
+        home.hidden = false;
         box.value = text;
         box.focus();
         box.select();
@@ -1114,10 +1128,10 @@ initLightbox(document);
         window.setTimeout(function () { sending = false; }, 1000);
     }
 
-    function send(subject, body, these, said, home) {
+    function send(subject, body, said, home) {
+        dropCopies();
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=';
         var link = head + encodeURIComponent(body);
-        these.forEach(function (row) { row.sent = block(row); });
         if (link.length <= MAX_LINK) {
             said.textContent = 'Opening your mail app. Send the email from there.';
             openMail(link);
@@ -1156,7 +1170,7 @@ initLightbox(document);
         document.getElementById('review-send').addEventListener('click', function () {
             var these = changed();
             if (!these.length || refuseBadProfiles(these, status)) return;
-            send(allSubject(these.length), message(these, 'Bulk review for ' + batch), these, status, bar);
+            send(allSubject(these.length), message(these, 'Bulk review for ' + batch), status, document.getElementById('review-fallback'));
         });
         document.getElementById('review-copy').addEventListener('click', function () {
             var these = changed();
@@ -1197,7 +1211,7 @@ initLightbox(document);
     }
 
     window.addEventListener('beforeunload', function (event) {
-        if (sending || !changed().some(function (row) { return row.sent !== block(row); })) return;
+        if (sending || !changed().length) return;
         event.preventDefault();
         event.returnValue = '';
     });
