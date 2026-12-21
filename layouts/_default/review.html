@@ -4,7 +4,7 @@
 {{ $b := index $cam $p.batch }}
 {{ $branches := slice }}
 {{ $people := slice }}
-{{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ range $c.alumni }}{{ $people = $people | append . }}{{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ range partial "batch-people.html" $b }}{{ $people = $people | append . }}{{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}{{ end }}
 {{ $branches = $branches | uniq | sort }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
 <header class="head">
@@ -30,7 +30,7 @@
 
 <div class="review-list" id="review" data-batch="{{ $b.meta.title }}">
   {{ range $people }}
-  {{ $slug := .name | anchorize }}
+  {{ $slug := .slug }}
   {{ $bits := slice }}
   {{ range slice .role .company .location }}{{ if and . (not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named"))) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   <div class="review-row" data-name="{{ .name }}" data-branch="{{ .branch_group }}" data-now="{{ delimit (append $bits (slice (.branch_group | default "branch not recorded"))) " | " }}" data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
@@ -47,6 +47,11 @@
     <textarea class="review-note" id="note-{{ $slug }}" maxlength="500" placeholder="What should it say? A profile link helps." hidden></textarea>
   </div>
   {{ end }}
+</div>
+
+<div id="review-fallback" hidden>
+  <label for="review-text">Copy this and email it</label>
+  <textarea id="review-text" class="review-note" rows="10" readonly></textarea>
 </div>
 
 <div class="review-bar">

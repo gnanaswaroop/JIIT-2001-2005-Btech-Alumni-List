@@ -7,14 +7,10 @@
 
 {{/* The people on this page: the whole batch, or only one course, or only one branch of a course. */}}
 {{ $people := slice }}
-{{ range $cid, $c := $b }}
-  {{ if and (ne $cid "meta") (or (not $p.course) (eq $p.course $cid)) }}
-    {{ range $c.alumni }}
-      {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
-      {{ if or (not $p.branch) (eq $p.branch $bslug) }}
-        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}
-      {{ end }}
-    {{ end }}
+{{ range partial "batch-people.html" $b }}
+  {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
+  {{ if and (or (not $p.course) (eq $p.course .course)) (or (not $p.branch) (eq $p.branch $bslug)) }}
+    {{ $people = $people | append . }}
   {{ end }}
 {{ end }}
 

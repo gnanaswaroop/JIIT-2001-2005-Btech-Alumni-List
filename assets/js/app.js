@@ -60,6 +60,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     JIIT.apply = apply;
+    JIIT.showAll = function () {
+        limit = rows.length;
+        apply(true);
+    };
 
     if (more) {
         more.addEventListener('click', function () {
@@ -293,6 +297,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
         card.hidden = true;
+        JIIT.showAll();
         var list = document.getElementById('list');
         if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -340,11 +345,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         }
         // One role line, the way the row renders it. The place is what the card
         // is about, so the row's location line would only repeat the title.
-        var detail = row.querySelector('.detail:not(.muted)') || row.querySelector('.detail');
-        if (detail && detail.textContent.trim()) {
+        var career = Array.prototype.map.call(row.querySelectorAll('.row-career .detail'), function (part) {
+            return part.textContent.trim();
+        }).filter(Boolean).join(' \u00b7 ');
+        if (career) {
             var line = document.createElement('p');
             line.className = 'map-card-line muted';
-            line.innerHTML = detail.innerHTML;
+            line.textContent = career;
             li.appendChild(line);
         }
         return li;
@@ -355,6 +362,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     function placeCard() {
         if (!mapBlock) return;
         var phone = frame.clientWidth < 640;
+        card.classList.toggle('is-inflow', phone);
         if (phone) {
             if (card.parentNode !== mapBlock) mapBlock.insertBefore(card, frame.nextSibling);
         } else if (card.parentNode !== frame) {
@@ -990,8 +998,23 @@ initLightbox(document);
         return 'To: ' + correctionAddress() + '\nSubject: ' + subject() + '\n\n' + message();
     }
 
+    // The clipboard is refused in some in-app browsers: show the whole message
+    // on the page, line breaks and all, ready to select.
     function byHand() {
-        window.prompt('Copy this and email it', full());
+        var box = document.getElementById('review-text');
+        document.getElementById('review-fallback').hidden = false;
+        box.value = full();
+        box.focus();
+        box.select();
+        status.textContent = 'Could not copy for you. The message is below, ready to select.';
+    }
+
+    // Opening a mail link can fire beforeunload; that is not leaving the page.
+    var sending = false;
+    function openMail(href) {
+        sending = true;
+        window.location.href = href;
+        window.setTimeout(function () { sending = false; }, 1000);
     }
 
     copy.addEventListener('click', function () {
@@ -1002,17 +1025,20 @@ initLightbox(document);
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
         var link = head + encodeURIComponent(message());
         if (link.length <= MAX_LINK) {
-            window.location.href = link;
+            openMail(link);
             return;
         }
         copyText(message(), function () {
             status.textContent = 'This is too long to fill in for you. The message is copied: paste it into the email that opens.';
-            window.location.href = head + encodeURIComponent('(Paste the copied message here.)');
-        }, byHand);
+            openMail(head + encodeURIComponent('(Paste the copied message here.)'));
+        }, function () {
+            byHand();
+            openMail(head + encodeURIComponent('(Paste the message from the page here.)'));
+        });
     });
 
     window.addEventListener('beforeunload', function (event) {
-        if (!marked().length) return;
+        if (sending || !marked().length) return;
         event.preventDefault();
         event.returnValue = '';
     });
