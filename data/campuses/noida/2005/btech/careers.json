@@ -4246,11 +4246,62 @@
   },
   {
    "name": "Ateeq Khushboo",
-   "status": "record",
-   "url": "",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/khushboo-goyal01",
    "branch": "Information Technology",
-   "current": null,
+   "current": {
+    "co": "Coforge",
+    "from": "2024-07"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Coforge",
+     "qual": "Senior Consultant",
+     "field": "",
+     "from": "2024-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Coforge",
+     "qual": "Technical Architect",
+     "field": "",
+     "from": "2022-06",
+     "to": "2024-07"
+    },
+    {
+     "kind": "work",
+     "co": "Trigyn Technologies",
+     "qual": "Associate Technical Architect",
+     "field": "",
+     "from": "2021-06",
+     "to": "2022-06"
+    },
+    {
+     "kind": "work",
+     "co": "Trigyn Technologies",
+     "qual": "Technical Specialist",
+     "field": "",
+     "from": "2015-12",
+     "to": "2022-06"
+    },
+    {
+     "kind": "work",
+     "co": "Polaris Software Labs",
+     "qual": "Associate Consultant",
+     "field": "",
+     "from": "2009-10",
+     "to": "2013-08"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "Technology Analyst",
+     "field": "",
+     "from": "2005-09",
+     "to": "2009-10"
+    },
     {
      "kind": "record",
      "co": "Infosys",
@@ -4266,16 +4317,58 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "Coforge",
+     "from": "2024-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Coforge",
+     "from": "2022-06",
+     "to": "2024-07",
+     "tag": ""
+    },
+    {
+     "co": "Trigyn Technologies",
+     "from": "2021-06",
+     "to": "2022-06",
+     "tag": ""
+    },
+    {
+     "co": "Trigyn Technologies",
+     "from": "2015-12",
+     "to": "2022-06",
+     "tag": ""
+    },
+    {
+     "co": "Polaris Software Labs",
+     "from": "2009-10",
+     "to": "2013-08",
+     "tag": ""
+    },
+    {
+     "co": "Infosys",
+     "from": "2005-09",
+     "to": "2009-10",
+     "tag": ""
+    },
+    {
      "co": "Infosys",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
