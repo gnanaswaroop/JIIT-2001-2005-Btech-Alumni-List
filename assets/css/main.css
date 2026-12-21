@@ -2,21 +2,22 @@
   color-scheme: light dark;
   /* Light is the only scheme the site has had, so every value here is exactly
      what the page rendered before this token pass. */
-  --page: #fbfaf7;
-  --raised: #f2f0ea;
+  --page: #faf9f5;
+  --raised: #eef2ec;
   --surface: #ffffff;
-  --surface-hover: #eae7e0;
-  --ink: #1c1a17;
-  --ink-2: #4a463f;
-  --ink-3: #78736a;
-  --chip-ink: #716c63;
-  --hairline: #ded9cf;
-  --border-strong: #cfc9bd;
-  --accent: #4a3b32;
+  --surface-hover: #e4ebe3;
+  --ink: #17261f;
+  --ink-2: #3d4d44;
+  --ink-3: #5c695f;
+  --chip-ink: #5d6b63;
+  --hairline: #d8e0d7;
+  --border-strong: #bcc8bd;
+  --accent: #24483a;
   --on-accent: #ffffff;
-  --land: #e3ded3;
-  --map-water: #f2f0ea;
-  --land-stroke: #d5cfc2;
+  --rust: #a2402a;
+  --land: #d3e0d3;
+  --map-water: #eaf0e8;
+  --land-stroke: #bccbbc;
   --warn-border: #dcc9a2;
   --warn-bg: #f7efdf;
   --warn-ink: #7a5c1f;
@@ -37,21 +38,22 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #17150f;
-    --raised: #23201a;
-    --surface: #211e18;
-    --surface-hover: #2b2720;
-    --ink: #f3f0e9;
-    --ink-2: #cdc7bb;
-    --ink-3: #a49d90;
-  --chip-ink: #a49d90;
-    --hairline: #736d64;
-    --border-strong: #857d72;
-    --accent: #d9c7ae;
-    --on-accent: #17150f;
-    --land: #302a22;
-    --land-stroke: #6f6552;
-  --map-water: #14120e;
+    --page: #121a16;
+    --raised: #1a251f;
+    --surface: #18221c;
+    --surface-hover: #223029;
+    --ink: #eef3ee;
+    --ink-2: #c7d2c9;
+    --ink-3: #98a59b;
+    --chip-ink: #98a59b;
+    --hairline: #47564c;
+    --border-strong: #5d6d62;
+    --accent: #a9cdb9;
+    --on-accent: #10180f;
+    --rust: #e08a70;
+    --land: #22302a;
+    --land-stroke: #3f5147;
+    --map-water: #0e1511;
     --warn-border: #7a6435;
     --warn-bg: #2b2415;
     --warn-ink: #e0c68a;
@@ -77,7 +79,7 @@ body {
 }
 .wrap { position: relative; max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
 .head { margin-bottom: 18px; }
-.kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.kicker { margin: 0 0 4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); }
 h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 28px; line-height: 1.15; }
 h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
