@@ -14,6 +14,7 @@
   --accent: #4a3b32;
   --on-accent: #ffffff;
   --land: #e3ded3;
+  --map-water: #f2f0ea;
   --land-stroke: #d5cfc2;
   --warn-border: #dcc9a2;
   --warn-bg: #f7efdf;
@@ -46,8 +47,9 @@
     --border-strong: #857d72;
     --accent: #d9c7ae;
     --on-accent: #17150f;
-    --land: #2a261f;
-    --land-stroke: #3b362d;
+    --land: #302a22;
+    --land-stroke: #6f6552;
+  --map-water: #14120e;
     --warn-border: #7a6435;
     --warn-bg: #2b2415;
     --warn-ink: #e0c68a;
@@ -81,7 +83,7 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .scan { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .muted { color: var(--ink-3); }
 .map-block { margin: 18px 0 22px; }
-.map { width: 100%; height: auto; display: block; background: var(--raised); border-radius: 10px; }
+.map { width: 100%; height: auto; display: block; background: var(--map-water); border-radius: 10px; }
 .map .land path { fill: var(--land); stroke: var(--land-stroke); stroke-width: 0.5; }
 .map .pin { fill: var(--accent); }
 .map .pin.region { fill: none; stroke: var(--accent); stroke-width: 1.2; }
@@ -117,9 +119,9 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .map-frame .map:active { cursor: grabbing; }
 .map-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .map-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; }
-.map-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--raised); }
+.map-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--map-water); }
 .map-pin.region .map-pin-dot { width: 8px; height: 8px; background: transparent; border: 1.4px solid var(--accent); box-shadow: none; }
-.map-pin-count { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--raised); }
+.map-pin-count { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--map-water); }
 .map-pin:hover .map-pin-count, .map-pin:focus-visible .map-pin-count { background: var(--ink); }
 .map-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
@@ -197,15 +199,17 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 /* The LinkedIn mark is hotlinked, not shipped: the LinkedIn icon from Wikimedia Commons
    (public domain under its PD-textlogo tag, see CREDITS.md). The glyph is 16px and the gap 8px,
    so padding is trimmed to keep the button box identical to the one #39 shipped. */
-.share.linkedin { gap: 0.5rem; }
-.share.linkedin .share-icon { width: 16px; height: 16px; }
-@media (min-width: 760px) { .share.linkedin { padding: 5.75px 9.7px; } }
-@media (max-width: 759px) { .share.linkedin { padding: 0 12.1px; } }
+.share.linkedin, .share.fixinfo { gap: 0.5rem; }
+.share.linkedin .share-icon, .share.fixinfo .share-icon { width: 16px; height: 16px; }
+@media (min-width: 760px) { .share.linkedin, .share.fixinfo { padding: 5.75px 9.7px; } }
+@media (max-width: 759px) { .share.linkedin, .share.fixinfo { padding: 0 12.1px; } }
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
 }
 .row-links { display: flex; align-items: center; gap: 10px; flex: none; }
-.row-links .fixinfo { color: var(--ink-3); }
+.row-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.row-more:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.row-more-arrow { font-size: 12px; }
 .photo-button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; flex: none; line-height: 0; display: inline-flex; }
 .photo-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 4vmin; background: var(--scrim); }
