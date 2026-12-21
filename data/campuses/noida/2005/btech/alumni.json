@@ -1520,9 +1520,7 @@
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "branch_group": "Computer Science"
  },
  {
   "name": "Gaurav Gaur",
@@ -2251,10 +2249,6 @@
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   },
-   {
-    "label": "LinkedIn profile",
-    "url": "https://linkedin.com/in/naveen-vemulapalli-0122b713"
    }
   ],
   "branch_label": "Electronics and Communication",
@@ -3114,7 +3108,7 @@
  },
  {
   "name": "Rohit Rawat",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "",
   "name_inferred": false,
   "role": "Not stated on the record",
   "company": "Not stated on the record",
@@ -4018,9 +4012,7 @@
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "branch_group": "Computer Science"
  },
  {
   "name": "Varun Mahajan",

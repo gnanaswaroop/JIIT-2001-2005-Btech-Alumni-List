@@ -10,9 +10,6 @@
   {{ if and $p.profile_url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $p.profile_url))) }}{{ $career = . }}{{ end }}
 {{ end }}
 {{ if not $career }}{{ range $c.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}{{ end }}
-{{/* A placement record is not a job. Once the row carries dated work from a profile, the record adds nothing and its "not current" note would contradict the header. */}}
-{{ $hasDatedWork := false }}
-{{ range $career.timeline }}{{ if and (eq .kind "work") .from }}{{ $hasDatedWork = true }}{{ end }}{{ end }}
 {{/* The stale note belongs to the row's headline. When the headline already names the company of the job running now, it is current and the note would contradict it. */}}
 {{ $nowCo := "" }}
 {{ range $career.timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}
@@ -59,11 +56,11 @@
   {{ if $p.no_profile }}<p class="note">No profile link on record.</p>{{ end }}
 
   {{ $tl := $career.timeline }}
-  {{ $records := slice }}
   {{ $undatedWork := slice }}
   {{ $dated := slice }}
   {{ range $tl }}
-    {{ if eq .kind "record" }}{{ $records = $records | append . }}{{ else if and (eq .kind "work") (not .from) }}{{ $undatedWork = $undatedWork | append . }}{{ else }}{{ $dated = $dated | append . }}{{ end }}
+    {{/* A placement record is not a job, so it stays out of the timeline. */}}
+    {{ if eq .kind "record" }}{{ else if and (eq .kind "work") (not .from) }}{{ $undatedWork = $undatedWork | append . }}{{ else }}{{ $dated = $dated | append . }}{{ end }}
   {{ end }}
   {{ $undatedCo := "" }}
   {{ range $undatedWork }}{{ if not $undatedCo }}{{ $undatedCo = .co }}{{ end }}{{ end }}
@@ -77,7 +74,7 @@
     {{ if not $tl }}
     <p class="career-empty">No company on the record for this person.</p>
     {{ else }}
-    {{ if and (not $undatedWork) (not $records) (not $hasDated) }}
+    {{ if and (not $undatedWork) (not $hasDated) }}
     <p class="career-empty">Nothing beyond the Jaypee degree is on the record for this person.</p>
     {{ end }}
     <ol class="career">
