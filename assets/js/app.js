@@ -118,7 +118,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         key.addEventListener('click', function () {
             var letter = key.getAttribute('data-letter');
             var target = rows.filter(function (row) {
-                return !row.hidden && (row.getAttribute('data-name') || '').toUpperCase().indexOf(letter) === 0;
+                if (row.hidden) return false;
+                var names = (row.getAttribute('data-name') || '') + '|' + (row.getAttribute('data-aka') || '');
+                return names.toUpperCase().split('|').some(function (n) { return n.indexOf(letter) === 0; });
             })[0];
             if (!target) return;
             if (target.classList.contains('is-paged')) {
