@@ -45,7 +45,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -137,7 +137,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -162,7 +162,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -191,7 +191,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -216,7 +216,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -252,7 +252,7 @@
   "lat": 18.9582,
   "lng": 72.832,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -367,7 +367,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -417,7 +417,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -506,7 +506,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -560,7 +560,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -615,8 +615,8 @@
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
   "updated_at": "2026-12-21T16:29:05+05:30",
-  "status": "unverified",
-  "status_label": "Unverified"
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Ankur Jain",
@@ -643,7 +643,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -722,7 +722,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -751,7 +751,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -805,7 +805,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -855,7 +855,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -918,7 +918,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1160,7 +1160,7 @@
   "sources": [],
   "branch_label": "Electrical and Electronics Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1346,7 +1346,7 @@
     "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
    }
   ],
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1371,7 +1371,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1438,7 +1438,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1503,7 +1503,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1553,7 +1553,7 @@
   "sources": [],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1718,7 +1718,7 @@
   "lat": 51.5072,
   "lng": -0.1276,
   "region_pin": true,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1771,7 +1771,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1800,7 +1800,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1829,7 +1829,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -1879,7 +1879,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1904,7 +1904,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1954,7 +1954,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -1979,7 +1979,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2064,7 +2064,7 @@
     "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
    }
   ],
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2089,7 +2089,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2154,7 +2154,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2190,7 +2190,7 @@
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2270,7 +2270,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T16:29:33+05:30",
+  "updated_at": "2026-12-21T17:17:46+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2359,7 +2359,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2422,7 +2422,7 @@
   "branch_group": "",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2576,7 +2576,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2721,7 +2721,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2750,7 +2750,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2805,8 +2805,8 @@
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
   "updated_at": "2026-12-21T15:20:02+05:30",
-  "status": "unverified",
-  "status_label": "Unverified"
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Pallav Paliwal",
@@ -2833,7 +2833,7 @@
   "branch_group": "",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -2858,7 +2858,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2919,7 +2919,7 @@
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -2999,7 +2999,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3033,7 +3033,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3119,7 +3119,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3224,7 +3224,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3249,7 +3249,7 @@
   "sources": [],
   "branch_label": "Computer Software Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3351,7 +3351,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3380,7 +3380,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3413,7 +3413,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3468,7 +3468,7 @@
     "url": "https://jiit.almaconnect.com/profiles/rajeev-ranjan-310"
    }
   ],
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3572,7 +3572,7 @@
   "lat": 30.2649,
   "lng": -97.7474,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3601,7 +3601,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3714,9 +3714,9 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
-  "status": "unverified",
-  "status_label": "Unverified"
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Salil Mittal",
@@ -3774,7 +3774,7 @@
     "url": "https://jiit.almaconnect.com/profiles/sandeep-pant-9"
    }
   ],
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3810,7 +3810,7 @@
   "lat": 22.5675,
   "lng": 88.37,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -3900,7 +3900,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -3979,7 +3979,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -4016,8 +4016,8 @@
   "lng": -77.4286,
   "region_pin": false,
   "updated_at": "2026-12-21T15:57:41+05:30",
-  "status": "verified",
-  "status_label": "Verified"
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Shruti Raman",
@@ -4105,7 +4105,7 @@
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -4318,7 +4318,7 @@
   "sources": [],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4343,7 +4343,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4393,7 +4393,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4452,7 +4452,7 @@
   "branch_group": "Computer Science",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -4477,7 +4477,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4536,7 +4536,7 @@
   "branch_group": "Information Technology",
   "out_of_date": true,
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -4561,7 +4561,7 @@
   "sources": [],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4614,7 +4614,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4650,7 +4650,7 @@
   "lat": 25.2048,
   "lng": 55.2708,
   "region_pin": false,
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
@@ -4827,7 +4827,7 @@
     "url": "https://jiit.almaconnect.com/profiles/vineet-bhardwaj-18"
    }
   ],
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date"
  },
@@ -4852,7 +4852,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:21:40+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
