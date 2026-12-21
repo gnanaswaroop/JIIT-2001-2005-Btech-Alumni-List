@@ -32,7 +32,7 @@
 <article class="person">
   <a class="card-close" href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}" data-card-close aria-label="Close and return to the list"><svg class="card-close-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 2L10 10M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
   <header class="person-head">
-    {{ if eq $p.photo_source "licdn" }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))"></button>{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
+    {{ if and $p.photo_url (ne $p.photo_source "profile-link") }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))"></button>{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
     <div>
       <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
       <h1>{{ $p.name }}{{ if $p.name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h1>
