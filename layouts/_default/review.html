@@ -10,7 +10,7 @@
 {{ $hidden := 0 }}
 {{ range partial "batch-people.html" $b }}
   {{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}
-  {{ if eq (index $careerStatus .name | default "") "confirmed" }}{{ $hidden = add $hidden 1 }}{{ else }}{{ $people = $people | append . }}{{ end }}
+  {{ if and .profile_url (eq (index $careerStatus .name | default "") "confirmed") }}{{ $hidden = add $hidden 1 }}{{ else }}{{ $people = $people | append . }}{{ end }}
 {{ end }}
 {{ $branches = $branches | uniq | sort }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}

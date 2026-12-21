@@ -945,10 +945,11 @@ initLightbox(document);
     var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
 
     function tidyProfile(value) {
-        var v = value.trim().replace(/\s+/g, '');
+        // Links copied from LinkedIn carry tracking parameters; only the address matters.
+        var v = value.trim().replace(/\s+/g, '').replace(/[?#].*$/, '');
         if (!v) return '';
         if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-        return v.replace(/^https:\/\/(?!www\.)/i, 'https://www.').replace(/^http:/i, 'https:');
+        return v.replace(/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com/i, 'https://www.linkedin.com');
     }
 
     function badProfile(row) {
@@ -956,7 +957,7 @@ initLightbox(document);
         if (!field) return '';
         var value = field.value.trim();
         if (!value || value === field.getAttribute('data-was')) return '';
-        return PROFILE.test(value) ? '' : row.getAttribute('data-name');
+        return PROFILE.test(tidyProfile(value)) ? '' : row.getAttribute('data-name');
     }
 
     function message() {
@@ -1051,17 +1052,22 @@ initLightbox(document);
         window.setTimeout(function () { sending = false; }, 1000);
     }
 
+    // A bad profile address stops both Send and Copy, with the rows named.
+    function refuseBadProfiles() {
+        var bad = marked().filter(function (row) { return verdictOf(row) === 'wrong' && badProfile(row); });
+        if (!bad.length) return false;
+        status.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
+        bad[0].querySelector('.review-profile').focus();
+        return true;
+    }
+
     copy.addEventListener('click', function () {
+        if (refuseBadProfiles()) return;
         copyText(full(), function () { status.textContent = 'Message copied, with the address and subject.'; }, byHand);
     });
 
     send.addEventListener('click', function () {
-        var bad = marked().filter(function (row) { return verdictOf(row) === 'wrong' && badProfile(row); });
-        if (bad.length) {
-            status.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
-            bad[0].querySelector('.review-profile').focus();
-            return;
-        }
+        if (refuseBadProfiles()) return;
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
         var link = head + encodeURIComponent(message());
         if (link.length <= MAX_LINK) {

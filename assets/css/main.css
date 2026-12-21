@@ -110,7 +110,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-nav { display: flex; align-items: center; gap: 24px; font-size: var(--fs-body); }
 .site-nav .nav-wide { color: var(--ink-2); }
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: 600 13.5px/1 "Inter", sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--hairline); color: var(--accent); }
 .btn-ghost:hover { background: var(--raised); }

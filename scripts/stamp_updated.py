@@ -22,6 +22,8 @@ CAREERS = "data/campuses/noida/2005/btech/careers.json"
 
 
 STAMPS = ("updated_at", "status", "status_label", "last_source")
+# Fields since removed from the data; dropping one is not a change to what is known about a person.
+RETIRED = ("out_of_date",)
 
 
 def git(*args):
@@ -39,7 +41,7 @@ def rows_at(revision, path, key):
         rows = rows_by_name(json.loads(git("show", f"{revision}:{path}")), key)
     except subprocess.CalledProcessError:
         return {}
-    return {n: {k: v for k, v in r.items() if k not in STAMPS} for n, r in rows.items()}
+    return {n: {k: v for k, v in r.items() if k not in STAMPS + RETIRED} for n, r in rows.items()}
 
 
 def history(path):
@@ -143,10 +145,10 @@ def span(text, name):
 def put_fields(text, name, row):
     lo, hi = span(text, name)
     obj = text[lo:hi]
-    obj = re.sub(r',\n\s*"updated_at": "[^"]*"', "", obj)
-    obj = re.sub(r',\n\s*"status": "[^"]*"', "", obj)
-    obj = re.sub(r',\n\s*"status_label": "[^"]*"', "", obj)
-    obj = re.sub(r',\n\s*"last_source": "[^"]*"', "", obj)
+    obj = re.sub(r',\n\s*"updated_at": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"status": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"status_label": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"last_source": "(?:[^"\\]|\\.)*"', "", obj)
     fields = (',\n  "updated_at": %s,\n  "status": %s,\n  "status_label": %s,\n  "last_source": %s\n '
               % (json.dumps(row["updated_at"]), json.dumps(row["status"]), json.dumps(row["status_label"]),
                  json.dumps(row.get("last_source", ""))))
@@ -173,7 +175,7 @@ def main():
         if stamps:
             row["updated_at"] = max(stamps)
         # the source behind that change, when the commit that made it added exactly one
-        row["last_source"] = here[1] if here else ""
+        row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
         slug, label = status_for(row, people.get(name))
         row["status"] = slug
         row["status_label"] = label
