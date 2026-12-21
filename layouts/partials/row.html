@@ -8,7 +8,7 @@
   data-aka="{{ with .also_known_as }}{{ delimit . "|" }}{{ end }}"
   data-key="{{ .name }}|{{ .location }}"
   data-branch="{{ .branch_group }}"
-  data-stale="{{ if eq .status "out_of_date" }}1{{ end }}"
+  data-stale="{{ if ne .status "verified" }}1{{ end }}"
   {{ $aka := "" }}{{ with .also_known_as }}{{ $aka = delimit . " " }}{{ end }}
   data-search="{{ printf "%s %s %s %s %s %s" .name $aka .role .company .location .branch_group | lower }}">
   {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
@@ -17,19 +17,20 @@
     {{ if and .photo_url (ne .photo_source "profile-link") }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
     <div>
       <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h3>
+      <p class="row-status"><span class="status {{ if eq .status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq .status "verified" }}Verified{{ else }}Not verified{{ end }}</span></p>
       <p class="branch">
         {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
-        {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+        
       </p>
     </div>
   </div>
   <div class="row-career">
     {{ if $role }}<p class="detail role">{{ $role }}</p>{{ with $company }}<p class="detail muted">{{ . }}</p>{{ end }}{{ else }}{{ with $company }}<p class="detail role">{{ . }}</p>{{ end }}{{ end }}
-    {{ if .no_profile }}<p class="note">No profile link on record.</p>{{ end }}
+    
   </div>
   <div class="row-place">
     {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-    {{ if not .headerCurrent }}{{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}{{ end }}
+    
   </div>
   <div class="row-links">
     <a class="row-more" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }} aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>
