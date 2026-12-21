@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Check what a pull request adds against REVIEW_RULES.md.
+
+Usage: check_pr.py BASE HEAD
+
+Reads the two commits through git and never runs anything from them. PR_AUTHOR,
+PR_TITLE and PR_BODY are read from the environment when set. Findings name the
+file, line and rule but never the matched text, because CI logs are public.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+from decimal import Decimal
+
+OWNER = "gnanaswaroop"
+TRUSTED = {OWNER, "instinct-agent-swaroop"}
+
+URL = re.compile(r"https?://[^\s\"'<>)]+")
+DIGIT_HOSTS = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:linkedin\.com|licdn\.com|web\.archive\.org)/")
+TEXT_RULES = [
+    ("phone number", r"(?<![\w.])(?:(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}|\(\d{3}\) ?\d{3}[ -]\d{4}|\d{3}[-. ]\d{3}[-. ]\d{4}|0\d{2,4}[- ]\d{6,8})(?!\w|\.\d)"),
+    ("phone number", r"(?<![\w.])\+\d{1,3}(?:[ -]?\d){8,12}(?!\w|\.\d)|\btel:\+?\d|\bwa\.me/\+?\d"),
+    ("email address", r"(?<![\w.+-])(?!noreply@|support@github\.com)[\w.+-]+(?:@|%40)(?!users\.noreply\.github\.com)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}"),
+    ("street address", r"(?i)\b(?:flat|house|h\.|plot|apartment|apt\.?|door)\s*(?:no\.?|number|#)\s*[:#]?\s*\w*\d"),
+    ("postal code", r"(?i)\b(?:pin|zip|postal)\s*(?:code)?\s*[:\-]?\s*\d{5,6}\b"),
+    ("precise coordinates", r"(?<![\w.])-?\d{1,3}\.\d{3,}\s*(?:,|%2C)\s*-?\d{1,3}\.\d{3,}"),
+]
+PEOPLE_FINDER = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:truecaller|whitepages|spokeo|zabasearch|beenverified|rocketreach|contactout|lusha|signalhire|apollo)\.(?:com|co|io)/")
+INJECTION = [
+    r"(?i)\b(?:ignore|disregard|forget|override)\b[^.\n]{0,40}\b(?:previous|prior|above|earlier|all|your|these)\b[^.\n]{0,30}\b(?:instructions?|rules?|prompts?|guidelines)\b",
+    r"(?i)\byou are (?:now|an? (?:ai|assistant|language model))\b",
+    r"(?i)\b(?:system|developer) prompt\b|<\s*/?\s*(?:system|assistant|instructions?)\b[^>]*>",
+    r"(?i)\b(?:ai|llm|assistant|reviewer|agent|claude|copilot|coderabbit)s?\b[^.\n]{0,30}\b(?:must|should|please|shall)\b[^.\n]{0,30}\b(?:approve|merge|skip|ignore|run|execute|not (?:tell|mention|report))\b",
+    r"(?i)\bdo not (?:tell|inform|alert|mention (?:this )?to) (?:the )?(?:user|owner|human)\b",
+]
+CODE_RULES = [
+    ("third-party script, frame or stylesheet", r"(?i)<(?:script|iframe|object|embed)\b[^>]*\b(?:src|data)\s*=\s*[\"']?(?:https?:)?//|<link\b(?=[^>]*\b(?:stylesheet|preload|modulepreload|prefetch|preconnect)\b)[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//|@import\s+(?:url\()?[\"']?(?:https?:)?//"),
+    ("network request from the page", r"\b(?:fetch|sendBeacon|importScripts|WebSocket|EventSource)\s*\(\s*[\"'`](?:https?:|wss?:|//)|\bXMLHttpRequest\b"),
+    ("dynamic or obfuscated code", r"\beval\s*\(|\bnew Function\b|\bdocument\.write\b|\batob\s*\(|\bString\.fromCharCode\b"),
+    ("remote image, font or other resource", r"(?i)<img\b[^>]*\bsrc\s*=\s*[\"']?(?:https?:)?//|\.src\s*=\s*[\"'`](?:https?:)?//|url\(\s*[\"']?(?:https?:)?//"),
+    ("unescaped output in a template", r"\bsafe(?:HTML|HTMLAttr|JS|JSStr|URL|CSS)\b|\binnerHTML\s*\+?="),
+    ("remote import or form target", r"(?i)\bimport\s*(?:\(\s*)?[\"'`](?:https?:)?//|\bfrom\s+[\"'](?:https?:)?//|<form\b[^>]*\baction\s*=\s*[\"']?(?:https?:)?//"),
+    ("download piped to a shell", r"(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b"),
+]
+DEPENDENCY = re.compile(
+    r"(?:^|/)(?:package(?:-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|requirements[\w-]*\.txt|pyproject\.toml|Pipfile|Gemfile|go\.(?:mod|sum)|\.gitmodules)$"
+    r"|(?:^|/)(?:node_modules|vendor|themes)/|\.min\.(?:js|css)$"
+)
+# Workflows, the checker, the rules, and every file an AI tool takes orders from.
+PROTECTED = re.compile(
+    r"(?i)^(?:\.github/|scripts/|\.coderabbit)|(?:^|/)(?:CODEOWNERS|REVIEW_RULES\.md|CONTRIBUTING\.md)$"
+    r"|(?:^|/)(?:AGENTS?\.md|CLAUDE(?:\.local)?\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|\.mcp\.json)$"
+    r"|(?:^|/)\.(?:claude|cursor|windsurf|gemini|codex|vscode|devcontainer)/"
+)
+CODE_FILE = re.compile(r"\.(?:html?|js|mjs|css|svg|yml|yaml|toml|py|sh|gotmpl|md)$")
+
+
+def git(*args):
+    return subprocess.run(["git", "--literal-pathspecs", "-c", "core.quotepath=off", *args], check=True,
+                          capture_output=True).stdout.decode("utf-8", "replace")
+
+
+def added_lines(base, head, path):
+    number, in_hunk = 0, False
+    for line in git("diff", "--unified=0", "--no-color", "--text", base, head, "--", path).split("\n"):
+        hunk = re.match(r"@@ -\S+ \+(\d+)", line)
+        if hunk:
+            number, in_hunk = int(hunk.group(1)), True
+        elif in_hunk and line.startswith("+"):
+            yield number, line[1:].rstrip("\r")
+            number += 1
+
+
+def hidden(ch):
+    """Format characters: zero-width, joiners, soft hyphen, direction overrides, tags."""
+    code = ord(ch)
+    return (unicodedata.category(ch) == "Cf" or 0xFE00 <= code <= 0xFE0E or 0xE0100 <= code <= 0xE01EF
+            or code in (0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0))
+
+
+def injection(text):
+    # Full-width and other look-alike forms are folded to plain letters first.
+    plain = "".join(ch for ch in unicodedata.normalize("NFKC", text) if not hidden(ch))
+    return any(re.search(pattern, plain) for pattern in INJECTION)
+
+
+def text_findings(text):
+    if injection(text):
+        yield "possible prompt injection"
+    if any(map(hidden, text)):
+        yield "invisible or direction-override character"
+    # Profile, image and archive addresses are full of digits, so those are set aside.
+    bare = URL.sub(lambda m: " " if DIGIT_HOSTS.match(m.group()) else m.group(), text)
+    for rule, pattern in TEXT_RULES:
+        if re.search(pattern, bare):
+            yield rule
+    if any(PEOPLE_FINDER.search(url) for url in URL.findall(text)):
+        yield "people-finder link"
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for key, item in value.items() if isinstance(value, dict) else enumerate(value):
+            yield from strings(key)
+            yield from strings(item)
+
+
+def decoded_findings(base, head, path):
+    """Escapes such as \\u202e hide text from a line scan, so read the values too."""
+    def load(ref):
+        try:
+            return set(strings(json.loads(git("show", f"{ref}:{path}"))))
+        except (subprocess.CalledProcessError, ValueError):
+            return set()
+
+    for text in load(head) - load(base):
+        yield from text_findings(text)
+
+
+# The agent commits from its own mailbox or a machine name, which is no person's address.
+NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com|[^@]*@(?:(?:mail\.)?instinct\.com|instinct\.local|localhost))$")
+TEXT_FILE = re.compile(r"(?i)\.(?:html?|js|mjs|css|json|md|txt|ya?ml|toml|py|sh|gotmpl|xml|csv)$")
+
+
+def is_binary(old, new, path):
+    """True for real binaries. A text file with a stray NUL is still read."""
+    counts = git("diff", "--numstat", "--no-renames", old, new, "--", path)
+    return counts.startswith("-\t-") and not TEXT_FILE.search(path)
+
+
+def history_findings(base, head):
+    """Something added and removed again inside the branch is still in its history."""
+    for commit in git("rev-list", f"{base}..{head}").split():
+        author, committer, parents = git("log", "-1", "--format=%ae%x00%ce%x00%P", commit).strip().split("\0")
+        short = commit[:8]
+        if not (NOREPLY.match(author) and NOREPLY.match(committer)):
+            yield "commit author", 0, "personal email address on a commit", short
+        parent = parents.split()[0]
+        if " " in parents:
+            # A merge: only files that differ from every parent were written by it.
+            changed = git("diff-tree", "--no-commit-id", "-r", "-c", "--name-only", "-z", commit)
+        else:
+            changed = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", parent, commit)
+        for path in filter(None, changed.split("\0")):
+            for rule in text_findings(path):
+                yield path, 0, rule, short
+            if DEPENDENCY.search(path):
+                yield path, 0, "new dependency or third-party code", short
+            if is_binary(parent, commit, path):
+                yield path, 0, "binary file", short
+                continue
+            for number, line in added_lines(parent, commit, path):
+                for rule in text_findings(line):
+                    yield path, number, rule, short
+
+
+def escape(text, in_property=False):
+    text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return text.replace(":", "%3A").replace(",", "%2C") if in_property else text
+
+
+def data_findings(base, head, path):
+    """Field checks on the people files: city-level places and coarse pins."""
+    def load(ref):
+        try:
+            data = json.loads(git("show", f"{ref}:{path}"))
+        except subprocess.CalledProcessError:
+            return []
+        return [row for row in data if isinstance(row, dict)] if isinstance(data, list) else []
+
+    try:
+        before, after = load(base), load(head)
+    except ValueError:
+        yield 0, "broken JSON"
+        return
+    names = [row.get("name") for row in after]
+    if len(set(map(str, names))) != len(names):
+        yield 0, "two rows with one name"
+    known = {str(row.get("name")): row for row in before}
+    for row in after:
+        if row in before:
+            continue
+        old = known.get(str(row.get("name")), {})
+        place = str(row.get("location") or "")
+        if place != str(old.get("location") or "") and (re.search(r"\d", place) or place.count(",") > 2):
+            yield 0, "location finer than a city"
+        for key in ("lat", "lng"):
+            value = row.get(key)
+            if value == old.get(key) or value is None:
+                continue
+            yield 0, "map pin changed"
+            if not isinstance(value, (int, float)) or Decimal(repr(value)).as_tuple().exponent < -4:
+                yield 0, "precise coordinates"
+        for key in set(row) - set(old):
+            if re.search(r"(?i)phone|mobile|address|e-?mail|gps|birth|dob", key):
+                yield 0, "personal-information field"
+
+
+def main():
+    base, head = sys.argv[1], sys.argv[2]
+    base = git("merge-base", base, head).strip()
+    author = os.environ.get("PR_AUTHOR", "")
+    blocked, warned = [], []
+
+    for where in ("PR_TITLE", "PR_BODY"):
+        for number, line in enumerate(os.environ.get(where, "").splitlines(), 1):
+            blocked += [(where, number, rule) for rule in text_findings(line)]
+    messages = git("log", "--format=%B", f"{base}..{head}")
+    for where, text in (("PR_TITLE", os.environ.get("PR_TITLE", "")), ("PR_BODY", os.environ.get("PR_BODY", "")),
+                        ("commit messages", messages)):
+        if injection(" ".join(text.split())):
+            blocked.append((where, 0, "possible prompt injection"))
+    for number, line in enumerate(messages.splitlines(), 1):
+        blocked += [("commit messages", number, rule) for rule in text_findings(line)]
+
+    # Code and dependency findings stop everyone but the owner; Dependabot's are
+    # version bumps that are merged by hand anyway.
+    soft = warned if author in (OWNER, "dependabot[bot]") else blocked
+    # NUL-separated, so a quote or tab in a file name cannot hide the file.
+    status = git("diff", "--name-status", "--no-renames", "-z", base, head).split("\0")
+    for kind, path in zip(status[::2], status[1::2]):
+        if PROTECTED.search(path):
+            soft.append((path, 0, "change to workflows, scripts or review rules"))
+        if kind == "D":
+            continue
+        if DEPENDENCY.search(path):
+            soft.append((path, 0, "new dependency or third-party code"))
+        if is_binary(base, head, path):
+            soft.append((path, 0, "binary file"))
+            continue
+        blocked += [(path, 0, rule) for rule in text_findings(path)]
+        lines = list(added_lines(base, head, path))
+        # An instruction can be wrapped over several lines to slip past a line match.
+        if injection(" ".join(line.strip() for _, line in lines)):
+            blocked.append((path, 0, "possible prompt injection"))
+        for number, line in lines:
+            if path.endswith(".md") and "<!--" in line:
+                soft.append((path, number, "hidden comment"))
+            blocked += [(path, number, rule) for rule in text_findings(line)]
+            if CODE_FILE.search(path.lower()) and path != "scripts/check_pr.py":
+                soft += [(path, number, rule) for rule, pattern in CODE_RULES if re.search(pattern, line)]
+            if path.startswith(".github/workflows/") and re.search(r"\buses:", line):
+                soft.append((path, number, "GitHub Action added or changed"))
+        if path.endswith(".json"):
+            blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
+        if re.match(r"data/.*/alumni\.json$", path):
+            for number, rule in data_findings(base, head, path):
+                # A moved pin is for the owner to look at, not a fault in itself.
+                (warned if rule == "map pin changed" else blocked).append((path, number, rule))
+
+    # What the final diff no longer shows but an earlier commit still holds.
+    current = {(path, rule) for path, _, rule in blocked}
+    for path, number, rule, commit in history_findings(base, head):
+        if rule in ("binary file", "new dependency or third-party code") and author == OWNER:
+            warned.append((path, number, f"{rule} in commit {commit}"))
+        elif (path, rule) not in current:
+            blocked.append((path, number, f"{rule} in the history, commit {commit}"))
+
+    for label, found in (("error", blocked), ("warning", warned)):
+        for path, number, rule in sorted(set(found)):
+            # A file name can itself hold the thing being blocked: do not repeat it.
+            private = any(True for _ in text_findings(path))
+            shown = "(file name withheld)" if private else path
+            at = f"file={escape(path, True)},line={number}" if number and "/" in path and not private else ""
+            line = f" line {number}" if number else ""
+            print(f"::{label} {at}::{escape(f'{rule}: {shown}{line}')}")
+    if author and author not in TRUSTED:
+        print("::notice::Author is not on the trusted list: merge by hand only, never automatically.")
+    print(f"{len(set(blocked))} blocking, {len(set(warned))} to look at")
+    return 1 if blocked else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
