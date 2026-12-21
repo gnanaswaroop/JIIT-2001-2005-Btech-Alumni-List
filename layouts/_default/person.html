@@ -35,7 +35,7 @@
     {{ if and $p.photo_url (ne $p.photo_source "profile-link") }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo avatar-initials',textContent:'{{ substr $p.name 0 1 }}'}))"></button>{{ else }}<span class="person-photo avatar-initials" aria-hidden="true">{{ substr $p.name 0 1 }}</span>{{ end }}
     <div>
       <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
-      <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}{{ if $p.name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h1>
+      <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
       <p class="branch"><span class="branch-label">Branch</span>
         <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
         {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
