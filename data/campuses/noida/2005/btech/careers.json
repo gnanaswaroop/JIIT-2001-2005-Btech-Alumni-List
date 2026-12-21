@@ -5,7 +5,7 @@
    "name": "Ved Parveen Arya",
    "status": "proposed",
    "source": "alumnius.net Jaypee 2005 graduates page",
-   "why": "Education line states the batch. Not on the 172 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
+   "why": "Education line states the batch. Not on the 169 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
    "timeline": [
     {
      "kind": "work",
@@ -87,12 +87,7 @@
   }
  ],
  "stats": {
-  "people": 169,
-  "companies": 117,
-  "withTimeline": 168,
-  "withEducation": 58,
-  "withWork": 168,
-  "withLegacyPath": 122
+  "people": 172
  },
  "people": [
   {
@@ -3186,7 +3181,7 @@
    ]
   },
   {
-   "name": "Anupam R.",
+   "name": "Anupam Rastogi",
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rastogianupam",
    "branch": "Electronics and Communication",
@@ -3628,6 +3623,78 @@
      "co": "NatureSoft",
      "from": "2005-01",
      "to": "2005-04",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "name": "Anurag Kumar",
+   "status": "confirmed",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": {
+    "co": "Aegis Preflight",
+    "from": "2026-07"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Aegis Preflight",
+     "qual": "Senior Principal Engineer",
+     "field": "",
+     "from": "2026-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Senior Software Development Manager",
+     "field": "",
+     "from": "2021-07",
+     "to": "2026-06"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Software Development Manager",
+     "field": "",
+     "from": "2018-07",
+     "to": "2021-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Aegis Preflight",
+     "from": "2026-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2021-07",
+     "to": "2026-06",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2018-07",
+     "to": "2021-06",
      "tag": ""
     },
     {
@@ -9022,6 +9089,78 @@
    ]
   },
   {
+   "name": "Kirti Das",
+   "status": "confirmed",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": {
+    "co": "Oracle",
+    "from": "2018-04"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Lead Principal Application Software Engineer",
+     "field": "",
+     "from": "2018-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2013-02",
+     "to": "2018-03"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2010-12",
+     "to": "2013-01"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Oracle",
+     "from": "2018-04",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2013-02",
+     "to": "2018-03",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2010-12",
+     "to": "2013-01",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
    "name": "Krishnaveni Chitrapu",
    "status": "record",
    "url": "",
@@ -13101,6 +13240,64 @@
      "co": "Infosys",
      "from": "2005-12",
      "to": "2011-10",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "name": "Punit Kainthola",
+   "status": "confirmed",
+   "url": "",
+   "branch": "",
+   "current": {
+    "co": "Tata Consultancy Services",
+    "from": "2006-02"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Project Lead",
+     "field": "",
+     "from": "2020-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "IT Consultant",
+     "field": "",
+     "from": "2006-02",
+     "to": "2020-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2020-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2006-02",
+     "to": "2020-06",
      "tag": ""
     },
     {
