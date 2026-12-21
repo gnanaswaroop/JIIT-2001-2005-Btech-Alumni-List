@@ -1,5 +1,17 @@
 {
   "kicker": "Public profiles",
   "title": "JIIT alumni directories",
-  "intro": "Public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida, grouped by graduation year and then by course. Each batch has its own map and list. Everything here is built from public profiles, not a class roster, so it is incomplete by construction."
+  "intro": "Public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida, grouped by graduation year and then by course. Each batch has its own map and list. Everything here is built from public profiles, not a class roster, so it is incomplete by construction.",
+  "about_title": "About this directory",
+  "about": [
+    "This directory is for the alumni of Jaypee Institute of Information Technology (JIIT), Noida, across its branches. Each person is listed under the batch they graduated with and the course they took, so a B.Tech in one branch and an M.Tech or MBA from a later year can each be found where they belong.",
+    "Each batch page shows the people in that batch as a map of where they are and as a searchable list. You can search by name, company or city, filter by branch, jump to a letter, or open a person's card to see their career timeline. Pins on the map that share a place are grouped, and clicking one shows who is there.",
+    "The people here were found through public profiles. Where a profile does not show a branch, the list says so instead of guessing. Corrections are welcome: every person's page has a \"Fix this info\" link."
+  ],
+  "how_title": "How the directory is organised",
+  "how": [
+    "Batch: the graduation year, for example 2005.",
+    "Course: the programme within the batch, for example B.Tech, M.Tech, MBA or BBA.",
+    "Branch: for B.Tech and other branch-based courses, the branch the profile shows, such as Computer Science or Electronics and Communication."
+  ]
 }

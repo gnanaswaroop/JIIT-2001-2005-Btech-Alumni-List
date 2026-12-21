@@ -54,4 +54,13 @@
   </article>
   {{ end }}
 </section>
+
+<section class="about" aria-labelledby="about-title">
+  <h2 id="about-title">{{ $home.about_title }}</h2>
+  {{ range $home.about }}<p>{{ . }}</p>{{ end }}
+  <h3>{{ $home.how_title }}</h3>
+  <ul class="how">
+    {{ range $home.how }}<li>{{ . }}</li>{{ end }}
+  </ul>
+</section>
 {{ end }}
