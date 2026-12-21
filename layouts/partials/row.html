@@ -26,8 +26,8 @@
     {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
     {{ if eq .branch_source "owner" }}<span class="badge">link checked by the owner</span>{{ end }}
   </p>
-  {{ $role := .role }}{{ $company := .company }}{{ if eq $company "Not stated on the profile" }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
-  {{ with .location }}<p class="detail muted">{{ . }}</p>{{ end }}
+  {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
+  {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
   {{ with .out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
   {{ if .no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
   <a class="row-more" href="{{ printf "persons/%s/" (.name | anchorize) | relURL }}">Show more<span class="row-more-arrow" aria-hidden="true">→</span></a>

@@ -15,9 +15,9 @@
   {{- $pageTitle = printf "%s · %s" $.Params.name site.Title }}
   {{- $shareTitle = printf "%s · JIIT 2001-2005 alumni profiles" $.Params.name }}
   {{- $bits := slice }}
-  {{- with $.Params.role }}{{ $bits = $bits | append . }}{{ end }}
-  {{- with $.Params.company }}{{ if ne . "Not stated on the profile" }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
-  {{- with $.Params.location }}{{ $bits = $bits | append . }}{{ end }}
+  {{- with $.Params.role }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  {{- with $.Params.company }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  {{- with $.Params.location }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- $shareText = delimit $bits " · " }}
   {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText . }}{{ end }}
   {{- $shareImage = printf "preview/%s.png" $.Params.slug | absURL | replaceRE "^http://" "https://" }}
