@@ -3660,7 +3660,7 @@
   "lng": 77.4538,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "His profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. It carries no photo. The header now follows his own timeline, which puts him at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
+  "caveat": "His profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. No photo shows on the public view of the profile; whether one exists behind a login is not established. The header now follows his own timeline, which puts him at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -4006,7 +4006,7 @@
   "photo_url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\", read through Social Fetch on 21 December 2026. The same profile shows State Bank of India from November 2008, Assistant General Manager since April 2022, and CFA Level 2 in the headline. The 2005 placement page lists them with Interra IT, a role the profile does not show, so that record line stays undated. No public photo: his profile carries none of its own, so the row keeps its initials.",
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\", read through Social Fetch on 21 December 2026. The same profile shows State Bank of India from November 2008, Assistant General Manager since April 2022, and CFA Level 2 in the headline. The 2005 placement page lists them with Interra IT, a role the profile does not show, so that record line stays undated. No photo shows on the public view of his profile, so the row keeps its initials; a headshot that LinkedIn hides from logged-out visitors would not appear there.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -4187,7 +4187,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Career and degree from two public copies of his own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and his own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put him at Interra IT. No photo is public: the viewer sites return LinkedIn's default silhouette for him.",
+  "caveat": "Career and degree from two public copies of his own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and his own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put him at Interra IT. No photo shows on the public view of his profile: the viewer sites return LinkedIn's default silhouette, which does not prove that none exists behind a login.",
   "sources": [
    {
     "label": "Public copy of his LinkedIn profile (ContactOut)",
