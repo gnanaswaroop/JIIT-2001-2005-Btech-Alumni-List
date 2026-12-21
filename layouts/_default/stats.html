@@ -6,8 +6,8 @@
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Stats")) }}
 <header class="head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
-  <h1>How much is confirmed?</h1>
-  <p class="lede">Career and branch confirmation for the batch, course by course.</p>
+  <h1>How much is verified?</h1>
+  <p class="lede">Verified careers and confirmed branches for the batch, course by course.</p>
 </header>
 
 {{/* Totals first: the tiles and the last table row both use them. */}}
@@ -30,7 +30,7 @@
 
 <div class="summary">
   <p class="summary-tile"><span class="summary-n">{{ $tp }}</span><strong>Profiles</strong><span class="muted">All courses</span></p>
-  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tcc) $tp }}%{{ else }}–{{ end }}</span><strong>Career confirmed</strong><span class="muted">{{ $tcc }} of {{ $tp }} profiles</span></p>
+  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tcc) $tp }}%{{ else }}–{{ end }}</span><strong>Verified</strong><span class="muted">{{ $tcc }} of {{ $tp }} profiles</span></p>
   <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tbc) $tp }}%{{ else }}–{{ end }}</span><strong>Branch confirmed</strong><span class="muted">{{ $tbc }} of {{ $tp }} profiles</span></p>
 </div>
 
@@ -40,8 +40,8 @@
     <tr>
       <th scope="col">Course</th>
       <th scope="col">People</th>
-      <th scope="col">Career confirmed</th>
-      <th scope="col">Career not confirmed</th>
+      <th scope="col">Verified</th>
+      <th scope="col">Not verified</th>
       <th scope="col">Branch confirmed</th>
       <th scope="col">Branch not confirmed</th>
     </tr>
@@ -83,7 +83,7 @@
 
 <section class="stats-notes">
   <h2 class="section-title">What counts as confirmed</h2>
-  <p><strong>Career confirmed:</strong> the person's career entry has the status <em>confirmed</em>. Anything else (a directory record, or an unresolved entry, or no career entry at all) counts as not confirmed.</p>
+  <p><strong>Verified:</strong> the person's career entry has the status <em>confirmed</em>, which means their own profile was read. Anything else (a directory record, or an unresolved entry, or no career entry at all) shows as not verified.</p>
   <p><strong>Branch confirmed:</strong> the branch was read from the person's profile, or checked by the owner. A branch taken from an institution page or tagged by hand counts as not confirmed, and so does a missing branch.</p>
 </section>
 {{ end }}

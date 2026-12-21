@@ -7,7 +7,7 @@
 {{ end }}
 {{ $groups = $groups | uniq | sort }}
 {{ $stale := 0 }}
-{{ range $people }}{{ if eq .status "out_of_date" }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
+{{ range $people }}{{ if ne .status "verified" }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
 {{ $letters = $letters | uniq | sort }}
 <section class="controls" aria-label="Search and filter">
   <div class="filter-row">
@@ -20,10 +20,10 @@
       <option value="__none">Not recorded</option>
     </select>
     {{ if gt $stale 0 }}
-    <label class="visually-hidden" for="stale-filter">Filter by how current the record is</label>
+    <label class="visually-hidden" for="stale-filter">Filter by whether the record is verified</label>
     <select id="stale-filter" class="select">
       <option value="">Any record</option>
-      <option value="1">Out of date ({{ $stale }})</option>
+      <option value="1">Not verified ({{ $stale }})</option>
     </select>
     {{ end }}
   </div>

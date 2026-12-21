@@ -7,7 +7,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | Field | Meaning |
 | --- | --- |
 | `name` | The name as the source shows it. |
-| `name_inferred` | `true` when the profile shows only a first name and a surname initial, and the surname was completed from another public record. The row is marked as inferred; the explanation in `name_note` prints under the heading. |
+| `name_inferred` | `true` when the profile shows only a first name and a surname initial, and the surname was completed from another public record. The row is marked as inferred; `name_note` records where the surname came from. |
 | `name_note` | Why the person is on the list when it needs saying: the campus tag, the UPTU affiliation, the duplicate profile. Shown on the profile only for an inferred surname. |
 | `also_known_as` | Other names the person has gone by, shown in brackets after the current name. |
 | `updated_at`, `status`, `status_label` | Written by `python scripts/stamp_updated.py` from the git history. Commit a data change first, then run it and commit the result. |
@@ -17,7 +17,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `branch` | The branch as read from the profile, in the profile's own wording. Empty when the profile does not show it. |
 | `branch_group` | The canonical branch the filter uses: Computer Science, Electronics and Electrical, Information Technology. These are the keys in `data/shared/branches.json`, and a value that is not one of them is slugged from its own name. Empty when no branch is recorded. |
 | `branch_manual` | A branch you added by hand, for people whose profile hides it. Leave empty otherwise. When set, it is used in place of `branch_group`. |
-| `branch_source` | `profile` when the branch came from the profile or a public copy of one, `institution` when it came from JIIT's own placement record, `manual` when it came from `branch_manual`, `owner` when the owner checked the link. A hand-added tag is badged "tagged by hand" on the row so it is never mistaken for something a source said. |
+| `branch_source` | `profile` when the branch came from the profile or a public copy of one, `institution` when it came from JIIT's own placement record, `manual` when it came from `branch_manual`, `owner` when the owner checked the link. A hand-added tag is recorded as `manual` so it is never mistaken for something a source said. |
 | `profile_url` | The public LinkedIn profile. Empty for the two people known only from JIIT's own pages. |
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
 | `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
@@ -26,12 +26,12 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
 | `last_source` | Written by `scripts/stamp_updated.py`, not by hand: the label of the source that the commit making the row's most recent change added, and empty when that change added none. The footer names it, so a row never says "last updated from" a source that did not update it. When it is empty the footer falls back to the profile, then to the first source. |
-| status rule | Status follows what the row's current role rests on. A current role confirmed from the person's own profile is Verified. A current role from anything else - an institute page, an alumni network card, a public copy, their own website - is Unverified. Out of date is only for a row with no current role at all, where the placement record is the whole of what we know. |
+| status rule | Status follows what the row's current role rests on. A current role confirmed from the person's own profile is Verified. A current role from anything else - an institute page, an alumni network card, a public copy, their own website - is Unverified. Out of date is only for a row with no current role at all, where the placement record is the whole of what we know. The site shows two states only: Verified, and Not verified, which covers both Unverified and Out of date. The three values stay in the data so the difference is not lost. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
-| `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Kept in the data only: no template reads it, so it is not shown on the person page or the row, and the Data notes link goes to this file on GitHub rather than to a page on the site. What readers do see are the name note under the heading and `out_of_date_note` under the headline. |
-| `out_of_date_note` | Shown under the headline when the company on the row is the 2005 placement and not the job running now; hidden when the headline already names the company of the current job. There is no separate out-of-date flag: the filter and the map read `status` like everything else, so the count on the batch page is the number of rows whose status is out of date. |
+| `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Kept in the data only: no template reads it, so it is not shown on the person page, the row or the review form, and the Data notes link goes to this file on GitHub rather than to a page on the site. |
+| `out_of_date_note` | Shown on the row and under the headline when the company is the 2005 placement and not the job running now, so an old employer is never read as the current one; hidden when the headline already names the company of the current job. There is no separate out-of-date flag either; the filter and the map read `status` like everything else. |
 | `sources` | Links backing a row that does not rest on a profile alone. |
 
 ## Adding a person
@@ -40,7 +40,5 @@ Append an object to `data/campuses/<campus>/<year>/<course>/alumni.json` with th
 
 ## Confidence markers, at a glance
 
-- **surname inferred**: the profile shows a first name and initial; the surname comes from another record, cited in `name_note`.
-- **tagged by hand**: the branch was added in this file, not read from a profile.
 - **branch not recorded**: the profile does not display a branch. The row says so quietly and the filter keeps these people reachable under "Not recorded".
 - **caveat text**: everything the row cannot prove, stated in the row's own words.
