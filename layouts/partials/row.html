@@ -30,7 +30,7 @@
   </div>
   <div class="row-links">
     <a class="row-more" href="{{ $url }}" aria-label="View profile of {{ .name }}">View profile <span aria-hidden="true">&rarr;</span></a>
-    {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn">LinkedIn <span aria-hidden="true">&#8599;</span></a>{{ end }}
+    {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn"><img class="share-icon li-img" src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="16" height="16" alt="" onerror="this.style.display=&#39;none&#39;"><span>LinkedIn</span></a>{{ end }}
   </div>
 </article>
 {{ end }}
