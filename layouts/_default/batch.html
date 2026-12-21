@@ -29,6 +29,8 @@
 
 {{ partial "site-header.html" (dict "link" false "trail" $trail "title" $title "meta" $meta "people" $people) }}
 
+<p class="stats-link"><a href="{{ printf "%s/%s/stats/" $p.campus $p.batch | relURL }}">How much of this batch is confirmed →</a></p>
+
 {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
 
 {{ partial "controls.html" (dict "people" $people) }}

@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $cam := index site.Data.campuses $p.campus }}
+{{ $b := index $cam $p.batch }}
+{{ $meta := $b.meta }}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ site.BaseURL }}">All batches</a> /
+  <a href="{{ printf "%s/" $p.campus | relURL }}">{{ $cam.campus.label }}</a> /
+  <a href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}">{{ $p.batch }}</a> / Stats
+</nav>
+<header class="head">
+  <p class="kicker">Stats</p>
+  <h1>{{ $meta.title }}</h1>
+  <p class="counts">How much of this batch is confirmed, course by course.</p>
+</header>
+
+<table class="stats-table">
+  <thead>
+    <tr>
+      <th scope="col">Course</th>
+      <th scope="col">People</th>
+      <th scope="col">Career confirmed</th>
+      <th scope="col">Career not confirmed</th>
+      <th scope="col">Branch confirmed</th>
+      <th scope="col">Branch not confirmed</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{ $tp := 0 }}{{ $tcc := 0 }}{{ $tcn := 0 }}{{ $tbc := 0 }}{{ $tbn := 0 }}
+    {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
+      {{ $n := 0 }}{{ $cc := 0 }}{{ $cn := 0 }}{{ $bc := 0 }}{{ $bn := 0 }}
+      {{ range $c.alumni }}
+        {{/* The career entry: matched by profile URL first, then by name, as the person page does. */}}
+        {{ $st := "" }}
+        {{ $url := .profile_url }}
+        {{ range $c.careers.people }}{{ if and $url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $url))) }}{{ $st = .status }}{{ end }}{{ end }}
+        {{ if not $st }}{{ $name := .name }}{{ range $c.careers.people }}{{ if eq .name $name }}{{ $st = .status }}{{ end }}{{ end }}{{ end }}
+
+        {{ $n = add $n 1 }}
+        {{ if eq $st "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
+        {{ if or (eq .branch_source "profile") (eq .branch_source "owner") }}{{ $bc = add $bc 1 }}{{ else }}{{ $bn = add $bn 1 }}{{ end }}
+      {{ end }}
+      {{ $tp = add $tp $n }}{{ $tcc = add $tcc $cc }}{{ $tcn = add $tcn $cn }}{{ $tbc = add $tbc $bc }}{{ $tbn = add $tbn $bn }}
+      <tr>
+        <th scope="row">{{ $c.course.label }}</th>
+        <td>{{ $n }}</td>
+        <td>{{ $cc }} <span class="muted">({{ if $n }}{{ div (mul 100 $cc) $n }}%{{ else }}–{{ end }})</span></td>
+        <td>{{ $cn }}</td>
+        <td>{{ $bc }} <span class="muted">({{ if $n }}{{ div (mul 100 $bc) $n }}%{{ else }}–{{ end }})</span></td>
+        <td>{{ $bn }}</td>
+      </tr>
+    {{ end }}{{ end }}
+    <tr class="stats-total">
+      <th scope="row">All courses</th>
+      <td>{{ $tp }}</td>
+      <td>{{ $tcc }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tcc) $tp }}%{{ else }}–{{ end }})</span></td>
+      <td>{{ $tcn }}</td>
+      <td>{{ $tbc }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tbc) $tp }}%{{ else }}–{{ end }})</span></td>
+      <td>{{ $tbn }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<section class="stats-notes">
+  <h2>What counts as confirmed</h2>
+  <p><strong>Career confirmed:</strong> the person's career entry has the status <em>confirmed</em>. Anything else (a directory record, or an unresolved entry, or no career entry at all) counts as not confirmed.</p>
+  <p><strong>Branch confirmed:</strong> the branch was read from the person's profile, or checked by the owner. A branch taken from an institution page or tagged by hand counts as not confirmed, and so does a missing branch.</p>
+</section>
+{{ end }}
