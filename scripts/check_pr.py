@@ -122,7 +122,8 @@ def decoded_findings(base, head, path):
         yield from text_findings(text)
 
 
-NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com)$")
+# The agent commits from its own mailbox or a machine name, which is no person's address.
+NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com|[^@]*@(?:(?:mail\.)?instinct\.com|instinct\.local|localhost))$")
 TEXT_FILE = re.compile(r"(?i)\.(?:html?|js|mjs|css|json|md|txt|ya?ml|toml|py|sh|gotmpl|xml|csv)$")
 
 
