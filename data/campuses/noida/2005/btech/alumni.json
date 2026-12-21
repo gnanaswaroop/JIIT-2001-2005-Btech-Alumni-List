@@ -776,14 +776,14 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "profile",
-  "profile_url": "",
+  "profile_url": "https://www.linkedin.com/in/anurag-kumar-9560019",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 12.9716,
   "lng": 77.5946,
   "region_pin": false,
-  "no_profile": true,
-  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech in Electronics and Communication from 2001 to 2005, Senior Principal Engineer at Aegis Preflight from July 2026 and Senior Software Development Manager at Oracle from July 2021. The copy shows both of those as running now, so the Oracle role is recorded as ending in June 2026, when the Aegis one began. The branch on the row comes from that copy and agrees with the placement record.",
+  "no_profile": false,
+  "caveat": "His own profile is linked here: it reads Senior Principal Engineer at Aegis Preflight in Bengaluru and states Jaypee University of Information Technology, 2001 to 2005, so the batch rests on the profile itself rather than on a copy. A recommendation on that profile from his former manager in Oracle Advertising corroborates the Oracle years, which the row records as ending in June 2026 when the Aegis role began. The 2005 placement page lists him under Electronics and Communications as shortlisted by Hughes Escorts, Gurgaon, and by Essel Shyam Communication Ltd.",
   "sources": [
    {
     "label": "Public copy of his LinkedIn profile (RocketReach)",
@@ -2076,14 +2076,14 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "profile",
-  "profile_url": "",
+  "profile_url": "https://www.linkedin.com/in/kirtidas",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 12.9716,
   "lng": 77.5946,
   "region_pin": false,
-  "no_profile": true,
-  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech in Electronics and Communication from 2001 to 2005, and Oracle from December 2010: Senior Software Engineer, then Principal Software Engineer from February 2013, then Lead Principal Application Software Engineer from April 2018. The copy shows nothing before 2010, so nothing earlier is recorded. They are not on the 2005 placement page.",
+  "no_profile": false,
+  "caveat": "Her profile is linked here on role, company and city: Lead Principal Application Software Engineer at Oracle, Greater Bengaluru Area. That profile's education entry shows only \"Jaypee\", with no years and no branch, so the B.Tech in Electronics and Communication from 2001 to 2005 rests on a public copy of the profile rather than on the profile itself. The career dates come from the same copy: Oracle from December 2010, Principal Software Engineer from February 2013, Lead Principal Application Software Engineer from April 2018, and nothing before 2010. She is not on the 2005 placement page.",
   "sources": [
    {
     "label": "Public copy of her LinkedIn profile (RocketReach)",
@@ -2954,7 +2954,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006: IT Consultant to June 2020, and Project Lead since. The copy gives no branch and no city, so neither is recorded here. They are not on the 2005 placement page.",
+  "caveat": "No profile is linked here and none was found. His place in the batch rests on one public copy of a profile that gives a Jaypee B.Tech from 2001 to 2005 and Tata Consultancy Services from February 2006, IT Consultant to June 2020 and Project Lead since. Nothing else has been found: no LinkedIn result under this name, and he is not on the 2005 placement page. The copy gives no branch and no city, so neither is recorded.",
   "sources": [
    {
     "label": "Public copy of his LinkedIn profile (RocketReach)",
@@ -3443,7 +3443,8 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical"
- }, {
+ },
+ {
   "name": "Saurabh Gangwal",
   "name_note": "",
   "name_inferred": false,
