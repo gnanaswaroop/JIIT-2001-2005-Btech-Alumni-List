@@ -10,13 +10,13 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://www.linkedin.com/in/aakanksha-gagrani-1b196a15",
-  "photo_url": "https://www.linkedin.com/in/aakanksha-gagrani-1b196a15",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQE5PqhYZ2rNww/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1516572599577?e=1799280000&v=beta&t=oSQLfpbSbkhJtulXh7ZvM2I1t02dp7vOlGc_DI0OxZs",
+  "photo_source": "licdn",
   "lat": 15.9129,
   "lng": 79.74,
   "region_pin": true,
   "no_profile": false,
-  "caveat": "",
+  "caveat": " The photo is the one LinkedIn returns for this exact profile, read through Social Fetch on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science"
@@ -1102,19 +1102,19 @@
  },
  {
   "name": "C. Ravi Kiran",
-  "name_note": "His LinkedIn profile runs under the name Ravikiran C.",
+  "name_note": "His profile displays the name Ravikiran Chittum; the batch record carries him as C. Ravi Kiran. The two rows were the same man and are now one.",
   "name_inferred": false,
   "role": "Sr. Manager, Development Operations",
   "company": "Semtech",
-  "location": "Not stated on the record",
-  "branch": "Electrical Electronics and Communications Engineering",
+  "location": "Los Angeles, California, United States",
+  "branch": "Electrical, Electronics and Communications Engineering",
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://linkedin.com/in/ravikiranc",
   "photo_url": "https://linkedin.com/in/ravikiranc",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Electrical Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Hughes Escorts, Gurgaon.",
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Electrical Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Hughes Escorts, Gurgaon. Merged from a duplicate row filed under Ravikiran Chittum: both carried the same employers and the same months (HCL 2005-02 to 2006-01, Cognizant 2006-01 to 2012-09, Semtech from 2012-09), and the stored profile resolves to one name.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1125,10 +1125,11 @@
     "url": "https://linkedin.com/in/ravikiranc"
    }
   ],
-  "branch_label": "Electrical Electronics and Communications Engineering",
+  "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "lat": 34.0522,
+  "lng": -118.2437,
+  "region_pin": false
  },
  {
   "name": "Chaitanya Ravi",
@@ -1439,8 +1440,8 @@
   "branch_group": ""
  },
  {
-  "name": "Dush M (Dushyant)",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. His education entry also notes he was among the top 20 students of the batch 2001-2005.",
+  "name": "Dushyant Maheshwari",
+  "name_note": "His profile displays only \"Dush M\"; the surname comes from the 2005 batch record, and his career matches it stop for stop. His profile also files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and is counted here because Waknaghat opened in 2002 and could not have a 2001-2005 batch. His education entry notes he was among the top 20 students of the batch.",
   "name_inferred": false,
   "role": "Senior .Net/AWS Engineer (Contract)",
   "company": "Sportsbet",
@@ -1455,36 +1456,10 @@
   "lng": 144.9631,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
+  "caveat": "Merged from a second row filed as Dushyant Maheshwari on the institute's placement record: that record lists him under Electronics and Communication as placed with Nature Soft, and the profile's first stop is Nature-Soft from January 2005 to July 2006, followed by HCL from July 2006 to December 2007, the same employers and months.",
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
- },
- {
-  "name": "Dushyant Maheshwari",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Nature Soft",
-  "location": "Not stated on the record",
-  "branch": "Electronics and Communication",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Nature Soft. No profile or photo is on record; there is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
  },
  {
   "name": "Ehsan Ali",
@@ -2046,31 +2021,32 @@
   "name": "Kushagra Jindal",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "vCustomer",
-  "location": "Not stated on the record",
+  "role": "Director of Engineering",
+  "company": "Mastercard",
+  "location": "New York City Metropolitan Area, United States",
   "branch": "ECE",
   "branch_manual": "",
   "branch_source": "profile",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/kushagra-jindal-b1a50015",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHYJXHqhoCrtw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1574034555912?e=1799280000&v=beta&t=ZqEGboEgm1s76oHntVDCk2eHgQR2XfqPoNm-rsLOCO0",
+  "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"Jaypee University of Information Technology, BTech, ECE, January 2001 to January 2005\". The 2005 placement page lists them as placed with vCustomer.",
+  "caveat": "Career and degree from his public profile, which reads Jaypee University of Information Technology, BTech ECE, 2001 to 2005, matching the batch and branch on the placement record, and Director of Engineering at Mastercard since November 2021. Two other Kushagra Jindals are public (a CTO in Dehradun and a McKinsey analyst in Gurugram); neither is this one. The photo is the one LinkedIn returns for this exact profile, read on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses.",
   "sources": [
    {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/kushagra-jindal-b1a50015"
    },
    {
-    "label": "Public copy of their LinkedIn profile",
-    "url": null
+    "label": "Public copy of his LinkedIn profile (ContactOut)",
+    "url": "https://contactout.com/Kushagra-Jindal-31315241"
    }
   ],
   "branch_label": "ECE",
   "branch_group": "Electronics and Electrical",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "lat": 40.7128,
+  "lng": -74.006,
+  "region_pin": true
  },
  {
   "name": "Manish Agarwal",
@@ -2266,11 +2242,11 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
-  "photo_url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
+  "profile_url": "",
+  "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": false,
-  "caveat": "Name match only: his profile carries no Jaypee or JIIT line at all, and his education shows a Masters in Computer Engineering. What connects him is the name and a first job as Validation Lead at Merck from August 2005, which is not the company the placement page names. The 2005 placement page lists him as placed with vCustomer.",
+  "no_profile": true,
+  "caveat": "The profile link on record was a different man: it shows a University of Bridgeport degree and a career in Virginia, with no Jaypee line. That link has been cleared. What remains is the 2005 placement record, which lists him under Electronics and Communication as placed with vCustomer. Nothing else is known.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -3111,28 +3087,6 @@
   "region_pin": false
  },
  {
-  "name": "Ravikiran Chittum",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
-  "name_inferred": false,
-  "role": "Sr. Manager, Development Operations",
-  "company": "Semtech",
-  "location": "Los Angeles, California, United States",
-  "branch": "Electrical, Electronics and Communications Engineering",
-  "branch_manual": "",
-  "branch_source": "profile",
-  "profile_url": "https://www.linkedin.com/in/ravirikanc",
-  "photo_url": "https://www.linkedin.com/in/ravirikanc",
-  "photo_source": "profile-link",
-  "lat": 34.0522,
-  "lng": -118.2437,
-  "region_pin": false,
-  "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
- },
- {
   "name": "Richa Sharma",
   "name_note": "",
   "name_inferred": false,
@@ -3162,23 +3116,28 @@
   "name": "Rohit Rawat",
   "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
-  "role": "Not shown on the profile",
-  "company": "Not stated on the profile",
-  "location": "Greater Delhi Area",
-  "branch": "Information Technology",
+  "role": "Not stated on the record",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "",
   "branch_manual": "",
-  "branch_source": "profile",
-  "profile_url": "https://www.linkedin.com/in/rohitrawat9",
-  "photo_url": "https://www.linkedin.com/in/rohitrawat9",
+  "branch_source": "",
+  "profile_url": "",
+  "photo_url": "",
   "photo_source": "profile-link",
-  "lat": 28.7041,
-  "lng": 77.1025,
+  "lat": null,
+  "lng": null,
   "region_pin": true,
-  "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "no_profile": true,
+  "caveat": "The profile link on record was a different man: it shows a DIT University degree from 2001 to 2005 and a University of Texas at Dallas master's, not Jaypee. That link has been cleared, and with it the role, company, location and branch that came from it. What is left is only that he is on the 2005 batch record; nothing else is known.",
+  "sources": [
+   {
+    "label": "Batch record",
+    "url": null
+   }
+  ],
+  "branch_label": "",
+  "branch_group": ""
  },
  {
   "name": "Roopali Gupta",
@@ -3376,8 +3335,13 @@
   "lng": 77.391,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
+  "caveat": "Career and the M.Tech from his own profile: Cadence Design Systems in Noida, and Guru Gobind Singh Indraprastha University, 2006 to 2008. No Jaypee line appears on that profile, so the 2001-2005 degree rests on the institute's placement record rather than on the profile. The other Saurabh Chaturvedi on this list, an associate professor at JIIT, is a different person with his own profile; that photo is not his.",
+  "sources": [
+   {
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/saurabh-chaturvedi-5a55b513"
+   }
+  ],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical"
  },
@@ -3683,8 +3647,8 @@
   "name": "Sidharth Kaushik",
   "name_note": "",
   "name_inferred": false,
-  "role": "Member of technical staff",
-  "company": "Interra Information Technologies (InterraIT)",
+  "role": "Senior System Architect",
+  "company": "Worldpay",
   "location": "Ghaziabad, Uttar Pradesh, India",
   "branch": "",
   "branch_manual": "",
@@ -3696,8 +3660,13 @@
   "lng": 77.4538,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
+  "caveat": "His profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. It carries no photo. The header now follows his own timeline, which puts him at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
+  "sources": [
+   {
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/sidharth-kaushik-687b904"
+   }
+  ],
   "branch_label": "",
   "branch_group": ""
  },
@@ -4208,27 +4177,32 @@
   "name": "Vikrant Upneja",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Interra IT",
-  "location": "Not stated on the record",
+  "role": "Lead Technical Architect",
+  "company": "Appirio",
+  "location": "Greater Vancouver, British Columbia, Canada",
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Interra IT. No profile or photo is on record; there is no address on the record.",
+  "no_profile": false,
+  "caveat": "Career and degree from two public copies of his own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and his own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put him at Interra IT. No photo is public: the viewer sites return LinkedIn's default silhouette for him.",
   "sources": [
    {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    "label": "Public copy of his LinkedIn profile (ContactOut)",
+    "url": "https://contactout.com/vikrant-upneja-97928"
+   },
+   {
+    "label": "His own public Salesforce profile document",
+    "url": "https://www.scribd.com/document/816607514/vikrant-upneja"
    }
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "lat": 49.2827,
+  "lng": -123.1207,
+  "region_pin": true
  },
  {
   "name": "Vineet Bhardwaj",
