@@ -20,7 +20,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 };
 
 (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#list .row'));
     var search = document.getElementById('search');
     var branchSelect = document.getElementById('branch-filter');
     var staleSelect = document.getElementById('stale-filter');
@@ -275,7 +275,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // The list rows are the single rendering of a person, so the card borrows
     // them instead of describing people a second time.
     var rowByKey = {};
-    Array.prototype.forEach.call(document.querySelectorAll('.row'), function (row) {
+    Array.prototype.forEach.call(document.querySelectorAll('#list .row'), function (row) {
         rowByKey[row.getAttribute('data-key') || ''] = row;
     });
 

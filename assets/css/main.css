@@ -402,15 +402,18 @@ html.card-open, html.card-open body { overflow: hidden; }
 .stats-notes strong { display: block; color: var(--ink); }
 
 /* Bulk review: a verdict for each row, then one message. */
-.review-list { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.review-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--hairline); }
-.review-who { min-width: 0; overflow-wrap: anywhere; }
-.verdict { display: flex; gap: 6px; }
+/* Bulk review: the directory's own rows, each with its buttons underneath. */
+.review-list { container-type: inline-size; }
+.review-row { padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+.review-row > .row { border-bottom: 0; cursor: default; }
+.review-row > .row:hover { background: transparent; }
+.review-controls { display: grid; gap: 10px; padding: 0 18px; }
+.verdict { display: flex; flex-wrap: wrap; gap: 6px; }
 .verdict button { min-height: 36px; padding: 0 13px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
 .verdict button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .verdict button[data-verdict="wrong"][aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: var(--page); }
-.review-note { grid-column: 1 / -1; width: 100%; min-height: 62px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; resize: vertical; }
-.review-fix { grid-column: 1 / -1; display: grid; gap: 8px; }
+.review-note { width: 100%; min-height: 62px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; resize: vertical; }
+.review-fix { display: grid; gap: 8px; }
 .review-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
 .review-field { display: grid; gap: 4px; min-width: 0; }
 .review-field label, .review-fix > label { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
@@ -442,7 +445,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .summary { grid-template-columns: minmax(0, 1fr); }
-  .review-row { grid-template-columns: minmax(0, 1fr); }
+  .verdict button { min-height: 44px; }
   .review-fields { grid-template-columns: minmax(0, 1fr); }
   .share { min-height: 44px; }
 }
