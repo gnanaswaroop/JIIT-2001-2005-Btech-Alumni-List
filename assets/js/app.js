@@ -866,6 +866,18 @@ initLightbox(document);
         });
     }
 
+    // The map's pop-up card has its own "Profile" link. It opens the same person
+    // card as a row in the list, so the map and the list behave the same way.
+    document.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        var link = event.target.closest ? event.target.closest('.map-card a[href]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        if (href.indexOf('persons/') === -1) return;
+        event.preventDefault();
+        openCard(href);
+    });
+
     modal.addEventListener('click', function (event) {
         if (event.target.closest('[data-card-close]')) {
             event.preventDefault();
