@@ -47,7 +47,6 @@ data/batches/<year>/<course>/alumni.json   the people in that course - the file 
 data/batches/<year>/<course>/careers.json  career timelines for those people
 data/shared/world.json                     world land outlines for the map (Natural Earth 1:110m, public domain)
 data/shared/metro.json                     maps place names to a metro area for the map
-exports/<year>/<course>/alumni.csv         the same people as a spreadsheet export (outside data/, which Hugo reads as data)
 content/_content.gotmpl                    builds a page for each batch and each person in every course of it
 layouts/index.html                 the home page: the list of batches
 layouts/_default/batch.html        one batch: header, map, controls, list
@@ -67,7 +66,6 @@ DATA-NOTES.md                      what every field means, and how to add a pers
 1. A new graduation year: create `data/batches/<year>/meta.json`, copying `data/batches/2005/meta.json`.
 2. A new course in a year: create `data/batches/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
 3. Add the preview images under `static/preview/<year>/`, one per person, named by the person's slug.
-4. Optionally export the course to `exports/<year>/<course>/alumni.csv`.
 
 The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Years are listed in folder-name order.
 
