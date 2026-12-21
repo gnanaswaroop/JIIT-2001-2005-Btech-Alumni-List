@@ -1,22 +1,40 @@
 {{ define "main" }}
-{{ $year := .Params.batch }}
-{{ $b := index site.Data.batches $year }}
+{{ $p := .Params }}
+{{ $cam := index site.Data.campuses $p.campus }}
+{{ $b := index $cam $p.batch }}
 {{ $meta := $b.meta }}
-{{/* Every course in the year, one list. Each person keeps the course they are in. */}}
+{{ $branches := site.Data.shared.branches }}
+
+{{/* The people on this page: the whole batch, or only one course, or only one branch of a course. */}}
 {{ $people := slice }}
 {{ range $cid, $c := $b }}
-  {{ if ne $cid "meta" }}
-    {{ range $c.alumni }}{{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}{{ end }}
+  {{ if and (ne $cid "meta") (or (not $p.course) (eq $p.course $cid)) }}
+    {{ range $c.alumni }}
+      {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
+      {{ if or (not $p.branch) (eq $p.branch $bslug) }}
+        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}
+      {{ end }}
+    {{ end }}
   {{ end }}
 {{ end }}
-{{ partial "site-header.html" (dict "link" false "crumb" true "meta" $meta "people" $people) }}
+
+{{ $title := $meta.title }}
+{{ with $p.course }}{{ $title = printf "%s · %s" (index $b . ).course.label $meta.title }}{{ end }}
+{{ with $p.branch_label }}{{ $title = printf "%s · %s" . $title }}{{ end }}
+
+{{ $trail := slice
+  (dict "label" "All batches" "url" site.BaseURL)
+  (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL))
+  (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) }}
+
+{{ partial "site-header.html" (dict "link" false "trail" $trail "title" $title "meta" $meta "people" $people) }}
 
 {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
 
 {{ partial "controls.html" (dict "people" $people) }}
 
 <section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" (dict "person" . "batch" $year) }}{{ end }}
+  {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
   <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
 </section>
 

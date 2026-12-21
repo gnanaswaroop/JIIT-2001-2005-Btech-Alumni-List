@@ -1,10 +1,12 @@
 {{ $people := .people }}
 {{ $meta := .meta }}
+{{ $title := $meta.title }}
+{{ with .title }}{{ $title = . }}{{ end }}
 {{ $noBranch := 0 }}
 {{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
-{{ with .crumb }}<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ site.BaseURL }}">All batches</a></nav>{{ end }}
+{{ with .trail }}<nav class="crumbs" aria-label="Breadcrumb">{{ range $i, $t := . }}{{ if $i }} / {{ end }}<a href="{{ $t.url }}">{{ $t.label }}</a>{{ end }}</nav>{{ end }}
 <header class="head">
   <p class="kicker">{{ $meta.kicker }}</p>
-  <h1>{{ if .link }}<a class="head-home" href="{{ .home }}">{{ $meta.title }}</a>{{ else }}{{ $meta.title }}{{ end }}</h1>
+  <h1>{{ if .link }}<a class="head-home" href="{{ .home }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h1>
   <p class="counts"><span id="shown">{{ len $people }}</span> {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }} · {{ $noBranch }} without a branch recorded{{ end }} · updated {{ $meta.updated_short }}</p>
 </header>

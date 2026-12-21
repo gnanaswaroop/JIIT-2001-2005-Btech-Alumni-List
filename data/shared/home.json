@@ -1,17 +1,24 @@
 {
   "kicker": "Public profiles",
   "title": "JIIT alumni directories",
-  "intro": "Public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida, grouped by graduation year and then by course. Each batch has its own map and list. Everything here is built from public profiles, not a class roster, so it is incomplete by construction.",
+  "intro": "Public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, grouped by campus, then graduation year, then course and branch. Each batch has its own map and list. Everything here is built from public profiles, not a class roster, so it is incomplete by construction.",
+  "unofficial": "This is an unofficial list. It is not from JIIT or Jaypee Institute of Information Technology, and nobody at the institute has reviewed or approved it.",
   "about_title": "About this directory",
   "about": [
-    "This directory is for the alumni of Jaypee Institute of Information Technology (JIIT), Noida, across its branches. Each person is listed under the batch they graduated with and the course they took, so a B.Tech in one branch and an M.Tech or MBA from a later year can each be found where they belong.",
-    "Each batch page shows the people in that batch as a map of where they are and as a searchable list. You can search by name, company or city, filter by branch, jump to a letter, or open a person's card to see their career timeline. Pins on the map that share a place are grouped, and clicking one shows who is there.",
-    "The people here were found through public profiles. Where a profile does not show a branch, the list says so instead of guessing. Corrections are welcome: every person's page has a \"Fix this info\" link."
+    "This directory is for the alumni of Jaypee Institute of Information Technology (JIIT) across its branches. Each person is listed under the campus they studied at, the year they graduated, and the course and branch they took, so a B.Tech in one branch and an M.Tech or MBA from a later year can each be found where they belong.",
+    "Each batch page shows its people as a map of where they are and as a searchable list. You can search by name, company or city, filter by branch, jump to a letter, or open a person's card to see their career timeline. Pins on the map that share a place are grouped, and clicking one shows who is there.",
+    "The people here were found through public profiles. Where a profile does not show a branch, the list says so instead of guessing."
   ],
   "how_title": "How the directory is organised",
   "how": [
+    "Campus: the college campus, for example JIIT Noida. It comes first in every address.",
     "Batch: the graduation year, for example 2005.",
     "Course: the programme within the batch, for example B.Tech, M.Tech, MBA or BBA.",
-    "Branch: for B.Tech and other branch-based courses, the branch the profile shows, such as Computer Science or Electronics and Communication."
+    "Branch: for B.Tech and other branch-based courses, the specialisation the profile shows, such as Computer Science or Electronics and Electrical."
+  ],
+  "fix_title": "Getting something fixed",
+  "fix": [
+    "Use Fix this info on any row or person page. It opens a mail with that row's details already filled in, and a LinkedIn link is the most useful thing to send.",
+    "You can ask for a correction, for a photo to be taken down, or for a row to be removed. Messages go only to the maintainer."
   ]
 }

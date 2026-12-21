@@ -1,59 +1,56 @@
 {{ define "main" }}
 {{ $home := site.Data.shared.home }}
 
-{{/* Years, newest first. */}}
-{{ $years := slice }}
-{{ range $y, $_ := site.Data.batches }}{{ $years = $years | append $y }}{{ end }}
-{{ $years = collections.Reverse ($years | sort) }}
+{{/* Campuses, in folder-name order. */}}
+{{ $campuses := slice }}
+{{ range $cid, $_ := site.Data.campuses }}{{ $campuses = $campuses | append $cid }}{{ end }}
 
-{{/* Totals across every batch and course. */}}
+{{/* Totals across every campus, batch and course. */}}
 {{ $total := 0 }}
+{{ $batches := 0 }}
 {{ $courses := 0 }}
-{{ range $years }}
-  {{ $b := index site.Data.batches . }}
-  {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
-    {{ $total = add $total (len $c.alumni) }}
-    {{ $courses = add $courses 1 }}
+{{ range $campuses }}
+  {{ $cam := index site.Data.campuses . }}
+  {{ range $y, $b := $cam }}{{ if ne $y "campus" }}
+    {{ $batches = add $batches 1 }}
+    {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
+      {{ $total = add $total (len $c.alumni) }}
+      {{ $courses = add $courses 1 }}
+    {{ end }}{{ end }}
   {{ end }}{{ end }}
 {{ end }}
+
+{{/* The newest year of the first campus is the one the home page leads to. */}}
+{{ $first := index $campuses 0 }}
+{{ $firstCam := index site.Data.campuses $first }}
+{{ $firstYears := slice }}
+{{ range $y, $_ := $firstCam }}{{ if ne $y "campus" }}{{ $firstYears = $firstYears | append $y }}{{ end }}{{ end }}
+{{ $firstYears = collections.Reverse ($firstYears | sort) }}
 
 <header class="head">
   <p class="kicker">{{ $home.kicker }}</p>
   <h1>{{ $home.title }}</h1>
   <p class="counts">{{ $home.intro }}</p>
+  <p class="counts unofficial">{{ $home.unofficial }}</p>
 </header>
 
 <section class="stats" aria-label="Totals across all batches">
   <p class="stat"><span class="stat-n">{{ $total }}</span> {{ if eq $total 1 }}alumnus{{ else }}alumni{{ end }}</p>
-  <p class="stat"><span class="stat-n">{{ len $years }}</span> {{ if eq (len $years) 1 }}batch{{ else }}batches{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ len $campuses }}</span> {{ if eq (len $campuses) 1 }}campus{{ else }}campuses{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ $batches }}</span> {{ if eq $batches 1 }}batch{{ else }}batches{{ end }}</p>
   <p class="stat"><span class="stat-n">{{ $courses }}</span> {{ if eq $courses 1 }}course{{ else }}courses{{ end }}</p>
 </section>
 
-{{ with index $years 0 }}
+{{ with index $firstYears 0 }}
 <p class="start">
-  <a class="start-link" href="{{ printf "%s/" . | relURL }}">Start with the {{ . }} batch <span aria-hidden="true">→</span></a>
+  <a class="start-link" href="{{ printf "%s/%s/" $first . | relURL }}">Start with the {{ . }} batch <span aria-hidden="true">→</span></a>
 </p>
 {{ end }}
 
-<section class="batches" aria-label="Batches">
-  {{ range $years }}
-  {{ $y := . }}
-  {{ $b := index site.Data.batches $y }}
-  {{ $n := 0 }}
-  {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
-  <article class="batch-card">
-    <h2><a href="{{ printf "%s/" $y | relURL }}">{{ $b.meta.title }}</a></h2>
-    <p class="detail muted">{{ $b.meta.rule }}</p>
-    <ul class="course-counts">
-      {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
-      <li>{{ $c.course.label }} <span class="muted">{{ len $c.alumni }}</span></li>
-      {{ end }}{{ end }}
-    </ul>
-    <p class="detail muted">{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
-    <p><a class="batch-open" href="{{ printf "%s/" $y | relURL }}">Open the {{ $y }} batch →</a></p>
-  </article>
-  {{ end }}
-</section>
+{{ range $campuses }}
+<h2 class="campus-h"><a href="{{ printf "%s/" . | relURL }}">{{ (index site.Data.campuses .).campus.label }}</a></h2>
+{{ partial "batch-cards.html" (dict "campus" .) }}
+{{ end }}
 
 <section class="about" aria-labelledby="about-title">
   <h2 id="about-title">{{ $home.about_title }}</h2>
@@ -62,5 +59,7 @@
   <ul class="how">
     {{ range $home.how }}<li>{{ . }}</li>{{ end }}
   </ul>
+  <h3>{{ $home.fix_title }}</h3>
+  {{ range $home.fix }}<p>{{ . }}</p>{{ end }}
 </section>
 {{ end }}
