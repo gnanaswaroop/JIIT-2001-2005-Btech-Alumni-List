@@ -149,7 +149,11 @@
   </section>
 
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
-  {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
+  {{ with $p.last_source }}
+    {{ range $p.sources }}{{ if eq .label $p.last_source }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
+  {{ else }}
+    {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
+  {{ end }}
   <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ with $p.updated_at }}{{ (time.AsTime .).Format "2 January 2006" }}{{ else }}{{ (time.AsTime $b.meta.updated_iso).Format "January 2006" }}{{ end }}.</p>
 </article>
 {{ end }}
