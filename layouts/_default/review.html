@@ -3,6 +3,7 @@
 {{ $cam := index site.Data.campuses $p.campus }}
 {{ $b := index $cam $p.batch }}
 {{ $branches := slice }}
+{{ range $k, $v := site.Data.shared.branches }}{{ $branches = $branches | append $k }}{{ end }}
 {{ $people := slice }}
 {{ range partial "batch-people.html" $b }}{{ $people = $people | append . }}{{ with .branch_group }}{{ $branches = $branches | append . }}{{ end }}{{ end }}
 {{ $branches = $branches | uniq | sort }}
@@ -33,6 +34,7 @@
   {{ $slug := .slug }}
   {{ $bits := slice }}
   {{ range slice .role .company .location }}{{ if and . (not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named"))) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  {{ $bg := .branch_group }}
   <div class="review-row" data-name="{{ .name }}" data-branch="{{ .branch_group }}" data-now="{{ delimit (append $bits (slice (.branch_group | default "branch not recorded"))) " | " }}" data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
     <div class="review-who">
       <h2 class="name"><a class="person-link" href="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $slug | relURL }}" target="_blank" rel="noopener">{{ .name }}</a></h2>
@@ -43,8 +45,26 @@
       <button type="button" data-verdict="ok" aria-pressed="false">Correct</button>
       <button type="button" data-verdict="wrong" aria-pressed="false">Needs a change</button>
     </div>
-    <label class="visually-hidden" for="note-{{ $slug }}">What should change for {{ .name }}</label>
-    <textarea class="review-note" id="note-{{ $slug }}" maxlength="500" placeholder="What should it say? A profile link helps." hidden></textarea>
+    <div class="review-fix" hidden>
+      <div class="review-fields">
+        <div class="review-field">
+          <label for="branch-{{ $slug }}">Branch</label>
+          <select class="select review-pick" id="branch-{{ $slug }}" data-was="{{ .branch_group }}">
+            <option value="">Not recorded</option>
+            {{ range $branches }}<option value="{{ . }}"{{ if eq . $bg }} selected{{ end }}>{{ . }}</option>{{ end }}
+          </select>
+        </div>
+        {{ if not .profile_url }}
+        <div class="review-field">
+          <label for="profile-{{ $slug }}">LinkedIn profile</label>
+          <input class="search review-profile" id="profile-{{ $slug }}" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="linkedin.com/in/…" value="" data-was="">
+        </div>
+        {{ end }}
+      </div>
+      <label for="note-{{ $slug }}">What should change?</label>
+      <textarea class="review-note" id="note-{{ $slug }}" maxlength="500" placeholder="Say what the row should say instead."></textarea>
+      <p class="review-hint">Branch{{ if not .profile_url }} and profile are{{ else }} is{{ end }} only sent when you change {{ if not .profile_url }}them{{ else }}it{{ end }}.{{ if not .profile_url }} A profile has to be a linkedin.com/in address.{{ end }} Send puts everything in one email to the Instinct mailbox; nothing is saved on this site.</p>
+    </div>
   </div>
   {{ end }}
 </div>
