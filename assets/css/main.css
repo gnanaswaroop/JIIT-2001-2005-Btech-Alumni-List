@@ -14,6 +14,7 @@
   --accent: #4a3b32;
   --on-accent: #ffffff;
   --land: #e3ded3;
+  --map-water: #f2f0ea;
   --land-stroke: #d5cfc2;
   --warn-border: #dcc9a2;
   --warn-bg: #f7efdf;
@@ -46,8 +47,9 @@
     --border-strong: #857d72;
     --accent: #d9c7ae;
     --on-accent: #17150f;
-    --land: #2a261f;
-    --land-stroke: #3b362d;
+    --land: #302a22;
+    --land-stroke: #6f6552;
+  --map-water: #14120e;
     --warn-border: #7a6435;
     --warn-bg: #2b2415;
     --warn-ink: #e0c68a;
@@ -81,7 +83,7 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .scan { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .muted { color: var(--ink-3); }
 .map-block { margin: 18px 0 22px; }
-.map { width: 100%; height: auto; display: block; background: var(--raised); border-radius: 10px; }
+.map { width: 100%; height: auto; display: block; background: var(--map-water); border-radius: 10px; }
 .map .land path { fill: var(--land); stroke: var(--land-stroke); stroke-width: 0.5; }
 .map .pin { fill: var(--accent); }
 .map .pin.region { fill: none; stroke: var(--accent); stroke-width: 1.2; }
@@ -117,9 +119,9 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .map-frame .map:active { cursor: grabbing; }
 .map-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .map-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; }
-.map-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--raised); }
+.map-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--map-water); }
 .map-pin.region .map-pin-dot { width: 8px; height: 8px; background: transparent; border: 1.4px solid var(--accent); box-shadow: none; }
-.map-pin-count { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--raised); }
+.map-pin-count { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--map-water); }
 .map-pin:hover .map-pin-count, .map-pin:focus-visible .map-pin-count { background: var(--ink); }
 .map-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
