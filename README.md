@@ -77,6 +77,10 @@ The home page, the batch page and every person page are built from the folders, 
 - A filtered view is shareable: `?branch=Information%20Technology` and `?q=noida` set the filter on load.
 - The map is drawn from bundled outlines, so it needs no network.
 
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: no phone numbers, addresses, GPS locations or new dependencies. Reviewers follow [REVIEW_RULES.md](REVIEW_RULES.md).
+
 ## About the data
 
 The list comes from public profiles, not a class roster, so it is incomplete by construction: people whose profile hides its education, or whose profile search engines do not index, are not here. Names, roles, companies and locations are as each source shows them. Photo URLs point at LinkedIn's own image hosts and may expire or stop loading off-site; no images are stored in this repository, apart from the preview images under `static/preview/`.
