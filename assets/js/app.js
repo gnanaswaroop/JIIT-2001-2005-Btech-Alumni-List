@@ -323,11 +323,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             img.alt = '';
             who.appendChild(img);
         } else {
-            var initials = document.createElement('span');
-            initials.className = 'avatar avatar-initials';
-            initials.setAttribute('aria-hidden', 'true');
-            initials.textContent = (row.getAttribute('data-name') || '').charAt(0);
-            who.appendChild(initials);
+            var blank = document.createElement('span');
+            blank.className = 'avatar no-photo';
+            blank.setAttribute('aria-hidden', 'true');
+            who.appendChild(blank);
         }
         var name = document.createElement('span');
         name.className = 'map-card-name';

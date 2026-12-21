@@ -32,12 +32,13 @@
 <article class="person">
   <a class="card-close" href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}" data-card-close aria-label="Close and return to the list"><svg class="card-close-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 2L10 10M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
   <header class="person-head">
-    <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
-    <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
-    <div class="person-intro">
-    {{- /* No photo means no placeholder: a lone initial adds nothing to the page. */ -}}
-    {{ if and $p.photo_url (ne $p.photo_source "profile-link") }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>{{ end }}
-    <div>
+    {{- /* Without a photo, a plain grey figure: the same for everyone. */ -}}
+    {{ if and $p.photo_url (ne $p.photo_source "profile-link") }}<button type="button" class="photo-button" data-lightbox data-lightbox-alt="{{ $p.name }}" aria-label="Enlarge photo of {{ $p.name }}"><img class="person-photo" src="{{ $p.photo_url }}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.replaceWith(Object.assign(document.createElement('span'),{className:'person-photo no-photo'}))"></button>{{ else }}<span class="person-photo no-photo" aria-hidden="true"></span>{{ end }}
+    <div class="person-title">
+      <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
+      <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
+    </div>
+    <div class="person-facts">
       <p class="branch"><span class="branch-label">Branch</span>
         <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
         
@@ -46,7 +47,6 @@
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
       {{ with $p.updated_at }}<p class="detail muted updated"><span class="status {{ if eq $p.status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq $p.status "verified" }}Verified{{ else }}Not verified{{ end }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}
-    </div>
     </div>
   </header>
 
