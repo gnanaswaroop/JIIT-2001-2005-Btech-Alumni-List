@@ -1,0 +1,10 @@
+{{- $s := . -}}
+{{- $n := 0 -}}
+{{- if and $s (ge (len $s) 7) -}}
+  {{- $y := int (substr $s 0 4) -}}
+  {{- $m := replaceRE "^0+" "" (substr $s 5 2) -}}
+  {{- $mi := 0 -}}
+  {{- if $m -}}{{- $mi = int $m -}}{{- end -}}
+  {{- $n = add (mul $y 12) $mi -}}
+{{- end -}}
+{{- return $n -}}
