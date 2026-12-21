@@ -183,16 +183,24 @@ html.lightbox-open { overflow: hidden; }
 /* Where they went: the person page's career path, newest first back to Jaypee. */
 .career-block { margin: 22px 0 6px; border-top: 1px solid var(--hairline); padding-top: 16px; }
 .career-h { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
-.career { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.career-stop { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.career { list-style: none; margin: 0; padding: 0; }
+.career-stop { position: relative; display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; align-items: baseline; padding: 7px 0 7px 26px; font-size: 14px; }
+.career-stop::before { content: ""; position: absolute; left: 2px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); }
+.career-stop::after { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--hairline); }
+.career-stop:first-child::after { top: 16px; }
+.career-stop:last-child::after { bottom: calc(100% - 16px); }
+.career-stop:only-child::after { top: 0; bottom: 0; }
 .career-co { font-weight: 600; color: var(--ink); }
 .career-role { color: var(--ink-2); }
-.career-when { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.career-when { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .career-record-note { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; line-height: 1.45; }
 .career-record-note strong { color: var(--ink); font-weight: 600; }
-.career-edu { border-left: 2px solid var(--hairline); padding-left: 10px; margin-left: -12px; }
+.career-edu::before { background: var(--page); box-shadow: inset 0 0 0 2px var(--ink-3); }
 .career-edu .career-co { font-weight: 500; }
 .career-lead { font-size: 12px; color: var(--ink-3); font-style: italic; }
 
 .career-jp .career-co { color: var(--accent); font-weight: 600; }
 .career-note, .career-empty { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; }
+@media (max-width: 520px) {
+  .career-stop { column-gap: 12px; padding-left: 22px; }
+}

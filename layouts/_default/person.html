@@ -58,21 +58,18 @@
       {{ range $tl }}
       {{ if eq .kind "work" }}
       <li class="career-stop career-work">
-        <span class="career-co">{{ .co }}</span>
-        {{ if and (eq .co $company) $role }}<span class="career-role">{{ $role }}</span>{{ end }}
-        {{ if .from }}<span class="career-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span>{{ end }}
+        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ end }}</span>
+        <span class="career-body"><span class="career-co">{{ .co }}</span>{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}</span>
       </li>
       {{ else if eq .kind "education" }}
       <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
-        <span class="career-lead">Studied at</span>
-        <span class="career-co">{{ .co }}</span>
-        {{ if or .qual .field }}<span class="career-role">{{ with .qual }}{{ . }}{{ end }}{{ if and .qual .field }}, {{ end }}{{ with .field }}{{ . }}{{ end }}</span>{{ end }}
-        {{ if .from }}<span class="career-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span>{{ end }}
+        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ end }}</span>
+        <span class="career-body"><span class="career-lead">Studied at</span> <span class="career-co">{{ .co }}</span>{{ if or .qual .field }} <span class="career-role">{{ with .qual }}{{ . }}{{ end }}{{ if and .qual .field }}, {{ end }}{{ with .field }}{{ . }}{{ end }}</span>{{ end }}</span>
       </li>
       {{ end }}
       {{ end }}
     </ol>
-    <p class="career-note">Newest first, back to the Jaypee B.Tech. Dates come from a public profile or directory.</p>
+    <p class="career-note">Dates come from a public profile or directory.</p>
     {{ end }}
   </section>
 
