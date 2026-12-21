@@ -915,7 +915,12 @@
   "photo_source": "socialtap.dev",
   "no_profile": false,
   "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
-  "sources": [],
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
