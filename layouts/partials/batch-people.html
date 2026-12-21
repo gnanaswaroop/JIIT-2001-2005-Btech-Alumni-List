@@ -19,7 +19,11 @@
       {{- $nowCo := "" -}}
       {{- with index $cmap .name -}}{{- range .timeline -}}{{- if and (eq .kind "work") (eq .to "now") -}}{{- $nowCo = .co -}}{{- end -}}{{- end -}}{{- end -}}
       {{- $headerCurrent := and $nowCo .company (eq $nowCo .company) -}}
-      {{- $people = $people | append (merge . (dict "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
+      {{- /* A confirmed card is taken as correct; the rest can be edited. */ -}}
+      {{- $status := "" -}}
+      {{- with index $cmap .name -}}{{- $status = .status | default "" -}}{{- end -}}
+      {{- $needsReview := or (ne $status "confirmed") (not .profile_url) (not .branch_group) -}}
+      {{- $people = $people | append (merge . (dict "needsReview" $needsReview "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

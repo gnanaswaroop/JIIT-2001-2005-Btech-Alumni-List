@@ -20,7 +20,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 };
 
 (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#list .row'));
     var search = document.getElementById('search');
     var branchSelect = document.getElementById('branch-filter');
     var staleSelect = document.getElementById('stale-filter');
@@ -275,7 +275,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // The list rows are the single rendering of a person, so the card borrows
     // them instead of describing people a second time.
     var rowByKey = {};
-    Array.prototype.forEach.call(document.querySelectorAll('.row'), function (row) {
+    Array.prototype.forEach.call(document.querySelectorAll('#list .row'), function (row) {
         rowByKey[row.getAttribute('data-key') || ''] = row;
     });
 
@@ -860,7 +860,7 @@ initLightbox(document);
         list.addEventListener('click', function (event) {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
             var target = event.target;
-            if (target.closest('button, [data-lightbox]')) return;
+            if (target.closest('button, [data-lightbox], .row-edit')) return;
             var link = target.closest('a');
             if (link && !link.getAttribute('href')) return;
             var href = link ? link.getAttribute('href') : '';
@@ -911,34 +911,19 @@ initLightbox(document);
     });
 })();
 
-// Bulk review: mark many rows, then send them as one message to the Instinct
-// mailbox. Nothing is stored or posted; "Send" opens the sender's mail app.
+// Corrections: a card that is not confirmed can be edited, in the directory and
+// on the review page. Nothing is stored or posted; "Save" opens the sender's own
+// mail app with the changes, addressed to the Instinct mailbox.
 (function () {
-    var list = document.getElementById('review');
+    var review = document.getElementById('review');
+    var list = review || document.getElementById('list');
     if (!list) return;
-    var rows = Array.prototype.slice.call(list.querySelectorAll('.review-row'));
-    var search = document.getElementById('review-search');
-    var branch = document.getElementById('review-branch');
-    var status = document.getElementById('review-status');
-    var send = document.getElementById('review-send');
-    var copy = document.getElementById('review-copy');
+    var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
+    var batch = list.getAttribute('data-batch');
+    var branches = (list.getAttribute('data-branches') || '').split('|').filter(Boolean);
     // Some mail apps cut or refuse a long mailto link, so past this the message
     // is copied for the sender to paste instead.
     var MAX_LINK = 1900;
-
-    function verdictOf(row) {
-        var on = row.querySelector('.verdict button[aria-pressed="true"]');
-        return on ? on.getAttribute('data-verdict') : '';
-    }
-
-    function marked() {
-        return rows.filter(function (row) { return verdictOf(row); });
-    }
-
-    function subject() {
-        var n = marked().length;
-        return 'Bulk review: ' + n + (n === 1 ? ' row' : ' rows') + ', ' + list.getAttribute('data-batch');
-    }
 
     // A profile has to be a linkedin.com/in address; anything else is refused
     // here rather than sent as a link we cannot use.
@@ -952,74 +937,158 @@ initLightbox(document);
         return v.replace(/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com/i, 'https://www.linkedin.com');
     }
 
-    function badProfile(row) {
-        var field = row.querySelector('.review-profile');
-        if (!field) return '';
-        var value = field.value.trim();
-        if (!value || value === field.getAttribute('data-was')) return '';
-        return PROFILE.test(tidyProfile(value)) ? '' : row.getAttribute('data-name');
+    function element(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
     }
 
-    function message() {
-        var right = [];
-        var wrong = [];
-        marked().forEach(function (row) {
-            var line = '- ' + row.getAttribute('data-name') + ' (' + row.getAttribute('data-now') + ')';
-            if (verdictOf(row) === 'ok') {
-                right.push(line);
-            } else {
-                var note = row.querySelector('.review-note').value.trim();
-                var branchPick = row.querySelector('.review-pick');
-                var profile = row.querySelector('.review-profile');
-                var parts = [line];
-                if (branchPick && branchPick.value !== branchPick.getAttribute('data-was')) {
-                    parts.push('  Branch: ' + (branchPick.value || '(not recorded)'));
-                }
-                if (profile && profile.value.trim() && profile.value.trim() !== profile.getAttribute('data-was')) {
-                    parts.push('  Profile: ' + tidyProfile(profile.value));
-                }
-                parts.push('  Should say: ' + (note || '(not given)'));
-                wrong.push(parts.join('\n'));
+    function dropCopies() {
+        Array.prototype.forEach.call(document.querySelectorAll('.by-hand'), function (box) { box.remove(); });
+        var fallback = document.getElementById('review-fallback');
+        if (fallback) fallback.hidden = true;
+    }
+
+    function build(row) {
+        var box = row.querySelector('.row-edit');
+        var id = row.id;
+        var form = element('form', 'edit-form');
+        form.noValidate = true;
+        var fields = element('div', 'edit-fields');
+
+        function field(label, key, value, control) {
+            var wrap = element('div', 'edit-field');
+            var name = element('label', '', label);
+            name.htmlFor = id + '-' + key;
+            control.id = id + '-' + key;
+            control.setAttribute('data-key', key);
+            control.setAttribute('data-was', value);
+            control.value = value;
+            wrap.appendChild(name);
+            wrap.appendChild(control);
+            return wrap;
+        }
+        function input(placeholder) {
+            var control = element('input', 'search');
+            control.type = 'text';
+            control.autocomplete = 'off';
+            control.maxLength = 200;
+            if (placeholder) control.placeholder = placeholder;
+            return control;
+        }
+        var pick = element('select', 'select');
+        [''].concat(branches).forEach(function (name) {
+            var option = element('option', '', name || 'Not recorded');
+            option.value = name;
+            pick.appendChild(option);
+        });
+
+        fields.appendChild(field('Role', 'Role', box.getAttribute('data-role'), input()));
+        fields.appendChild(field('Company', 'Company', box.getAttribute('data-company'), input()));
+        fields.appendChild(field('Location', 'Location', box.getAttribute('data-location'), input()));
+        fields.appendChild(field('Branch', 'Branch', row.getAttribute('data-branch') || '', pick));
+        fields.appendChild(field('LinkedIn profile', 'Profile', box.getAttribute('data-profile'), input('linkedin.com/in/…')));
+        form.appendChild(fields);
+
+        var note = element('textarea', 'review-note');
+        note.maxLength = 500;
+        form.appendChild(field('Anything else?', 'Note', '', note));
+
+        var actions = element('div', 'edit-actions');
+        var save = element('button', 'btn', 'Save');
+        save.type = 'submit';
+        var cancel = element('button', 'btn btn-ghost', 'Cancel');
+        cancel.type = 'button';
+        actions.appendChild(save);
+        actions.appendChild(cancel);
+        form.appendChild(actions);
+        var hint = 'Save opens an email with your changes in your own mail app. Nothing is saved on this site.';
+        var said = element('p', 'edit-status', hint);
+        said.setAttribute('aria-live', 'polite');
+        form.appendChild(said);
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (refuseBadProfiles([row], said)) return;
+            if (!changes(row).length) {
+                said.textContent = 'Nothing has changed yet.';
+                return;
             }
+            var name = row.getAttribute('data-name');
+            send('Correction: ' + name + ', ' + batch, message([row], 'Correction for ' + batch), said, form);
         });
-        var out = ['Bulk review for ' + list.getAttribute('data-batch')];
-        if (right.length) out.push('', 'Confirmed as correct:', right.join('\n'));
-        if (wrong.length) out.push('', 'Needs a change:', wrong.join('\n'));
-        return out.join('\n');
+        cancel.addEventListener('click', function () {
+            // Not form.reset(): a select would fall back to its first option, not the card's own.
+            Array.prototype.forEach.call(form.querySelectorAll('[data-key]'), function (control) {
+                control.value = control.getAttribute('data-was');
+            });
+            form.hidden = true;
+            said.textContent = hint;
+            dropCopies();
+            var open = box.querySelector('.edit-open');
+            open.setAttribute('aria-expanded', 'false');
+            open.focus();
+            update();
+        });
+        form.addEventListener('input', function (event) {
+            // An earlier warning no longer describes what is typed now.
+            if (event.target.classList.contains('by-hand')) return;
+            said.textContent = hint;
+            dropCopies();
+            update();
+        });
+        form.addEventListener('change', update);
+        box.appendChild(form);
+        return form;
     }
 
-    function update() {
-        var n = marked().length;
-        status.textContent = n ? n + (n === 1 ? ' row marked.' : ' rows marked.') : 'Nothing marked yet.';
-        send.disabled = !n;
-        copy.disabled = !n;
+    // The lines for one card: only what differs from what it shows now.
+    function changes(row) {
+        var lines = [];
+        Array.prototype.forEach.call(row.querySelectorAll('.edit-form [data-key]'), function (control) {
+            var key = control.getAttribute('data-key');
+            var value = control.value.trim();
+            if (value === control.getAttribute('data-was')) return;
+            if (key === 'Note') {
+                lines.push('  Should say: ' + value);
+                return;
+            }
+            if (key === 'Profile' && value) value = tidyProfile(value);
+            lines.push('  ' + key + ': ' + (value || (key === 'Branch' ? '(not recorded)' : '(remove)')));
+        });
+        return lines;
     }
 
-    list.addEventListener('click', function (event) {
-        var button = event.target.closest('.verdict button');
-        if (!button) return;
-        var row = button.closest('.review-row');
-        var was = button.getAttribute('aria-pressed') === 'true';
-        Array.prototype.forEach.call(row.querySelectorAll('.verdict button'), function (other) {
-            other.setAttribute('aria-pressed', 'false');
-        });
-        button.setAttribute('aria-pressed', was ? 'false' : 'true');
-        row.querySelector('.review-fix').hidden = verdictOf(row) !== 'wrong';
-        update();
-    });
-
-    function narrow() {
-        var query = search.value.trim().toLowerCase();
-        var wanted = branch.value;
-        rows.forEach(function (row) {
-            var value = row.getAttribute('data-branch') || '';
-            var fits = (!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
-                (!wanted || (wanted === '__none' ? value === '' : value === wanted));
-            row.hidden = !fits;
-        });
+    function block(row) {
+        var head = '- ' + row.getAttribute('data-name') + ' (' + row.querySelector('.row-edit').getAttribute('data-now') + ')';
+        return [head].concat(changes(row)).join('\n');
     }
-    search.addEventListener('input', narrow);
-    branch.addEventListener('change', narrow);
+
+    function message(these, title) {
+        return [title, '', 'Needs a change:', these.map(block).join('\n')].join('\n');
+    }
+
+    function changed() {
+        return rows.filter(function (row) { return changes(row).length; });
+    }
+
+    // A bad profile address stops Save, Send and Copy, with the cards named.
+    function refuseBadProfiles(these, said) {
+        var bad = these.filter(function (row) {
+            var control = row.querySelector('.edit-form [data-key="Profile"]');
+            if (!control) return false;
+            var value = control.value.trim();
+            return value && value !== control.getAttribute('data-was') && !PROFILE.test(tidyProfile(value));
+        });
+        if (!bad.length) return false;
+        said.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
+        bad[0].hidden = false;
+        bad[0].querySelector('.edit-form').hidden = false;
+        bad[0].querySelector('.edit-open').setAttribute('aria-expanded', 'true');
+        bad[0].querySelector('.edit-form [data-key="Profile"]').focus();
+        return true;
+    }
 
     function copyText(text, done, failed) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1029,19 +1098,26 @@ initLightbox(document);
         }
     }
 
-    function full() {
-        return 'To: ' + correctionAddress() + '\nSubject: ' + subject() + '\n\n' + message();
+    function full(subject, body) {
+        return 'To: ' + correctionAddress() + '\nSubject: ' + subject + '\n\n' + body;
     }
 
     // The clipboard is refused in some in-app browsers: show the whole message
     // on the page, line breaks and all, ready to select.
-    function byHand() {
-        var box = document.getElementById('review-text');
-        document.getElementById('review-fallback').hidden = false;
-        box.value = full();
+    function byHand(text, said, home) {
+        var box = home.querySelector('.by-hand');
+        if (!box) {
+            box = element('textarea', 'review-note by-hand');
+            box.rows = 10;
+            box.readOnly = true;
+            box.setAttribute('aria-label', 'Copy this and email it');
+            home.appendChild(box);
+        }
+        home.hidden = false;
+        box.value = text;
         box.focus();
         box.select();
-        status.textContent = 'Could not copy for you. The message is below, ready to select.';
+        said.textContent = 'Could not copy for you. The message is below, ready to select.';
     }
 
     // Opening a mail link can fire beforeunload; that is not leaving the page.
@@ -1052,39 +1128,90 @@ initLightbox(document);
         window.setTimeout(function () { sending = false; }, 1000);
     }
 
-    // A bad profile address stops both Send and Copy, with the rows named.
-    function refuseBadProfiles() {
-        var bad = marked().filter(function (row) { return verdictOf(row) === 'wrong' && badProfile(row); });
-        if (!bad.length) return false;
-        status.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
-        bad[0].querySelector('.review-profile').focus();
-        return true;
-    }
-
-    copy.addEventListener('click', function () {
-        if (refuseBadProfiles()) return;
-        copyText(full(), function () { status.textContent = 'Message copied, with the address and subject.'; }, byHand);
-    });
-
-    send.addEventListener('click', function () {
-        if (refuseBadProfiles()) return;
-        var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
-        var link = head + encodeURIComponent(message());
+    function send(subject, body, said, home) {
+        dropCopies();
+        var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=';
+        var link = head + encodeURIComponent(body);
         if (link.length <= MAX_LINK) {
+            said.textContent = 'Opening your mail app. Send the email from there.';
             openMail(link);
             return;
         }
-        copyText(message(), function () {
-            status.textContent = 'This is too long to fill in for you. The message is copied: paste it into the email that opens.';
+        copyText(body, function () {
+            said.textContent = 'This is too long to fill in for you. The message is copied: paste it into the email that opens.';
             openMail(head + encodeURIComponent('(Paste the copied message here.)'));
         }, function () {
-            byHand();
+            byHand(full(subject, body), said, home);
             openMail(head + encodeURIComponent('(Paste the message from the page here.)'));
         });
+    }
+
+    // The review page also gathers every edited card into one message.
+    var bar = review && document.getElementById('review-bar');
+    var status = review && document.getElementById('review-status');
+    function update() {
+        if (!bar) return;
+        var n = changed().length;
+        bar.hidden = !n;
+        status.textContent = n + (n === 1 ? ' card changed.' : ' cards changed.');
+    }
+
+    if (bar) {
+        var allSubject = function (n) { return 'Bulk review: ' + n + (n === 1 ? ' row' : ' rows') + ', ' + batch; };
+        var home = document.getElementById('review-fallback');
+        var show = function (text) {
+            home.hidden = false;
+            var box = document.getElementById('review-text');
+            box.value = text;
+            box.focus();
+            box.select();
+            status.textContent = 'Could not copy for you. The message is below, ready to select.';
+        };
+        document.getElementById('review-send').addEventListener('click', function () {
+            var these = changed();
+            if (!these.length || refuseBadProfiles(these, status)) return;
+            send(allSubject(these.length), message(these, 'Bulk review for ' + batch), status, document.getElementById('review-fallback'));
+        });
+        document.getElementById('review-copy').addEventListener('click', function () {
+            var these = changed();
+            if (!these.length || refuseBadProfiles(these, status)) return;
+            var text = full(allSubject(these.length), message(these, 'Bulk review for ' + batch));
+            copyText(text, function () { status.textContent = 'Message copied, with the address and subject.'; }, function () { show(text); });
+        });
+    }
+
+    list.addEventListener('click', function (event) {
+        var open = event.target.closest('.edit-open');
+        if (!open) return;
+        var row = open.closest('.row');
+        var form = row.querySelector('.edit-form');
+        if (!form) form = build(row);
+        else form.hidden = !form.hidden;
+        open.setAttribute('aria-expanded', String(!form.hidden));
+        if (!form.hidden) form.querySelector('input').focus();
     });
 
+    Array.prototype.forEach.call(list.querySelectorAll('.edit-open'), function (button) { button.hidden = false; });
+
+    // The review page's own search and branch filter.
+    if (review) {
+        var search = document.getElementById('review-search');
+        var branch = document.getElementById('review-branch');
+        var narrow = function () {
+            var query = search.value.trim().toLowerCase();
+            var wanted = branch.value;
+            rows.forEach(function (row) {
+                var value = row.getAttribute('data-branch') || '';
+                row.hidden = !((!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
+                    (!wanted || (wanted === '__none' ? value === '' : value === wanted)));
+            });
+        };
+        search.addEventListener('input', narrow);
+        branch.addEventListener('change', narrow);
+    }
+
     window.addEventListener('beforeunload', function (event) {
-        if (sending || !marked().length) return;
+        if (sending || !changed().length) return;
         event.preventDefault();
         event.returnValue = '';
     });

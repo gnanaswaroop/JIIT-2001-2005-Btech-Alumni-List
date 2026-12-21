@@ -401,22 +401,21 @@ html.card-open, html.card-open body { overflow: hidden; }
 .stats-notes p { font-size: var(--fs-body); color: var(--ink-3); margin: 0 0 10px; }
 .stats-notes strong { display: block; color: var(--ink); }
 
-/* Bulk review: a verdict for each row, then one message. */
-.review-list { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.review-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--hairline); }
-.review-who { min-width: 0; overflow-wrap: anywhere; }
-.verdict { display: flex; gap: 6px; }
-.verdict button { min-height: 36px; padding: 0 13px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
-.verdict button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.verdict button[data-verdict="wrong"][aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: var(--page); }
-.review-note { grid-column: 1 / -1; width: 100%; min-height: 62px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; resize: vertical; }
-.review-fix { grid-column: 1 / -1; display: grid; gap: 8px; }
-.review-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
-.review-field { display: grid; gap: 4px; min-width: 0; }
-.review-field label, .review-fix > label { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
-.review-field .select, .review-field .search { width: 100%; min-height: 38px; font-size: var(--fs-body); }
-.review-fix .review-note { min-height: 56px; }
-.review-hint { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+/* Corrections: an unconfirmed card carries an Edit button and, once opened, its fields. */
+.review-list { container-type: inline-size; }
+.review-list .row { cursor: default; }
+.review-list .row:hover { background: transparent; }
+.row-edit { grid-column: 1 / -1; cursor: auto; }
+.edit-open { min-height: 32px; padding: 0 14px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
+.edit-open[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.edit-form { display: grid; gap: 10px; margin-top: 10px; }
+.edit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
+.edit-field { display: grid; gap: 4px; min-width: 0; }
+.edit-field label { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
+.edit-field .select, .edit-field .search { width: 100%; min-width: 0; min-height: 38px; font-size: var(--fs-body); }
+.edit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.edit-status { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+.review-note { width: 100%; min-height: 56px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; resize: vertical; }
 .review-bar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 16px; background: var(--raised); border: 1px solid var(--hairline); border-radius: 12px; }
 .review-bar p { margin: 0; font-size: var(--fs-caption); color: var(--ink-2); }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -442,7 +441,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .summary { grid-template-columns: minmax(0, 1fr); }
-  .review-row { grid-template-columns: minmax(0, 1fr); }
-  .review-fields { grid-template-columns: minmax(0, 1fr); }
+  .edit-open { min-height: 44px; }
+  .edit-fields { grid-template-columns: minmax(0, 1fr); }
   .share { min-height: 44px; }
 }

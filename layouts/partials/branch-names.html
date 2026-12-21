@@ -1,0 +1,6 @@
+{{- /* Every branch a correction can pick: the known ones and any the batch uses. */ -}}
+{{- $names := slice -}}
+{{- range $k, $v := site.Data.shared.branches -}}{{- $names = $names | append $k -}}{{- end -}}
+{{- range . -}}{{- with .branch_group -}}{{- $names = $names | append . -}}{{- end -}}{{- end -}}
+{{- $names = $names | uniq | sort -}}
+{{- return $names -}}

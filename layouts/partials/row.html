@@ -1,5 +1,7 @@
 {{ $campus := .campus }}
 {{ $batch := .batch }}
+{{/* On the review page links open in a new tab, so marks already made are not lost. */}}
+{{ $newTab := .newTab }}
 {{ with .person }}
 <article class="row" id="p-{{ .slug }}"
   data-name="{{ .name }}"
@@ -14,7 +16,7 @@
   <div class="row-alum">
     {{ if and .photo_url (ne .photo_source "profile-link") }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
     <div>
-      <h3 class="name"><a class="person-link" href="{{ $url }}">{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
+      <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
       <p class="branch">
         {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
         {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
@@ -31,8 +33,14 @@
     {{ if not .headerCurrent }}{{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}{{ end }}
   </div>
   <div class="row-links">
-    <a class="row-more" href="{{ $url }}" aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>
+    <a class="row-more" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }} aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>
     {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn"><img class="share-icon li-img" src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="16" height="16" alt="" onerror="this.style.display=&#39;none&#39;"><span>LinkedIn</span></a>{{ end }}
   </div>
+  {{ if .needsReview }}
+  {{ $bits := slice }}{{ range slice $role $company $location }}{{ with . }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
+  <div class="row-edit" data-role="{{ $role }}" data-company="{{ $company }}" data-location="{{ $location }}" data-profile="{{ .profile_url }}" data-now="{{ delimit (append (.branch_group | default "branch not recorded") $bits) " | " }}">
+    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" hidden>Edit</button>
+  </div>
+  {{ end }}
 </article>
 {{ end }}
