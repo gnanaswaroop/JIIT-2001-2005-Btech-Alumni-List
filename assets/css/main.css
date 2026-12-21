@@ -330,3 +330,5 @@ html.card-open, html.card-open body { overflow: hidden; }
 /* The branch and the time in the current role, called out on the card. */
 .branch-label { display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.35rem; }
 .branch-value { color: var(--ink-2); }
+.simple-list { list-style: none; margin: 4px 0 18px; padding: 0; }
+.simple-list li { padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
