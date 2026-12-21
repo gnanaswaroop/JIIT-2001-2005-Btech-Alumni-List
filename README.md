@@ -29,7 +29,7 @@ From inside this folder:
 
 ```bash
 git init -b main && git add . && git commit -m "JIIT alumni directories"
-git remote add origin https://github.com/gnanaswaroop/JIIT-2001-2005-Btech-Alumni-List.git
+git remote add origin https://github.com/gnanaswaroop/JIIT-Alumni.git
 git push -u origin main
 ```
 
