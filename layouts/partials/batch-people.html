@@ -5,6 +5,8 @@
 {{- $seen := dict -}}
 {{- range $cid, $c := . -}}
   {{- if ne $cid "meta" -}}
+    {{- $cmap := dict -}}
+    {{- range $c.careers.people -}}{{- $cmap = merge $cmap (dict .name .) -}}{{- end -}}
     {{- range $c.alumni -}}
       {{- $slug := .name | anchorize -}}
       {{- if index $seen $slug -}}
@@ -14,7 +16,10 @@
       {{- else -}}
         {{- $seen = merge $seen (dict $slug 1) -}}
       {{- end -}}
-      {{- $people = $people | append (merge . (dict "slug" $slug "course" $cid "course_label" $c.course.label)) -}}
+      {{- $nowCo := "" -}}
+      {{- with index $cmap .name -}}{{- range .timeline -}}{{- if and (eq .kind "work") (eq .to "now") -}}{{- $nowCo = .co -}}{{- end -}}{{- end -}}{{- end -}}
+      {{- $headerCurrent := and $nowCo .company (eq $nowCo .company) -}}
+      {{- $people = $people | append (merge . (dict "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

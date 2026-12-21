@@ -26,7 +26,7 @@
   </div>
   <div class="row-place">
     {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-    {{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}
+    {{ if not .headerCurrent }}{{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}{{ end }}
   </div>
   <div class="row-links">
     <a class="row-more" href="{{ $url }}" aria-label="View profile of {{ .name }}">View profile <span aria-hidden="true">&rarr;</span></a>

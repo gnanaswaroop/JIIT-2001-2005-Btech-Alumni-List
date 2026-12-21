@@ -5,7 +5,7 @@
    "name": "Ved Parveen Arya",
    "status": "proposed",
    "source": "alumnius.net Jaypee 2005 graduates page",
-   "why": "Education line states the batch. Not on the 172 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
+   "why": "Education line states the batch. Not on the 169 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
    "timeline": [
     {
      "kind": "work",
@@ -87,12 +87,7 @@
   }
  ],
  "stats": {
-  "people": 172,
-  "companies": 117,
-  "withTimeline": 168,
-  "withEducation": 58,
-  "withWork": 168,
-  "withLegacyPath": 122
+  "people": 172
  },
  "people": [
   {
@@ -3186,7 +3181,7 @@
    ]
   },
   {
-   "name": "Anupam R.",
+   "name": "Anupam Rastogi",
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rastogianupam",
    "branch": "Electronics and Communication",
@@ -3628,6 +3623,78 @@
      "co": "NatureSoft",
      "from": "2005-01",
      "to": "2005-04",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "name": "Anurag Kumar",
+   "status": "confirmed",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": {
+    "co": "Aegis Preflight",
+    "from": "2026-07"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Aegis Preflight",
+     "qual": "Senior Principal Engineer",
+     "field": "",
+     "from": "2026-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Senior Software Development Manager",
+     "field": "",
+     "from": "2021-07",
+     "to": "2026-06"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Software Development Manager",
+     "field": "",
+     "from": "2018-07",
+     "to": "2021-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Aegis Preflight",
+     "from": "2026-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2021-07",
+     "to": "2026-06",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2018-07",
+     "to": "2021-06",
      "tag": ""
     },
     {
@@ -4246,18 +4313,61 @@
   },
   {
    "name": "Ateeq Khushboo",
-   "status": "record",
-   "url": "",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/khushboo-goyal01",
    "branch": "Information Technology",
-   "current": null,
+   "current": {
+    "co": "Coforge",
+    "from": "2024-07"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "Infosys",
-     "qual": "",
+     "kind": "work",
+     "co": "Coforge",
+     "qual": "Senior Consultant",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2024-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Coforge",
+     "qual": "Technical Architect",
+     "field": "",
+     "from": "2022-06",
+     "to": "2024-07"
+    },
+    {
+     "kind": "work",
+     "co": "Trigyn Technologies",
+     "qual": "Associate Technical Architect",
+     "field": "",
+     "from": "2021-06",
+     "to": "2022-06"
+    },
+    {
+     "kind": "work",
+     "co": "Trigyn Technologies",
+     "qual": "Technical Specialist",
+     "field": "",
+     "from": "2015-12",
+     "to": "2022-06"
+    },
+    {
+     "kind": "work",
+     "co": "Polaris Software Labs",
+     "qual": "Associate Consultant",
+     "field": "",
+     "from": "2009-10",
+     "to": "2013-08"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "Technology Analyst",
+     "field": "",
+     "from": "2005-09",
+     "to": "2009-10"
     },
     {
      "kind": "education",
@@ -4266,16 +4376,52 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "Coforge",
+     "from": "2024-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Coforge",
+     "from": "2022-06",
+     "to": "2024-07",
+     "tag": ""
+    },
+    {
+     "co": "Trigyn Technologies",
+     "from": "2021-06",
+     "to": "2022-06",
+     "tag": ""
+    },
+    {
+     "co": "Trigyn Technologies",
+     "from": "2015-12",
+     "to": "2022-06",
+     "tag": ""
+    },
+    {
+     "co": "Polaris Software Labs",
+     "from": "2009-10",
+     "to": "2013-08",
+     "tag": ""
+    },
+    {
      "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "from": "2005-09",
+     "to": "2009-10",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -6061,7 +6207,7 @@
    ]
   },
   {
-   "name": "Dush M (Dushyant)",
+   "name": "Dushyant Maheshwari",
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/dushyanm",
    "branch": "Electronics and Communication",
@@ -6204,61 +6350,6 @@
     },
     {
      "co": "Nature-Soft",
-     "from": "2005-01",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
-   ]
-  },
-  {
-   "name": "Dushyant Maheshwari",
-   "status": "record",
-   "url": "",
-   "branch": "Electronics and Communication",
-   "current": null,
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "HCL Technologies",
-     "qual": "",
-     "field": "",
-     "from": "2006-07",
-     "to": "2007-12"
-    },
-    {
-     "kind": "work",
-     "co": "Naturesoft",
-     "qual": "",
-     "field": "",
-     "from": "2005-01",
-     "to": "2006-07"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication",
-     "from": "2001",
-     "to": "2005",
-     "source": "record",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "HCL Technologies",
-     "from": "2006-07",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "Naturesoft",
      "from": "2005-01",
      "to": "2006-07",
      "tag": ""
@@ -6418,8 +6509,35 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Ericsson",
+    "from": "2024-07"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Lead - Technical and Sales Support",
+     "field": "",
+     "from": "2024-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Technical Lead",
+     "field": "",
+     "from": "2019-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Solution Architect",
+     "field": "",
+     "from": "2014-11",
+     "to": "now"
+    },
     {
      "kind": "record",
      "co": "Infosys",
@@ -6435,16 +6553,40 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "Ericsson",
+     "from": "2024-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Ericsson",
+     "from": "2019-10",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Ericsson",
+     "from": "2014-11",
+     "to": "now",
+     "tag": ""
+    },
+    {
      "co": "Infosys",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -8947,6 +9089,78 @@
    ]
   },
   {
+   "name": "Kirti Das",
+   "status": "confirmed",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": {
+    "co": "Oracle",
+    "from": "2018-04"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Lead Principal Application Software Engineer",
+     "field": "",
+     "from": "2018-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2013-02",
+     "to": "2018-03"
+    },
+    {
+     "kind": "work",
+     "co": "Oracle",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2010-12",
+     "to": "2013-01"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Oracle",
+     "from": "2018-04",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2013-02",
+     "to": "2018-03",
+     "tag": ""
+    },
+    {
+     "co": "Oracle",
+     "from": "2010-12",
+     "to": "2013-01",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
    "name": "Krishnaveni Chitrapu",
    "status": "record",
    "url": "",
@@ -8983,36 +9197,157 @@
   },
   {
    "name": "Kushagra Jindal",
-   "status": "record",
-   "url": "",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/kushagra-jindal-b1a50015",
    "branch": "ECE",
-   "current": null,
+   "current": {
+    "co": "Mastercard",
+    "from": "2021-11"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "vCustomer",
-     "qual": "",
+     "kind": "work",
+     "co": "Mastercard",
+     "qual": "Director of Engineering",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2021-11",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Mastercard",
+     "qual": "Principal Software Architect",
+     "field": "",
+     "from": "2019-12",
+     "to": "2021-11"
+    },
+    {
+     "kind": "work",
+     "co": "Mastercard",
+     "qual": "Solution Architect - Data & Cloud Services",
+     "field": "",
+     "from": "2018-05",
+     "to": "2019-12"
+    },
+    {
+     "kind": "work",
+     "co": "Lenovo",
+     "qual": "AWS Solution Architect / Data Analytics / AI Platform",
+     "field": "",
+     "from": "2015-02",
+     "to": "2018-04"
+    },
+    {
+     "kind": "work",
+     "co": "Railinc Corp.",
+     "qual": "Cloud & JAVA-J2EE Solution Architect",
+     "field": "",
+     "from": "2013-11",
+     "to": "2015-03"
+    },
+    {
+     "kind": "work",
+     "co": "Mann-India Technologies Pvt. Ltd.",
+     "qual": "Technical Architect & System Analyst",
+     "field": "",
+     "from": "2010-04",
+     "to": "2013-11"
+    },
+    {
+     "kind": "work",
+     "co": "3Pillar Global",
+     "qual": "Senior Software Engineer, Project Lead",
+     "field": "",
+     "from": "2009-09",
+     "to": "2010-04"
+    },
+    {
+     "kind": "work",
+     "co": "SDG Corporation",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2007-08",
+     "to": "2009-09"
+    },
+    {
+     "kind": "work",
+     "co": "FranConnect",
+     "qual": "SE",
+     "field": "",
+     "from": "2005-07",
+     "to": "2007-08"
     },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "ECE",
+     "field": "Electronics and Communication Engineering",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "co": "Mastercard",
+     "from": "2021-11",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Mastercard",
+     "from": "2019-12",
+     "to": "2021-11",
+     "tag": ""
+    },
+    {
+     "co": "Mastercard",
+     "from": "2018-05",
+     "to": "2019-12",
+     "tag": ""
+    },
+    {
+     "co": "Lenovo",
+     "from": "2015-02",
+     "to": "2018-04",
+     "tag": ""
+    },
+    {
+     "co": "Railinc Corp.",
+     "from": "2013-11",
+     "to": "2015-03",
+     "tag": ""
+    },
+    {
+     "co": "Mann-India Technologies Pvt. Ltd.",
+     "from": "2010-04",
+     "to": "2013-11",
+     "tag": ""
+    },
+    {
+     "co": "3Pillar Global",
+     "from": "2009-09",
+     "to": "2010-04",
+     "tag": ""
+    },
+    {
+     "co": "SDG Corporation",
+     "from": "2007-08",
+     "to": "2009-09",
+     "tag": ""
+    },
+    {
+     "co": "FranConnect",
+     "from": "2005-07",
+     "to": "2007-08",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -9949,8 +10284,8 @@
   },
   {
    "name": "Naveen kr. Vemulapalli",
-   "status": "unresolved",
-   "url": "https://linkedin.com/in/naveen-vemulapalli-0122b713",
+   "status": "record",
+   "url": "",
    "branch": "Electronics and Communication",
    "current": null,
    "timeline": [
@@ -9984,11 +10319,78 @@
   },
   {
    "name": "Neelima B",
-   "status": "unresolved",
+   "status": "confirmed",
    "url": "https://www.linkedin.com/in/bneelima",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "ServiceNow",
+    "from": "2022-09"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "ServiceNow",
+     "qual": "Senior Staff Software Engineer",
+     "field": "",
+     "from": "2022-09",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Senior Architect",
+     "field": "",
+     "from": "2020-04",
+     "to": "2021-10"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Architect",
+     "field": "",
+     "from": "2017-07",
+     "to": "2020-03"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Associate Architect",
+     "field": "",
+     "from": "2015-07",
+     "to": "2017-06"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2013-02",
+     "to": "2015-06"
+    },
+    {
+     "kind": "work",
+     "co": "GXS",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2010-08",
+     "to": "2012-10"
+    },
+    {
+     "kind": "work",
+     "co": "Aricent",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2008-11",
+     "to": "2010-08"
+    },
+    {
+     "kind": "work",
+     "co": "Accenture",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2007-10",
+     "to": "2008-10"
+    },
     {
      "kind": "record",
      "co": "Quark",
@@ -10004,16 +10406,70 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "ServiceNow",
+     "from": "2022-09",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2020-04",
+     "to": "2021-10",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2017-07",
+     "to": "2020-03",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2015-07",
+     "to": "2017-06",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2013-02",
+     "to": "2015-06",
+     "tag": ""
+    },
+    {
+     "co": "GXS",
+     "from": "2010-08",
+     "to": "2012-10",
+     "tag": ""
+    },
+    {
+     "co": "Aricent",
+     "from": "2008-11",
+     "to": "2010-08",
+     "tag": ""
+    },
+    {
+     "co": "Accenture",
+     "from": "2007-10",
+     "to": "2008-10",
+     "tag": ""
+    },
+    {
      "co": "Quark",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -12795,6 +13251,64 @@
    ]
   },
   {
+   "name": "Punit Kainthola",
+   "status": "confirmed",
+   "url": "",
+   "branch": "",
+   "current": {
+    "co": "Tata Consultancy Services",
+    "from": "2006-02"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Project Lead",
+     "field": "",
+     "from": "2020-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "IT Consultant",
+     "field": "",
+     "from": "2006-02",
+     "to": "2020-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2020-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2006-02",
+     "to": "2020-06",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
    "name": "Rachana Chokkapu",
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/rachana-chokkapu-37a8273",
@@ -13895,72 +14409,6 @@
    ]
   },
   {
-   "name": "Ravikiran Chittum",
-   "status": "confirmed",
-   "url": "https://www.linkedin.com/in/ravirikanc",
-   "branch": "Electrical, Electronics and Communications Engineering",
-   "current": {
-    "co": "Semtech",
-    "from": "2012-09"
-   },
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "Semtech",
-     "qual": "",
-     "field": "",
-     "from": "2012-09",
-     "to": "now"
-    },
-    {
-     "kind": "work",
-     "co": "Cognizant Technology Solutions",
-     "qual": "",
-     "field": "",
-     "from": "2006-01",
-     "to": "2012-09"
-    },
-    {
-     "kind": "work",
-     "co": "HCL Technologies",
-     "qual": "",
-     "field": "",
-     "from": "2005-02",
-     "to": "2006-01"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "Bachelor of Technology (B.Tech.)",
-     "field": "Electrical, Electronics and Communications Engineering",
-     "from": "2001",
-     "to": "2005",
-     "source": "profile",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Semtech",
-     "from": "2012-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant Technology Solutions",
-     "from": "2006-01",
-     "to": "2012-09",
-     "tag": ""
-    },
-    {
-     "co": "HCL Technologies",
-     "from": "2005-02",
-     "to": "2006-01",
-     "tag": ""
-    }
-   ]
-  },
-  {
    "name": "Richa Sharma",
    "status": "record",
    "url": "",
@@ -13997,16 +14445,16 @@
   },
   {
    "name": "Rohit Rawat",
-   "status": "confirmed",
-   "url": "https://www.linkedin.com/in/rohitrawat9",
-   "branch": "Information Technology",
+   "status": "record",
+   "url": "",
+   "branch": "",
    "current": null,
    "timeline": [
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Information Technology",
+     "field": "",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -14836,81 +15284,7 @@
      "tag": ""
     }
    ]
-  },
-  {
-   "name": "Saurabh Chaturvedi",
-   "status": "confirmed",
-   "url": "https://www.linkedin.com/in/saurabh-chaturvedi-5a55b513",
-   "branch": "Electronics and Communication Engineering",
-   "current": {
-    "co": "Cadence",
-    "from": ""
-   },
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "Planetcast Media Services Limited",
-     "qual": "Hub and RF Engineer",
-     "field": "",
-     "from": "2005-06",
-     "to": "2006-07"
-    },
-    {
-     "kind": "work",
-     "co": "Cadence",
-     "qual": "Consultant",
-     "field": "",
-     "from": "",
-     "to": "now"
-    },
-    {
-     "kind": "education",
-     "co": "Guru Gobind Singh Indraprastha University",
-     "qual": "M.Tech",
-     "field": "VLSI Design",
-     "from": "2006",
-     "to": "2008",
-     "source": "profile"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication Engineering",
-     "from": "2001",
-     "to": "2005",
-     "source": "record",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Planetcast Media Services Limited",
-     "from": "2005-06",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Cadence",
-     "from": "",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Guru Gobind Singh Indraprastha University",
-     "from": "2006",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
-   ]
-  },
-  {
+  },  {
    "name": "Saurabh Gangwal",
    "status": "confirmed",
    "url": "https://linkedin.com/in/saurabhgangwal",
@@ -16265,7 +16639,7 @@
      "field": "",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
@@ -17845,8 +18219,35 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "State Bank of India",
+    "from": "2022-04"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Assistant General Manager",
+     "field": "",
+     "from": "2022-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Chief Manager",
+     "field": "",
+     "from": "2011-01",
+     "to": "2022-04"
+    },
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Assistant Manager",
+     "field": "",
+     "from": "2008-11",
+     "to": "2010-11"
+    },
     {
      "kind": "record",
      "co": "Interra Information Technologies",
@@ -17862,16 +18263,40 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "State Bank of India",
+     "from": "2022-04",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "State Bank of India",
+     "from": "2011-01",
+     "to": "2022-04",
+     "tag": ""
+    },
+    {
+     "co": "State Bank of India",
+     "from": "2008-11",
+     "to": "2010-11",
+     "tag": ""
+    },
+    {
      "co": "Interra Information Technologies",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -18484,36 +18909,116 @@
   },
   {
    "name": "Vikrant Upneja",
-   "status": "record",
+   "status": "confirmed",
    "url": "",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Appirio",
+    "from": "2021-04"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "Interra Information Technologies",
+     "kind": "work",
+     "co": "Appirio",
+     "qual": "Lead Technical Architect",
+     "field": "",
+     "from": "2021-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Traction on Demand",
+     "qual": "Technical Architect",
+     "field": "",
+     "from": "2020-02",
+     "to": "2021-03"
+    },
+    {
+     "kind": "work",
+     "co": "3Pillar Global",
+     "qual": "Senior Technical Manager",
+     "field": "",
+     "from": "2014-03",
+     "to": "2020-02"
+    },
+    {
+     "kind": "work",
+     "co": "Astadia",
+     "qual": "Integration Architect",
+     "field": "",
+     "from": "2012-02",
+     "to": "2014-02"
+    },
+    {
+     "kind": "work",
+     "co": "Interra IT",
      "qual": "",
      "field": "",
+     "from": "2005-01",
+     "to": "2012-01"
+    },
+    {
+     "kind": "education",
+     "co": "Institute of Management Technology, Ghaziabad",
+     "qual": "PGDBM",
+     "field": "Business Management",
      "from": "",
-     "to": ""
+     "to": "",
+     "source": "profile"
     },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Computer Science",
+     "field": "Computer Science and Engineering",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
-     "co": "Interra Information Technologies",
+     "co": "Appirio",
+     "from": "2021-04",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Traction on Demand",
+     "from": "2020-02",
+     "to": "2021-03",
+     "tag": ""
+    },
+    {
+     "co": "3Pillar Global",
+     "from": "2014-03",
+     "to": "2020-02",
+     "tag": ""
+    },
+    {
+     "co": "Astadia",
+     "from": "2012-02",
+     "to": "2014-02",
+     "tag": ""
+    },
+    {
+     "co": "Interra IT",
+     "from": "2005-01",
+     "to": "2012-01",
+     "tag": ""
+    },
+    {
+     "co": "Institute of Management Technology, Ghaziabad",
      "from": "",
      "to": "",
-     "tag": "record"
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },

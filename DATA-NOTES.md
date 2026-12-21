@@ -13,9 +13,9 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `company` | Current company. "Not stated on the profile" when the profile does not say. |
 | `location` | The location line the profile states. |
 | `branch` | The branch as read from the profile, in the profile's own wording. Empty when the profile does not show it. |
-| `branch_group` | The canonical branch the filter uses: Computer Science, Electronics and Communication, Electrical and Electronics, Information Technology. Empty when no branch is recorded. |
+| `branch_group` | The canonical branch the filter uses: Computer Science, Electronics and Electrical, Information Technology. These are the keys in `data/shared/branches.json`, and a value that is not one of them is slugged from its own name. Empty when no branch is recorded. |
 | `branch_manual` | A branch you added by hand, for people whose profile hides it. Leave empty otherwise. When set, it is used in place of `branch_group`. |
-| `branch_source` | `profile` when the branch came from the profile, `manual` when it came from `branch_manual`. A hand-added tag is badged "tagged by hand" on the row so it is never mistaken for something a source said. |
+| `branch_source` | `profile` when the branch came from the profile or a public copy of one, `institution` when it came from JIIT's own placement record, `manual` when it came from `branch_manual`, `owner` when the owner checked the link. A hand-added tag is badged "tagged by hand" on the row so it is never mistaken for something a source said. |
 | `profile_url` | The public LinkedIn profile. Empty for the two people known only from JIIT's own pages. |
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
 | `photo_source` | `licdn` when `photo_url` is an image on LinkedIn's hosts, `profile-link` when it falls back to the profile URL. |
@@ -23,7 +23,8 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
-| `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Shown under the row and never removed just because time passed. |
+| `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Kept in the data only: no template reads it, so it is not shown on the person page or the row, and the Data notes link goes to this file on GitHub rather than to a page on the site. What readers do see are the name note under the heading and `out_of_date_note` under the headline. |
+| `out_of_date`, `out_of_date_note` | Set together when the company on the row is the 2005 placement and not the job running now. The note is shown under the headline, and hidden when the headline already names the company of the current job. |
 | `sources` | Links backing a row that does not rest on a profile alone. |
 
 ## Adding a person
