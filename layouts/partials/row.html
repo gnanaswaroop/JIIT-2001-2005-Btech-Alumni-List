@@ -30,7 +30,7 @@
   </div>
   <div class="row-place">
     {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-    
+    {{ if not .headerCurrent }}{{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}{{ end }}
   </div>
   <div class="row-links">
     <a class="row-more" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }} aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>

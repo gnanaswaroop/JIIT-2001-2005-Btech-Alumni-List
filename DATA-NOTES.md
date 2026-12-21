@@ -31,7 +31,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
 | `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Kept in the data only: no template reads it, so it is not shown on the person page, the row or the review form, and the Data notes link goes to this file on GitHub rather than to a page on the site. |
-| `out_of_date_note` | Kept in the data only: no template reads it. There is no separate out-of-date flag either; the filter and the map read `status` like everything else. |
+| `out_of_date_note` | Shown on the row and under the headline when the company is the 2005 placement and not the job running now, so an old employer is never read as the current one; hidden when the headline already names the company of the current job. There is no separate out-of-date flag either; the filter and the map read `status` like everything else. |
 | `sources` | Links backing a row that does not rest on a profile alone. |
 
 ## Adding a person
