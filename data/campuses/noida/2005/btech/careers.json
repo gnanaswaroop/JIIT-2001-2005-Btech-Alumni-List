@@ -11034,41 +11034,6 @@
    ]
   },
   {
-   "name": "P. Vishnu Chaitanya",
-   "status": "unresolved",
-   "url": "",
-   "branch": "Computer Science",
-   "current": null,
-   "timeline": [
-    {
-     "kind": "record",
-     "co": "Naturesoft",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Computer Science",
-     "from": "2001",
-     "to": "2005",
-     "source": "record",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Naturesoft",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
-   ]
-  },
-  {
    "name": "Pallav Paliwal",
    "status": "record",
    "url": "",
@@ -19271,6 +19236,64 @@
      "from": "2006",
      "to": "2007",
      "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "name": "Vishnu Paturi",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/vpaturi/",
+   "branch": "Computer Science",
+   "current": {
+    "co": "Amazon Web Services",
+    "from": "2020"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Amazon Web Services",
+     "qual": "Senior Manager, AWS Security (Product Security Engineering)",
+     "field": "",
+     "from": "2020",
+     "to": "now"
+    },
+    {
+     "kind": "record",
+     "co": "Naturesoft",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ],
+   "path": [
+    {
+     "co": "Amazon Web Services",
+     "from": "2020",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Naturesoft",
+     "from": "",
+     "to": "",
+     "tag": "record"
     },
     {
      "co": "Jaypee Institute of Information Technology",
