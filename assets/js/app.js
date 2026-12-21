@@ -22,59 +22,55 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
     var search = document.getElementById('search');
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-branch]'));
-    var staleChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-stale]'));
+    var branchSelect = document.getElementById('branch-filter');
+    var staleSelect = document.getElementById('stale-filter');
+    var foot = document.getElementById('list-foot');
+    var pageStatus = document.getElementById('page-status');
+    var more = document.getElementById('show-more');
+    var PAGE = 25;
+    var limit = PAGE;
     var shown = document.getElementById('shown');
     var empty = document.getElementById('empty');
     var query = '';
     var branch = '';
     var stale = '';
 
-    function apply() {
+    // Rows past the page limit stay in the DOM, so the map and search still
+    // see everyone; they are only held back from view.
+    function apply(keepPage) {
+        if (!keepPage) limit = PAGE;
         var count = 0;
+        var onPage = 0;
         JIIT.filter.query = query;
         JIIT.filter.branch = branch;
         JIIT.filter.stale = stale;
         rows.forEach(function (row) {
-            var visible = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '', row.getAttribute('data-stale') || '');
-            row.hidden = !visible;
-            if (visible) count++;
+            var match = JIIT.matches(row.getAttribute('data-search'), row.getAttribute('data-branch') || '', row.getAttribute('data-key') || '', row.getAttribute('data-stale') || '');
+            if (match) count++;
+            var paged = match && count > limit;
+            row.hidden = !match;
+            row.classList.toggle('is-paged', paged);
+            if (match && !paged) onPage++;
         });
         if (shown) shown.textContent = count === rows.length ? String(rows.length) : count + ' of ' + rows.length;
         if (empty) empty.hidden = count > 0;
-        updateFilters();
-        document.dispatchEvent(new Event('listfilter'));
+        if (foot) foot.hidden = onPage >= count;
+        if (pageStatus) pageStatus.textContent = 'Showing ' + onPage + ' of ' + count + ' profiles';
+        if (!keepPage) document.dispatchEvent(new Event('listfilter'));
     }
 
-    // The filters sit behind one closed control, so the page reads as the list
-    // and the map first. The control says what is on, and opens itself when
-    // something is applied - from a tap, a shared link or a map pick.
-    var filtersBox = document.getElementById('filters');
-    var filtersCount = document.getElementById('filters-count');
-
-    function activeFilters() {
-        var active = [];
-        if (query) active.push('search');
-        if (branch) active.push('branch');
-        if (stale) active.push('record');
-        if (JIIT.filter.keys && JIIT.filter.keys.length) active.push('map');
-        return active;
-    }
-
-    function updateFilters() {
-        var active = activeFilters();
-        if (filtersCount) {
-            filtersCount.textContent = active.length ? String(active.length) : '';
-            filtersCount.hidden = !active.length;
-        }
-        if (filtersBox) {
-            filtersBox.classList.toggle('has-active', active.length > 0);
-            if (active.length) filtersBox.open = true;
-        }
-    }
-
-    JIIT.updateFilters = updateFilters;
     JIIT.apply = apply;
+    JIIT.showAll = function () {
+        limit = rows.length;
+        apply(true);
+    };
+
+    if (more) {
+        more.addEventListener('click', function () {
+            limit += PAGE;
+            apply(true);
+        });
+    }
 
     if (search) {
         search.addEventListener('input', function (event) {
@@ -83,23 +79,19 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         });
     }
 
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            chips.forEach(function (other) { other.classList.remove('is-on'); });
-            chip.classList.add('is-on');
-            branch = chip.getAttribute('data-branch') || '';
+    if (branchSelect) {
+        branchSelect.addEventListener('change', function () {
+            branch = branchSelect.value;
             apply();
         });
-    });
+    }
 
-    staleChips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            staleChips.forEach(function (other) { other.classList.remove('is-on'); });
-            chip.classList.add('is-on');
-            stale = chip.getAttribute('data-stale') || '';
+    if (staleSelect) {
+        staleSelect.addEventListener('change', function () {
+            stale = staleSelect.value;
             apply();
         });
-    });
+    }
 
     // A filtered view is shareable: ?branch=Information%20Technology&q=noida
     (function () {
@@ -113,17 +105,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         }
         if (wantedBranch !== null) {
             branch = wantedBranch;
-            chips.forEach(function (chip) {
-                chip.classList.toggle('is-on', (chip.getAttribute('data-branch') || '') === branch);
-            });
+            if (branchSelect) branchSelect.value = branch;
         }
         if (wantedStale) {
             stale = wantedStale;
-            staleChips.forEach(function (chip) {
-                chip.classList.toggle('is-on', (chip.getAttribute('data-stale') || '') === stale);
-            });
+            if (staleSelect) staleSelect.value = stale;
         }
-        if (wantedQuery || wantedBranch !== null || wantedStale) apply();
+        if (rows.length) apply();
     })();
 
     Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
@@ -132,7 +120,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             var target = rows.filter(function (row) {
                 return !row.hidden && (row.getAttribute('data-name') || '').toUpperCase().indexOf(letter) === 0;
             })[0];
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!target) return;
+            if (target.classList.contains('is-paged')) {
+                var matching = rows.filter(function (row) { return !row.hidden; });
+                limit = Math.ceil((matching.indexOf(target) + 1) / PAGE) * PAGE;
+                apply(true);
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
 })();
@@ -303,6 +297,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
         card.hidden = true;
+        JIIT.showAll();
         var list = document.getElementById('list');
         if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -350,11 +345,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         }
         // One role line, the way the row renders it. The place is what the card
         // is about, so the row's location line would only repeat the title.
-        var detail = row.querySelector('.detail:not(.muted)') || row.querySelector('.detail');
-        if (detail && detail.textContent.trim()) {
+        var career = Array.prototype.map.call(row.querySelectorAll('.row-career .detail'), function (part) {
+            return part.textContent.trim();
+        }).filter(Boolean).join(' \u00b7 ');
+        if (career) {
             var line = document.createElement('p');
             line.className = 'map-card-line muted';
-            line.innerHTML = detail.innerHTML;
+            line.textContent = career;
             li.appendChild(line);
         }
         return li;
@@ -365,6 +362,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     function placeCard() {
         if (!mapBlock) return;
         var phone = frame.clientWidth < 640;
+        card.classList.toggle('is-inflow', phone);
         if (phone) {
             if (card.parentNode !== mapBlock) mapBlock.insertBefore(card, frame.nextSibling);
         } else if (card.parentNode !== frame) {
@@ -448,7 +446,6 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // picked state, and so pickedPin points at the button on the page.
         render();
         buildCard();
-        if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
     function clearPick() {
@@ -463,7 +460,6 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         JIIT.fromMap = false;
         render();
         card.hidden = true;
-        if (JIIT.updateFilters) JIIT.updateFilters();
     }
 
     function render() {
@@ -672,15 +668,19 @@ function initShare(root) {
 }
 initShare(document);
 
+// The Instinct mailbox that takes corrections. It is put together here from
+// pieces, so the address is not written anywhere in the page.
+function correctionAddress() {
+    var parts = ['5saa8w', 'mail', 'instinct', 'com'];
+    return parts[0] + '@' + parts.slice(1).join('.');
+}
+
 // "Fix this info": opens a correction mail to Instinct with the row's details
-// already filled in, so the sender only has to say what should change. The
-// address is put together here from pieces, so it is not written anywhere in
-// the page or in the repository.
+// already filled in, so the sender only has to say what should change.
 function initFixInfo(root) {
     var links = Array.prototype.slice.call(root.querySelectorAll('[data-fix-info]'));
     if (!links.length) return;
-    var parts = ['5saa8w', 'mail', 'instinct', 'com'];
-    var address = parts[0] + '@' + parts.slice(1).join('.');
+    var address = correctionAddress();
     var fields = [
         ['data-fix-role', 'Role'],
         ['data-fix-company', 'Company'],
@@ -905,3 +905,142 @@ initLightbox(document);
         if (!modal.hidden) closeCard(true);
     });
 })();
+
+// Bulk review: mark many rows, then send them as one message to the Instinct
+// mailbox. Nothing is stored or posted; "Send" opens the sender's mail app.
+(function () {
+    var list = document.getElementById('review');
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll('.review-row'));
+    var search = document.getElementById('review-search');
+    var branch = document.getElementById('review-branch');
+    var status = document.getElementById('review-status');
+    var send = document.getElementById('review-send');
+    var copy = document.getElementById('review-copy');
+    // Some mail apps cut or refuse a long mailto link, so past this the message
+    // is copied for the sender to paste instead.
+    var MAX_LINK = 1900;
+
+    function verdictOf(row) {
+        var on = row.querySelector('.verdict button[aria-pressed="true"]');
+        return on ? on.getAttribute('data-verdict') : '';
+    }
+
+    function marked() {
+        return rows.filter(function (row) { return verdictOf(row); });
+    }
+
+    function subject() {
+        var n = marked().length;
+        return 'Bulk review: ' + n + (n === 1 ? ' row' : ' rows') + ', ' + list.getAttribute('data-batch');
+    }
+
+    function message() {
+        var right = [];
+        var wrong = [];
+        marked().forEach(function (row) {
+            var line = '- ' + row.getAttribute('data-name') + ' (' + row.getAttribute('data-now') + ')';
+            if (verdictOf(row) === 'ok') {
+                right.push(line);
+            } else {
+                var note = row.querySelector('.review-note').value.trim();
+                wrong.push(line + '\n  Should say: ' + (note || '(not given)'));
+            }
+        });
+        var out = ['Bulk review for ' + list.getAttribute('data-batch')];
+        if (right.length) out.push('', 'Confirmed as correct:', right.join('\n'));
+        if (wrong.length) out.push('', 'Needs a change:', wrong.join('\n'));
+        return out.join('\n');
+    }
+
+    function update() {
+        var n = marked().length;
+        status.textContent = n ? n + (n === 1 ? ' row marked.' : ' rows marked.') : 'Nothing marked yet.';
+        send.disabled = !n;
+        copy.disabled = !n;
+    }
+
+    list.addEventListener('click', function (event) {
+        var button = event.target.closest('.verdict button');
+        if (!button) return;
+        var row = button.closest('.review-row');
+        var was = button.getAttribute('aria-pressed') === 'true';
+        Array.prototype.forEach.call(row.querySelectorAll('.verdict button'), function (other) {
+            other.setAttribute('aria-pressed', 'false');
+        });
+        button.setAttribute('aria-pressed', was ? 'false' : 'true');
+        row.querySelector('.review-note').hidden = verdictOf(row) !== 'wrong';
+        update();
+    });
+
+    function narrow() {
+        var query = search.value.trim().toLowerCase();
+        var wanted = branch.value;
+        rows.forEach(function (row) {
+            var value = row.getAttribute('data-branch') || '';
+            var fits = (!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
+                (!wanted || (wanted === '__none' ? value === '' : value === wanted));
+            row.hidden = !fits;
+        });
+    }
+    search.addEventListener('input', narrow);
+    branch.addEventListener('change', narrow);
+
+    function copyText(text, done, failed) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, failed);
+        } else {
+            failed();
+        }
+    }
+
+    function full() {
+        return 'To: ' + correctionAddress() + '\nSubject: ' + subject() + '\n\n' + message();
+    }
+
+    // The clipboard is refused in some in-app browsers: show the whole message
+    // on the page, line breaks and all, ready to select.
+    function byHand() {
+        var box = document.getElementById('review-text');
+        document.getElementById('review-fallback').hidden = false;
+        box.value = full();
+        box.focus();
+        box.select();
+        status.textContent = 'Could not copy for you. The message is below, ready to select.';
+    }
+
+    // Opening a mail link can fire beforeunload; that is not leaving the page.
+    var sending = false;
+    function openMail(href) {
+        sending = true;
+        window.location.href = href;
+        window.setTimeout(function () { sending = false; }, 1000);
+    }
+
+    copy.addEventListener('click', function () {
+        copyText(full(), function () { status.textContent = 'Message copied, with the address and subject.'; }, byHand);
+    });
+
+    send.addEventListener('click', function () {
+        var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
+        var link = head + encodeURIComponent(message());
+        if (link.length <= MAX_LINK) {
+            openMail(link);
+            return;
+        }
+        copyText(message(), function () {
+            status.textContent = 'This is too long to fill in for you. The message is copied: paste it into the email that opens.';
+            openMail(head + encodeURIComponent('(Paste the copied message here.)'));
+        }, function () {
+            byHand();
+            openMail(head + encodeURIComponent('(Paste the message from the page here.)'));
+        });
+    });
+
+    window.addEventListener('beforeunload', function (event) {
+        if (sending || !marked().length) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
+})();
+

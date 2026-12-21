@@ -28,10 +28,10 @@ Where the record is thin, the page says so instead of guessing. "Unconfirmed" on
 
 ## Getting something fixed
 
-Use **Fix this info** on any row or person page. It opens a mail with that row's details already filled in, and a LinkedIn link is the most useful thing to send.
+Use **Fix this info** on any person page. It opens a mail with that row's details already filled in, and a LinkedIn link is the most useful thing to send.
 
 You can ask for a correction, for a photo to be taken down, or for a row to be removed. Messages go only to the maintainer.
 
 ## How it is built
 
-The site is a public repository, built with Hugo. Contribute, in the menu, opens it, and DATA-NOTES.md there describes how the list was compiled and what each field means.
+The site is a public repository, built with Hugo. Contribute, at the top of the page, opens it, and DATA-NOTES.md there describes how the list was compiled and what each field means.

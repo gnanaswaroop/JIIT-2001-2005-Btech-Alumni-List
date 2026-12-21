@@ -1,0 +1,4 @@
+{{/* Breadcrumbs. Takes a slice of (dict "label" "url"); an entry without url is the current page. */}}
+<nav class="crumbs" aria-label="Breadcrumb">
+  {{- range $i, $t := . }}{{ if $i }}<span class="crumb-sep" aria-hidden="true">/</span>{{ end }}{{ if $t.url }}<a href="{{ $t.url }}">{{ $t.label }}</a>{{ else }}<span aria-current="page">{{ $t.label }}</span>{{ end }}{{ end -}}
+</nav>

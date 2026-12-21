@@ -4,9 +4,15 @@
 {{ with .title }}{{ $title = . }}{{ end }}
 {{ $noBranch := 0 }}
 {{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
-{{ with .trail }}<nav class="crumbs" aria-label="Breadcrumb">{{ range $i, $t := . }}{{ if $i }} / {{ end }}<a href="{{ $t.url }}">{{ $t.label }}</a>{{ end }}</nav>{{ end }}
+{{ with .trail }}{{ partial "crumbs.html" . }}{{ end }}
 <header class="head">
   <p class="kicker">{{ $meta.kicker }}</p>
-  <h1>{{ if .link }}<a class="head-home" href="{{ .home }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h1>
-  {{ if ne .counts false }}<p class="counts"><span id="shown">{{ len $people }}</span> {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }} · {{ $noBranch }} without a branch recorded{{ end }} · updated {{ $meta.updated_short }}</p>{{ end }}
+  <h1>{{ $title }}</h1>
+  <div class="head-line">
+    <p class="counts">{{ len $people }} {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }} · {{ $noBranch }} without a branch recorded{{ end }} · Updated {{ $meta.updated_short }}</p>
+    <p class="head-actions">
+      {{ with .review }}<a class="arrow-link" href="{{ . }}">Confirm details in bulk <span aria-hidden="true">&rarr;</span></a>{{ end }}
+      {{ with .stats }}<a class="arrow-link" href="{{ . }}">How much is confirmed? <span aria-hidden="true">&rarr;</span></a>{{ end }}
+    </p>
+  </div>
 </header>

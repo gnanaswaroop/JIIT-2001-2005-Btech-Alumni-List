@@ -7,19 +7,10 @@
 
 {{/* The people on this page: the whole batch, or only one course, or only one branch of a course. */}}
 {{ $people := slice }}
-{{ range $cid, $c := $b }}
-  {{ if and (ne $cid "meta") (or (not $p.course) (eq $p.course $cid)) }}
-    {{ $cmap := dict }}
-    {{ range $c.careers.people }}{{ $cmap = merge $cmap (dict .name .) }}{{ end }}
-    {{ range $c.alumni }}
-      {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
-      {{ if or (not $p.branch) (eq $p.branch $bslug) }}
-        {{ $nowCo := "" }}
-        {{ with index $cmap .name }}{{ range .timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}{{ end }}
-        {{ $headerCurrent := and $nowCo .company (eq $nowCo .company) }}
-        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) }}
-      {{ end }}
-    {{ end }}
+{{ range partial "batch-people.html" $b }}
+  {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
+  {{ if and (or (not $p.course) (eq $p.course .course)) (or (not $p.branch) (eq $p.branch $bslug)) }}
+    {{ $people = $people | append . }}
   {{ end }}
 {{ end }}
 
@@ -27,23 +18,37 @@
 {{ with $p.course }}{{ $title = printf "%s · %s" (index $b . ).course.label $meta.title }}{{ end }}
 {{ with $p.branch_label }}{{ $title = printf "%s · %s" . $title }}{{ end }}
 
+{{ $here := not (or $p.course $p.branch) }}
 {{ $trail := slice
   (dict "label" "All batches" "url" site.BaseURL)
   (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL))
-  (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) }}
+  (dict "label" $p.batch "url" (cond $here "" (printf "%s/%s/" $p.campus $p.batch | relURL))) }}
+{{ with $p.branch_label }}{{ $trail = $trail | append (dict "label" .) }}{{ else }}{{ with $p.course_label }}{{ $trail = $trail | append (dict "label" .) }}{{ end }}{{ end }}
 
-{{ partial "site-header.html" (dict "link" false "trail" $trail "title" $title "meta" $meta "people" $people) }}
+{{ partial "site-header.html" (dict "trail" $trail "title" $title "meta" $meta "people" $people "stats" (printf "%s/%s/stats/" $p.campus $p.batch | relURL) "review" (printf "%s/%s/review/" $p.campus $p.batch | relURL)) }}
 
-<p class="stats-link"><a href="{{ printf "%s/%s/stats/" $p.campus $p.batch | relURL }}">How much of this batch is confirmed →</a></p>
+<div class="split">
+  <div class="split-map">
+    {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
+  </div>
+  <div class="split-list">
+    <div class="section-head">
+      <h2 class="section-title">Alumni directory</h2>
+      <p class="list-total"><span id="shown">{{ len $people }}</span> profiles</p>
+    </div>
+    {{ partial "controls.html" (dict "people" $people) }}
 
-{{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
-
-{{ partial "controls.html" (dict "people" $people) }}
-
-<section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
-  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
-</section>
+    <section class="list" id="list" aria-label="The list">
+      <div class="list-head" aria-hidden="true"><span>Alum</span><span>Career</span><span>Location</span><span>Profile</span></div>
+      {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
+      <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+    </section>
+    <div class="list-foot" id="list-foot" hidden>
+      <p id="page-status" aria-live="polite"></p>
+      <button type="button" class="btn btn-ghost" id="show-more">Show more alumni <span aria-hidden="true">&darr;</span></button>
+    </div>
+  </div>
+</div>
 
 <div class="person-card" id="person-card" hidden>
   <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
