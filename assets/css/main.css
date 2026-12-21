@@ -332,3 +332,12 @@ html.card-open, html.card-open body { overflow: hidden; }
 .branch-value { color: var(--ink-2); }
 .simple-list { list-style: none; margin: 4px 0 18px; padding: 0; }
 .simple-list li { padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
+.stats-link { margin: 4px 0 14px; font-size: 14px; }
+.stats-link a { color: var(--accent); }
+.stats-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 18px; }
+.stats-table th, .stats-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.stats-table thead th { font-weight: 600; color: var(--ink-2); }
+.stats-table td { font-variant-numeric: tabular-nums; }
+.stats-total th, .stats-total td { border-top: 1px solid var(--border-strong); font-weight: 600; }
+.stats-notes h2 { font-size: 16px; margin: 18px 0 6px; }
+.stats-notes p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 0 0 8px; }

@@ -13,6 +13,7 @@
   {{ range $year, $b := $cam }}
     {{ if ne $year "campus" }}
       {{ $.AddPage (dict "path" (printf "%s/%s" $cid $year) "title" $b.meta.title "params" (dict "campus" $cid "batch" $year) "layout" "batch") }}
+      {{ $.AddPage (dict "path" (printf "%s/%s/stats" $cid $year) "title" (printf "Stats · %s" $b.meta.title) "params" (dict "campus" $cid "batch" $year) "layout" "stats") }}
       {{ $seen := dict }}
       {{ range $cc, $c := $b }}
         {{ if ne $cc "meta" }}
