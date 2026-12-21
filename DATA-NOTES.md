@@ -23,12 +23,13 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
+| `last_source` | Written by `scripts/stamp_updated.py`, not by hand: the label of the source that the commit making the row's most recent change added, and empty when that change added none. The footer names it, so a row never says "last updated from" a source that did not update it. When it is empty the footer falls back to the profile, then to the first source. |
 | status rule | Status follows what the row's current role rests on. A current role confirmed from the person's own profile is Verified. A current role from anything else - an institute page, an alumni network card, a public copy, their own website - is Unverified. Out of date is only for a row with no current role at all, where the placement record is the whole of what we know. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
 | `caveat` | The row's own confidence note: an unconfirmed source, a year taken from a mirror listing, a duplicate profile. Kept in the data only: no template reads it, so it is not shown on the person page or the row, and the Data notes link goes to this file on GitHub rather than to a page on the site. What readers do see are the name note under the heading and `out_of_date_note` under the headline. |
-| `out_of_date`, `out_of_date_note` | Set together when the company on the row is the 2005 placement and not the job running now. The note is shown under the headline, and hidden when the headline already names the company of the current job. |
+| `out_of_date_note` | Shown under the headline when the company on the row is the 2005 placement and not the job running now; hidden when the headline already names the company of the current job. There is no separate out-of-date flag: the filter and the map read `status` like everything else, so the count on the batch page is the number of rows whose status is out of date. |
 | `sources` | Links backing a row that does not rest on a profile alone. |
 
 ## Adding a person
