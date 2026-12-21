@@ -8,7 +8,9 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | --- | --- |
 | `name` | The name as the source shows it. |
 | `name_inferred` | `true` when the profile shows only a first name and a surname initial, and the surname was completed from another public record. The row is badged "surname inferred". |
-| `name_note` | Why the person is on the list when it needs saying: the campus tag, the UPTU affiliation, the duplicate profile. Shown under the row. |
+| `name_note` | Why the person is on the list when it needs saying: the campus tag, the UPTU affiliation, the duplicate profile. Shown on the profile only for an inferred surname. |
+| `also_known_as` | Other names the person has gone by, shown in brackets after the current name. |
+| `updated_at`, `status`, `status_label` | Written by `python scripts/stamp_updated.py` from the git history. Commit a data change first, then run it and commit the result. |
 | `role` | Current role, as the profile states it. Empty or "Not shown on profile" when the profile does not say. |
 | `company` | Current company. "Not stated on the profile" when the profile does not say. |
 | `location` | The location line the profile states. |

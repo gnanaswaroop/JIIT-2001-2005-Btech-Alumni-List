@@ -19,7 +19,10 @@
   "caveat": "The photo is the one LinkedIn returns for this exact profile, read through Social Fetch on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T14:42:48+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Aarti Panwar",
@@ -41,7 +44,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Abhishek Anand",
@@ -63,7 +69,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Abhishek Asthana",
@@ -94,7 +103,10 @@
    }
   ],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Abhishek Santosh Gupta",
@@ -124,7 +136,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Abhishek Singh",
@@ -146,7 +161,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Adarsh Joshi",
@@ -172,7 +190,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Aditya Agarwal",
@@ -194,7 +215,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Aditya Chauhan",
@@ -227,7 +251,10 @@
   "out_of_date_note": "",
   "lat": 18.9582,
   "lng": 72.832,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Aditya Kothari",
@@ -249,7 +276,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Ajay Dhingra",
@@ -282,7 +312,10 @@
   "out_of_date_note": "",
   "lat": 12.9629,
   "lng": 77.5775,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Akhilesh Jaiswal",
@@ -304,7 +337,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Akshay Jitendra Deuskar",
@@ -330,7 +366,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Alekh Singh",
@@ -352,7 +391,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ami Bhushan",
@@ -374,7 +416,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Amit Kumar",
@@ -401,7 +446,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/amit-kumar-2216"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Amit Kumar Pandey",
@@ -432,7 +480,10 @@
    }
   ],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Amit Kumar Sinha",
@@ -454,7 +505,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Amit Sinha",
@@ -476,7 +530,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ankit Batra",
@@ -502,7 +559,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Ankit Garg",
@@ -524,7 +584,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ankur Goyal",
@@ -550,7 +613,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T16:29:05+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Ankur Jain",
@@ -576,7 +642,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Ankur Mehrotra",
@@ -598,7 +667,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ankur Shrotri",
@@ -620,7 +692,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Anshul Bhardwaj",
@@ -646,7 +721,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Anshuman Johari",
@@ -672,7 +750,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Anubha Gupta",
@@ -694,7 +775,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Anuj Agnihotri",
@@ -720,7 +804,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Anupam Rastogi",
@@ -742,7 +829,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T16:29:05+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Anurag Banerjee",
@@ -764,7 +854,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Anurag Kumar",
@@ -795,7 +888,10 @@
    }
   ],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Anurag Sethi",
@@ -821,7 +917,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Apoorva Srivastava",
@@ -843,7 +942,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ashish Raina",
@@ -876,7 +978,10 @@
   "out_of_date_note": "",
   "lat": 33.7489,
   "lng": -84.39,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ashutosh Sharma",
@@ -898,28 +1003,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
- },
- {
-  "name": "Ateeq Khushboo",
-  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists her under her former name, Ateeq Khushboo, placed with Infosys; the name change comes from her own correction mail of 21 December 2026.",
-  "name_inferred": false,
-  "role": "Senior Consultant",
-  "company": "Coforge",
-  "location": "Mumbai, Maharashtra, India",
-  "branch": "Information Technology",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
-  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
-  "photo_source": "socialtap.dev",
-  "no_profile": false,
-  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
-  "sources": [],
-  "branch_label": "Information Technology",
-  "branch_group": "Information Technology",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Atul Gupta",
@@ -941,7 +1028,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Atul Singh",
@@ -963,7 +1053,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Avijit Nanda",
@@ -1002,7 +1095,10 @@
   "branch_group": "Electronics and Electrical",
   "lat": 12.9716,
   "lng": 77.5946,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Bandan Das",
@@ -1038,7 +1134,10 @@
    }
   ],
   "branch_label": "Electronics and Communications",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Bhavana Tripathi",
@@ -1060,7 +1159,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical and Electronics Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Bhawana Bajaj",
@@ -1087,7 +1189,10 @@
     "label": "LinkedIn profile",
     "url": "https://www.linkedin.com/in/bhawana-bajaj-7553001b"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Bipin Gupta",
@@ -1115,7 +1220,10 @@
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Bobby Rajput",
@@ -1148,7 +1256,10 @@
   "out_of_date_note": "",
   "lat": 1.3521,
   "lng": 103.8198,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "C. Ravi Kiran",
@@ -1179,7 +1290,10 @@
   "branch_group": "Electronics and Electrical",
   "lat": 34.0522,
   "lng": -118.2437,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Chaitanya Ravi",
@@ -1201,7 +1315,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Charuni Srivastava",
@@ -1228,7 +1345,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Chirag Gupta",
@@ -1250,7 +1370,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Deepika Jain",
@@ -1285,7 +1408,10 @@
   "branch_group": "Information Technology",
   "lat": 12.9716,
   "lng": 77.5946,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Deepshika Goel",
@@ -1311,7 +1437,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Dhawal Jauhari",
@@ -1344,7 +1473,10 @@
   "out_of_date_note": "",
   "lat": 17.8079,
   "lng": 74.5932,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Dheeraj Gupta",
@@ -1370,7 +1502,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Dhruv Gupta",
@@ -1392,7 +1527,10 @@
   "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T16:29:05+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Dipti Kalia",
@@ -1414,7 +1552,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Divya Kaushik",
@@ -1447,7 +1588,10 @@
   "out_of_date_note": "2005 record, not current",
   "lat": 37.3541,
   "lng": -121.9552,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Dr. Pratika Dayal",
@@ -1482,7 +1626,10 @@
    }
   ],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Dr. Rishabh Jain",
@@ -1509,7 +1656,10 @@
    }
   ],
   "branch_label": "Not stated on the record",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Dushyant Maheshwari",
@@ -1531,7 +1681,10 @@
   "caveat": "Merged from a second row filed as Dushyant Maheshwari on the institute's placement record: that record lists him under Electronics and Communication as placed with Nature Soft, and the profile's first stop is Nature-Soft from January 2005 to July 2006, followed by HCL from July 2006 to December 2007, the same employers and months.",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ehsan Ali",
@@ -1564,7 +1717,10 @@
   "out_of_date_note": "",
   "lat": 51.5072,
   "lng": -0.1276,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gargi Datta Choudhury",
@@ -1589,7 +1745,10 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date": false
+  "out_of_date": false,
+  "updated_at": "2026-12-21T16:29:33+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gaurav Gaur",
@@ -1611,7 +1770,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gaurav Jain",
@@ -1637,7 +1799,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Gaurav Kumar Gupta",
@@ -1663,7 +1828,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Gaurav Mittal",
@@ -1685,7 +1853,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gaurav Rathore",
@@ -1707,7 +1878,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gautam Gulati",
@@ -1729,7 +1903,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Gourav Agarwal",
@@ -1751,7 +1928,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Harshvardhan Saraogi",
@@ -1773,7 +1953,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Himanshu Mehndiratta",
@@ -1795,7 +1978,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Himanshu Rawat",
@@ -1822,7 +2008,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/himanshu-rawat-37"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Isha Jain",
@@ -1844,7 +2033,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Jatin Bindra",
@@ -1871,7 +2063,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Jaya Jha",
@@ -1893,7 +2088,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Juhi Sethi",
@@ -1926,7 +2124,10 @@
   "out_of_date_note": "",
   "lat": 32.7792,
   "lng": -96.8089,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Jyoti Gupta",
@@ -1952,7 +2153,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Jyoti Saini",
@@ -1985,7 +2189,10 @@
   "out_of_date_note": "",
   "lat": 28.4595,
   "lng": 77.0266,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Kalyan Chaitanya",
@@ -2007,7 +2214,10 @@
   "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T16:29:05+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Karan Bhatia",
@@ -2029,7 +2239,40 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
+ },
+ {
+  "name": "Khushboo Goyal",
+  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists her under her former name, Ateeq Khushboo, placed with Infosys; the name change comes from her own correction mail of 21 December 2026.",
+  "also_known_as": ["Ateeq Khushboo"],
+  "name_inferred": false,
+  "role": "Senior Consultant",
+  "company": "Coforge",
+  "location": "Mumbai, Maharashtra, India",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
+  "photo_source": "socialtap.dev",
+  "no_profile": false,
+  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "out_of_date": true,
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T17:17:46+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Kingshuk Dutta",
@@ -2056,7 +2299,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/kingshuk-dutta-2"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Kirti Das",
@@ -2083,7 +2329,10 @@
    }
   ],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Krishnaveni Chitrapu",
@@ -2109,7 +2358,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Kushagra Jindal",
@@ -2140,7 +2392,10 @@
   "branch_group": "Electronics and Electrical",
   "lat": 40.7128,
   "lng": -74.006,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Manish Agarwal",
@@ -2166,7 +2421,10 @@
   "branch_label": "",
   "branch_group": "",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Manish Yadav",
@@ -2188,7 +2446,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Mansij Sharma",
@@ -2210,7 +2471,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Manu Gupta",
@@ -2232,7 +2496,10 @@
   "caveat": "Company from a trade-press interview of May 2025 that names them as VP, Digital Transformation and IT, Shahi Exports, Knits Division, which is the title his profile shows; his profile does not name the employer.",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Mohit Kalra",
@@ -2254,7 +2521,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Telecommunication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Mohit Sharma",
@@ -2276,7 +2546,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Mudit Tiwari",
@@ -2302,7 +2575,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Nakul Saxena",
@@ -2324,7 +2600,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Naveen kr. Vemulapalli",
@@ -2350,7 +2629,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T16:29:05+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Neelima B",
@@ -2375,7 +2657,10 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date": false
+  "out_of_date": false,
+  "updated_at": "2026-12-21T16:29:33+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Neha Jain",
@@ -2406,7 +2691,10 @@
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Nelly Khare",
@@ -2432,7 +2720,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Nidhi Shrivastav",
@@ -2458,7 +2749,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Nitin Sharma",
@@ -2480,7 +2774,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "P. Vishnu Chaitanya",
@@ -2506,7 +2803,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Pallav Paliwal",
@@ -2532,7 +2832,10 @@
   "branch_label": "",
   "branch_group": "",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Partha Pratim Nayak",
@@ -2554,7 +2857,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Pavani Regulagedda",
@@ -2576,7 +2882,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Payal Gupta",
@@ -2609,7 +2918,10 @@
   "out_of_date_note": "",
   "lat": 28.4595,
   "lng": 77.0266,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Piyusha Sachdeva",
@@ -2636,7 +2948,10 @@
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Prabhat Mishra",
@@ -2658,7 +2973,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Pradeep Singh",
@@ -2680,7 +2998,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Prakash Gupta",
@@ -2711,7 +3032,10 @@
    }
   ],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Pratap Narayan Pandey",
@@ -2733,7 +3057,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Prateek Tandon",
@@ -2766,7 +3093,10 @@
   "out_of_date_note": "",
   "lat": 37.3387,
   "lng": -121.8853,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Praveen Rathee",
@@ -2788,7 +3118,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Praveen Samudrala",
@@ -2810,7 +3143,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Praveen Verma",
@@ -2832,7 +3168,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Pravesh Verma",
@@ -2859,7 +3198,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/pravesh-verma-3"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Prerna Gupta",
@@ -2881,7 +3223,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Priyanka Gupta",
@@ -2903,7 +3248,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Software Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Priyanshu Bahuguna",
@@ -2925,7 +3273,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Punit Kainthola",
@@ -2949,7 +3300,10 @@
    }
   ],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Rachana Chokkapu",
@@ -2971,7 +3325,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Rachna Agarwal",
@@ -2993,7 +3350,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ragini Tiwari",
@@ -3019,7 +3379,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Raj Mohanty",
@@ -3049,7 +3412,10 @@
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Rajeev Kumar",
@@ -3071,7 +3437,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Rajeev Ranjan",
@@ -3098,7 +3467,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/rajeev-ranjan-310"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Raju Singh",
@@ -3131,7 +3503,10 @@
   "out_of_date_note": "",
   "lat": 26.85,
   "lng": 80.95,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Rakshit Yagnik",
@@ -3164,7 +3539,10 @@
   "out_of_date_note": "",
   "lat": 40.7128,
   "lng": -74.006,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Ravi Solanki",
@@ -3193,7 +3571,10 @@
   "out_of_date_note": "",
   "lat": 30.2649,
   "lng": -97.7474,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Richa Sharma",
@@ -3219,7 +3600,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Rohit Rawat",
@@ -3250,7 +3634,10 @@
    }
   ],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Roopali Gupta",
@@ -3272,7 +3659,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Roopali Malhotra",
@@ -3294,7 +3684,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sai Deepak K.",
@@ -3320,7 +3713,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Salil Mittal",
@@ -3347,7 +3743,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/salil-mittal-2"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sandeep Pant",
@@ -3374,7 +3773,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/sandeep-pant-9"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Santoshree Ray",
@@ -3407,7 +3809,10 @@
   "out_of_date_note": "",
   "lat": 22.5675,
   "lng": 88.37,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Saurabh Chaturvedi",
@@ -3429,7 +3834,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:09:16+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Saurabh Gangwal",
@@ -3462,7 +3870,10 @@
   "out_of_date_note": "",
   "lat": 47.6039,
   "lng": -122.33,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Saurabh Upadhyay",
@@ -3488,7 +3899,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Setu Garg",
@@ -3510,7 +3924,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Shashank Gupta",
@@ -3532,7 +3949,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Shewta Ahlawat",
@@ -3558,7 +3978,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Shikha Gupta",
@@ -3591,7 +4014,10 @@
   "out_of_date_note": "2005 record, not current",
   "lat": 39.0061,
   "lng": -77.4286,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Shruti Raman",
@@ -3624,7 +4050,10 @@
   "out_of_date_note": "",
   "lat": 40.7128,
   "lng": -74.006,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Shruti Singh",
@@ -3646,7 +4075,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Siddharth Garg",
@@ -3672,7 +4104,10 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Siddhartha Gupta",
@@ -3705,7 +4140,10 @@
   "out_of_date_note": "",
   "lat": 18.5211,
   "lng": 73.8553,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Siddheshwar Kumar",
@@ -3727,7 +4165,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sidharth Kaushik",
@@ -3754,7 +4195,10 @@
    }
   ],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sudhakar Muyida",
@@ -3776,7 +4220,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sujata Singh",
@@ -3811,7 +4258,10 @@
    }
   ],
   "branch_label": "Electronics and Communications",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sunny Darediya",
@@ -3842,7 +4292,10 @@
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Sushmit Biswas",
@@ -3864,7 +4317,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Swaroop T.G.",
@@ -3886,7 +4342,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Tarang Gupta",
@@ -3908,7 +4367,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Tauseef Khan",
@@ -3930,7 +4392,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Tulika Chowdhary",
@@ -3957,7 +4422,10 @@
    }
   ],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Tulika Girdhar",
@@ -3983,7 +4451,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Ujjwal Wadhwa",
@@ -4005,7 +4476,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Umesh Tiwari",
@@ -4032,7 +4506,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/umesh-tiwari-30"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T15:20:02+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vaibhav Kumar Choudhary",
@@ -4058,7 +4535,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Vaibhav Kumar Jain",
@@ -4080,7 +4560,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "",
-  "branch_group": ""
+  "branch_group": "",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vaibhav Sharma",
@@ -4105,7 +4588,10 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date": false
+  "out_of_date": false,
+  "updated_at": "2026-12-21T16:29:33+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Varun Mahajan",
@@ -4127,7 +4613,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communications",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Varun Shinde",
@@ -4160,7 +4649,10 @@
   "out_of_date_note": "",
   "lat": 25.2048,
   "lng": 55.2708,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Varun Singh",
@@ -4182,7 +4674,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vibhas Kumar",
@@ -4208,7 +4703,10 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Vijayanand Chokkapu",
@@ -4239,7 +4737,10 @@
   "branch_group": "Computer Science",
   "lat": 47.6062,
   "lng": -122.3321,
-  "region_pin": false
+  "region_pin": false,
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Vikas Chauhan",
@@ -4261,7 +4762,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vikrant Upneja",
@@ -4292,7 +4796,10 @@
   "branch_group": "Computer Science",
   "lat": 49.2827,
   "lng": -123.1207,
-  "region_pin": true
+  "region_pin": true,
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified"
  },
  {
   "name": "Vineet Bhardwaj",
@@ -4319,7 +4826,10 @@
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/vineet-bhardwaj-18"
    }
-  ]
+  ],
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date"
  },
  {
   "name": "Vishant Tyagi",
@@ -4341,7 +4851,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
-  "branch_group": "Electronics and Electrical"
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vivek Mishra",
@@ -4363,7 +4876,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Information Technology",
-  "branch_group": "Information Technology"
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Vivek Sheel Singh",
@@ -4385,7 +4901,10 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  },
  {
   "name": "Yogendrasinh Rajput",
@@ -4407,6 +4926,9 @@
   "caveat": "",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified"
  }
 ]

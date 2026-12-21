@@ -117,9 +117,14 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
         key.addEventListener('click', function () {
             var letter = key.getAttribute('data-letter');
-            var target = rows.filter(function (row) {
-                return !row.hidden && (row.getAttribute('data-name') || '').toUpperCase().indexOf(letter) === 0;
-            })[0];
+            function startsWith(attribute) {
+                return rows.filter(function (row) {
+                    return !row.hidden && (row.getAttribute(attribute) || '').toUpperCase().split('|')
+                        .some(function (n) { return n.indexOf(letter) === 0; });
+                })[0];
+            }
+            // Current names first; an earlier name only when no current one starts with the letter.
+            var target = startsWith('data-name') || startsWith('data-aka');
             if (!target) return;
             if (target.classList.contains('is-paged')) {
                 var matching = rows.filter(function (row) { return !row.hidden; });
