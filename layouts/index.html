@@ -3,11 +3,7 @@
 {{ $meta := site.Data.meta }}
 {{ $noBranch := 0 }}
 {{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
-<header class="head">
-  <p class="kicker">{{ $meta.kicker }}</p>
-  <h1>{{ $meta.title }}</h1>
-  <p class="counts"><span id="shown">{{ len $people }}</span> {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }} · {{ $noBranch }} without a branch recorded{{ end }} · updated {{ $meta.updated_short }}</p>
-</header>
+{{ partial "site-header.html" (dict "link" false) }}
 
 {{ partial "map.html" (dict "people" $people "world" site.Data.world "note" $meta.map_note) }}
 
@@ -17,6 +13,12 @@
   {{ range $people }}{{ partial "row.html" . }}{{ end }}
   <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
 </section>
+
+<div class="person-card" id="person-card" hidden>
+  <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
+    <div class="person-card-body"></div>
+  </div>
+</div>
 
 <section class="collected">
   <details>

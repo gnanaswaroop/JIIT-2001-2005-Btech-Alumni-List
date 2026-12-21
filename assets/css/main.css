@@ -187,7 +187,7 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 }
 
 /* Person pages: one page per alumnus, reached from the name in the list. */
-.person { max-width: 720px; }
+.person { max-width: 720px; position: relative; }
 .person .back { margin: 0 0 1.5rem; font-size: 0.9rem; }
 .person-head { display: flex; gap: 1.1rem; align-items: flex-start; }
 .person-photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
@@ -280,4 +280,22 @@ html.lightbox-open { overflow: hidden; }
 .career-note, .career-empty { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; }
 @media (max-width: 520px) {
   .career-stop { column-gap: 12px; padding-left: 22px; }
+}
+
+/* A person's card opens over the list. The list stays where it was: no
+   navigation, no reload, filters and scroll untouched. */
+.head-home { color: inherit; text-decoration: none; }
+.head-home:hover, .head-home:focus { border-bottom: 1px solid currentColor; }
+.row { cursor: pointer; }
+.person-card { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px; overflow: auto; background: var(--scrim); }
+.person-card[hidden] { display: none; }
+.person-card-panel { position: relative; width: 100%; max-width: 760px; margin: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 22px; }
+.person-card-body .person { max-width: none; }
+.card-loading { margin: 40px 0; text-align: center; color: var(--ink-3); }
+.card-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2); font-size: 20px; line-height: 1; text-decoration: none; cursor: pointer; }
+.card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
+html.card-open, html.card-open body { overflow: hidden; }
+@media (max-width: 640px) {
+  .person-card { padding: 0; }
+  .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 20px 16px 18px; }
 }
