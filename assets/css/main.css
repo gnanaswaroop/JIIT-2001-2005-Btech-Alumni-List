@@ -166,6 +166,13 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-panel { padding: 20px 22px; }
 .map-panel .eyebrow { margin-bottom: 6px; }
 .map-note { margin: 10px 0; font-size: var(--fs-caption); color: var(--ink-3); }
+.map-how summary { margin: 10px 0; font-size: var(--fs-caption); color: var(--ink-3); cursor: pointer; }
+/* On a phone the list matters most: the map keeps its key and drops its headings. */
+@media (max-width: 759px) {
+  .map-panel { padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 12px; }
+  .map-panel .eyebrow, .map-panel .section-title { display: none; }
+  .map-how summary, .map-panel .legend { margin: 6px 0; }
+}
 .legend { display: flex; gap: 18px; margin: 0; font-size: var(--fs-caption); color: var(--ink-3); }
 .key::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; border: 1.4px solid var(--rust); background: var(--rust); }
 .key-region::before { background: transparent; }
