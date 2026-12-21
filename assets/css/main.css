@@ -344,3 +344,18 @@ html.card-open, html.card-open body { overflow: hidden; }
 .stats-total th, .stats-total td { border-top: 1px solid var(--border-strong); font-weight: 600; }
 .stats-notes h2 { font-size: 16px; margin: 18px 0 6px; }
 .stats-notes p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 0 0 8px; }
+
+/* The About page: what the list is, where it comes from, how to fix a row. */
+.about-link { margin: 8px 0 0; font-size: 14px; }
+.about-link a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.about-link a:hover, .about-link a:focus { color: var(--ink); }
+.about-page { max-width: 680px; }
+.about-h { font-size: 1.5rem; line-height: 1.2; margin: 0.4rem 0 0.9rem; }
+.about-page h2 { font-size: 1rem; margin: 1.5rem 0 0.4rem; }
+.about-page p { margin: 0 0 0.75rem; color: var(--ink-2); line-height: 1.6; }
+.about-page ul { margin: 0 0 0.75rem; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+.about-page li { margin-bottom: 4px; }
+.about-page strong { color: var(--ink); font-weight: 600; }
+.about-back { margin-top: 1.6rem; font-size: 13px; }
+.about-back a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.about-back a:hover, .about-back a:focus { color: var(--ink); }
