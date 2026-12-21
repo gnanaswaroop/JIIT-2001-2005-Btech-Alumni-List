@@ -1009,36 +1009,6 @@
   "status_label": "Verified"
  },
  {
-  "name": "Ateeq Khushboo",
-  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists her under her former name, Ateeq Khushboo, placed with Infosys; the name change comes from her own correction mail of 21 December 2026.",
-  "also_known_as": ["Khushboo Goyal"],
-  "name_inferred": false,
-  "role": "Senior Consultant",
-  "company": "Coforge",
-  "location": "Mumbai, Maharashtra, India",
-  "branch": "Information Technology",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
-  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
-  "photo_source": "socialtap.dev",
-  "no_profile": false,
-  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Information Technology",
-  "branch_group": "Information Technology",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T16:29:33+05:30",
-  "status": "verified",
-  "status_label": "Verified"
- },
- {
   "name": "Atul Gupta",
   "name_note": "",
   "name_inferred": false,
@@ -2271,6 +2241,36 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified"
+ },
+ {
+  "name": "Khushboo Goyal",
+  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists her under her former name, Ateeq Khushboo, placed with Infosys; the name change comes from her own correction mail of 21 December 2026.",
+  "also_known_as": ["Ateeq Khushboo"],
+  "name_inferred": false,
+  "role": "Senior Consultant",
+  "company": "Coforge",
+  "location": "Mumbai, Maharashtra, India",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
+  "photo_source": "socialtap.dev",
+  "no_profile": false,
+  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "out_of_date": true,
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-21T16:29:33+05:30",
   "status": "verified",
   "status_label": "Verified"
  },
