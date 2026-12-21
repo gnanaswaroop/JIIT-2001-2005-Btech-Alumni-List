@@ -358,11 +358,43 @@
     },
     {
      "kind": "work",
+     "co": "",
+     "qual": "Entrepreneurship",
+     "field": "",
+     "from": "2015-01",
+     "to": "2015-01"
+    },
+    {
+     "kind": "work",
+     "co": "Path Infotech Ltd.",
+     "qual": "Delivery Manager",
+     "field": "",
+     "from": "2014-01",
+     "to": "2014-01"
+    },
+    {
+     "kind": "work",
      "co": "IBM",
      "qual": "Manager",
      "field": "",
      "from": "2011-01",
      "to": "2014-01"
+    },
+    {
+     "kind": "work",
+     "co": "Tech Mahindra",
+     "qual": "Team Leader",
+     "field": "",
+     "from": "2010-01",
+     "to": "2011-01"
+    },
+    {
+     "kind": "work",
+     "co": "Y K Almoayyed & Sons (B.S.C)",
+     "qual": "Senior Functional Financials Consultant",
+     "field": "",
+     "from": "2007-10",
+     "to": "2010-12"
     },
     {
      "kind": "work",
@@ -408,9 +440,33 @@
      "tag": ""
     },
     {
+     "co": "",
+     "from": "2015-01",
+     "to": "2015-01",
+     "tag": ""
+    },
+    {
+     "co": "Path Infotech Ltd.",
+     "from": "2014-01",
+     "to": "2014-01",
+     "tag": ""
+    },
+    {
      "co": "IBM",
      "from": "2011-01",
      "to": "2014-01",
+     "tag": ""
+    },
+    {
+     "co": "Tech Mahindra",
+     "from": "2010-01",
+     "to": "2011-01",
+     "tag": ""
+    },
+    {
+     "co": "Y K Almoayyed & Sons (B.S.C)",
+     "from": "2007-10",
+     "to": "2010-12",
      "tag": ""
     },
     {
@@ -1123,7 +1179,7 @@
      "qual": "Sr. Engineering Manager(SI/PI & HW Design)",
      "field": "",
      "from": "2025-02",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -1227,7 +1283,7 @@
     {
      "co": "Sandisk",
      "from": "2025-02",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -1747,19 +1803,83 @@
     },
     {
      "kind": "work",
+     "co": "beingAI Corporation",
+     "qual": "Co-Founder, CTO, Chief Science Officer, Chief AI Officer",
+     "field": "",
+     "from": "2020-11",
+     "to": "2022-12"
+    },
+    {
+     "kind": "work",
+     "co": "Hanson Robotics Limited",
+     "qual": "President",
+     "field": "",
+     "from": "2019-09",
+     "to": "2020-12"
+    },
+    {
+     "kind": "work",
+     "co": "Hanson Robotics Limited",
+     "qual": "Chief Technology Officer (CTO) & Chief Science Officer (CSO)",
+     "field": "",
+     "from": "2019-04",
+     "to": "2020-12"
+    },
+    {
+     "kind": "work",
+     "co": "IEEE Ro-Man 2019 (https://ro-man2019.org/)",
+     "qual": "General Chair",
+     "field": "",
+     "from": "2017-10",
+     "to": "2019-10"
+    },
+    {
+     "kind": "work",
+     "co": "Aldebaran",
+     "qual": "Head Principal Scientist (Chief Scientist) (R&D)",
+     "field": "",
+     "from": "2015-03",
+     "to": "2019-03"
+    },
+    {
+     "kind": "work",
+     "co": "Aldebaran",
+     "qual": "Research Scientist- Scientific Coordinator R&D projects",
+     "field": "",
+     "from": "2014-03",
+     "to": "2015-02"
+    },
+    {
+     "kind": "work",
+     "co": "Aldebaran",
+     "qual": "Visiting Researcher (R&D)",
+     "field": "",
+     "from": "2013-04",
+     "to": "2014-02"
+    },
+    {
+     "kind": "work",
+     "co": "LAAS-CNRS",
+     "qual": "Post Doctoral Researcher in Robotics and AI",
+     "field": "",
+     "from": "2012-07",
+     "to": "2013-04"
+    },
+    {
+     "kind": "work",
+     "co": "LAAS-CNRS",
+     "qual": "Doctoral Researcher in Robotics and AI",
+     "field": "",
+     "from": "2008-03",
+     "to": "2012-06"
+    },
+    {
+     "kind": "work",
      "co": "International Institute of Information Technology Hyderabad (IIITH)",
      "qual": "Research Assistant",
      "field": "",
      "from": "2005-07",
      "to": "2007-12"
-    },
-    {
-     "kind": "work",
-     "co": "ARTPARK",
-     "qual": "Doctoral Researcher in Robotics and AI",
-     "field": "",
-     "from": "",
-     "to": ""
     },
     {
      "kind": "education",
@@ -1810,15 +1930,63 @@
      "tag": ""
     },
     {
-     "co": "International Institute of Information Technology Hyderabad (IIITH)",
-     "from": "2005-07",
-     "to": "2007-12",
+     "co": "beingAI Corporation",
+     "from": "2020-11",
+     "to": "2022-12",
      "tag": ""
     },
     {
-     "co": "ARTPARK",
-     "from": "",
-     "to": "",
+     "co": "Hanson Robotics Limited",
+     "from": "2019-09",
+     "to": "2020-12",
+     "tag": ""
+    },
+    {
+     "co": "Hanson Robotics Limited",
+     "from": "2019-04",
+     "to": "2020-12",
+     "tag": ""
+    },
+    {
+     "co": "IEEE Ro-Man 2019 (https://ro-man2019.org/)",
+     "from": "2017-10",
+     "to": "2019-10",
+     "tag": ""
+    },
+    {
+     "co": "Aldebaran",
+     "from": "2015-03",
+     "to": "2019-03",
+     "tag": ""
+    },
+    {
+     "co": "Aldebaran",
+     "from": "2014-03",
+     "to": "2015-02",
+     "tag": ""
+    },
+    {
+     "co": "Aldebaran",
+     "from": "2013-04",
+     "to": "2014-02",
+     "tag": ""
+    },
+    {
+     "co": "LAAS-CNRS",
+     "from": "2012-07",
+     "to": "2013-04",
+     "tag": ""
+    },
+    {
+     "co": "LAAS-CNRS",
+     "from": "2008-03",
+     "to": "2012-06",
+     "tag": ""
+    },
+    {
+     "co": "International Institute of Information Technology Hyderabad (IIITH)",
+     "from": "2005-07",
+     "to": "2007-12",
      "tag": ""
     },
     {
@@ -2004,15 +2172,50 @@
    "status": "confirmed",
    "url": "https://www.linkedin.com/in/amit-sinha-193a1512a",
    "branch": "Electronics and Communications Engineering",
-   "current": null,
+   "current": {
+    "co": "Reliance Jio Infocom Limited",
+    "from": "2014-01"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "Reliance Jio Infocomm Limited",
-     "qual": "",
+     "kind": "work",
+     "co": "Reliance Jio Infocom Limited",
+     "qual": "Senior Manager",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2014-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Telesonic Networks Limited",
+     "qual": "Manager",
+     "field": "",
+     "from": "2012-07",
+     "to": "2014-12"
+    },
+    {
+     "kind": "work",
+     "co": "Tulip Telecom",
+     "qual": "Manager",
+     "field": "",
+     "from": "2010-06",
+     "to": "2012-07"
+    },
+    {
+     "kind": "work",
+     "co": "Vsnl (Tata Communication Limited)",
+     "qual": "Senior Executive",
+     "field": "",
+     "from": "2006-07",
+     "to": "2010-06"
+    },
+    {
+     "kind": "work",
+     "co": "Go..Ip Solution Limited.(Formally Known As Kg Networks Private Limited",
+     "qual": "Drive Test Engineer",
+     "field": "",
+     "from": "2005-05",
+     "to": "2006-07"
     },
     {
      "kind": "education",
@@ -2027,10 +2230,40 @@
    ],
    "path": [
     {
-     "co": "Reliance Jio Infocomm Limited",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "co": "Reliance Jio Infocom Limited",
+     "from": "2014-01",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Telesonic Networks Limited",
+     "from": "2012-07",
+     "to": "2014-12",
+     "tag": ""
+    },
+    {
+     "co": "Tulip Telecom",
+     "from": "2010-06",
+     "to": "2012-07",
+     "tag": ""
+    },
+    {
+     "co": "Vsnl (Tata Communication Limited)",
+     "from": "2006-07",
+     "to": "2010-06",
+     "tag": ""
+    },
+    {
+     "co": "Go..Ip Solution Limited.(Formally Known As Kg Networks Private Limited",
+     "from": "2005-05",
+     "to": "2006-07",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -2093,7 +2326,7 @@
      "qual": "Investor & Mentor",
      "field": "",
      "from": "2021-03",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -2101,7 +2334,7 @@
      "qual": "Co-Founder",
      "field": "",
      "from": "2017-10",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -2189,13 +2422,13 @@
     {
      "co": "No Excuses Pvt. Ltd",
      "from": "2021-03",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
      "co": "Unifolks & Outdo Online Pvt. Ltd",
      "from": "2017-10",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2442,7 +2675,7 @@
      "qual": "Senior Manager - Customer Journey Management and Digital Impact Consulting",
      "field": "",
      "from": "2025-02",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -2531,7 +2764,7 @@
     {
      "co": "Adobe",
      "from": "2025-02",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2611,10 +2844,10 @@
     {
      "kind": "work",
      "co": "Rohde & Schwarz",
-     "qual": "Area Manager - Business Development (Telecom & Telecom Operators)",
+     "qual": "Area Manager - Business Development ( Telecom & Telecom Operators )",
      "field": "",
      "from": "2013-07",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -2645,7 +2878,7 @@
     {
      "co": "Rohde & Schwarz",
      "from": "2013-07",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -2784,6 +3017,38 @@
     },
     {
      "kind": "work",
+     "co": "BlackBerry",
+     "qual": "Software Developer",
+     "field": "",
+     "from": "2011-01",
+     "to": "2011-12"
+    },
+    {
+     "kind": "work",
+     "co": "BlackBerry",
+     "qual": "Software Developer Intern",
+     "field": "",
+     "from": "2010-01",
+     "to": "2010-12"
+    },
+    {
+     "kind": "work",
+     "co": "Sabre",
+     "qual": "Java Developer Intern",
+     "field": "",
+     "from": "2009-06",
+     "to": "2009-08"
+    },
+    {
+     "kind": "work",
+     "co": "The University of Texas at Dallas",
+     "qual": "Student Worker",
+     "field": "",
+     "from": "2008-09",
+     "to": "2009-05"
+    },
+    {
+     "kind": "work",
      "co": "Tata Consultancy Services",
      "qual": "Assistant Systems Engineer",
      "field": "",
@@ -2839,6 +3104,30 @@
      "co": "BMC Software",
      "from": "2011-12",
      "to": "2015-06",
+     "tag": ""
+    },
+    {
+     "co": "BlackBerry",
+     "from": "2011-01",
+     "to": "2011-12",
+     "tag": ""
+    },
+    {
+     "co": "BlackBerry",
+     "from": "2010-01",
+     "to": "2010-12",
+     "tag": ""
+    },
+    {
+     "co": "Sabre",
+     "from": "2009-06",
+     "to": "2009-08",
+     "tag": ""
+    },
+    {
+     "co": "The University of Texas at Dallas",
+     "from": "2008-09",
+     "to": "2009-05",
      "tag": ""
     },
     {
@@ -3713,11 +4002,107 @@
     },
     {
      "kind": "work",
+     "co": "Ceinsys Tech Limited",
+     "qual": "Executive Group Manager",
+     "field": "",
+     "from": "2020-09",
+     "to": "2022-03"
+    },
+    {
+     "kind": "work",
+     "co": "Ceinsys Tech Limited",
+     "qual": "Program Manager",
+     "field": "",
+     "from": "2020-02",
+     "to": "2020-07"
+    },
+    {
+     "kind": "work",
+     "co": "Highbar Technocrat | SAP Gold Partner",
+     "qual": "Project Manager",
+     "field": "",
+     "from": "2018-03",
+     "to": "2020-02"
+    },
+    {
+     "kind": "work",
+     "co": "Highbar Technologies Ltd.",
+     "qual": "Sr. Consultant",
+     "field": "",
+     "from": "2017-03",
+     "to": "2020-02"
+    },
+    {
+     "kind": "work",
+     "co": "Consultant / Independent",
+     "qual": "Consultant",
+     "field": "",
+     "from": "2016-09",
+     "to": "2017-02"
+    },
+    {
+     "kind": "work",
+     "co": "Highbar Technologies Ltd.",
+     "qual": "SAP PS Consultant",
+     "field": "",
+     "from": "2015-11",
+     "to": "2016-06"
+    },
+    {
+     "kind": "work",
+     "co": "Neccon Power and Infra Limited",
+     "qual": "Manager-PMS",
+     "field": "",
+     "from": "2015-06",
+     "to": "2015-10"
+    },
+    {
+     "kind": "work",
+     "co": "SAHAJ Energy & Infra",
+     "qual": "Founder",
+     "field": "",
+     "from": "2014-05",
+     "to": "2015-05"
+    },
+    {
+     "kind": "work",
+     "co": "Highbar Technologies Ltd.",
+     "qual": "SAP PS Consultant",
+     "field": "",
+     "from": "2013-10",
+     "to": "2014-02"
+    },
+    {
+     "kind": "work",
+     "co": "FLSmidth",
+     "qual": "Project Management",
+     "field": "",
+     "from": "2012-05",
+     "to": "2013-08"
+    },
+    {
+     "kind": "work",
+     "co": "SoftTech Engineers Ltd",
+     "qual": "Business/Presales Analyst",
+     "field": "",
+     "from": "2012-03",
+     "to": "2012-04"
+    },
+    {
+     "kind": "work",
      "co": "Lanco",
      "qual": "Asst. Manager",
      "field": "",
      "from": "2009-03",
      "to": "2011-05"
+    },
+    {
+     "kind": "work",
+     "co": "Tech Mahindra",
+     "qual": "",
+     "field": "",
+     "from": "2006-03",
+     "to": "2009-01"
     },
     {
      "kind": "education",
@@ -3762,9 +4147,81 @@
      "tag": ""
     },
     {
+     "co": "Ceinsys Tech Limited",
+     "from": "2020-09",
+     "to": "2022-03",
+     "tag": ""
+    },
+    {
+     "co": "Ceinsys Tech Limited",
+     "from": "2020-02",
+     "to": "2020-07",
+     "tag": ""
+    },
+    {
+     "co": "Highbar Technocrat | SAP Gold Partner",
+     "from": "2018-03",
+     "to": "2020-02",
+     "tag": ""
+    },
+    {
+     "co": "Highbar Technologies Ltd.",
+     "from": "2017-03",
+     "to": "2020-02",
+     "tag": ""
+    },
+    {
+     "co": "Consultant / Independent",
+     "from": "2016-09",
+     "to": "2017-02",
+     "tag": ""
+    },
+    {
+     "co": "Highbar Technologies Ltd.",
+     "from": "2015-11",
+     "to": "2016-06",
+     "tag": ""
+    },
+    {
+     "co": "Neccon Power and Infra Limited",
+     "from": "2015-06",
+     "to": "2015-10",
+     "tag": ""
+    },
+    {
+     "co": "SAHAJ Energy & Infra",
+     "from": "2014-05",
+     "to": "2015-05",
+     "tag": ""
+    },
+    {
+     "co": "Highbar Technologies Ltd.",
+     "from": "2013-10",
+     "to": "2014-02",
+     "tag": ""
+    },
+    {
+     "co": "FLSmidth",
+     "from": "2012-05",
+     "to": "2013-08",
+     "tag": ""
+    },
+    {
+     "co": "SoftTech Engineers Ltd",
+     "from": "2012-03",
+     "to": "2012-04",
+     "tag": ""
+    },
+    {
      "co": "Lanco",
      "from": "2009-03",
      "to": "2011-05",
+     "tag": ""
+    },
+    {
+     "co": "Tech Mahindra",
+     "from": "2006-03",
+     "to": "2009-01",
      "tag": ""
     },
     {
@@ -4035,12 +4492,52 @@
    "current": null,
    "timeline": [
     {
-     "kind": "record",
-     "co": "Nucleus Software",
-     "qual": "",
+     "kind": "work",
+     "co": "Hiver",
+     "qual": "VP Product management",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2024-02",
+     "to": "2026-01"
+    },
+    {
+     "kind": "work",
+     "co": "MoEngage",
+     "qual": "Director of Product Management",
+     "field": "",
+     "from": "2021-07",
+     "to": "2024-01"
+    },
+    {
+     "kind": "work",
+     "co": "Zycus-iContract",
+     "qual": "Head of Product Management",
+     "field": "",
+     "from": "2018-09",
+     "to": "2021-07"
+    },
+    {
+     "kind": "work",
+     "co": "Enhancesys Innovations",
+     "qual": "Director of Product Management",
+     "field": "",
+     "from": "2012-11",
+     "to": "2018-09"
+    },
+    {
+     "kind": "work",
+     "co": "Tecnotree Corporation",
+     "qual": "Product Manager",
+     "field": "",
+     "from": "2009-07",
+     "to": "2012-10"
+    },
+    {
+     "kind": "work",
+     "co": "Nucleus Software",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2005-01",
+     "to": "2007-08"
     },
     {
      "kind": "education",
@@ -4055,10 +4552,46 @@
    ],
    "path": [
     {
+     "co": "Hiver",
+     "from": "2024-02",
+     "to": "2026-01",
+     "tag": ""
+    },
+    {
+     "co": "MoEngage",
+     "from": "2021-07",
+     "to": "2024-01",
+     "tag": ""
+    },
+    {
+     "co": "Zycus-iContract",
+     "from": "2018-09",
+     "to": "2021-07",
+     "tag": ""
+    },
+    {
+     "co": "Enhancesys Innovations",
+     "from": "2012-11",
+     "to": "2018-09",
+     "tag": ""
+    },
+    {
+     "co": "Tecnotree Corporation",
+     "from": "2009-07",
+     "to": "2012-10",
+     "tag": ""
+    },
+    {
      "co": "Nucleus Software",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "from": "2005-01",
+     "to": "2007-08",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -4248,7 +4781,7 @@
      "qual": "Project Lead",
      "field": "",
      "from": "2011-11",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "education",
@@ -4280,7 +4813,7 @@
     {
      "co": "Ford Motor Company",
      "from": "2011-11",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -4302,15 +4835,50 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/biping",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "JPMorganChase",
+    "from": "2015-05"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "JPMorgan Chase & Co.",
-     "qual": "",
+     "kind": "work",
+     "co": "JPMorganChase",
+     "qual": "Vice President",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2015-05",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "RBS",
+     "qual": "Snr. Software Designer",
+     "field": "",
+     "from": "2014-01",
+     "to": "2015-05"
+    },
+    {
+     "kind": "work",
+     "co": "RBS",
+     "qual": "Software Designer",
+     "field": "",
+     "from": "2011-06",
+     "to": "2013-12"
+    },
+    {
+     "kind": "work",
+     "co": "Mastek",
+     "qual": "Specialist Developer",
+     "field": "",
+     "from": "2008-08",
+     "to": "2011-06"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2005-09",
+     "to": "2008-06"
     },
     {
      "kind": "education",
@@ -4325,10 +4893,40 @@
    ],
    "path": [
     {
-     "co": "JPMorgan Chase & Co.",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "co": "JPMorganChase",
+     "from": "2015-05",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "RBS",
+     "from": "2014-01",
+     "to": "2015-05",
+     "tag": ""
+    },
+    {
+     "co": "RBS",
+     "from": "2011-06",
+     "to": "2013-12",
+     "tag": ""
+    },
+    {
+     "co": "Mastek",
+     "from": "2008-08",
+     "to": "2011-06",
+     "tag": ""
+    },
+    {
+     "co": "Infosys",
+     "from": "2005-09",
+     "to": "2008-06",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -5664,6 +6262,12 @@
      "from": "2005-01",
      "to": "2006-07",
      "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -6080,7 +6684,7 @@
      "qual": "Member",
      "field": "",
      "from": "2026-01",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -6211,7 +6815,7 @@
     {
      "co": "Product School",
      "from": "2026-01",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -7034,11 +7638,19 @@
     },
     {
      "kind": "work",
-     "co": "IP-Unity Communications Pvt Ltd",
+     "co": "IP-Unity Communications Pvt Ltd ( Subsidiary of Globallogic Inc. )",
      "qual": "Consultant",
      "field": "",
      "from": "2009-08",
      "to": "2014-03"
+    },
+    {
+     "kind": "work",
+     "co": "Interwoven",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2009-01",
+     "to": "2009-08"
     },
     {
      "kind": "work",
@@ -7087,9 +7699,15 @@
      "tag": ""
     },
     {
-     "co": "IP-Unity Communications Pvt Ltd",
+     "co": "IP-Unity Communications Pvt Ltd ( Subsidiary of Globallogic Inc. )",
      "from": "2009-08",
      "to": "2014-03",
+     "tag": ""
+    },
+    {
+     "co": "Interwoven",
+     "from": "2009-01",
+     "to": "2009-08",
      "tag": ""
     },
     {
@@ -7172,6 +7790,22 @@
     },
     {
      "kind": "work",
+     "co": "Dell Technologies",
+     "qual": "Manual and Automation Test Engineer",
+     "field": "",
+     "from": "2010-11",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "Dell International Services Pvt Ltd",
+     "qual": "Functional Tester (Manual and Automation)",
+     "field": "",
+     "from": "2010-11",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
      "co": "Lime Labs LLC",
      "qual": "Software Quality Analyst",
      "field": "",
@@ -7238,6 +7872,18 @@
     },
     {
      "co": "Dell Technologies",
+     "from": "2010-11",
+     "to": "2013-06",
+     "tag": ""
+    },
+    {
+     "co": "Dell Technologies",
+     "from": "2010-11",
+     "to": "2013-06",
+     "tag": ""
+    },
+    {
+     "co": "Dell International Services Pvt Ltd",
      "from": "2010-11",
      "to": "2013-06",
      "tag": ""
@@ -7563,7 +8209,7 @@
      "qual": "Data Protection SME",
      "field": "",
      "from": "2023-11",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -7642,7 +8288,7 @@
     {
      "co": "Flair Data Systems",
      "from": "2023-11",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -8615,7 +9261,7 @@
     {
      "kind": "work",
      "co": "",
-     "qual": "Vice President - Digital Transformation & IT (Knits) - Consumer Goods",
+     "qual": "Vice President - Digital Transformation & IT (Knits) - Consumer Goods - Fashion & Apparel Industry",
      "field": "",
      "from": "2023-07",
      "to": "now"
@@ -8623,7 +9269,7 @@
     {
      "kind": "work",
      "co": "",
-     "qual": "IT Advisor GCC - SCM & ERP - Consumer Goods",
+     "qual": "IT Advisor GCC - SCM & ERP - Consumer Goods - Fashion & Apparel Industry",
      "field": "",
      "from": "2023-03",
      "to": "2023-06"
@@ -8935,8 +9581,8 @@
     },
     {
      "kind": "work",
-     "co": "Hewitt Associates",
-     "qual": "Software Test Engineer",
+     "co": "",
+     "qual": "Software Test Engineer - Hewitt Associates",
      "field": "",
      "from": "2007-03",
      "to": "2010-05"
@@ -8968,7 +9614,7 @@
      "tag": ""
     },
     {
-     "co": "Hewitt Associates",
+     "co": "",
      "from": "2007-03",
      "to": "2010-05",
      "tag": ""
@@ -9135,16 +9781,16 @@
     },
     {
      "kind": "work",
-     "co": "Saxena Consulting",
-     "qual": "Senior SAP Consultant / Senior IT Architect",
+     "co": "",
+     "qual": "Senior SAP Consultant / Senior IT Architect - Saxena Consulting",
      "field": "",
      "from": "2018-07",
      "to": "2024-11"
     },
     {
      "kind": "work",
-     "co": "Saxena Consulting",
-     "qual": "Senior SAP Consultant",
+     "co": "",
+     "qual": "Senior SAP Consultant - Saxena Consulting",
      "field": "",
      "from": "2018-06",
      "to": "2024-11"
@@ -9159,8 +9805,8 @@
     },
     {
      "kind": "work",
-     "co": "Ciber",
-     "qual": "SAP Consultant",
+     "co": "",
+     "qual": "SAP Consultant - Ciber",
      "field": "",
      "from": "2014-01",
      "to": "2015-12"
@@ -9234,13 +9880,13 @@
      "tag": ""
     },
     {
-     "co": "Saxena Consulting",
+     "co": "",
      "from": "2018-07",
      "to": "2024-11",
      "tag": ""
     },
     {
-     "co": "Saxena Consulting",
+     "co": "",
      "from": "2018-06",
      "to": "2024-11",
      "tag": ""
@@ -9252,7 +9898,7 @@
      "tag": ""
     },
     {
-     "co": "Ciber",
+     "co": "",
      "from": "2014-01",
      "to": "2015-12",
      "tag": ""
@@ -9440,10 +10086,34 @@
     {
      "kind": "work",
      "co": "VMware",
+     "qual": "Manager, R&D (Take 3 Program)",
+     "field": "",
+     "from": "2015-07",
+     "to": "2016-02"
+    },
+    {
+     "kind": "work",
+     "co": "VMware",
      "qual": "Manager, Technical Support",
      "field": "",
      "from": "2013-07",
      "to": "2016-04"
+    },
+    {
+     "kind": "work",
+     "co": "VMware",
+     "qual": "Supervisor, Technical Support",
+     "field": "",
+     "from": "2011-11",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "VMware",
+     "qual": "Team Lead, SDK Developer Support",
+     "field": "",
+     "from": "2010-08",
+     "to": "2011-10"
     },
     {
      "kind": "work",
@@ -9509,8 +10179,26 @@
     },
     {
      "co": "VMware",
+     "from": "2015-07",
+     "to": "2016-02",
+     "tag": ""
+    },
+    {
+     "co": "VMware",
      "from": "2013-07",
      "to": "2016-04",
+     "tag": ""
+    },
+    {
+     "co": "VMware",
+     "from": "2011-11",
+     "to": "2013-06",
+     "tag": ""
+    },
+    {
+     "co": "VMware",
+     "from": "2010-08",
+     "to": "2011-10",
      "tag": ""
     },
     {
@@ -10014,11 +10702,11 @@
     },
     {
      "kind": "work",
-     "co": "Edari Middle East Management Consulting",
-     "qual": "Director Enterprise Application",
+     "co": "",
+     "qual": "Director Enterprise Application - Edari Middle East Management Consulting",
      "field": "",
      "from": "2026-05",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -10026,7 +10714,7 @@
      "qual": "Associate Director - Enterprise Applications",
      "field": "",
      "from": "2025-05",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -10054,8 +10742,8 @@
     },
     {
      "kind": "work",
-     "co": "Dubai Airports, UAE",
-     "qual": "Business Support Manager",
+     "co": "",
+     "qual": "Business Support Manager - Dubai Airports, UAE",
      "field": "",
      "from": "2017-04",
      "to": "2021-03"
@@ -10078,8 +10766,24 @@
     },
     {
      "kind": "work",
+     "co": "",
+     "qual": "Principal Application Engineer - Oracle Corporation, India",
+     "field": "",
+     "from": "2006-11",
+     "to": "2017-03"
+    },
+    {
+     "kind": "work",
      "co": "HCLTech",
      "qual": "Member Technical Staff",
+     "field": "",
+     "from": "2005-06",
+     "to": "2006-11"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Member of Technical Staff",
      "field": "",
      "from": "2005-06",
      "to": "2006-11"
@@ -10112,15 +10816,15 @@
      "tag": ""
     },
     {
-     "co": "Edari Middle East Management Consulting",
+     "co": "",
      "from": "2026-05",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
      "co": "Dubai Holding",
      "from": "2025-05",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -10142,7 +10846,7 @@
      "tag": ""
     },
     {
-     "co": "Dubai Airports, UAE",
+     "co": "",
      "from": "2017-04",
      "to": "2021-03",
      "tag": ""
@@ -10157,6 +10861,18 @@
      "co": "Oracle",
      "from": "2006-11",
      "to": "2017-03",
+     "tag": ""
+    },
+    {
+     "co": "",
+     "from": "2006-11",
+     "to": "2017-03",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2005-06",
+     "to": "2006-11",
      "tag": ""
     },
     {
@@ -10257,6 +10973,30 @@
     },
     {
      "kind": "work",
+     "co": "Medallia",
+     "qual": "Professional Services Manager (Technical)",
+     "field": "",
+     "from": "2020-05",
+     "to": "2021-11"
+    },
+    {
+     "kind": "work",
+     "co": "Medallia",
+     "qual": "Professional Services Senior Analyst",
+     "field": "",
+     "from": "2018-09",
+     "to": "2020-05"
+    },
+    {
+     "kind": "work",
+     "co": "brightwheel",
+     "qual": "Data Analyst Contractor( Part time)",
+     "field": "",
+     "from": "2018-04",
+     "to": "2018-07"
+    },
+    {
+     "kind": "work",
      "co": "UnitedHealth Group",
      "qual": "Associate Lead",
      "field": "",
@@ -10295,6 +11035,24 @@
      "co": "Medallia",
      "from": "2021-11",
      "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Medallia",
+     "from": "2020-05",
+     "to": "2021-11",
+     "tag": ""
+    },
+    {
+     "co": "Medallia",
+     "from": "2018-09",
+     "to": "2020-05",
+     "tag": ""
+    },
+    {
+     "co": "brightwheel",
+     "from": "2018-04",
+     "to": "2018-07",
      "tag": ""
     },
     {
@@ -10730,6 +11488,22 @@
     },
     {
      "kind": "work",
+     "co": "Sling TV",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2016-02",
+     "to": "2017-11"
+    },
+    {
+     "kind": "work",
+     "co": "Cox Communications",
+     "qual": "Technical Lead",
+     "field": "",
+     "from": "2015-01",
+     "to": "2015-06"
+    },
+    {
+     "kind": "work",
      "co": "Xavient Digital",
      "qual": "Module Lead",
      "field": "",
@@ -10738,8 +11512,24 @@
     },
     {
      "kind": "work",
-     "co": "Appnetix Techno Pvt. Ltd",
-     "qual": "Software Developer",
+     "co": "Birlasoft",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2010-10",
+     "to": "2011-07"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Assistant System Engineer",
+     "field": "",
+     "from": "2009-12",
+     "to": "2010-10"
+    },
+    {
+     "kind": "work",
+     "co": "",
+     "qual": "Software Developer - Appnetix Techno Pvt. Ltd",
      "field": "",
      "from": "2007-08",
      "to": "2009-12"
@@ -10769,13 +11559,37 @@
      "tag": ""
     },
     {
+     "co": "Sling TV",
+     "from": "2016-02",
+     "to": "2017-11",
+     "tag": ""
+    },
+    {
+     "co": "Cox Communications",
+     "from": "2015-01",
+     "to": "2015-06",
+     "tag": ""
+    },
+    {
      "co": "Xavient Digital",
      "from": "2011-07",
      "to": "2016-02",
      "tag": ""
     },
     {
-     "co": "Appnetix Techno Pvt. Ltd",
+     "co": "Birlasoft",
+     "from": "2010-10",
+     "to": "2011-07",
+     "tag": ""
+    },
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2009-12",
+     "to": "2010-10",
+     "tag": ""
+    },
+    {
+     "co": "",
      "from": "2007-08",
      "to": "2009-12",
      "tag": ""
@@ -10856,16 +11670,16 @@
     },
     {
      "kind": "work",
-     "co": "Information Sciences Institute",
-     "qual": "Research Programmer",
+     "co": "",
+     "qual": "Research Programmer - Information Sciences Institute",
      "field": "",
      "from": "2006-12",
      "to": "2007-12"
     },
     {
      "kind": "work",
-     "co": "Bhabha Atomic Research Centre",
-     "qual": "Research Intern",
+     "co": "",
+     "qual": "Research Intern - Bhabha Atomic Research Centre",
      "field": "",
      "from": "2005-01",
      "to": "2005-05"
@@ -10942,13 +11756,13 @@
      "tag": ""
     },
     {
-     "co": "Information Sciences Institute",
+     "co": "",
      "from": "2006-12",
      "to": "2007-12",
      "tag": ""
     },
     {
-     "co": "Bhabha Atomic Research Centre",
+     "co": "",
      "from": "2005-01",
      "to": "2005-05",
      "tag": ""
@@ -11379,7 +12193,7 @@
     {
      "kind": "work",
      "co": "Qualcomm",
-     "qual": "Technology IP Lead (Memory | STD Cell | Char | Cad)",
+     "qual": "Technology IP Lead (Memory | STD Cell | Char | Cad )",
      "field": "",
      "from": "2024-09",
      "to": "now"
@@ -11388,6 +12202,14 @@
      "kind": "work",
      "co": "STMicroelectronics",
      "qual": "Member of Technical Staff",
+     "field": "",
+     "from": "2021-11",
+     "to": "2024-09"
+    },
+    {
+     "kind": "work",
+     "co": "STMicroelectronics",
+     "qual": "Principal Engineer",
      "field": "",
      "from": "2021-11",
      "to": "2024-09"
@@ -11440,6 +12262,12 @@
      "co": "Qualcomm",
      "from": "2024-09",
      "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "STMicroelectronics",
+     "from": "2021-11",
+     "to": "2024-09",
      "tag": ""
     },
     {
@@ -12002,8 +12830,8 @@
     },
     {
      "kind": "work",
-     "co": "IBM India Private Limited",
-     "qual": "Advisory Consultant",
+     "co": "",
+     "qual": "Advisory Consultant - IBM India Private Limited",
      "field": "",
      "from": "2013-10",
      "to": "2014-06"
@@ -12072,7 +12900,7 @@
      "tag": ""
     },
     {
-     "co": "IBM India Private Limited",
+     "co": "",
      "from": "2013-10",
      "to": "2014-06",
      "tag": ""
@@ -12345,8 +13173,8 @@
     },
     {
      "kind": "work",
-     "co": "BRTel / Mobile Communication company of Iran",
-     "qual": "Nokia RAN consultant",
+     "co": "",
+     "qual": "Nokia RAN consultant - BRTel /Moblie Communication  company of Iran",
      "field": "",
      "from": "2017-11",
      "to": "2019-03"
@@ -12369,8 +13197,8 @@
     },
     {
      "kind": "work",
-     "co": "Emarson IT solution Pvt. Ltd",
-     "qual": "Technical Support Engineer",
+     "co": "",
+     "qual": "Technical Support Engineer - Emarson IT solution Pvt. Ltd",
      "field": "",
      "from": "2008-09",
      "to": "2009-05"
@@ -12423,7 +13251,7 @@
      "tag": ""
     },
     {
-     "co": "BRTel / Mobile Communication company of Iran",
+     "co": "",
      "from": "2017-11",
      "to": "2019-03",
      "tag": ""
@@ -12441,7 +13269,7 @@
      "tag": ""
     },
     {
-     "co": "Emarson IT solution Pvt. Ltd",
+     "co": "",
      "from": "2008-09",
      "to": "2009-05",
      "tag": ""
@@ -12506,15 +13334,12 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/imraju",
    "branch": "Electronics and Communication",
-   "current": {
-    "co": "Stealth AI Startup",
-    "from": "2025-08"
-   },
+   "current": null,
    "timeline": [
     {
      "kind": "work",
-     "co": "Stealth AI Startup",
-     "qual": "Co-Founder",
+     "co": "",
+     "qual": "Co-Founder - Stealth AI Startup",
      "field": "",
      "from": "2025-08",
      "to": "now"
@@ -12525,7 +13350,7 @@
      "qual": "Founder",
      "field": "",
      "from": "2023-03",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -12545,7 +13370,7 @@
     },
     {
      "kind": "work",
-     "co": "Riflexions Consulting (A Nityo Infotech subsidiary)",
+     "co": "Riflexions Consulting( A Nityo Infotech subsidiary)",
      "qual": "Director, Cofounder",
      "field": "",
      "from": "2014-06",
@@ -12596,7 +13421,7 @@
    ],
    "path": [
     {
-     "co": "Stealth AI Startup",
+     "co": "",
      "from": "2025-08",
      "to": "now",
      "tag": ""
@@ -12604,7 +13429,7 @@
     {
      "co": "Appscribed",
      "from": "2023-03",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -12620,7 +13445,7 @@
      "tag": ""
     },
     {
-     "co": "Riflexions Consulting (A Nityo Infotech subsidiary)",
+     "co": "Riflexions Consulting( A Nityo Infotech subsidiary)",
      "from": "2014-06",
      "to": "2018-09",
      "tag": ""
@@ -12686,7 +13511,7 @@
     {
      "kind": "work",
      "co": "UnitedHealth Group",
-     "qual": "Sr. Principal Engineer, Technology Leadership Career Path",
+     "qual": "Sr. Principal Engineer, Technology Leadership Career Path, UnitedHealth Group",
      "field": "",
      "from": "2021-06",
      "to": "2023-03"
@@ -12762,6 +13587,14 @@
      "field": "",
      "from": "2005-09",
      "to": "2008-06"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Customer Service Representative",
+     "field": "",
+     "from": "2005-02",
+     "to": "2005-03"
     },
     {
      "kind": "work",
@@ -12862,6 +13695,12 @@
      "co": "Infosys",
      "from": "2005-09",
      "to": "2008-06",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2005-02",
+     "to": "2005-03",
      "tag": ""
     },
     {
@@ -13277,16 +14116,16 @@
     },
     {
      "kind": "work",
-     "co": "IBM India Pvt Ltd",
-     "qual": "CRM Business Analyst | Project Manager",
+     "co": "",
+     "qual": "CRM Business Analyst | Project Manager - IBM India Pvt Ltd",
      "field": "",
      "from": "2014-07",
      "to": "2022-04"
     },
     {
      "kind": "work",
-     "co": "IBM India Private Limited",
-     "qual": "Senior CRM Technical Consultant | CRM Business Analyst",
+     "co": "",
+     "qual": "Senior CRM Technical Consultant | CRM Business Analyst - IBM India Private Limited",
      "field": "",
      "from": "2008-07",
      "to": "2014-07"
@@ -13301,8 +14140,8 @@
     },
     {
      "kind": "work",
-     "co": "Bharti Televentures Ltd",
-     "qual": "NOC Engineer",
+     "co": "",
+     "qual": "NOC Engineer - Bharti Televentures Ltd",
      "field": "",
      "from": "2005-06",
      "to": "2006-02"
@@ -13332,13 +14171,13 @@
      "tag": ""
     },
     {
-     "co": "IBM India Pvt Ltd",
+     "co": "",
      "from": "2014-07",
      "to": "2022-04",
      "tag": ""
     },
     {
-     "co": "IBM India Private Limited",
+     "co": "",
      "from": "2008-07",
      "to": "2014-07",
      "tag": ""
@@ -13350,7 +14189,7 @@
      "tag": ""
     },
     {
-     "co": "Bharti Televentures Ltd",
+     "co": "",
      "from": "2005-06",
      "to": "2006-02",
      "tag": ""
@@ -14388,8 +15227,8 @@
      "co": "Interra Information Technologies (InterraIT)",
      "qual": "AMTS",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2005-01",
+     "to": "2005-10"
     },
     {
      "kind": "education",
@@ -14477,8 +15316,8 @@
     },
     {
      "co": "Interra Information Technologies (InterraIT)",
-     "from": "",
-     "to": "",
+     "from": "2005-01",
+     "to": "2005-10",
      "tag": ""
     },
     {
@@ -14882,6 +15721,14 @@
      "to": "2007-07"
     },
     {
+     "kind": "work",
+     "co": "Larsen & Toubro Infotech",
+     "qual": "Intern - LTI",
+     "field": "",
+     "from": "2005-01",
+     "to": "2005-04"
+    },
+    {
      "kind": "education",
      "co": "University of Southern California",
      "qual": "MS",
@@ -14924,6 +15771,12 @@
      "co": "Accenture India Pvt. Ltd",
      "from": "2005-06",
      "to": "2007-07",
+     "tag": ""
+    },
+    {
+     "co": "Larsen & Toubro Infotech",
+     "from": "2005-01",
+     "to": "2005-04",
      "tag": ""
     },
     {
@@ -15138,23 +15991,15 @@
    "branch": "Information Technology",
    "current": {
     "co": "Solar Industries India Limited",
-    "from": ""
+    "from": "2026-04"
    },
    "timeline": [
-    {
-     "kind": "work",
-     "co": "Tata Consultancy Services",
-     "qual": "IT Analyst",
-     "field": "",
-     "from": "2005-12",
-     "to": "2011-06"
-    },
     {
      "kind": "work",
      "co": "Solar Industries India Limited",
      "qual": "Head of Engineering",
      "field": "",
-     "from": "",
+     "from": "2026-04",
      "to": "now"
     },
     {
@@ -15162,8 +16007,80 @@
      "co": "Bluecore",
      "qual": "Principal Software Engineer",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2024-07",
+     "to": "2026-04"
+    },
+    {
+     "kind": "work",
+     "co": "Zalando",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2023-01",
+     "to": "2024-07"
+    },
+    {
+     "kind": "work",
+     "co": "Zalando",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2019-02",
+     "to": "2022-12"
+    },
+    {
+     "kind": "work",
+     "co": "Tesco Bengaluru",
+     "qual": "SDE 3",
+     "field": "",
+     "from": "2016-06",
+     "to": "2019-01"
+    },
+    {
+     "kind": "work",
+     "co": "Certes",
+     "qual": "Lead Software Engineer",
+     "field": "",
+     "from": "2015-01",
+     "to": "2016-04"
+    },
+    {
+     "kind": "work",
+     "co": "Motorola Solutions",
+     "qual": "Lead Engineer",
+     "field": "",
+     "from": "2013-08",
+     "to": "2014-12"
+    },
+    {
+     "kind": "work",
+     "co": "Leadles",
+     "qual": "Founder",
+     "field": "",
+     "from": "2012-06",
+     "to": "2013-09"
+    },
+    {
+     "kind": "work",
+     "co": "Sony",
+     "qual": "Technical Lead",
+     "field": "",
+     "from": "2011-06",
+     "to": "2013-07"
+    },
+    {
+     "kind": "work",
+     "co": "Apple",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2008-01",
+     "to": "2010-11"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "IT Analyst",
+     "field": "",
+     "from": "2005-12",
+     "to": "2011-06"
     },
     {
      "kind": "education",
@@ -15178,21 +16095,69 @@
    ],
    "path": [
     {
-     "co": "Tata Consultancy Services",
-     "from": "2005-12",
-     "to": "2011-06",
-     "tag": ""
-    },
-    {
      "co": "Solar Industries India Limited",
-     "from": "",
+     "from": "2026-04",
      "to": "now",
      "tag": ""
     },
     {
      "co": "Bluecore",
-     "from": "",
-     "to": "",
+     "from": "2024-07",
+     "to": "2026-04",
+     "tag": ""
+    },
+    {
+     "co": "Zalando",
+     "from": "2023-01",
+     "to": "2024-07",
+     "tag": ""
+    },
+    {
+     "co": "Zalando",
+     "from": "2019-02",
+     "to": "2022-12",
+     "tag": ""
+    },
+    {
+     "co": "Tesco Bengaluru",
+     "from": "2016-06",
+     "to": "2019-01",
+     "tag": ""
+    },
+    {
+     "co": "Certes",
+     "from": "2015-01",
+     "to": "2016-04",
+     "tag": ""
+    },
+    {
+     "co": "Motorola Solutions",
+     "from": "2013-08",
+     "to": "2014-12",
+     "tag": ""
+    },
+    {
+     "co": "Leadles",
+     "from": "2012-06",
+     "to": "2013-09",
+     "tag": ""
+    },
+    {
+     "co": "Sony",
+     "from": "2011-06",
+     "to": "2013-07",
+     "tag": ""
+    },
+    {
+     "co": "Apple",
+     "from": "2008-01",
+     "to": "2010-11",
+     "tag": ""
+    },
+    {
+     "co": "Tata Consultancy Services",
+     "from": "2005-12",
+     "to": "2011-06",
      "tag": ""
     },
     {
@@ -17145,33 +18110,41 @@
    "url": "https://www.linkedin.com/in/varun-singh-4552a7107",
    "branch": "Computer Science",
    "current": {
-    "co": "Ola Electric",
-    "from": "2023-05"
+    "co": "SBI Life Insurance Co. Ltd.",
+    "from": "2011-01"
    },
    "timeline": [
-    {
-     "kind": "work",
-     "co": "Ola Electric",
-     "qual": "Director Business Finance",
-     "field": "",
-     "from": "2023-05",
-     "to": "now"
-    },
-    {
-     "kind": "work",
-     "co": "AXA",
-     "qual": "Group Lead Financial Controller",
-     "field": "",
-     "from": "2016-03",
-     "to": "2018-03"
-    },
     {
      "kind": "work",
      "co": "SBI Life Insurance Co. Ltd.",
      "qual": "Senior Manager",
      "field": "",
-     "from": "2010-12",
-     "to": "2016-03"
+     "from": "2011-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "CRISIL Irevna UK Limited",
+     "qual": "Reserch Analyst",
+     "field": "",
+     "from": "2010-02",
+     "to": "2010-12"
+    },
+    {
+     "kind": "work",
+     "co": "Orissa Power Generation Corporation Limited",
+     "qual": "Executive Assistant to the Managing Director",
+     "field": "",
+     "from": "2009-05",
+     "to": "2010-02"
+    },
+    {
+     "kind": "work",
+     "co": "3i Infotech Ltd.",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2005-06",
+     "to": "2006-08"
     },
     {
      "kind": "education",
@@ -17195,21 +18168,27 @@
    ],
    "path": [
     {
-     "co": "Ola Electric",
-     "from": "2023-05",
+     "co": "SBI Life Insurance Co. Ltd.",
+     "from": "2011-01",
      "to": "now",
      "tag": ""
     },
     {
-     "co": "AXA",
-     "from": "2016-03",
-     "to": "2018-03",
+     "co": "CRISIL Irevna UK Limited",
+     "from": "2010-02",
+     "to": "2010-12",
      "tag": ""
     },
     {
-     "co": "SBI Life Insurance Co. Ltd.",
-     "from": "2010-12",
-     "to": "2016-03",
+     "co": "Orissa Power Generation Corporation Limited",
+     "from": "2009-05",
+     "to": "2010-02",
+     "tag": ""
+    },
+    {
+     "co": "3i Infotech Ltd.",
+     "from": "2005-06",
+     "to": "2006-08",
      "tag": ""
     },
     {
@@ -17231,15 +18210,90 @@
    "status": "record",
    "url": "",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "HCLTech",
+    "from": "2025-01"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "HCL Comnet Limited",
-     "qual": "",
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Associate Director",
      "field": "",
-     "from": "",
-     "to": ""
+     "from": "2025-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "General Manager (Cyber Security)",
+     "field": "",
+     "from": "2020-01",
+     "to": "2024-12"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Deputy General Manager (Cyber Security)",
+     "field": "",
+     "from": "2017-10",
+     "to": "2020-01"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Associate General Manager & Product Management Lead (Cyber Security)",
+     "field": "",
+     "from": "2015-10",
+     "to": "2017-09"
+    },
+    {
+     "kind": "work",
+     "co": "Siemens",
+     "qual": "Product Manager (Cyber Security)",
+     "field": "",
+     "from": "2014-07",
+     "to": "2015-10"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Group Manager & Technical Solutions Architect (Information Security)",
+     "field": "",
+     "from": "2013-10",
+     "to": "2014-06"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Information security Consultant",
+     "field": "",
+     "from": "2010-08",
+     "to": "2013-09"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Associate Consultant",
+     "field": "",
+     "from": "2009-02",
+     "to": "2010-08"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Specialist - Technology Solution Group",
+     "field": "",
+     "from": "2007-10",
+     "to": "2009-01"
+    },
+    {
+     "kind": "work",
+     "co": "HCLTech",
+     "qual": "Infromation Security Engineer",
+     "field": "",
+     "from": "2005-06",
+     "to": "2007-09"
     },
     {
      "kind": "education",
@@ -17254,10 +18308,70 @@
    ],
    "path": [
     {
-     "co": "HCL Comnet Limited",
-     "from": "",
-     "to": "",
-     "tag": "record"
+     "co": "HCLTech",
+     "from": "2025-01",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2020-01",
+     "to": "2024-12",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2017-10",
+     "to": "2020-01",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2015-10",
+     "to": "2017-09",
+     "tag": ""
+    },
+    {
+     "co": "Siemens",
+     "from": "2014-07",
+     "to": "2015-10",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2013-10",
+     "to": "2014-06",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2010-08",
+     "to": "2013-09",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2009-02",
+     "to": "2010-08",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2007-10",
+     "to": "2009-01",
+     "tag": ""
+    },
+    {
+     "co": "HCLTech",
+     "from": "2005-06",
+     "to": "2007-09",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -17639,11 +18753,51 @@
     },
     {
      "kind": "work",
+     "co": "UBS",
+     "qual": "Senior Java Engineer, Project Lead",
+     "field": "",
+     "from": "2018-03",
+     "to": "2020-07"
+    },
+    {
+     "kind": "work",
+     "co": "TierPoint",
+     "qual": "Senior Java / Azure Cloud Engineer, Team Lead",
+     "field": "",
+     "from": "2016-10",
+     "to": "2018-01"
+    },
+    {
+     "kind": "work",
+     "co": "Lenovo",
+     "qual": "Senior Java / Hadoop / Cloud Engineer",
+     "field": "",
+     "from": "2015-11",
+     "to": "2016-10"
+    },
+    {
+     "kind": "work",
+     "co": "Reality Control",
+     "qual": "Project Lead, Senior Java/J2EE Engineer, Architect",
+     "field": "",
+     "from": "2013-06",
+     "to": "2015-11"
+    },
+    {
+     "kind": "work",
      "co": "Infosys",
      "qual": "Technology Lead",
      "field": "",
      "from": "2012-01",
      "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "Technology Analyst",
+     "field": "",
+     "from": "2010-05",
+     "to": "2012-12"
     },
     {
      "kind": "work",
@@ -17690,9 +18844,39 @@
      "tag": ""
     },
     {
+     "co": "UBS",
+     "from": "2018-03",
+     "to": "2020-07",
+     "tag": ""
+    },
+    {
+     "co": "TierPoint",
+     "from": "2016-10",
+     "to": "2018-01",
+     "tag": ""
+    },
+    {
+     "co": "Lenovo",
+     "from": "2015-11",
+     "to": "2016-10",
+     "tag": ""
+    },
+    {
+     "co": "Reality Control",
+     "from": "2013-06",
+     "to": "2015-11",
+     "tag": ""
+    },
+    {
      "co": "Infosys",
      "from": "2012-01",
      "to": "2013-06",
+     "tag": ""
+    },
+    {
+     "co": "Infosys",
+     "from": "2010-05",
+     "to": "2012-12",
      "tag": ""
     },
     {
@@ -17733,7 +18917,7 @@
      "qual": "Software Developement Engineer-2",
      "field": "",
      "from": "2010-07",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -17781,7 +18965,7 @@
     {
      "co": "Microsoft",
      "from": "2010-07",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
@@ -17834,7 +19018,7 @@
      "qual": "Founder, Software Engineer",
      "field": "",
      "from": "2024-01",
-     "to": ""
+     "to": "now"
     },
     {
      "kind": "work",
@@ -17897,7 +19081,7 @@
     {
      "co": "Cognirush Labs",
      "from": "2024-01",
-     "to": "",
+     "to": "now",
      "tag": ""
     },
     {
