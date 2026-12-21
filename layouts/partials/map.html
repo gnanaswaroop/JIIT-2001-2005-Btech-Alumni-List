@@ -1,7 +1,6 @@
 {{ $people := .people }}
 {{ $world := .world }}
 <section class="map-block" aria-label="Where everyone is">
-  <h2>Where everyone is</h2>
   <div class="map-frame" data-map>
     <svg class="map" viewBox="0 0 {{ $world.width }} {{ $world.height }}" role="img" aria-label="World map of where alumni are">
       <g class="land">
@@ -19,5 +18,10 @@
       </g>
     </svg>
   </div>
-  <p class="note muted map-note">{{ .note }}</p>
+  <div class="map-panel">
+    <p class="eyebrow">Alumni geography</p>
+    <h2 class="section-title">Where everyone is</h2>
+    <p class="map-note">{{ .note }}</p>
+    <p class="legend"><span class="key key-city">City</span><span class="key key-region">Approx. region</span></p>
+  </div>
 </section>

@@ -18,3 +18,9 @@ The same page carries a trademark tag: the work includes material that may be pr
 trademark, and anyone using it has to make sure they have the right to do so. The public-domain
 tag covers copyright only. It says nothing about the LinkedIn name or mark, which remain
 LinkedIn Corporation's.
+
+## Fonts
+
+Inter and Lora are served from `static/fonts/`, as packaged by Fontsource. Both are under the SIL
+Open Font License 1.1; the licence texts sit beside the files.
+

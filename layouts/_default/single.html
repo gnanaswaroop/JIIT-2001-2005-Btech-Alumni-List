@@ -1,9 +1,4 @@
 {{ define "main" }}
-{{ $home := site.Data.shared.home }}
-<header class="head">
-  <p class="kicker">{{ $home.kicker }}</p>
-  <h1><a class="head-home" href="{{ site.BaseURL }}">{{ $home.title }}</a></h1>
-</header>
 <article class="about-page">
   <h1 class="about-h">{{ .Title }}</h1>
   {{ .Content }}

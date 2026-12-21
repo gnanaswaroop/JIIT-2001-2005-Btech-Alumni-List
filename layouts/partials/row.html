@@ -1,32 +1,36 @@
 {{ $campus := .campus }}
 {{ $batch := .batch }}
 {{ with .person }}
-<article class="row" id="p-{{ .name | anchorize }}"
+<article class="row" id="p-{{ .slug }}"
   data-name="{{ .name }}"
   data-key="{{ .name }}|{{ .location }}"
   data-branch="{{ .branch_group }}"
   data-stale="{{ if .out_of_date }}1{{ end }}"
   data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
   {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
-  <div class="row-head">
-    <div class="who">
-      {{ if eq .photo_source "licdn" }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
-      <h3 class="name"><a class="person-link" href="{{ printf "%s/%s/persons/%s/" $campus $batch (.name | anchorize) | relURL }}">{{ .name }}</a>{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
-    </div>
-    <div class="row-links">
-      {{ if .profile_url }}{{ partial "linkedin.html" (dict "url" .profile_url) }}{{ end }}
-      <a class="share fixinfo" data-fix-info data-fix-name="{{ .name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ .branch_group }}" data-fix-page="{{ printf "%s/%s/persons/%s/" $campus $batch (.name | anchorize) | absURL | replaceRE "^http://" "https://" }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
+  {{ $url := printf "%s/%s/persons/%s/" $campus $batch .slug | relURL }}
+  <div class="row-alum">
+    {{ if eq .photo_source "licdn" }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+    <div>
+      <h3 class="name"><a class="person-link" href="{{ $url }}">{{ .name }}</a>{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
+      <p class="branch">
+        {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
+        {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
+        {{ if eq .branch_source "owner" }}<span class="badge">link checked by the owner</span>{{ end }}
+      </p>
     </div>
   </div>
-  <p class="branch">
-    {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
-    {{ if eq .branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
-    {{ if eq .branch_source "owner" }}<span class="badge">link checked by the owner</span>{{ end }}
-  </p>
-  {{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
-  {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-  {{ with .out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
-  {{ if .no_profile }}<p class="note">No profile link on record.</p>{{ end }}
-  <a class="row-more" href="{{ printf "%s/%s/persons/%s/" $campus $batch (.name | anchorize) | relURL }}">Show more<span class="row-more-arrow" aria-hidden="true">→</span></a>
+  <div class="row-career">
+    {{ if $role }}<p class="detail role">{{ $role }}</p>{{ with $company }}<p class="detail muted">{{ . }}</p>{{ end }}{{ else }}{{ with $company }}<p class="detail role">{{ . }}</p>{{ end }}{{ end }}
+    {{ if .no_profile }}<p class="note">No profile link on record.</p>{{ end }}
+  </div>
+  <div class="row-place">
+    {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
+    {{ with .out_of_date_note }}<p class="detail stale">{{ . }}</p>{{ end }}
+  </div>
+  <div class="row-links">
+    <a class="row-more" href="{{ $url }}" aria-label="View profile of {{ .name }}">View profile <span aria-hidden="true">&rarr;</span></a>
+    {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn">LinkedIn <span aria-hidden="true">&#8599;</span></a>{{ end }}
+  </div>
 </article>
 {{ end }}
