@@ -1,0 +1,20 @@
+# Credits
+
+## LinkedIn mark
+
+The LinkedIn button on the person pages and in the list rows ships no icon file. It hotlinks the
+LinkedIn icon from Wikimedia Commons and shows it at 16px:
+
+- File: LinkedIn icon.svg
+- Page: https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg
+- Direct URL: https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg
+- Author: LinkedIn (extracted from LinkedIn logo initials.png)
+
+Licence, as that file page states it: public domain, under Commons' PD-textlogo tag, because the
+image "consists only of simple geometric shapes or text" and "does not meet the threshold of
+originality needed for copyright protection".
+
+The same page carries a trademark tag: the work includes material that may be protected as a
+trademark, and anyone using it has to make sure they have the right to do so. The public-domain
+tag covers copyright only. It says nothing about the LinkedIn name or mark, which remain
+LinkedIn Corporation's.

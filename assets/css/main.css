@@ -138,6 +138,13 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .share:hover { background: #eae7e0; border-color: #cfc9bd; color: var(--ink); }
 .share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .share-icon { width: 13px; height: 13px; flex: none; }
+/* The LinkedIn mark is hotlinked, not shipped: the LinkedIn icon from Wikimedia Commons
+   (public domain under its PD-textlogo tag, see CREDITS.md). The glyph is 16px and the gap 8px,
+   so padding is trimmed to keep the button box identical to the one #39 shipped. */
+.share.linkedin { gap: 0.5rem; }
+.share.linkedin .share-icon { width: 16px; height: 16px; }
+@media (min-width: 760px) { .share.linkedin { padding: 5.75px 9.7px; } }
+@media (max-width: 759px) { .share.linkedin { padding: 0 12.1px; } }
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
 }
