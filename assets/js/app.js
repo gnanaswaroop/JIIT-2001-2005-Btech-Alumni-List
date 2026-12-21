@@ -631,40 +631,47 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     applyView();
 })();
 
-// Share button on a person page: the native share sheet where the browser has
-// one, otherwise copy the link and say so.
-(function () {
-    var button = document.querySelector('[data-share]');
-    if (!button) return;
-    button.addEventListener('click', function () {
-        var data = {
-            title: button.getAttribute('data-share-title') || document.title,
-            text: button.getAttribute('data-share-text') || '',
-            url: location.href
-        };
-        if (navigator.share) {
-            navigator.share(data).catch(function () {});
-            return;
-        }
-        var done = function () {
-            var was = button.textContent;
-            button.textContent = 'Link copied';
-            setTimeout(function () { button.textContent = was; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(location.href).then(done, function () {});
-        } else {
-            window.prompt('Copy this link', location.href);
-        }
+
+// Share button on a person card: the native share sheet where the browser has
+// one, otherwise copy the link and say so. It takes the part of the page to
+// wire up, so the same code serves a card opened over the list.
+function initShare(root) {
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-share]'));
+    buttons.forEach(function (button) {
+        if (button.dataset.shareReady) return;
+        button.dataset.shareReady = '1';
+        button.addEventListener('click', function () {
+            var url = button.getAttribute('data-share-url') || location.href;
+            var data = {
+                title: button.getAttribute('data-share-title') || document.title,
+                text: button.getAttribute('data-share-text') || '',
+                url: url
+            };
+            if (navigator.share) {
+                navigator.share(data).catch(function () {});
+                return;
+            }
+            var done = function () {
+                var was = button.textContent;
+                button.textContent = 'Link copied';
+                setTimeout(function () { button.textContent = was; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, function () {});
+            } else {
+                window.prompt('Copy this link', url);
+            }
+        });
     });
-})();
+}
+initShare(document);
 
 // "Fix this info": opens a correction mail to Instinct with the row's details
 // already filled in, so the sender only has to say what should change. The
 // address is put together here from pieces, so it is not written anywhere in
 // the page or in the repository.
-(function () {
-    var links = Array.prototype.slice.call(document.querySelectorAll('[data-fix-info]'));
+function initFixInfo(root) {
+    var links = Array.prototype.slice.call(root.querySelectorAll('[data-fix-info]'));
     if (!links.length) return;
     var parts = ['5saa8w', 'mail', 'instinct', 'com'];
     var address = parts[0] + '@' + parts.slice(1).join('.');
@@ -675,6 +682,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         ['data-fix-branch', 'Branch']
     ];
     links.forEach(function (link) {
+        if (link.dataset.fixReady) return;
+        link.dataset.fixReady = '1';
         var name = (link.getAttribute('data-fix-name') || '').trim();
         var page = link.getAttribute('data-fix-page') || location.href;
         var now = [];
@@ -697,75 +706,184 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var subject = 'Correction for ' + name;
         link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
-})();
+}
+initFixInfo(document);
 
 // Photo lightbox: a thumbnail opens larger over the page, and the page stays
 // where it was. The thumbnail is a button, so a click never follows a link.
-(function () {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
-    if (!buttons.length) return;
-    var box = null;
-    var image = null;
-    var closeButton = null;
-    var opener = null;
+var lightbox = { box: null, image: null, closeButton: null, opener: null };
 
-    function build() {
-        box = document.createElement('div');
-        box.className = 'lightbox';
-        box.setAttribute('role', 'dialog');
-        box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', 'Photo');
-        box.hidden = true;
-        box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo">\u00d7</button><img class="lightbox-img" alt="">';
-        document.body.appendChild(box);
-        image = box.querySelector('.lightbox-img');
-        closeButton = box.querySelector('.lightbox-close');
-        closeButton.addEventListener('click', close);
-        box.addEventListener('click', function (event) {
-            if (event.target === box) close();
-        });
-    }
-
-    // One control inside the dialog, so Tab and Shift+Tab both stay on it.
-    function onKey(event) {
-        if (event.key === 'Escape' || event.key === 'Esc') {
-            event.preventDefault();
-            close();
-            return;
-        }
-        if (event.key === 'Tab') {
-            event.preventDefault();
-            closeButton.focus();
-        }
-    }
-
-    function open(button) {
-        var thumb = button.querySelector('img');
-        if (!thumb || !thumb.complete || !thumb.naturalWidth) return;
-        if (!box) build();
-        image.src = thumb.currentSrc || thumb.src;
-        image.alt = button.getAttribute('data-lightbox-alt') || '';
-        opener = button;
-        box.hidden = false;
-        document.documentElement.classList.add('lightbox-open');
-        closeButton.focus();
-        document.addEventListener('keydown', onKey);
-    }
-
-    function close() {
-        if (!box || box.hidden) return;
-        box.hidden = true;
-        image.removeAttribute('src');
-        document.documentElement.classList.remove('lightbox-open');
-        document.removeEventListener('keydown', onKey);
-        if (opener && opener.focus) opener.focus();
-    }
-
+function initLightbox(root) {
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-lightbox]'));
     buttons.forEach(function (button) {
+        if (button.dataset.lightboxReady) return;
+        button.dataset.lightboxReady = '1';
         button.addEventListener('click', function (event) {
             event.preventDefault();
             event.stopPropagation();
-            open(button);
+            openLightbox(button);
         });
+    });
+}
+
+function buildLightbox() {
+    lightbox.box = document.createElement('div');
+    lightbox.box.className = 'lightbox';
+    lightbox.box.setAttribute('role', 'dialog');
+    lightbox.box.setAttribute('aria-modal', 'true');
+    lightbox.box.setAttribute('aria-label', 'Photo');
+    lightbox.box.hidden = true;
+    lightbox.box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo">\u00d7</button><img class="lightbox-img" alt="">';
+    document.body.appendChild(lightbox.box);
+    lightbox.image = lightbox.box.querySelector('.lightbox-img');
+    lightbox.closeButton = lightbox.box.querySelector('.lightbox-close');
+    lightbox.closeButton.addEventListener('click', closeLightbox);
+    lightbox.box.addEventListener('click', function (event) {
+        if (event.target === lightbox.box) closeLightbox();
+    });
+}
+
+// One control inside the dialog, so Tab and Shift+Tab both stay on it.
+function lightboxKey(event) {
+    if (event.key === 'Escape' || event.key === 'Esc') {
+        event.preventDefault();
+        closeLightbox();
+        return;
+    }
+    if (event.key === 'Tab') {
+        event.preventDefault();
+        lightbox.closeButton.focus();
+    }
+}
+
+function openLightbox(button) {
+    var thumb = button.querySelector('img');
+    if (!thumb || !thumb.complete || !thumb.naturalWidth) return;
+    if (!lightbox.box) buildLightbox();
+    lightbox.image.src = thumb.currentSrc || thumb.src;
+    lightbox.image.alt = button.getAttribute('data-lightbox-alt') || '';
+    lightbox.opener = button;
+    lightbox.box.hidden = false;
+    document.documentElement.classList.add('lightbox-open');
+    lightbox.closeButton.focus();
+    document.addEventListener('keydown', lightboxKey);
+}
+
+function closeLightbox() {
+    if (!lightbox.box || lightbox.box.hidden) return;
+    lightbox.box.hidden = true;
+    lightbox.image.removeAttribute('src');
+    document.documentElement.classList.remove('lightbox-open');
+    document.removeEventListener('keydown', lightboxKey);
+    if (lightbox.opener && lightbox.opener.focus) lightbox.opener.focus();
+}
+
+initLightbox(document);
+
+// A person's card opens over the list instead of replacing it: the list keeps
+// its filters, its letter jump and its scroll position, so closing returns to
+// exactly the place you left. The person's own URL still works on its own for
+// a shared link, a bookmark or a search result.
+(function () {
+    var modal = document.getElementById('person-card');
+    if (!modal) return;
+    var body = modal.querySelector('.person-card-body');
+    var list = document.getElementById('list');
+    var cache = {};
+    var opener = null;
+    var pushed = false;
+
+    function fill(html) {
+        body.innerHTML = html;
+        initShare(body);
+        initFixInfo(body);
+        initLightbox(body);
+        var close = body.querySelector('[data-card-close]');
+        if (close && close.focus) close.focus();
+    }
+
+    function load(href) {
+        modal.hidden = false;
+        document.documentElement.classList.add('card-open');
+        if (cache[href]) {
+            fill(cache[href]);
+            return;
+        }
+        body.innerHTML = '<p class="card-loading">Loading…</p>';
+        fetch(href, { credentials: 'same-origin' }).then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.text();
+        }).then(function (text) {
+            var doc = new DOMParser().parseFromString(text, 'text/html');
+            var article = doc.querySelector('article.person');
+            if (!article) throw new Error('no card');
+            cache[href] = article.outerHTML;
+            if (!modal.hidden) fill(cache[href]);
+        }).catch(function () {
+            window.location.href = href;
+        });
+    }
+
+    function openCard(href) {
+        opener = document.activeElement;
+        pushed = true;
+        history.pushState({ card: href }, '', href);
+        load(href);
+    }
+
+    function closeCard(fromHistory) {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        body.innerHTML = '';
+        document.documentElement.classList.remove('card-open');
+        if (!fromHistory && pushed) {
+            pushed = false;
+            history.back();
+            return;
+        }
+        pushed = false;
+        if (opener && opener.focus) opener.focus();
+    }
+
+    if (list) {
+        list.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+            var target = event.target;
+            if (target.closest('button, [data-lightbox]')) return;
+            var link = target.closest('a');
+            if (link && !link.getAttribute('href')) return;
+            var href = link ? link.getAttribute('href') : '';
+            if (href && href.indexOf('persons/') === -1) return;
+            if (!href) {
+                var row = target.closest('.row');
+                if (!row) return;
+                var personLink = row.querySelector('a.person-link');
+                if (!personLink) return;
+                href = personLink.getAttribute('href');
+            }
+            event.preventDefault();
+            openCard(href);
+        });
+    }
+
+    modal.addEventListener('click', function (event) {
+        if (event.target.closest('[data-card-close]')) {
+            event.preventDefault();
+            closeCard(false);
+            return;
+        }
+        if (event.target === modal) closeCard(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (modal.hidden) return;
+        if (event.key === 'Escape' || event.key === 'Esc') {
+            event.preventDefault();
+            closeCard(false);
+        }
+    });
+
+    window.addEventListener('popstate', function () {
+        if (!modal.hidden) closeCard(true);
     });
 })();
