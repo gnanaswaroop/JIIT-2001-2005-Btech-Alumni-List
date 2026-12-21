@@ -2484,18 +2484,70 @@
   },
   {
    "name": "Ankur Goyal",
-   "status": "record",
-   "url": "",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/ankurgoyal-ai",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Microsoft",
+    "from": "2020-05"
+   },
    "timeline": [
     {
-     "kind": "record",
-     "co": "Accenture",
-     "qual": "",
+     "kind": "work",
+     "co": "Microsoft",
+     "qual": "Senior Director - AI Product Management",
      "field": "",
+     "from": "2020-05",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Indeed",
+     "qual": "Product and Platform Lead",
+     "field": "",
+     "from": "2018-01",
+     "to": "2020-01"
+    },
+    {
+     "kind": "work",
+     "co": "Web.com",
+     "qual": "Vice President of Product Management",
+     "field": "",
+     "from": "2017-01",
+     "to": "2018-01"
+    },
+    {
+     "kind": "work",
+     "co": "Progress Software",
+     "qual": "Director of Product Management",
+     "field": "",
+     "from": "2013-01",
+     "to": "2017-01"
+    },
+    {
+     "kind": "work",
+     "co": "Travelers",
+     "qual": "Director of Product Management",
+     "field": "",
+     "from": "2009-01",
+     "to": "2013-01"
+    },
+    {
+     "kind": "work",
+     "co": "Accenture",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2005-01",
+     "to": "2008-01"
+    },
+    {
+     "kind": "education",
+     "co": "Carnegie Mellon University - Tepper School of Business",
+     "qual": "MBA",
+     "field": "Product Management, Strategy, Technology",
      "from": "",
-     "to": ""
+     "to": "",
+     "source": "profile"
     },
     {
      "kind": "education",
@@ -2510,10 +2562,52 @@
    ],
    "path": [
     {
+     "co": "Microsoft",
+     "from": "2020-05",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Indeed",
+     "from": "2018-01",
+     "to": "2020-01",
+     "tag": ""
+    },
+    {
+     "co": "Web.com",
+     "from": "2017-01",
+     "to": "2018-01",
+     "tag": ""
+    },
+    {
+     "co": "Progress Software",
+     "from": "2013-01",
+     "to": "2017-01",
+     "tag": ""
+    },
+    {
+     "co": "Travelers",
+     "from": "2009-01",
+     "to": "2013-01",
+     "tag": ""
+    },
+    {
      "co": "Accenture",
+     "from": "2005-01",
+     "to": "2008-01",
+     "tag": ""
+    },
+    {
+     "co": "Carnegie Mellon University - Tepper School of Business",
      "from": "",
      "to": "",
-     "tag": "record"
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },

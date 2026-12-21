@@ -536,11 +536,11 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "owner",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "",
-  "no_profile": true,
-  "caveat": "Profile link removed on 21 December 2026: linkedin.com/in/ankurgoyal-ai belongs to a Jaypee graduate of 2003 to 2007, not to this row, so the link, the photo and the career read from it are gone. The row rests on the 2005 placement record, which lists him with Accenture, and on the batch record for the branch.",
+  "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is his. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Accenture, and the role stays unstated. The link rests on that hand check rather than on anything the site read.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
