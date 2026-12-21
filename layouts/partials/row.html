@@ -6,7 +6,7 @@
   data-aka="{{ with .also_known_as }}{{ delimit . "|" }}{{ end }}"
   data-key="{{ .name }}|{{ .location }}"
   data-branch="{{ .branch_group }}"
-  data-stale="{{ if .out_of_date }}1{{ end }}"
+  data-stale="{{ if eq .status "out_of_date" }}1{{ end }}"
   {{ $aka := "" }}{{ with .also_known_as }}{{ $aka = delimit . " " }}{{ end }}
   data-search="{{ printf "%s %s %s %s %s %s" .name $aka .role .company .location .branch_group | lower }}">
   {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
