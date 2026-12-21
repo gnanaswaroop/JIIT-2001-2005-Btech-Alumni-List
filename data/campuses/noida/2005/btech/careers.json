@@ -4303,14 +4303,6 @@
      "to": "2009-10"
     },
     {
-     "kind": "record",
-     "co": "Infosys",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
@@ -4357,12 +4349,6 @@
      "from": "2005-09",
      "to": "2009-10",
      "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     },
     {
      "co": "Jaypee Institute of Information Technology",
@@ -10194,11 +10180,78 @@
   },
   {
    "name": "Neelima B",
-   "status": "unresolved",
+   "status": "confirmed",
    "url": "https://www.linkedin.com/in/bneelima",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "ServiceNow",
+    "from": "2022-09"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "ServiceNow",
+     "qual": "Senior Staff Software Engineer",
+     "field": "",
+     "from": "2022-09",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Senior Architect",
+     "field": "",
+     "from": "2020-04",
+     "to": "2021-10"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Architect",
+     "field": "",
+     "from": "2017-07",
+     "to": "2020-03"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Associate Architect",
+     "field": "",
+     "from": "2015-07",
+     "to": "2017-06"
+    },
+    {
+     "kind": "work",
+     "co": "Pegasystems",
+     "qual": "Principal Software Engineer",
+     "field": "",
+     "from": "2013-02",
+     "to": "2015-06"
+    },
+    {
+     "kind": "work",
+     "co": "GXS",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2010-08",
+     "to": "2012-10"
+    },
+    {
+     "kind": "work",
+     "co": "Aricent",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2008-11",
+     "to": "2010-08"
+    },
+    {
+     "kind": "work",
+     "co": "Accenture",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2007-10",
+     "to": "2008-10"
+    },
     {
      "kind": "record",
      "co": "Quark",
@@ -10214,16 +10267,70 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "ServiceNow",
+     "from": "2022-09",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2020-04",
+     "to": "2021-10",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2017-07",
+     "to": "2020-03",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2015-07",
+     "to": "2017-06",
+     "tag": ""
+    },
+    {
+     "co": "Pegasystems",
+     "from": "2013-02",
+     "to": "2015-06",
+     "tag": ""
+    },
+    {
+     "co": "GXS",
+     "from": "2010-08",
+     "to": "2012-10",
+     "tag": ""
+    },
+    {
+     "co": "Aricent",
+     "from": "2008-11",
+     "to": "2010-08",
+     "tag": ""
+    },
+    {
+     "co": "Accenture",
+     "from": "2007-10",
+     "to": "2008-10",
+     "tag": ""
+    },
+    {
      "co": "Quark",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
