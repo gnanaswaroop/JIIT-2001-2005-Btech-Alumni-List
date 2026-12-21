@@ -1,7 +1,7 @@
 [
  {
   "name": "Aakanksha Gagrani",
-  "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there, and she began an MS at IIT Madras in July 2005 straight after this degree.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there, and they began an MS at IIT Madras in July 2005 straight after this degree.",
   "name_inferred": false,
   "role": "Principal Software Engineering Manager",
   "company": "Microsoft",
@@ -20,7 +20,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T14:42:48+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -79,7 +79,7 @@
  },
  {
   "name": "Abhishek Asthana",
-  "name_note": "His education entry names Uttar Pradesh Technical University (UPTU) rather than Jaypee: JIIT Noida was affiliated to UPTU until it became a deemed university in November 2004, so his profile records the affiliating university. He is counted in this batch on JIIT's own 2005 placement record, which lists an Abhishek Asthana, rather than on his profile, which cannot confirm it.",
+  "name_note": "Their education entry names Uttar Pradesh Technical University (UPTU) rather than Jaypee: JIIT Noida was affiliated to UPTU until it became a deemed university in November 2004, so their profile records the affiliating university. They are counted in this batch on JIIT's own 2005 placement record, which lists an Abhishek Asthana, rather than on their profile, which cannot confirm it.",
   "name_inferred": false,
   "role": "Senior Software and Security Architect",
   "company": "Walmart Global Tech",
@@ -94,7 +94,7 @@
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "A public copy of their profile puts them at Walmart Global Tech from June 2021, in Hyderabad, with a Jaypee B.Tech from 2001 to 2005 filed under the Waknaghat campus. His own profile, where the title here comes from, does not name an employer, so the company is taken from that copy and the title is left as his profile has it.",
+  "caveat": "A public copy of their profile puts them at Walmart Global Tech from June 2021, in Hyderabad, with a Jaypee B.Tech from 2001 to 2005 filed under the Waknaghat campus. Their own profile, where the title here comes from, does not name an employer, so the company is taken from that copy and the title is left as their profile has it.",
   "sources": [
    {
     "label": "Public copy of their LinkedIn profile (RocketReach)",
@@ -107,7 +107,7 @@
   ],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -126,7 +126,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Name match only, on a profile-copy site rather than LinkedIn: that page shows no education block and does not carry the middle name Santosh. What connects him is the name and a first job at Infosys, Pune, from August 2005. The 2005 placement page lists him as placed with Infosys. A paper submitted in February 2005 with Prof. Anirban Pathak carries the author line \"A. S. Gupta, A. Pathak\" and a JIIT Sector-62 address. The initials fit him and the address fits the institute, but the paper does not spell the name out, so it supports the affiliation rather than proving the identity.",
+  "caveat": "Name match only, on a profile-copy site rather than LinkedIn: that page shows no education block and does not carry the middle name Santosh. What connects them is the name and a first job at Infosys, Pune, from August 2005. The 2005 placement page lists them as placed with Infosys. A paper submitted in February 2005 with Prof. Anirban Pathak carries the author line \"A. S. Gupta, A. Pathak\" and a JIIT Sector-62 address. The initials fit and the address fits the institute, but the paper does not spell the name out, so it supports the affiliation rather than proving the identity.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -144,10 +144,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T17:26:37+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": "Paper with Prof. Anirban Pathak, February 2005, author line 'A. S. Gupta, A. Pathak' (arXiv)"
+  "last_source": ""
  },
  {
   "name": "Abhishek Singh",
@@ -268,7 +268,7 @@
  },
  {
   "name": "Aditya Kothari",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; he started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
   "name_inferred": false,
   "role": "Software Engineer",
   "company": "Apple",
@@ -287,7 +287,7 @@
   "sources": [],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -330,7 +330,7 @@
  },
  {
   "name": "Akhilesh Jaiswal",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. A second profile, linkedin.com/in/akhilesh-jaiswal-a8763415, shows the same degree and years from Bhopal. The profile recorded here is the one the placement list and the batch record support, so the second is not listed.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. A second profile, linkedin.com/in/akhilesh-jaiswal-a8763415, shows the same degree and years from Bhopal. The profile recorded here is the one the placement list and the batch record support, so the second is not listed.",
   "name_inferred": false,
   "role": "Not stated on the record",
   "company": "Not stated on the record",
@@ -349,7 +349,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -385,7 +385,7 @@
  },
  {
   "name": "Alekh Singh",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Senior Solutions Architect- Cyber Security",
   "company": "TELUS",
@@ -404,7 +404,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -437,7 +437,7 @@
  },
  {
   "name": "Amit Kumar",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. He is a different person from Amit Kumar Sinha, who is on this list from his own profile.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. They are a different person from Amit Kumar Sinha, who is on this list from their own profile.",
   "name_inferred": false,
   "role": "Private Cloud Lead",
   "company": "Kings College London",
@@ -454,14 +454,14 @@
   "lng": -0.1278,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of his profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here stays as the card has it.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here stays as the card has it.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/amit-kumar-2216"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -476,14 +476,14 @@
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
+  "profile_url": "https://www.linkedin.com/in/amitkrpandey",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 46.2276,
   "lng": 2.2137,
   "region_pin": true,
-  "no_profile": true,
-  "caveat": "JIIT states this degree itself, on its alumni page and on its Computer Science department page, rather than a profile he filled in. His own site and two speaking biographies put him now at Socients AI and Robotics as President, in France, with Rovial Space and SoftBank Robotics Europe as earlier posts, so the header follows those rather than the older CTO line. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's pages instead.",
+  "no_profile": false,
+  "caveat": "JIIT states this degree itself, on its alumni page and on its Computer Science department page, rather than a profile supplied by the person. Their own site and two speaking biographies put them now at Socients AI and Robotics as President, in France, with Rovial Space and SoftBank Robotics Europe as earlier posts, so the header follows those rather than the older CTO line. The LinkedIn profile linked here is the same person on that evidence: it names amitkpandey.com as the personal website, the site this row already rests on, and places them in Paris in robotics and AI. Its public view shows a doctorate at LAAS-CNRS / INSA, University of Toulouse, and no Jaypee line, so the degree still rests on the institute's pages rather than on the profile. No photo shows on the public view, so the row keeps its initials.",
   "sources": [
    {
     "label": "JIIT alumni page",
@@ -492,14 +492,18 @@
    {
     "label": "JIIT CS department page",
     "url": "https://www.jiit.ac.in/academics/computer-science-and-it"
+   },
+   {
+    "label": "LinkedIn profile",
+    "url": "https://www.linkedin.com/in/amitkrpandey"
    }
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T17:26:37+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
+  "updated_at": "2026-12-21T19:55:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
  {
   "name": "Amit Kumar Sinha",
@@ -612,8 +616,8 @@
   "name": "Ankur Goyal",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Accenture",
+  "role": "Senior Director - AI Product Management",
+  "company": "Microsoft",
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
@@ -622,7 +626,7 @@
   "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is his. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Accenture, and the role stays unstated. The link rests on that hand check rather than on anything the site read.",
+  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is theirs. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Accenture, and the role stays unstated. The link rests on that hand check rather than on anything the site read.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -631,8 +635,8 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T16:29:05+05:30",
+  "out_of_date_note": "",
+  "updated_at": "2026-12-21T19:57:02+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -778,7 +782,7 @@
  },
  {
   "name": "Anubha Gupta",
-  "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; she began an MS at UT Dallas in 2008 and her first job was at TCS from December 2005.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they began an MS at UT Dallas in 2008 and their first job was at TCS from December 2005.",
   "name_inferred": false,
   "role": "Senior Staff Software Engineer",
   "company": "ServiceNow",
@@ -797,7 +801,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -833,7 +837,7 @@
  },
  {
   "name": "Anupam Rastogi",
-  "name_note": "His education entry shows a Jaypee B.Tech in Electronics and Communication with no years visible in the public record, plus a PGDMIT from IMT Ghaziabad in 2014-15. No public source shows those years, so the batch cannot be confirmed from the profile; he is on JIIT's 2005 placement list for this batch, which is why he is counted here. The surname is completed from that same placement page, which lists Anupam Rastogi in Electronics and Communication, shortlisted with Quark, and from his own profile address, which reads rastogianupam.",
+  "name_note": "Their education entry shows a Jaypee B.Tech in Electronics and Communication with no years visible in the public record, plus a PGDMIT from IMT Ghaziabad in 2014-15. No public source shows those years, so the batch cannot be confirmed from the profile; they are on JIIT's 2005 placement list for this batch, which is why they are counted here. The surname is completed from that same placement page, which lists Anupam Rastogi in Electronics and Communication, shortlisted with Quark, and from their own profile address, which reads rastogianupam.",
   "name_inferred": true,
   "role": "Director of Product Management",
   "company": "Tavant",
@@ -852,7 +856,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T16:29:05+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -900,10 +904,10 @@
   "lng": 77.5946,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "His own profile is linked here: it reads Senior Principal Engineer at Aegis Preflight in Bengaluru and states Jaypee University of Information Technology, 2001 to 2005, so the batch rests on the profile itself rather than on a copy. A recommendation on that profile from his former manager in Oracle Advertising corroborates the Oracle years, which the row records as ending in June 2026 when the Aegis role began. The 2005 placement page lists him under Electronics and Communications as shortlisted by Hughes Escorts, Gurgaon, and by Essel Shyam Communication Ltd.",
+  "caveat": "Their own profile is linked here: it reads Senior Principal Engineer at Aegis Preflight in Bengaluru and states Jaypee University of Information Technology, 2001 to 2005, so the batch rests on the profile itself rather than on a copy. A recommendation on that profile from their former manager in Oracle Advertising corroborates the Oracle years, which the row records as ending in June 2026 when the Aegis role began. The 2005 placement page lists them under Electronics and Communications as shortlisted by Hughes Escorts, Gurgaon, and by Essel Shyam Communication Ltd.",
   "sources": [
    {
-    "label": "Public copy of his LinkedIn profile (RocketReach)",
+    "label": "Public copy of the LinkedIn profile (RocketReach)",
     "url": null
    },
    {
@@ -913,10 +917,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
  },
  {
   "name": "Anurag Sethi",
@@ -968,7 +972,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1011,7 +1015,7 @@
  },
  {
   "name": "Ashutosh Sharma",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, but the entry's own location line says Noida. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, but the entry's own location line says Noida. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "IT Lead",
   "company": "DLF",
@@ -1030,7 +1034,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1101,7 +1105,7 @@
   "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFxD-lERBZv5A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1676069156483?e=2147483647&v=beta&t=MhvABAyRmuC-PJhaWFNLN2kR5-47kTNJcZBEJJNod84",
   "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "A directory copy of his profile lists Jaypee Institute of Information Technology, B.Tech, with no years, and his first job was Senior Software Engineer at Nucleus Software from January 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists him as placed with Nucleus Software. A public copy of their profile puts him at Hiver as VP of Products from February 2024, in Bengaluru, after MoEngage from July 2021.",
+  "caveat": "A directory copy of their profile lists Jaypee Institute of Information Technology, B.Tech, with no years, and their first job was Senior Software Engineer at Nucleus Software from January 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists them as placed with Nucleus Software. A public copy of their profile puts them at Hiver as VP of Products from February 2024, in Bengaluru, after MoEngage from July 2021.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1112,7 +1116,7 @@
     "url": "https://linkedin.com/in/avijit-nanda"
    },
    {
-    "label": "Public copy of his LinkedIn profile (Wiza)",
+    "label": "Public copy of the LinkedIn profile (Wiza)",
     "url": null
    },
    {
@@ -1125,10 +1129,10 @@
   "lat": 12.9716,
   "lng": 77.5946,
   "region_pin": false,
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (Wiza)"
  },
  {
   "name": "Bandan Das",
@@ -1144,7 +1148,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"BTech, Electronics and Communications, Jaypee University of Information Technology (2001-2005)\". The 2005 placement page lists them as placed with Bharti. Role and employer from Red Hat's own research site and from the Linux Foundation's Open Source Summit 2025 program committee, which lists him as Principal Software Engineer at Red Hat. Neither page gives a city and his profile does not publish one, so the row records none.",
+  "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"BTech, Electronics and Communications, Jaypee University of Information Technology (2001-2005)\". The 2005 placement page lists them as placed with Bharti. Role and employer from Red Hat's own research site and from the Linux Foundation's Open Source Summit 2025 program committee, which lists them as Principal Software Engineer at Red Hat. Neither page gives a city and their profile does not publish one, so the row records none.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1165,7 +1169,7 @@
   ],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -1198,7 +1202,7 @@
  },
  {
   "name": "Bhawana Bajaj",
-  "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Senior Project Manager",
   "company": "Atos Syntel",
@@ -1222,7 +1226,7 @@
     "url": "https://www.linkedin.com/in/bhawana-bajaj-7553001b"
    }
   ],
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1241,7 +1245,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Public view of the LinkedIn profile, read on 20 December 2026: it shows the name Bipin Gupta, Singapore, JPMorgan Chase & Co., and the role line Application Development Manager. The public view masks the education section, so no Jaypee line is visible there and the branch stays as the institution record has it. The case for this row is the name match plus the 2005 placement page, which lists him as placed with Infosys, and Infosys also appears on the profile.",
+  "caveat": "Public view of the LinkedIn profile, read on 20 December 2026: it shows the name Bipin Gupta, Singapore, JPMorgan Chase & Co., and the role line Application Development Manager. The public view masks the education section, so no Jaypee line is visible there and the branch stays as the institution record has it. The case for this row is the name match plus the 2005 placement page, which lists them as placed with Infosys, and Infosys also appears on the profile.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -1254,7 +1258,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1297,7 +1301,7 @@
  },
  {
   "name": "C. Ravi Kiran",
-  "name_note": "His profile displays the name Ravikiran Chittum; the batch record carries him as C. Ravi Kiran. The two rows were the same man and are now one.",
+  "name_note": "Their profile displays the name Ravikiran Chittum; the batch record carries them as C. Ravi Kiran. The two rows were the same man and are now one.",
   "name_inferred": false,
   "role": "Sr. Manager, Development Operations",
   "company": "Semtech",
@@ -1326,14 +1330,14 @@
   "lng": -118.2437,
   "region_pin": false,
   "also_known_as": ["Ravikiran Chittum"],
-  "updated_at": "2026-12-21T17:26:37+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Chaitanya Ravi",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; he began an MS at Stony Brook in 2007.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they began an MS at Stony Brook in 2007.",
   "name_inferred": false,
   "role": "Senior Engineering Manager",
   "company": "Bloomberg",
@@ -1352,14 +1356,14 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Charuni Srivastava",
-  "name_note": "JIIT's own alumni network records her as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
   "name_inferred": false,
   "role": "Associate Operation Manager",
   "company": "Cognizant",
@@ -1383,7 +1387,7 @@
     "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
    }
   ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1575,9 +1579,9 @@
  },
  {
   "name": "Dipti Kalia",
-  "name_note": "Her profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and gives the years as 2000-2005, which is what this row keeps rather than rewriting to 2001-2005. She began an MS at San Jose State in 2005.",
+  "name_note": "Their profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and gives the years as 2000-2005, which is what this row keeps rather than rewriting to 2001-2005. They began an MS at San Jose State in 2005.",
   "name_inferred": false,
-  "role": "Influence Quality, per her profile headline",
+  "role": "Influence Quality, per the profile headline",
   "company": "Apple Inc.",
   "location": "Cupertino, California, United States",
   "branch": "",
@@ -1594,7 +1598,7 @@
   "sources": [],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1652,7 +1656,7 @@
   "lng": -79.3817,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT names her in its own Alumni Meet 2024 awards list as 2005 (B.Tech-ECE), not a profile she filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's page.",
+  "caveat": "Institution-side record: JIIT names them in its own Alumni Meet 2024 awards list as 2005 (B.Tech-ECE), not a profile they filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's page.",
   "sources": [
    {
     "label": "JIIT alumni page",
@@ -1669,7 +1673,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -1691,10 +1695,10 @@
   "lng": -98.5795,
   "region_pin": true,
   "no_profile": true,
-  "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists him as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries him. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, but its public view shows no education or Jaypee line, so it is not recorded as his profile. He is counted here on that old copy alone, and this caveat stays on the row.",
+  "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists them as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries them. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, but its public view shows no education or Jaypee line, so it is not recorded as their profile. They are counted here on that old copy alone, and this caveat stays on the row.",
   "sources": [
    {
-    "label": "JIIT alumni page (current, does not list him)",
+    "label": "JIIT alumni page (current, does not list them)",
     "url": "https://www.jiit.ac.in/alumni/proud-moments"
    },
    {
@@ -1704,14 +1708,14 @@
   ],
   "branch_label": "Not stated on the record",
   "branch_group": "",
-  "updated_at": "2026-12-21T18:03:42+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": "CareerGuide, JIIT Noida page (notable alumni list)"
+  "last_source": "JIIT alumni page (current, does not list them)"
  },
  {
   "name": "Dushyant Maheshwari",
-  "name_note": "His profile displays only \"Dush M\"; the surname comes from the 2005 batch record, and his career matches it stop for stop. His profile also files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and is counted here because Waknaghat opened in 2002 and could not have a 2001-2005 batch. His education entry notes he was among the top 20 students of the batch.",
+  "name_note": "Their profile displays only \"Dush M\"; the surname comes from the 2005 batch record, and their career matches it stop for stop. Their profile also files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and is counted here because Waknaghat opened in 2002 and could not have a 2001-2005 batch. Their education entry notes they were among the top 20 students of the batch.",
   "name_inferred": false,
   "role": "Senior .Net/AWS Engineer (Contract)",
   "company": "Sportsbet",
@@ -1726,11 +1730,11 @@
   "lng": 144.9631,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Merged from a second row filed as Dushyant Maheshwari on the institute's placement record: that record lists him under Electronics and Communication as placed with Nature Soft, and the profile's first stop is Nature-Soft from January 2005 to July 2006, followed by HCL from July 2006 to December 2007, the same employers and months.",
+  "caveat": "Merged from a second row filed as Dushyant Maheshwari on the institute's placement record: that record lists them under Electronics and Communication as placed with Nature Soft, and the profile's first stop is Nature-Soft from January 2005 to July 2006, followed by HCL from July 2006 to December 2007, the same employers and months.",
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1785,7 +1789,7 @@
   "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQGgPfdrKAB5Bg/profile-displayphoto-shrink_400_400/B56ZYpntLaGcAg-/0/1744454997995?e=1799280000&v=beta&t=OondLIrXx8ZGx64CgCea8DdwDSM4PaqLymZNRl63-Uo",
   "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "Her LinkedIn profile states the degree itself: Jaypee University of Information Technology, B Tech in Computer Science, 2001-2005, read through Social Fetch on 21 December 2026, so the link now rests on the profile's own education line rather than on a hand check against the batch record alone. The profile lists three concurrent Ericsson roles, Solution Architect from November 2014, Technical Lead from October 2019 and Lead - Technical and Sales Support from July 2024, and says it holds four earlier roles that the public view does not date. The 2005 placement page lists her with Infosys. The photo is the one LinkedIn returns for this exact profile; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
+  "caveat": "Their LinkedIn profile states the degree itself: Jaypee University of Information Technology, B Tech in Computer Science, 2001-2005, read through Social Fetch on 21 December 2026, so the link now rests on the profile's own education line rather than on a hand check against the batch record alone. The profile lists three concurrent Ericsson roles, Solution Architect from November 2014, Technical Lead from October 2019 and Lead - Technical and Sales Support from July 2024, and says they hold four earlier roles that the public view does not date. The 2005 placement page lists them with Infosys. The photo is the one LinkedIn returns for this exact profile; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -1794,7 +1798,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T16:29:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1885,7 +1889,7 @@
  },
  {
   "name": "Gaurav Mittal",
-  "name_note": "The profile shows Gaurav M. The surname comes from Irdeto's own site, which publishes him as Gaurav Mittal, VP, Product & Solutions, the same title and company as this profile.",
+  "name_note": "The profile shows Gaurav M. The surname comes from Irdeto's own site, which publishes them as Gaurav Mittal, VP, Product & Solutions, the same title and company as this profile.",
   "name_inferred": true,
   "role": "VP Product & Solutions",
   "company": "Irdeto",
@@ -1904,7 +1908,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2041,9 +2045,9 @@
  },
  {
   "name": "Himanshu Rawat",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No usable LinkedIn profile was found: the link on his network card resolves to an unrelated person.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No usable LinkedIn profile was found: the link on their network card resolves to an unrelated person.",
   "name_inferred": false,
-  "role": "Engineer, per his alumni-network card",
+  "role": "Engineer, per the alumni-network card",
   "company": "Telstra",
   "location": "Sydney, Australia",
   "branch": "",
@@ -2065,16 +2069,16 @@
     "url": "https://jiit.almaconnect.com/profiles/himanshu-rawat-37"
    }
   ],
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
  },
  {
   "name": "Isha Jain",
-  "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
-  "role": "QA Manager, per her profile headline",
+  "role": "QA Manager, per the profile headline",
   "company": "Cognizant",
   "location": "Virginia, United States",
   "branch": "Information Technology",
@@ -2091,14 +2095,14 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Jatin Bindra",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
   "name_inferred": false,
   "role": "Digital Quality Manager",
   "company": "flynas",
@@ -2122,14 +2126,14 @@
     "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
    }
   ],
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
  },
  {
   "name": "Jaya Jha",
-  "name_note": "Her profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; she went on to an MBA at IIM Bangalore in 2013-14.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they went on to an MBA at IIM Bangalore in 2013-14.",
   "name_inferred": false,
   "role": "Senior Strategy Executive",
   "company": "Accenture Strategy & Consulting",
@@ -2148,7 +2152,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2167,7 +2171,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "A directory copy of her profile lists a Jaypee B.Tech with no years, and her first job was Senior Software Analyst at Accenture from June 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists her as placed with Accenture.",
+  "caveat": "A directory copy of their profile lists a Jaypee B.Tech with no years, and their first job was Senior Software Analyst at Accenture from June 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists them as placed with Accenture.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -2185,7 +2189,7 @@
   "lng": -96.8089,
   "region_pin": true,
   "also_known_as": ["Juhi Sethi Sharma"],
-  "updated_at": "2026-12-21T17:26:37+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2309,7 +2313,7 @@
  },
  {
   "name": "Khushboo Goyal",
-  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists her under her former name, Ateeq Khushboo, placed with Infosys; the name change comes from her own correction mail of 21 December 2026.",
+  "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists them under their former name, Ateeq Khushboo, placed with Infosys; the name change comes from their own correction mail of 21 December 2026.",
   "also_known_as": ["Ateeq Khushboo"],
   "name_inferred": false,
   "role": "Senior Consultant",
@@ -2322,7 +2326,7 @@
   "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
   "photo_source": "socialtap.dev",
   "no_profile": false,
-  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
+  "caveat": "Their profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts their first role at Infosys from September 2005, which matches the 2005 placement record that put them there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where they are Senior Consultant in Mumbai. The name change is theirs: they wrote to the site on 21 December 2026 saying they now go by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -2332,14 +2336,14 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T17:27:01+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Kingshuk Dutta",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No LinkedIn profile or photo is on record, and the network card does not carry a branch.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No LinkedIn profile or photo is on record, and the network card does not carry a branch.",
   "name_inferred": false,
   "role": "Director (Identity and Access Management - Cyber Security)",
   "company": "HCA Healthcare - India",
@@ -2356,14 +2360,14 @@
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of his profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists him in the same branch, placed with HCL Technologies.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/kingshuk-dutta-2"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -2385,19 +2389,19 @@
   "lng": 77.5946,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Her profile is linked here on role, company and city: Lead Principal Application Software Engineer at Oracle, Greater Bengaluru Area. That profile's education entry shows only \"Jaypee\", with no years and no branch, so the B.Tech in Electronics and Communication from 2001 to 2005 rests on a public copy of the profile rather than on the profile itself. The career dates come from the same copy: Oracle from December 2010, Principal Software Engineer from February 2013, Lead Principal Application Software Engineer from April 2018, and nothing before 2010. She is not on the 2005 placement page.",
+  "caveat": "Their profile is linked here on role, company and city: Lead Principal Application Software Engineer at Oracle, Greater Bengaluru Area. That profile's education entry shows only \"Jaypee\", with no years and no branch, so the B.Tech in Electronics and Communication from 2001 to 2005 rests on a public copy of the profile rather than on the profile itself. The career dates come from the same copy: Oracle from December 2010, Principal Software Engineer from February 2013, Lead Principal Application Software Engineer from April 2018, and nothing before 2010. They are not on the 2005 placement page.",
   "sources": [
    {
-    "label": "Public copy of her LinkedIn profile (RocketReach)",
+    "label": "Public copy of the LinkedIn profile (RocketReach)",
     "url": null
    }
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
  },
  {
   "name": "Krishnaveni Chitrapu",
@@ -2442,14 +2446,14 @@
   "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHYJXHqhoCrtw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1574034555912?e=1799280000&v=beta&t=ZqEGboEgm1s76oHntVDCk2eHgQR2XfqPoNm-rsLOCO0",
   "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "Career and degree from his public profile, which reads Jaypee University of Information Technology, BTech ECE, 2001 to 2005, matching the batch and branch on the placement record, and Director of Engineering at Mastercard since November 2021. Two other Kushagra Jindals are public (a CTO in Dehradun and a McKinsey analyst in Gurugram); neither is this one. The photo is the one LinkedIn returns for this exact profile, read on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses.",
+  "caveat": "Career and degree from their public profile, which reads Jaypee University of Information Technology, BTech ECE, 2001 to 2005, matching the batch and branch on the placement record, and Director of Engineering at Mastercard since November 2021. Two other Kushagra Jindals are public (a CTO in Dehradun and a McKinsey analyst in Gurugram); neither is this one. The photo is the one LinkedIn returns for this exact profile, read on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses.",
   "sources": [
    {
     "label": "LinkedIn profile",
     "url": "https://www.linkedin.com/in/kushagra-jindal-b1a50015"
    },
    {
-    "label": "Public copy of his LinkedIn profile (ContactOut)",
+    "label": "Public copy of the LinkedIn profile (ContactOut)",
     "url": null
    }
   ],
@@ -2458,10 +2462,10 @@
   "lat": 40.7128,
   "lng": -74.006,
   "region_pin": true,
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (ContactOut)"
  },
  {
   "name": "Manish Agarwal",
@@ -2561,18 +2565,18 @@
   "lng": 77.5775,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Company from a trade-press interview of May 2025 that names them as VP, Digital Transformation and IT, Shahi Exports, Knits Division, which is the title his profile shows; his profile does not name the employer.",
+  "caveat": "Company from a trade-press interview of May 2025 that names them as VP, Digital Transformation and IT, Shahi Exports, Knits Division, which is the title their profile shows; their profile does not name the employer.",
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Mohit Kalra",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Sr. Director, Growth",
   "company": "ANSR",
@@ -2591,14 +2595,14 @@
   "sources": [],
   "branch_label": "Electronics and Telecommunication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Mohit Sharma",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. His education entry gives 5.1 CGPA.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. Their education entry gives 5.1 CGPA.",
   "name_inferred": false,
   "role": "Senior Software Test Engineer",
   "company": "Xavient Digital (Xavient Information Systems)",
@@ -2617,7 +2621,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2626,8 +2630,8 @@
   "name": "Mudit Tiwari",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "HCL Comnet",
+  "role": "Sales Director",
+  "company": "HCLTech",
   "location": "Not stated on the record",
   "branch": "Electronics and Communication",
   "branch_manual": "",
@@ -2645,8 +2649,8 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "out_of_date_note": "",
+  "updated_at": "2026-12-21T19:59:26+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -2679,7 +2683,7 @@
  },
  {
   "name": "Naveen kr. Vemulapalli",
-  "name_note": "His profile shows the shorter name, Naveen Vemulapalli. The row keeps the spelling the 2005 placement page prints.",
+  "name_note": "Their profile shows the shorter name, Naveen Vemulapalli. The row keeps the spelling the 2005 placement page prints.",
   "name_inferred": false,
   "role": "IT Architect, Application Architect",
   "company": "IBM",
@@ -2691,7 +2695,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "His profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Electronics and Communications Engineering, 2001 to 2005, which matches the placement record's branch and batch. It lists eight roles from 2005, of which six carry dates in the public view: Accenture from 2007 to 2010, a second Accenture role to 2011, Capgemini from 2011 to 2017 including a Toronto posting, a Capgemini management role in 2017 and 2018, and IBM as IT Architect since 2018. The two earliest roles are hidden from the public view, so the vCustomer placement is not confirmed from the profile and stays in the timeline as the record. No photo shows on the public view of the profile.",
+  "caveat": "Their profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Electronics and Communications Engineering, 2001 to 2005, which matches the placement record's branch and batch. It lists eight roles from 2005, of which six carry dates in the public view: Accenture from 2007 to 2010, a second Accenture role to 2011, Capgemini from 2011 to 2017 including a Toronto posting, a Capgemini management role in 2017 and 2018, and IBM as IT Architect since 2018. The two earliest roles are hidden from the public view, so the vCustomer placement is not confirmed from the profile and stays in the timeline as the record. No photo shows on the public view of the profile.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -2701,7 +2705,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T16:29:05+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2720,7 +2724,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Her profile was read on 21 December 2026 through SocialTap: it states B.Tech in Computer Science at Jaypee Institute of Information Technology, 2001-2005, and eight dated roles running from Accenture in October 2007 to ServiceNow since September 2022. The profile holds eleven roles in all; the three earliest are not dated in the public view. The profile itself was supplied by the person who compiled this list on 20 December 2026, along with the employer Quark, which stays in the timeline as the record. No photo shows on the public view of the profile.",
+  "caveat": "Their profile was read on 21 December 2026 through SocialTap: it states B.Tech in Computer Science at Jaypee Institute of Information Technology, 2001-2005, and eight dated roles running from Accenture in October 2007 to ServiceNow since September 2022. The profile holds eleven roles in all; the three earliest are not dated in the public view. The profile itself was supplied by the person who compiled this list on 20 December 2026, along with the employer Quark, which stays in the timeline as the record. No photo shows on the public view of the profile.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -2729,14 +2733,14 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T16:29:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Neha Jain",
-  "name_note": "She is counted in this batch on JIIT's own 2005 placement record, which lists a Neha Jain. Her profile carries no education section, so nothing on the web corroborates the degree and the branch is not recorded.",
+  "name_note": "They are counted in this batch on JIIT's own 2005 placement record, which lists a Neha Jain. Their profile carries no education section, so nothing on the web corroborates the degree and the branch is not recorded.",
   "name_inferred": false,
   "role": "Director, Technical Solutions",
   "company": "Google Cloud (Google)",
@@ -2764,10 +2768,10 @@
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": "JIIT campus placement page, 2005 batch (archived)"
+  "last_source": ""
  },
  {
   "name": "Nelly Khare",
@@ -2848,7 +2852,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3017,7 +3021,7 @@
   "lng": -121.9552,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "The year line here comes from a mirror listing of her LinkedIn profile, not from a profile page I could open: no LinkedIn profile link was found for her. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
+  "caveat": "The year line here comes from a mirror listing of their LinkedIn profile, not from a profile page I could open: no LinkedIn profile link was found for them. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
   "sources": [
    {
     "label": "Alumnius listing",
@@ -3026,14 +3030,14 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
  },
  {
   "name": "Prabhat Mishra",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Not stated on the record",
   "company": "Not stated on the record",
@@ -3052,7 +3056,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3100,7 +3104,7 @@
   "lng": -98.5795,
   "region_pin": true,
   "no_profile": true,
-  "caveat": "JIIT states this degree and role itself, on its alumni page and on its Computer Science department page, rather than a profile he filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's pages instead.",
+  "caveat": "JIIT states this degree and role itself, on its alumni page and on its Computer Science department page, rather than a profile they filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's pages instead.",
   "sources": [
    {
     "label": "JIIT alumni page",
@@ -3113,14 +3117,14 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
  },
  {
   "name": "Pratap Narayan Pandey",
-  "name_note": "His profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh, which points at Waknaghat. The years are 2001-2005, which Waknaghat cannot have had, and he is counted here with that conflict left visible.",
+  "name_note": "Their profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh, which points at Waknaghat. The years are 2001-2005, which Waknaghat cannot have had, and they are counted here with that conflict left visible.",
   "name_inferred": false,
   "role": "Module Lead",
   "company": "TELUS Digital",
@@ -3139,7 +3143,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3182,7 +3186,7 @@
  },
  {
   "name": "Praveen Rathee",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Senior Manager, Data Engineering",
   "company": "Capital One",
@@ -3201,7 +3205,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3277,14 +3281,14 @@
   "lng": 77.0266,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch, city and dates from a public copy of his profile, which reads Bachelor of Technology in Information Technology, 2001 to 2005, and puts him in Gurugram with SAP from May 2021; JIIT's card gave Delhi as the city.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch, city and dates from a public copy of their profile, which reads Bachelor of Technology in Information Technology, 2001 to 2005, and puts them in Gurugram with SAP from May 2021; JIIT's card gave Delhi as the city.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/pravesh-verma-3"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -3362,7 +3366,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3384,16 +3388,16 @@
   "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006: IT Consultant to June 2020, and Project Lead since. The copy gives no branch and no city, so neither is recorded here. They are not on the 2005 placement page.",
   "sources": [
    {
-    "label": "Public copy of his LinkedIn profile (RocketReach)",
+    "label": "Public copy of the LinkedIn profile (RocketReach)",
     "url": null
    }
   ],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
  },
  {
   "name": "Rachana Chokkapu",
@@ -3416,7 +3420,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3537,7 +3541,7 @@
  },
  {
   "name": "Rajeev Ranjan",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
   "name_inferred": false,
   "role": "Product Owner and Architect",
   "company": "SAP Labs India",
@@ -3561,7 +3565,7 @@
     "url": "https://jiit.almaconnect.com/profiles/rajeev-ranjan-310"
    }
   ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -3736,7 +3740,7 @@
  },
  {
   "name": "Roopali Gupta",
-  "name_note": "Her profile names no campus: the education entry reads Jaypee institute of information Technology, 2001-2005, with no Noida or Waknaghat stated. The profile is thin and stale, and she is a different person from the Roopali Malhotra already on this list; she is counted here with that difference visible.",
+  "name_note": "Their profile names no campus: the education entry reads Jaypee institute of information Technology, 2001-2005, with no Noida or Waknaghat stated. The profile is thin and stale, and they are a different person from the Roopali Malhotra already on this list; they are counted here with that difference visible.",
   "name_inferred": false,
   "role": "Executive, as the profile says",
   "company": "Sun Microsystems",
@@ -3755,7 +3759,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3781,7 +3785,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3817,7 +3821,7 @@
  },
  {
   "name": "Salil Mittal",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005, with Reliance Jio in Gurgaon. His LinkedIn profile carries the same employer and city but does not display the Jaypee degree.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005, with Reliance Jio in Gurgaon. Their LinkedIn profile carries the same employer and city but does not display the Jaypee degree.",
   "name_inferred": false,
   "role": "CISO and CTSO",
   "company": "Reliance Jio Infocomm",
@@ -3834,21 +3838,21 @@
   "lng": 77.0266,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of his profile, which reads Bachelor of Technology in Electronics and Communication Engineering, 2001 to 2005; the 2005 placement page lists him in the same branch, placed with HCL Technologies.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which reads Bachelor of Technology in Electronics and Communication Engineering, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/salil-mittal-2"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Sandeep Pant",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
   "name_inferred": false,
   "role": "Specialist III, Engineer",
   "company": "IAG",
@@ -3872,7 +3876,7 @@
     "url": "https://jiit.almaconnect.com/profiles/sandeep-pant-9"
    }
   ],
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -3904,7 +3908,7 @@
   "lat": 22.5675,
   "lng": 88.37,
   "region_pin": false,
-  "updated_at": "2026-12-21T18:54:13+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3966,7 +3970,7 @@
   "lat": 47.6039,
   "lng": -122.33,
   "region_pin": false,
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4021,14 +4025,14 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Shashank Gupta",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Lead Engineer",
   "company": "Nokia",
@@ -4047,7 +4051,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4086,7 +4090,7 @@
   "name_note": "",
   "name_inferred": false,
   "role": "DevOps Lead",
-  "company": "Infogain",
+  "company": "Neustar, Inc.",
   "location": "Sterling, Virginia, United States",
   "branch": "Information Technology",
   "branch_manual": "",
@@ -4108,11 +4112,11 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "out_of_date_note": "2005 record, not current",
+  "out_of_date_note": "",
   "lat": 39.0061,
   "lng": -77.4286,
   "region_pin": false,
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:59:26+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4246,7 +4250,7 @@
  },
  {
   "name": "Siddheshwar Kumar",
-  "name_note": "His profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
   "role": "Head of Engineering",
   "company": "Solar Industries India Limited",
@@ -4265,7 +4269,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4287,7 +4291,7 @@
   "lng": 77.4538,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "His profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. No photo shows on the public view of the profile; whether one exists behind a login is not established. The header now follows his own timeline, which puts him at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
+  "caveat": "Their profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. No photo shows on the public view of the profile; whether one exists behind a login is not established. The header now follows their own timeline, which puts them at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -4296,7 +4300,7 @@
   ],
   "branch_label": "",
   "branch_group": "",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4361,14 +4365,14 @@
   ],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
  },
  {
   "name": "Sunny Darediya",
-  "name_note": "His profile carries the degree under both school names. The Jaypee Institute of Information Technology entry now reads in the public record with his branch, Electrical, Electronics and Communications Engineering, and 2001 - 2005 is visible on the profile; a signed-out view still masks that entry's text, so the 2005 placement record, which lists him in this batch, is what places him.",
+  "name_note": "Their profile carries the degree under both school names. The Jaypee Institute of Information Technology entry now reads in the public record with their branch, Electrical, Electronics and Communications Engineering, and 2001 - 2005 is visible on the profile; a signed-out view still masks that entry's text, so the 2005 placement record, which lists them in this batch, is what places them.",
   "name_inferred": false,
   "role": "Executive Director, Business Intelligence",
   "company": "Texas Southern University",
@@ -4392,7 +4396,7 @@
     "url": "https://www.linkedin.com/in/sunny-darediya-34b5384"
    }
   ],
-  "updated_at": "2026-12-21T18:03:42+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4518,7 +4522,7 @@
   "lng": -74.006,
   "region_pin": true,
   "no_profile": true,
-  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of her name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York.",
+  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of their name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York.",
   "sources": [
    {
     "label": "Alumnius listing",
@@ -4527,7 +4531,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4589,7 +4593,7 @@
  },
  {
   "name": "Umesh Tiwari",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. His LinkedIn profile shows the same employer and city, but its public education section shows an M.Tech at BITS Pilani and does not display the Jaypee degree.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. Their LinkedIn profile shows the same employer and city, but its public education section shows an M.Tech at BITS Pilani and does not display the Jaypee degree.",
   "name_inferred": false,
   "role": "Senior Director, Software Engineering",
   "company": "Salesforce",
@@ -4606,14 +4610,14 @@
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of his profile, which lists a B.Tech in Computer Science at Jaypee with no years against it.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/umesh-tiwari-30"
    }
   ],
-  "updated_at": "2026-12-21T15:20:02+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4687,7 +4691,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\", read through Social Fetch on 21 December 2026. The same profile shows State Bank of India from November 2008, Assistant General Manager since April 2022, and CFA Level 2 in the headline. The 2005 placement page lists them with Interra IT, a role the profile does not show, so that record line stays undated. No photo shows on the public view of his profile, so the row keeps its initials; a headshot that LinkedIn hides from logged-out visitors would not appear there.",
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\", read through Social Fetch on 21 December 2026. The same profile shows State Bank of India from November 2008, Assistant General Manager since April 2022, and CFA Level 2 in the headline. The 2005 placement page lists them with Interra IT, a role the profile does not show, so that record line stays undated. No photo shows on the public view of their profile, so the row keeps its initials; a headshot that LinkedIn hides from logged-out visitors would not appear there.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -4696,7 +4700,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T16:29:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4793,8 +4797,8 @@
   "name": "Vibhas Kumar",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "HCL Comnet, Noida",
+  "role": "Associate Director",
+  "company": "HCLTech",
   "location": "Not stated on the record",
   "branch": "Computer Science",
   "branch_manual": "",
@@ -4812,8 +4816,8 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T12:51:06+05:30",
+  "out_of_date_note": "",
+  "updated_at": "2026-12-21T19:59:26+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4893,14 +4897,14 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Career and degree from two public copies of his own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and his own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put him at Interra IT. No photo shows on the public view of his profile: the viewer sites return LinkedIn's default silhouette, which does not prove that none exists behind a login.",
+  "caveat": "Career and degree from two public copies of their own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and their own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put them at Interra IT. No photo shows on the public view of their profile: the viewer sites return LinkedIn's default silhouette, which does not prove that none exists behind a login.",
   "sources": [
    {
-    "label": "Public copy of his LinkedIn profile (ContactOut)",
+    "label": "Public copy of the LinkedIn profile (ContactOut)",
     "url": null
    },
    {
-    "label": "His own public Salesforce profile document",
+    "label": "Their own public Salesforce profile document",
     "url": null
    }
   ],
@@ -4909,14 +4913,14 @@
   "lat": 49.2827,
   "lng": -123.1207,
   "region_pin": true,
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (ContactOut)"
  },
  {
   "name": "Vineet Bhardwaj",
-  "name_note": "JIIT's own alumni network records him as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
   "name_inferred": false,
   "role": "Associate Business Consultant",
   "company": "Mastek",
@@ -4940,7 +4944,7 @@
     "url": "https://jiit.almaconnect.com/profiles/vineet-bhardwaj-18"
    }
   ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -5018,7 +5022,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T19:19:28+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""

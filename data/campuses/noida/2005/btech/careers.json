@@ -1764,21 +1764,29 @@
   },
   {
    "name": "Amit Kumar Pandey",
-   "status": "unverified",
-   "url": "",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/amitkrpandey",
    "branch": "Information Technology",
    "current": {
-    "co": "ROVIAL Space",
-    "from": "2023-07"
+    "co": "Socients AI and Robotics",
+    "from": ""
    },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Socients AI and Robotics",
+     "qual": "President",
+     "field": "",
+     "from": "",
+     "to": "now"
+    },
     {
      "kind": "work",
      "co": "ROVIAL Space",
      "qual": "CTO - Space Robotics and AI",
      "field": "",
      "from": "2023-07",
-     "to": "now"
+     "to": ""
     },
     {
      "kind": "work",
@@ -1907,9 +1915,15 @@
    ],
    "path": [
     {
+     "co": "Socients AI and Robotics",
+     "from": "",
+     "to": "now",
+     "tag": ""
+    },
+    {
      "co": "ROVIAL Space",
      "from": "2023-07",
-     "to": "now",
+     "to": "",
      "tag": ""
     },
     {

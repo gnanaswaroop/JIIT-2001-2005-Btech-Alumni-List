@@ -7,7 +7,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | Field | Meaning |
 | --- | --- |
 | `name` | The name as the source shows it. |
-| `name_inferred` | `true` when the profile shows only a first name and a surname initial, and the surname was completed from another public record. The row is badged "surname inferred". |
+| `name_inferred` | `true` when the profile shows only a first name and a surname initial, and the surname was completed from another public record. The row is marked as inferred; the explanation in `name_note` prints under the heading. |
 | `name_note` | Why the person is on the list when it needs saying: the campus tag, the UPTU affiliation, the duplicate profile. Shown on the profile only for an inferred surname. |
 | `also_known_as` | Other names the person has gone by, shown in brackets after the current name. |
 | `updated_at`, `status`, `status_label` | Written by `python scripts/stamp_updated.py` from the git history. Commit a data change first, then run it and commit the result. |
@@ -22,6 +22,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
 | `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
 | photo links expire | Every `media.licdn.com` image link carries a signed expiry, `e=1799280000`, which is 7 January 2027 for the links read on 21 December 2026. When that passes the images stop loading and the rows fall back to initials until the links are read again. Nothing breaks: a missing image is not an error on the page. |
+| pronouns | Never assume gender. A row, a note, a caveat or a source label refers to the person by their name, or as they and their. No he, she, his, her or him unless that person has said which they use, and the same holds for anything written about them in a commit, a pull request or an email. |
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
 | `last_source` | Written by `scripts/stamp_updated.py`, not by hand: the label of the source that the commit making the row's most recent change added, and empty when that change added none. The footer names it, so a row never says "last updated from" a source that did not update it. When it is empty the footer falls back to the profile, then to the first source. |
