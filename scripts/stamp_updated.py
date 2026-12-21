@@ -21,8 +21,11 @@ ALUMNI = "data/campuses/noida/2005/btech/alumni.json"
 CAREERS = "data/campuses/noida/2005/btech/careers.json"
 
 
+STAMPS = ("updated_at", "status", "status_label")
+
+
 def git(*args):
-    return subprocess.check_output(["git", *args], text=True)
+    return subprocess.check_output(["git", *args], encoding="utf-8", stderr=subprocess.DEVNULL)
 
 
 def rows_by_name(payload, key=None):
@@ -30,20 +33,33 @@ def rows_by_name(payload, key=None):
     return {r.get("name"): r for r in rows if isinstance(r, dict) and r.get("name")}
 
 
+def rows_at(revision, path, key):
+    """The rows at a revision, without the fields this script writes; {} if the file is not there."""
+    try:
+        rows = rows_by_name(json.loads(git("show", f"{revision}:{path}")), key)
+    except subprocess.CalledProcessError:
+        return {}
+    return {n: {k: v for k, v in r.items() if k not in STAMPS} for n, r in rows.items()}
+
+
+def history(path):
+    """(sha, date, path before, path after) for each commit of a file, oldest first, across moves."""
+    out = git("log", "--follow", "-M", "--name-status", "--format=@%H %cI", "--", path)
+    commits = []
+    for line in out.splitlines():
+        if line.startswith("@"):
+            sha, when = line[1:].split(" ", 1)
+        elif line:
+            parts = line.split("\t")
+            commits.append((sha, when, parts[1], parts[-1]))
+    return reversed(commits)
+
+
 def last_change_per_row(path, key=None):
     """name -> ISO timestamp of the last commit that changed that row's object."""
-    commits = git("log", "--reverse", "--format=%H %cI", "--", path).strip().splitlines()
     changed = {}
-    for line in commits:
-        sha, when = line.split(" ", 1)
-        try:
-            now = rows_by_name(json.loads(git("show", f"{sha}:{path}")), key)
-        except subprocess.CalledProcessError:
-            continue
-        try:
-            before = rows_by_name(json.loads(git("show", f"{sha}^:{path}")), key)
-        except subprocess.CalledProcessError:
-            before = {}
+    for sha, when, old, new in history(path):
+        now, before = rows_at(sha, new, key), rows_at(f"{sha}^", old, key)
         for name, row in now.items():
             if before.get(name) != row:
                 changed[name] = when
@@ -53,7 +69,10 @@ def last_change_per_row(path, key=None):
 def status_for(row, person):
     sources = " ".join(str(s.get("label", "")) for s in (row.get("sources") or []) if isinstance(s, dict)).lower()
     career_status = (person or {}).get("status", "")
-    if career_status == "record":
+    # The page hides a row's out-of-date note when the career timeline shows the same current employer.
+    now = [t.get("co") for t in (person or {}).get("timeline", []) if t.get("kind") == "work" and t.get("to") == "now"]
+    header_current = bool(now and row.get("company") and now[-1] == row.get("company"))
+    if career_status == "record" or (row.get("out_of_date") and not header_current):
         return "out_of_date", "Out of date"
     if "copy" in sources:
         return "unverified", "Unverified"
@@ -119,8 +138,8 @@ def main():
     root = Path(git("rev-parse", "--show-toplevel").strip())
     alumni_path = root / ALUMNI
     careers_path = root / CAREERS
-    alumni = json.loads(alumni_path.read_text())
-    careers = json.loads(careers_path.read_text())
+    alumni = json.loads(alumni_path.read_text(encoding="utf-8"))
+    careers = json.loads(careers_path.read_text(encoding="utf-8"))
 
     alumni_when = last_change_per_row(ALUMNI)
     careers_when = last_change_per_row(CAREERS, key="people")
@@ -138,11 +157,11 @@ def main():
         counts[slug] = counts.get(slug, 0) + 1
 
     # write the fields back into the file text without reformatting it
-    text = alumni_path.read_text()
+    text = alumni_path.read_text(encoding="utf-8")
     for row in alumni:
         name = row.get("name")
         text = put_fields(text, name, row)
-    alumni_path.write_text(text)
+    alumni_path.write_text(text, encoding="utf-8", newline="\n")
     print("stamped", len(alumni), "rows:", counts)
 
 
