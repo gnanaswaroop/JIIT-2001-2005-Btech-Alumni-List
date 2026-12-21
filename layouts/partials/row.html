@@ -25,7 +25,7 @@
   </p>
   {{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
   {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
-  {{ with .out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
+  {{ if not .headerCurrent }}{{ with .out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
   {{ if .no_profile }}<p class="note">No profile link on record.</p>{{ end }}
   <a class="row-more" href="{{ printf "%s/%s/persons/%s/" $campus $batch (.name | anchorize) | relURL }}">Show more<span class="row-more-arrow" aria-hidden="true">→</span></a>
 </article>

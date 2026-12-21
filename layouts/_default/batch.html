@@ -9,10 +9,15 @@
 {{ $people := slice }}
 {{ range $cid, $c := $b }}
   {{ if and (ne $cid "meta") (or (not $p.course) (eq $p.course $cid)) }}
+    {{ $cmap := dict }}
+    {{ range $c.careers.people }}{{ $cmap = merge $cmap (dict .name .) }}{{ end }}
     {{ range $c.alumni }}
       {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
       {{ if or (not $p.branch) (eq $p.branch $bslug) }}
-        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}
+        {{ $nowCo := "" }}
+        {{ with index $cmap .name }}{{ range .timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}{{ end }}
+        {{ $headerCurrent := and $nowCo .company (eq $nowCo .company) }}
+        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) }}
       {{ end }}
     {{ end }}
   {{ end }}
