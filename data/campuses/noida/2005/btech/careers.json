@@ -6363,8 +6363,35 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Ericsson",
+    "from": "2024-07"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Lead - Technical and Sales Support",
+     "field": "",
+     "from": "2024-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Technical Lead",
+     "field": "",
+     "from": "2019-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Solution Architect",
+     "field": "",
+     "from": "2014-11",
+     "to": "now"
+    },
     {
      "kind": "record",
      "co": "Infosys",
@@ -6380,16 +6407,40 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "Ericsson",
+     "from": "2024-07",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Ericsson",
+     "from": "2019-10",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "Ericsson",
+     "from": "2014-11",
+     "to": "now",
+     "tag": ""
+    },
+    {
      "co": "Infosys",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
@@ -17845,8 +17896,35 @@
    "status": "confirmed",
    "url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "State Bank of India",
+    "from": "2022-04"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Assistant General Manager",
+     "field": "",
+     "from": "2022-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Chief Manager",
+     "field": "",
+     "from": "2011-01",
+     "to": "2022-04"
+    },
+    {
+     "kind": "work",
+     "co": "State Bank of India",
+     "qual": "Assistant Manager",
+     "field": "",
+     "from": "2008-11",
+     "to": "2010-11"
+    },
     {
      "kind": "record",
      "co": "Interra Information Technologies",
@@ -17862,16 +17940,40 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ],
    "path": [
     {
+     "co": "State Bank of India",
+     "from": "2022-04",
+     "to": "now",
+     "tag": ""
+    },
+    {
+     "co": "State Bank of India",
+     "from": "2011-01",
+     "to": "2022-04",
+     "tag": ""
+    },
+    {
+     "co": "State Bank of India",
+     "from": "2008-11",
+     "to": "2010-11",
+     "tag": ""
+    },
+    {
      "co": "Interra Information Technologies",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },
