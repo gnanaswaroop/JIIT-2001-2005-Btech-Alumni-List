@@ -1,0 +1,7 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range .Data.Pages }}{{ if ne .Layout "review" }}
+  <url><loc>{{ .Permalink | replaceRE "^http://" "https://" }}</loc>
+  {{- if .Params.batch }}{{ with index site.Data.campuses .Params.campus .Params.batch }}<lastmod>{{ .meta.updated_iso }}</lastmod>{{ end }}{{ end }}</url>
+{{- end }}{{ end }}
+</urlset>

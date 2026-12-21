@@ -1,0 +1,27 @@
+{{- /* schema.org data, so search engines know the college by all its names and who each page is about. */ -}}
+{{- $page := .page -}}
+{{- $p := $page.Params -}}
+{{- $url := $page.Permalink | replaceRE "^http://" "https://" -}}
+{{- $home := site.BaseURL | replaceRE "^http://" "https://" -}}
+{{- $graph := slice (dict "@type" "WebSite" "@id" (printf "%s#site" $home) "url" $home "name" site.Title "inLanguage" "en") -}}
+{{- with $p.campus -}}
+  {{- $cam := (index site.Data.campuses .).campus -}}
+  {{- $college := dict "@type" "CollegeOrUniversity" "name" $cam.name "alternateName" $cam.aliases "sameAs" "https://www.jiit.ac.in/" -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "All batches" "item" $home) -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $cam.label "item" (printf "%s%s/" $home .)) -}}
+  {{- with $p.batch -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" (printf "Batch of %s" .) "item" (printf "%s%s/%s/" $home $p.campus .)) -}}
+  {{- end -}}
+  {{- if $p.slug -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 4 "name" $p.name "item" $url) -}}
+    {{- $person := dict "@type" "Person" "name" $p.name "url" $url "alumniOf" $college -}}
+    {{- with $p.role }}{{ if not (hasPrefix . "Not ") }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end }}{{ end -}}
+    {{- with $p.company }}{{ if not (hasPrefix . "Not ") }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end }}{{ end -}}
+    {{- with $p.profile_url }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+    {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" $url "mainEntity" $person) -}}
+  {{- else -}}
+    {{- $graph = $graph | append (dict "@type" "CollectionPage" "url" $url "name" $.title "about" $college) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

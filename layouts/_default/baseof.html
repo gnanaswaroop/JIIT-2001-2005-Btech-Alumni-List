@@ -13,6 +13,14 @@
 {{- $shareImage := "og.png" | absURL | replaceRE "^http://" "https://" }}
 {{- $shareAlt := printf "%s: a world map of where alumni are" site.Title }}
 {{- $canonical := replaceRE "^http://" "https://" .Permalink }}
+{{- $college := "" }}{{ with $cam.campus }}{{ $college = .name }}{{ end }}
+{{- if .IsHome }}
+  {{- $pageTitle = "JIIT Noida alumni directory · Jaypee Institute of Information Technology" }}
+  {{- $pageDesc = "Alumni of JIIT Noida (Jaypee Institute of Information Technology) by batch and branch: where they work, what they do and where they live, from public profiles." }}
+{{- else if and .Params.campus (not .Params.batch) }}
+  {{- $pageTitle = printf "%s alumni by batch · Jaypee Institute of Information Technology" $cam.campus.label }}
+  {{- $pageDesc = printf "Alumni directory of %s (%s), by graduating batch, from public profiles." $college $cam.campus.label }}
+{{- end }}
 {{- with $batch }}
   {{- $count := 0 }}
   {{- range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ $count = add $count (len $c.alumni) }}{{ end }}{{ end }}
@@ -20,6 +28,18 @@
   {{- $shareTitle = $b.meta.title }}
   {{- $shareText = printf "%d alumni of %s: where they work, what they do and where they live, from public profiles, on a world map." $count $b.meta.rule }}
   {{- $pageDesc = $shareText }}
+  {{- $what := "B.Tech and all courses" }}
+  {{- with $.Params.course_label }}{{ $what = . }}{{ end }}
+  {{- with $.Params.branch_label }}{{ $what = . }}{{ end }}
+  {{- if or $.Params.course $.Params.branch }}
+    {{- $pageTitle = printf "%s alumni, %s batch of %s · Jaypee Institute of Information Technology" $what $cam.campus.label $batch }}
+    {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
+  {{- else if eq $.Layout "stats" }}
+    {{- $pageTitle = printf "%s batch of %s: branches, companies and cities" $cam.campus.label $batch }}
+  {{- else }}
+    {{- $pageTitle = printf "%s alumni, batch of %s · Jaypee Institute of Information Technology" $cam.campus.label $batch }}
+    {{- $pageDesc = printf "%d alumni of %s, batch of %s: where they work, what they do and where they live, from public profiles." $count $college $batch }}
+  {{- end }}
   {{- $shareAlt = printf "%s: %d alumni plotted on a world map" $shareTitle $count }}
 {{- end }}
 {{- with .Params.slug }}
@@ -33,10 +53,19 @@
   {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText . }}{{ end }}
   {{- $shareImage = printf "preview/%s/%s/%s.png" $.Params.campus $.Params.batch $.Params.slug | absURL | replaceRE "^http://" "https://" }}
   {{- $shareAlt = printf "%s, %s" $.Params.name $b.meta.rule }}
-  {{- $pageDesc = $shareText }}
+  {{- $who := $.Params.name }}
+  {{- with $.Params.company }}{{ if not (hasPrefix . "Not ") }}{{ $who = printf "%s, %s" $who . }}{{ end }}{{ end }}
+  {{- $pageTitle = printf "%s · %s %s alumni" $who $cam.campus.label $batch }}
+  {{- $pageDesc = printf "%s. %s, batch of %s, %s." (cond (eq $shareText "") $.Params.name (printf "%s: %s" $.Params.name (delimit $bits ", "))) $cam.campus.label $batch $college }}
 {{- end }}
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
+{{- if eq .Layout "review" }}
+<meta name="robots" content="noindex">
+{{- else if ne .Kind "404" }}
+<link rel="canonical" href="{{ $canonical }}">
+{{ partial "structured-data.html" (dict "page" . "title" $pageTitle) }}
+{{- end }}
 <meta property="og:type" content="{{ if .Params.slug }}profile{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $shareTitle }}">
@@ -53,6 +82,7 @@
 <meta name="twitter:image" content="{{ $shareImage }}">
 <meta name="twitter:image:alt" content="{{ $shareAlt }}">
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+
 {{- range slice "inter" "lora" }}
 <link rel="preload" href="{{ printf "fonts/%s-latin-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
