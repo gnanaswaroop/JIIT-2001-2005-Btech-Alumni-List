@@ -1,0 +1,6 @@
+# Changes to what reviews and merges pull requests need the owner.
+/.github/          @gnanaswaroop
+/scripts/          @gnanaswaroop
+/.coderabbit.yaml  @gnanaswaroop
+/REVIEW_RULES.md   @gnanaswaroop
+/CONTRIBUTING.md   @gnanaswaroop

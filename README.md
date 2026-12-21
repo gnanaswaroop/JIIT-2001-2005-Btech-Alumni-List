@@ -65,7 +65,7 @@ DATA-NOTES.md                      what every field means, and how to add a pers
 
 1. A new graduation year: create `data/campuses/<campus>/<year>/meta.json`, copying `data/campuses/noida/2005/meta.json`.
 2. A new course in a year: create `data/campuses/<campus>/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
-3. Add the preview images under `static/preview/<campus>/<year>/`, one per person, named by the person's slug.
+3. Preview images under `static/preview/<campus>/<year>/`, one per person and named by the person's slug, are added by the owner. Contributors do not add them.
 
 The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Years are listed in folder-name order.
 
@@ -76,6 +76,10 @@ The home page, the batch page and every person page are built from the folders, 
 - The A-Z strip jumps to the first matching name that is currently visible.
 - A filtered view is shareable: `?branch=Information%20Technology` and `?q=noida` set the filter on load.
 - The map is drawn from bundled outlines, so it needs no network.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: no phone numbers, addresses, GPS locations or new dependencies. Reviewers follow [REVIEW_RULES.md](REVIEW_RULES.md).
 
 ## About the data
 
