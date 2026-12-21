@@ -1,6 +1,6 @@
 # JIIT alumni directories
 
-A Hugo site that lists public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida. People are grouped by **batch**, which is the graduation year (the first batch is 2005). Inside a batch, people are grouped by **course** (the first course is B.Tech; M.Tech, MBA, BBA and others can be added the same way). Everything on the page is generated from the files under `data/batches/`.
+A Hugo site that lists public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida. People are grouped by **batch**, which is the graduation year (the first batch is 2005). Inside a batch, people are grouped by **course** (the first course is B.Tech; M.Tech, MBA, BBA and others can be added the same way). Everything on the page is generated from the files under `data/campuses/`.
 
 ## The one line to edit
 
