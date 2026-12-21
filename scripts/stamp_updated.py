@@ -21,7 +21,9 @@ ALUMNI = "data/campuses/noida/2005/btech/alumni.json"
 CAREERS = "data/campuses/noida/2005/btech/careers.json"
 
 
-STAMPS = ("updated_at", "status", "status_label")
+STAMPS = ("updated_at", "status", "status_label", "last_source")
+# Fields since removed from the data; dropping one is not a change to what is known about a person.
+RETIRED = ("out_of_date",)
 
 
 def git(*args):
@@ -39,7 +41,7 @@ def rows_at(revision, path, key):
         rows = rows_by_name(json.loads(git("show", f"{revision}:{path}")), key)
     except subprocess.CalledProcessError:
         return {}
-    return {n: {k: v for k, v in r.items() if k not in STAMPS} for n, r in rows.items()}
+    return {n: {k: v for k, v in r.items() if k not in STAMPS + RETIRED} for n, r in rows.items()}
 
 
 def history(path):
@@ -56,14 +58,27 @@ def history(path):
 
 
 def last_change_per_row(path, key=None):
-    """name -> ISO timestamp of the last commit that changed that row's object."""
+    """name -> (ISO timestamp, label of the source that commit added, if exactly one)."""
     changed = {}
     for sha, when, old, new in history(path):
         now, before = rows_at(sha, new, key), rows_at(f"{sha}^", old, key)
         for name, row in now.items():
             if before.get(name) != row:
-                changed[name] = when
+                added = sources_added(before.get(name) or {}, row)
+                changed[name] = (when, added)
     return changed
+
+
+def source_label(source):
+    return str(source.get("label") or source.get("url") or "").strip()
+
+
+def sources_added(before, after):
+    """The label of the one source the commit added, or "" when it added none or several."""
+    seen = {source_label(s) for s in (before.get("sources") or []) if isinstance(s, dict)}
+    new = [source_label(s) for s in (after.get("sources") or []) if isinstance(s, dict)]
+    added = [label for label in new if label and label not in seen]
+    return added[0] if len(added) == 1 else ""
 
 
 def status_for(row, person):
@@ -130,11 +145,13 @@ def span(text, name):
 def put_fields(text, name, row):
     lo, hi = span(text, name)
     obj = text[lo:hi]
-    obj = re.sub(r',\n\s*"updated_at": "[^"]*"', "", obj)
-    obj = re.sub(r',\n\s*"status": "[^"]*"', "", obj)
-    obj = re.sub(r',\n\s*"status_label": "[^"]*"', "", obj)
-    fields = (',\n  "updated_at": %s,\n  "status": %s,\n  "status_label": %s\n '
-              % (json.dumps(row["updated_at"]), json.dumps(row["status"]), json.dumps(row["status_label"])))
+    obj = re.sub(r',\n\s*"updated_at": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"status": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"status_label": "(?:[^"\\]|\\.)*"', "", obj)
+    obj = re.sub(r',\n\s*"last_source": "(?:[^"\\]|\\.)*"', "", obj)
+    fields = (',\n  "updated_at": %s,\n  "status": %s,\n  "status_label": %s,\n  "last_source": %s\n '
+              % (json.dumps(row["updated_at"]), json.dumps(row["status"]), json.dumps(row["status_label"]),
+                 json.dumps(row.get("last_source", ""))))
     obj = obj[: obj.rstrip().rfind("}")].rstrip() + fields + "}"
     return text[:lo] + obj + text[hi:]
 
@@ -153,9 +170,12 @@ def main():
     counts = {}
     for row in alumni:
         name = row.get("name")
-        stamps = [t for t in (alumni_when.get(name), careers_when.get(name)) if t]
+        here, there = alumni_when.get(name), careers_when.get(name)
+        stamps = [t[0] for t in (here, there) if t]
         if stamps:
             row["updated_at"] = max(stamps)
+        # the source behind that change, when the commit that made it added exactly one
+        row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
         slug, label = status_for(row, people.get(name))
         row["status"] = slug
         row["status_label"] = label

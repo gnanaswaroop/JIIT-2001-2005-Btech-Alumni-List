@@ -940,6 +940,26 @@ initLightbox(document);
         return 'Bulk review: ' + n + (n === 1 ? ' row' : ' rows') + ', ' + list.getAttribute('data-batch');
     }
 
+    // A profile has to be a linkedin.com/in address; anything else is refused
+    // here rather than sent as a link we cannot use.
+    var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
+
+    function tidyProfile(value) {
+        // Links copied from LinkedIn carry tracking parameters; only the address matters.
+        var v = value.trim().replace(/\s+/g, '').replace(/[?#].*$/, '');
+        if (!v) return '';
+        if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        return v.replace(/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com/i, 'https://www.linkedin.com');
+    }
+
+    function badProfile(row) {
+        var field = row.querySelector('.review-profile');
+        if (!field) return '';
+        var value = field.value.trim();
+        if (!value || value === field.getAttribute('data-was')) return '';
+        return PROFILE.test(tidyProfile(value)) ? '' : row.getAttribute('data-name');
+    }
+
     function message() {
         var right = [];
         var wrong = [];
@@ -949,7 +969,17 @@ initLightbox(document);
                 right.push(line);
             } else {
                 var note = row.querySelector('.review-note').value.trim();
-                wrong.push(line + '\n  Should say: ' + (note || '(not given)'));
+                var branchPick = row.querySelector('.review-pick');
+                var profile = row.querySelector('.review-profile');
+                var parts = [line];
+                if (branchPick && branchPick.value !== branchPick.getAttribute('data-was')) {
+                    parts.push('  Branch: ' + (branchPick.value || '(not recorded)'));
+                }
+                if (profile && profile.value.trim() && profile.value.trim() !== profile.getAttribute('data-was')) {
+                    parts.push('  Profile: ' + tidyProfile(profile.value));
+                }
+                parts.push('  Should say: ' + (note || '(not given)'));
+                wrong.push(parts.join('\n'));
             }
         });
         var out = ['Bulk review for ' + list.getAttribute('data-batch')];
@@ -974,7 +1004,7 @@ initLightbox(document);
             other.setAttribute('aria-pressed', 'false');
         });
         button.setAttribute('aria-pressed', was ? 'false' : 'true');
-        row.querySelector('.review-note').hidden = verdictOf(row) !== 'wrong';
+        row.querySelector('.review-fix').hidden = verdictOf(row) !== 'wrong';
         update();
     });
 
@@ -1022,11 +1052,22 @@ initLightbox(document);
         window.setTimeout(function () { sending = false; }, 1000);
     }
 
+    // A bad profile address stops both Send and Copy, with the rows named.
+    function refuseBadProfiles() {
+        var bad = marked().filter(function (row) { return verdictOf(row) === 'wrong' && badProfile(row); });
+        if (!bad.length) return false;
+        status.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
+        bad[0].querySelector('.review-profile').focus();
+        return true;
+    }
+
     copy.addEventListener('click', function () {
+        if (refuseBadProfiles()) return;
         copyText(full(), function () { status.textContent = 'Message copied, with the address and subject.'; }, byHand);
     });
 
     send.addEventListener('click', function () {
+        if (refuseBadProfiles()) return;
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject()) + '&body=';
         var link = head + encodeURIComponent(message());
         if (link.length <= MAX_LINK) {

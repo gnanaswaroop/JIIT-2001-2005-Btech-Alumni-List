@@ -7,7 +7,7 @@
 {{ end }}
 {{ $groups = $groups | uniq | sort }}
 {{ $stale := 0 }}
-{{ range $people }}{{ if .out_of_date }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
+{{ range $people }}{{ if eq .status "out_of_date" }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
 {{ $letters = $letters | uniq | sort }}
 <section class="controls" aria-label="Search and filter">
   <div class="filter-row">
