@@ -1,11 +1,11 @@
-# This must match where the site is served: https://<username>.github.io/<repo-name>/
-baseURL = "https://gnanaswaroop.github.io/JIIT-2001-2005-Btech-Alumni-List/"
+# This must match where the site is served. The custom domain serves the site at the root.
+baseURL = "https://jiitalumni.com/"
 languageCode = "en-gb"
-title = "JIIT 2001-2005 alumni profiles"
+title = "JIIT alumni directories"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
 
 [params]
-  description = "Public LinkedIn profiles of Jaypee Institute of Information Technology, Noida, B.Tech 2001-2005."
+  description = "Public LinkedIn profiles of Jaypee Institute of Information Technology, Noida, alumni, by batch."
 
 [markup]
   [markup.goldmark.renderer]

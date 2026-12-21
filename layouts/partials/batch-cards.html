@@ -1,0 +1,25 @@
+{{/* The batch cards for one campus, newest year first. Takes .campus (the campus folder name). */}}
+{{ $cid := .campus }}
+{{ $cam := index site.Data.campuses $cid }}
+{{ $years := slice }}
+{{ range $y, $_ := $cam }}{{ if ne $y "campus" }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+{{ $years = collections.Reverse ($years | sort) }}
+<section class="batches" aria-label="Batches at {{ $cam.campus.label }}">
+  {{ range $years }}
+  {{ $y := . }}
+  {{ $b := index $cam $y }}
+  {{ $n := 0 }}
+  {{ range $cid2, $c := $b }}{{ if ne $cid2 "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
+  <article class="batch-card">
+    <h2><a href="{{ printf "%s/%s/" $cid $y | relURL }}">{{ $b.meta.title }}</a></h2>
+    <p class="detail muted">{{ $b.meta.rule }}</p>
+    <ul class="course-counts">
+      {{ range $cid3, $c := $b }}{{ if ne $cid3 "meta" }}
+      <li><a href="{{ printf "%s/%s/%s/" $cid $y $cid3 | relURL }}">{{ $c.course.label }}</a> <span class="muted">{{ len $c.alumni }}</span></li>
+      {{ end }}{{ end }}
+    </ul>
+    <p class="detail muted">{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
+    <p><a class="batch-open" href="{{ printf "%s/%s/" $cid $y | relURL }}">Open the {{ $y }} batch →</a></p>
+  </article>
+  {{ end }}
+</section>

@@ -1,0 +1,46 @@
+{{/*
+  Pages come from the folders under data/campuses/. For each campus:
+    /<campus>/                             the campus: its batches
+    /<campus>/<year>/                      a batch: map and list of every course
+    /<campus>/<year>/<course>/             one course in a batch
+    /<campus>/<year>/<course>/<branch>/   one branch (specialisation) of a course
+    /<campus>/<year>/persons/<slug>/      one person
+  Branch slugs come from data/shared/branches.json; a branch not listed there is slugged from its name.
+*/}}
+{{ $branches := site.Data.shared.branches }}
+{{ range $cid, $cam := site.Data.campuses }}
+  {{ $.AddPage (dict "path" $cid "title" $cam.campus.label "params" (dict "campus" $cid) "layout" "campus") }}
+  {{ range $year, $b := $cam }}
+    {{ if ne $year "campus" }}
+      {{ $.AddPage (dict "path" (printf "%s/%s" $cid $year) "title" $b.meta.title "params" (dict "campus" $cid "batch" $year) "layout" "batch") }}
+      {{ $seen := dict }}
+      {{ range $cc, $c := $b }}
+        {{ if ne $cc "meta" }}
+          {{ $.AddPage (dict "path" (printf "%s/%s/%s" $cid $year $cc) "title" (printf "%s · %s" $c.course.label $b.meta.title) "params" (dict "campus" $cid "batch" $year "course" $cc "course_label" $c.course.label) "layout" "batch") }}
+          {{ $bseen := dict }}
+          {{ range $c.alumni }}
+            {{ with .branch_group }}
+              {{ $bslug := index $branches . | default (. | anchorize) }}
+              {{ if not (index $bseen $bslug) }}{{ $bseen = merge $bseen (dict $bslug .) }}{{ end }}
+            {{ end }}
+          {{ end }}
+          {{ range $bslug, $blabel := $bseen }}
+            {{ $.AddPage (dict "path" (printf "%s/%s/%s/%s" $cid $year $cc $bslug) "title" (printf "%s · %s · %s" $blabel $c.course.label $b.meta.title) "params" (dict "campus" $cid "batch" $year "course" $cc "course_label" $c.course.label "branch" $bslug "branch_label" $blabel) "layout" "batch") }}
+          {{ end }}
+          {{ range $c.alumni }}
+            {{ $slug := .name | anchorize }}
+            {{ if index $seen $slug }}
+              {{ $n := add (index $seen $slug) 1 }}
+              {{ $seen = merge $seen (dict $slug $n) }}
+              {{ $slug = printf "%s-%d" $slug $n }}
+            {{ else }}
+              {{ $seen = merge $seen (dict $slug 1) }}
+            {{ end }}
+            {{ $params := merge . (dict "slug" $slug "campus" $cid "batch" $year "course" $cc "course_label" $c.course.label) }}
+            {{ $.AddPage (dict "path" (printf "%s/%s/persons/%s" $cid $year $slug) "title" .name "params" $params "layout" "person") }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

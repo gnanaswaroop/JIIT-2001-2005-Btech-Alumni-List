@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $cid := .Params.campus }}
+{{ $cam := index site.Data.campuses $cid }}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ site.BaseURL }}">All batches</a></nav>
+<header class="head">
+  <p class="kicker">Campus</p>
+  <h1>{{ $cam.campus.label }}</h1>
+  <p class="counts">{{ $cam.campus.name }}</p>
+</header>
+{{ partial "batch-cards.html" (dict "campus" $cid) }}
+{{ end }}

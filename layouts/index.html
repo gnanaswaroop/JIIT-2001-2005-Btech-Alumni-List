@@ -1,30 +1,65 @@
 {{ define "main" }}
-{{ $people := site.Data.alumni }}
-{{ $meta := site.Data.meta }}
-{{ $noBranch := 0 }}
-{{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
-{{ partial "site-header.html" (dict "link" false) }}
+{{ $home := site.Data.shared.home }}
 
-{{ partial "map.html" (dict "people" $people "world" site.Data.world "note" $meta.map_note) }}
+{{/* Campuses, in folder-name order. */}}
+{{ $campuses := slice }}
+{{ range $cid, $_ := site.Data.campuses }}{{ $campuses = $campuses | append $cid }}{{ end }}
 
-{{ partial "controls.html" (dict "people" $people) }}
+{{/* Totals across every campus, batch and course. */}}
+{{ $total := 0 }}
+{{ $batches := 0 }}
+{{ $courses := 0 }}
+{{ range $campuses }}
+  {{ $cam := index site.Data.campuses . }}
+  {{ range $y, $b := $cam }}{{ if ne $y "campus" }}
+    {{ $batches = add $batches 1 }}
+    {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
+      {{ $total = add $total (len $c.alumni) }}
+      {{ $courses = add $courses 1 }}
+    {{ end }}{{ end }}
+  {{ end }}{{ end }}
+{{ end }}
 
-<section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" . }}{{ end }}
-  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+{{/* The newest year of the first campus is the one the home page leads to. */}}
+{{ $first := index $campuses 0 }}
+{{ $firstCam := index site.Data.campuses $first }}
+{{ $firstYears := slice }}
+{{ range $y, $_ := $firstCam }}{{ if ne $y "campus" }}{{ $firstYears = $firstYears | append $y }}{{ end }}{{ end }}
+{{ $firstYears = collections.Reverse ($firstYears | sort) }}
+
+<header class="head">
+  <p class="kicker">{{ $home.kicker }}</p>
+  <h1>{{ $home.title }}</h1>
+  <p class="counts">{{ $home.intro }}</p>
+  <p class="counts unofficial">{{ $home.unofficial }}</p>
+</header>
+
+<section class="stats" aria-label="Totals across all batches">
+  <p class="stat"><span class="stat-n">{{ $total }}</span> {{ if eq $total 1 }}alumnus{{ else }}alumni{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ len $campuses }}</span> {{ if eq (len $campuses) 1 }}campus{{ else }}campuses{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ $batches }}</span> {{ if eq $batches 1 }}batch{{ else }}batches{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ $courses }}</span> {{ if eq $courses 1 }}course{{ else }}courses{{ end }}</p>
 </section>
 
-<div class="person-card" id="person-card" hidden>
-  <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
-    <div class="person-card-body"></div>
-  </div>
-</div>
+{{ with index $firstYears 0 }}
+<p class="start">
+  <a class="start-link" href="{{ printf "%s/%s/" $first . | relURL }}">Start with the {{ . }} batch <span aria-hidden="true">→</span></a>
+</p>
+{{ end }}
 
-<section class="collected">
-  <details>
-    <summary>How this was collected</summary>
-    {{ range $meta.collected }}<p>{{ . }}</p>{{ end }}
-    <p class="muted">{{ $meta.licence }}</p>
-  </details>
+{{ range $campuses }}
+<h2 class="campus-h"><a href="{{ printf "%s/" . | relURL }}">{{ (index site.Data.campuses .).campus.label }}</a></h2>
+{{ partial "batch-cards.html" (dict "campus" .) }}
+{{ end }}
+
+<section class="about" aria-labelledby="about-title">
+  <h2 id="about-title">{{ $home.about_title }}</h2>
+  {{ range $home.about }}<p>{{ . }}</p>{{ end }}
+  <h3>{{ $home.how_title }}</h3>
+  <ul class="how">
+    {{ range $home.how }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  <h3>{{ $home.fix_title }}</h3>
+  {{ range $home.fix }}<p>{{ . }}</p>{{ end }}
 </section>
 {{ end }}

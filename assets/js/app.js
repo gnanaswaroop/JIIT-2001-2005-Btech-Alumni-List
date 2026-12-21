@@ -692,7 +692,7 @@ function initFixInfo(root) {
             if (value) now.push('  ' + field[1] + ': ' + value);
         });
         if (!now.length) now.push('  (nothing recorded yet)');
-        var body = 'Correction for this row in the JIIT 2001-2005 alumni list.\n\n' +
+        var body = 'Correction for this row in the JIIT alumni directories.\n\n' +
             'Row: ' + name + '\n' +
             'Page: ' + page + '\n\n' +
             'Now on the page:\n' + now.join('\n') + '\n\n' +
@@ -865,6 +865,18 @@ initLightbox(document);
             openCard(href);
         });
     }
+
+    // The map's pop-up card has its own "Profile" link. It opens the same person
+    // card as a row in the list, so the map and the list behave the same way.
+    document.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        var link = event.target.closest ? event.target.closest('.map-card a[href]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        if (href.indexOf('persons/') === -1) return;
+        event.preventDefault();
+        openCard(href);
+    });
 
     modal.addEventListener('click', function (event) {
         if (event.target.closest('[data-card-close]')) {

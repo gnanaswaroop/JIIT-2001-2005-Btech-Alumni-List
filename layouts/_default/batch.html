@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $cam := index site.Data.campuses $p.campus }}
+{{ $b := index $cam $p.batch }}
+{{ $meta := $b.meta }}
+{{ $branches := site.Data.shared.branches }}
+
+{{/* The people on this page: the whole batch, or only one course, or only one branch of a course. */}}
+{{ $people := slice }}
+{{ range $cid, $c := $b }}
+  {{ if and (ne $cid "meta") (or (not $p.course) (eq $p.course $cid)) }}
+    {{ range $c.alumni }}
+      {{ $bslug := index $branches .branch_group | default (.branch_group | anchorize) }}
+      {{ if or (not $p.branch) (eq $p.branch $bslug) }}
+        {{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $title := $meta.title }}
+{{ with $p.course }}{{ $title = printf "%s · %s" (index $b . ).course.label $meta.title }}{{ end }}
+{{ with $p.branch_label }}{{ $title = printf "%s · %s" . $title }}{{ end }}
+
+{{ $trail := slice
+  (dict "label" "All batches" "url" site.BaseURL)
+  (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL))
+  (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) }}
+
+{{ partial "site-header.html" (dict "link" false "trail" $trail "title" $title "meta" $meta "people" $people) }}
+
+{{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
+
+{{ partial "controls.html" (dict "people" $people) }}
+
+<section class="list" id="list" aria-label="The list">
+  {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch) }}{{ end }}
+  <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
+</section>
+
+<div class="person-card" id="person-card" hidden>
+  <div class="person-card-panel" role="dialog" aria-modal="true" aria-label="Alumni card">
+    <div class="person-card-body"></div>
+  </div>
+</div>
+
+<section class="collected">
+  <details>
+    <summary>How this was collected</summary>
+    {{ range $meta.collected }}<p>{{ . }}</p>{{ end }}
+    <p class="muted">{{ $meta.licence }}</p>
+  </details>
+</section>
+{{ end }}
