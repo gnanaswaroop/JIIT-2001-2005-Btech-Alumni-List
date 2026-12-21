@@ -48,7 +48,7 @@
     <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $p.slug | absURL | replaceRE "^http://" "https://" }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
   </p>
 
-  {{ if $p.no_profile }}<p class="note">No LinkedIn profile or photo on record.</p>{{ end }}
+  {{ if $p.no_profile }}<p class="note">No profile link on record.</p>{{ end }}
 
   {{ $tl := $career.timeline }}
   {{ $undated := slice }}
@@ -78,12 +78,57 @@
         <span class="career-body"><span class="career-co">{{ .co }}</span> <span class="career-chip">unconfirmed</span>{{ if $staleJob }} <span class="career-chip career-chip-warn">may be out of date</span>{{ end }}</span>
       </li>
       {{ end }}
+      {{ $workOnly := where $dated "kind" "work" }}
+      {{ $wi := -1 }}
       {{ range $dated }}
+      {{ if eq .kind "work" }}{{ $wi = add $wi 1 }}{{ end }}
       {{ if eq .kind "work" }}
+      {{/* consecutive roles at one company with adjacent or overlapping windows read as one stop */}}
+      {{ $isHead := true }}
+      {{ if gt $wi 0 }}
+        {{ $prevW := index $workOnly (sub $wi 1) }}
+        {{ if eq $prevW.co .co }}
+          {{ $joined := false }}
+          {{ if eq $prevW.to "now" }}{{ $joined = true }}{{ else if and $prevW.to .to }}{{ $joined = ge (partial "ym.html" .to) (sub (partial "ym.html" $prevW.from) 1) }}{{ end }}
+          {{ if $joined }}{{ $isHead = false }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ if not $isHead }}
+      {{ else }}
+      {{ $titles := slice . }}
+      {{ $co := .co }}
+      {{ $lastFrom := .from }}
+      {{ $chainTo := .to }}
+      {{ $prevFrom := .from }}
+      {{ $prevTo := .to }}
+      {{ range $j, $f := $workOnly }}
+        {{ if le $j $wi }}{{ continue }}{{ end }}
+        {{ $joined := false }}
+        {{ if eq $f.co $co }}
+          {{ if eq $prevTo "now" }}{{ $joined = true }}{{ else if and $prevTo $f.to }}{{ $joined = ge (partial "ym.html" $f.to) (sub (partial "ym.html" $prevFrom) 1) }}{{ end }}
+        {{ end }}
+        {{ if not $joined }}{{ break }}{{ end }}
+        {{ $titles = $titles | append $f }}
+        {{ $lastFrom = $f.from }}
+        {{ $prevFrom = $f.from }}
+        {{ $prevTo = $f.to }}
+      {{ end }}
+      {{ if eq (len $titles) 1 }}
       <li class="career-stop career-work">
         <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ else }}No dates{{ end }}</span>
         <span class="career-body">{{ if .co }}<span class="career-co">{{ .co }}</span>{{ with .qual }} <span class="career-role">{{ . }}</span>{{ else }}{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}{{ end }}{{ else }}{{ with .qual }}<span class="career-co">{{ . }}</span>{{ end }}{{ end }}</span>
       </li>
+      {{ else }}
+      <li class="career-stop career-work career-group">
+        <span class="career-when">{{ $lastFrom }} &ndash; {{ if $chainTo }}{{ $chainTo }}{{ else }}{{ $prevTo }}{{ end }}</span>
+        <span class="career-body"><span class="career-co">{{ .co }}</span>
+          <span class="career-titles">
+            {{ range $titles }}<span class="career-title"><span class="career-title-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span> <span class="career-role">{{ .qual }}</span></span>{{ end }}
+          </span>
+        </span>
+      </li>
+      {{ end }}
+      {{ end }}
       {{ else if eq .kind "education" }}
       <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
         <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ else }}No dates{{ end }}</span>

@@ -271,6 +271,9 @@ html.lightbox-open { overflow: hidden; }
 .career-stop:only-child::after { top: 0; bottom: 0; }
 .career-co { font-weight: 600; color: var(--ink); }
 .career-role { color: var(--ink-2); }
+.career-titles { display: block; margin-top: 2px; }
+.career-title { display: block; font-size: 13px; line-height: 1.5; }
+.career-title-when { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; margin-right: 6px; }
 .career-when { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .career-chip { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--raised); color: var(--chip-ink); white-space: nowrap; vertical-align: 1px; }
 .career-chip-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-ink); }
