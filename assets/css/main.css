@@ -204,7 +204,13 @@ h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .share.linkedin, .share.fixinfo { gap: 0.5rem; }
 .share.linkedin .share-icon, .share.fixinfo .share-icon { width: 16px; height: 16px; }
 @media (min-width: 760px) { .share.linkedin, .share.fixinfo { padding: 5.75px 9.7px; } }
-@media (max-width: 759px) { .share.linkedin, .share.fixinfo { padding: 0 12.1px; } }
+/* On a phone the two labelled buttons take too much of the row, so they become
+   44x44 icon buttons and the name gets the width. The labels stay in the page as
+   visually hidden text, so both links keep their accessible names. */
+@media (max-width: 759px) {
+  .share.linkedin, .share.fixinfo { width: 44px; padding: 0; justify-content: center; }
+  .share.linkedin > span, .share.fixinfo > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+}
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
 }
