@@ -10,7 +10,7 @@
       <h3 class="name"><a class="person-link" href="{{ printf "persons/%s/" (.name | anchorize) | relURL }}">{{ .name }}</a>{{ if .name_inferred }} <span class="badge">surname inferred</span>{{ end }}</h3>
     </div>
     <div class="row-links">
-      {{ if .profile_url }}<a class="plink" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow">Profile</a>{{ end }}
+      {{ if .profile_url }}{{ partial "linkedin.html" (dict "url" .profile_url) }}{{ end }}
       {{ $need := slice }}
       {{ if not .profile_url }}{{ $need = $need | append "a link to their LinkedIn profile" }}{{ end }}
       {{ if ne .photo_source "licdn" }}{{ $need = $need | append "a photo, or the LinkedIn profile the photo is on" }}{{ end }}
