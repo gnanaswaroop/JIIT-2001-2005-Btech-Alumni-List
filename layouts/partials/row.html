@@ -4,7 +4,7 @@
   data-branch="{{ .branch_group }}"
   data-stale="{{ if .out_of_date }}1{{ end }}"
   data-search="{{ printf "%s %s %s %s %s" .name .role .company .location .branch_group | lower }}">
-  {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") }}{{ $location = "" }}{{ end }}
+  {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
   <div class="row-head">
     <div class="who">
       {{ if eq .photo_source "licdn" }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
