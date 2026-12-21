@@ -359,3 +359,12 @@ html.card-open, html.card-open body { overflow: hidden; }
 .about-back { margin-top: 1.6rem; font-size: 13px; }
 .about-back a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
 .about-back a:hover, .about-back a:focus { color: var(--ink); }
+/* Links on the home and campus pages, which were falling back to the browser default. */
+.campus-h a { color: var(--ink); text-decoration: none; }
+.campus-h a:hover, .campus-h a:focus { border-bottom: 1px solid currentColor; }
+.batch-card h2 a { color: inherit; text-decoration: none; }
+.batch-card:hover h2 a, .batch-card:focus-within h2 a { border-bottom: 1px solid currentColor; }
+.course-counts a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.course-counts a:hover, .course-counts a:focus { color: var(--ink); border-bottom-color: currentColor; }
+.simple-list a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.simple-list a:hover, .simple-list a:focus { color: var(--ink); border-bottom-color: currentColor; }
