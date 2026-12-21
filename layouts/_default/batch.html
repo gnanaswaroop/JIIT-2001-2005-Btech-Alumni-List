@@ -1,8 +1,14 @@
 {{ define "main" }}
-{{ $batch := .Params.batch }}
-{{ $b := index site.Data.batches $batch }}
-{{ $people := $b.alumni }}
+{{ $year := .Params.batch }}
+{{ $b := index site.Data.batches $year }}
 {{ $meta := $b.meta }}
+{{/* Every course in the year, one list. Each person keeps the course they are in. */}}
+{{ $people := slice }}
+{{ range $cid, $c := $b }}
+  {{ if ne $cid "meta" }}
+    {{ range $c.alumni }}{{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}{{ end }}
+  {{ end }}
+{{ end }}
 {{ partial "site-header.html" (dict "link" false "meta" $meta "people" $people) }}
 
 {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
@@ -10,7 +16,7 @@
 {{ partial "controls.html" (dict "people" $people) }}
 
 <section class="list" id="list" aria-label="The list">
-  {{ range $people }}{{ partial "row.html" (dict "person" . "batch" $batch) }}{{ end }}
+  {{ range $people }}{{ partial "row.html" (dict "person" . "batch" $year) }}{{ end }}
   <p class="empty" id="empty" hidden>Nobody matches that search and branch combination.</p>
 </section>
 

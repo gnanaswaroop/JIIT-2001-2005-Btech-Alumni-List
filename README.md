@@ -1,6 +1,6 @@
 # JIIT alumni directories
 
-A Hugo site that lists public LinkedIn profiles of people who record a B.Tech at Jaypee Institute of Information Technology, Noida. The people are grouped by batch. Each batch lives in its own folder under `data/batches/`, and everything on the page is generated from those files. The first batch is 2001-2005.
+A Hugo site that lists public LinkedIn profiles of alumni of Jaypee Institute of Information Technology, Noida. People are grouped by **batch**, which is the graduation year (the first batch is 2005). Inside a batch, people are grouped by **course** (the first course is B.Tech; M.Tech, MBA, BBA and others can be added the same way). Everything on the page is generated from the files under `data/batches/`.
 
 ## The one line to edit
 
@@ -41,20 +41,21 @@ Then, once, in the repository: Settings, Pages, Source, **GitHub Actions**. Afte
 
 ```
 hugo.toml                          site config, including baseURL
-data/batches/<batch>/alumni.json   the people in a batch - the file to edit to change that batch's list
-data/batches/<batch>/careers.json  career timelines for the people in the batch
-data/batches/<batch>/meta.json     the batch's title, intro, "how this was collected" text
-data/shared/world.json             world land outlines for the map (Natural Earth 1:110m, public domain)
-data/shared/metro.json             maps place names to a metro area for the map
-exports/<batch>/alumni.csv         the same people as a spreadsheet export (outside data/, which Hugo reads as data)
-content/_content.gotmpl            builds a page for each batch and each person in it
+data/batches/<year>/meta.json              the batch's title, intro, "how this was collected" text
+data/batches/<year>/<course>/course.json   the course's label, e.g. "B.Tech"
+data/batches/<year>/<course>/alumni.json   the people in that course - the file to edit to change their list
+data/batches/<year>/<course>/careers.json  career timelines for those people
+data/shared/world.json                     world land outlines for the map (Natural Earth 1:110m, public domain)
+data/shared/metro.json                     maps place names to a metro area for the map
+exports/<year>/<course>/alumni.csv         the same people as a spreadsheet export (outside data/, which Hugo reads as data)
+content/_content.gotmpl                    builds a page for each batch and each person in every course of it
 layouts/index.html                 the home page: the list of batches
 layouts/_default/batch.html        one batch: header, map, controls, list
 layouts/_default/person.html       one person's page
 layouts/partials/map.html          the map
 layouts/partials/controls.html     search, branch chips, A-Z strip
 layouts/partials/row.html          one person in the list
-static/preview/<batch>/            one preview image per person, per batch
+static/preview/<year>/             one preview image per person, per batch
 assets/css/main.css                styles
 assets/js/app.js                   search, branch filter, A-Z jump
 .github/workflows/hugo.yml         build and deploy to GitHub Pages
@@ -63,11 +64,12 @@ DATA-NOTES.md                      what every field means, and how to add a pers
 
 ## Adding a batch
 
-1. Create `data/batches/<batch>/` with `alumni.json`, `careers.json` and `meta.json`, copying the shape of `data/batches/2001-2005/`. Use the batch years as the folder name, for example `2006-2010`.
-2. Add the batch's preview images under `static/preview/<batch>/`, one per person, named by the person's slug.
-3. Optionally export the batch to `exports/<batch>/alumni.csv`.
+1. A new graduation year: create `data/batches/<year>/meta.json`, copying `data/batches/2005/meta.json`.
+2. A new course in a year: create `data/batches/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
+3. Add the preview images under `static/preview/<year>/`, one per person, named by the person's slug.
+4. Optionally export the course to `exports/<year>/<course>/alumni.csv`.
 
-The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Batches are listed in folder-name order.
+The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Years are listed in folder-name order.
 
 ## What the page does
 

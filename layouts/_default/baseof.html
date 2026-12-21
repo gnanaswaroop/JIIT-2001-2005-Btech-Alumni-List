@@ -13,7 +13,8 @@
 {{- $shareAlt := printf "%s: a world map of where alumni are" site.Title }}
 {{- $canonical := replaceRE "^http://" "https://" .Permalink }}
 {{- with $batch }}
-  {{- $count := len $b.alumni }}
+  {{- $count := 0 }}
+  {{- range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ $count = add $count (len $c.alumni) }}{{ end }}{{ end }}
   {{- $pageTitle = $b.meta.title }}
   {{- $shareTitle = $b.meta.title }}
   {{- $shareText = printf "%d alumni of %s: where they work, what they do and where they live, from public profiles, on a world map." $count $b.meta.rule }}

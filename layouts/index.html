@@ -6,11 +6,13 @@
 </header>
 
 <section class="batches" aria-label="Batches">
-  {{ range $id, $b := site.Data.batches }}
-  <a class="batch-card" href="{{ printf "%s/" $id | relURL }}">
+  {{ range $year, $b := site.Data.batches }}
+  {{ $n := 0 }}
+  {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
+  <a class="batch-card" href="{{ printf "%s/" $year | relURL }}">
     <h2>{{ $b.meta.title }}</h2>
     <p class="detail muted">{{ $b.meta.rule }}</p>
-    <p class="detail muted">{{ len $b.alumni }} {{ if eq (len $b.alumni) 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
+    <p class="detail muted">{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
   </a>
   {{ end }}
 </section>

@@ -1,17 +1,25 @@
-{{/* One page per batch, and one page per person in each batch, built from the batch's own data. */}}
-{{ range $id, $b := site.Data.batches }}
-  {{ $.AddPage (dict "path" $id "title" $b.meta.title "params" (dict "batch" $id) "layout" "batch") }}
+{{/*
+  A batch is a graduation year. Inside it, each course (B.Tech, M.Tech, MBA, ...) has its own folder
+  with its alumni.json and careers.json. The year's meta.json is the year's own text.
+  One page per year, and one page per person in every course of that year.
+*/}}
+{{ range $year, $b := site.Data.batches }}
+  {{ $.AddPage (dict "path" $year "title" $b.meta.title "params" (dict "batch" $year) "layout" "batch") }}
   {{ $seen := dict }}
-  {{ range $b.alumni }}
-    {{ $slug := .name | anchorize }}
-    {{ if index $seen $slug }}
-      {{ $n := add (index $seen $slug) 1 }}
-      {{ $seen = merge $seen (dict $slug $n) }}
-      {{ $slug = printf "%s-%d" $slug $n }}
-    {{ else }}
-      {{ $seen = merge $seen (dict $slug 1) }}
+  {{ range $cid, $c := $b }}
+    {{ if ne $cid "meta" }}
+      {{ range $c.alumni }}
+        {{ $slug := .name | anchorize }}
+        {{ if index $seen $slug }}
+          {{ $n := add (index $seen $slug) 1 }}
+          {{ $seen = merge $seen (dict $slug $n) }}
+          {{ $slug = printf "%s-%d" $slug $n }}
+        {{ else }}
+          {{ $seen = merge $seen (dict $slug 1) }}
+        {{ end }}
+        {{ $params := merge . (dict "slug" $slug "batch" $year "course" $cid "course_label" $c.course.label) }}
+        {{ $.AddPage (dict "path" (printf "%s/persons/%s" $year $slug) "title" .name "params" $params "layout" "person") }}
+      {{ end }}
     {{ end }}
-    {{ $params := merge . (dict "slug" $slug "batch" $id) }}
-    {{ $.AddPage (dict "path" (printf "%s/persons/%s" $id $slug) "title" .name "params" $params "layout" "person") }}
   {{ end }}
 {{ end }}
