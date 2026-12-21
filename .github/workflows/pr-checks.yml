@@ -17,8 +17,8 @@ jobs:
     timeout-minutes: 10
     env:
       HUGO_VERSION: 0.140.2
-      BASE_URL: https://pr-check.invalid/JIIT-2001-2005-Btech-Alumni-List/
-      BASE_PATH: /JIIT-2001-2005-Btech-Alumni-List
+      BASE_URL: https://pr-check.invalid/
+      BASE_PATH: ""
     steps:
       - name: Checkout
         uses: actions/checkout@v7
