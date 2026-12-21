@@ -21,7 +21,7 @@ TRUSTED = {OWNER, "instinct-agent-swaroop"}
 URL = re.compile(r"https?://[^\s\"'<>)]+")
 DIGIT_HOSTS = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:linkedin\.com|licdn\.com|web\.archive\.org)/")
 TEXT_RULES = [
-    ("phone number", r"(?<![\w.])(?:(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}|\(\d{3}\) ?\d{3}[ -]\d{4}|\d{3}-\d{3}-\d{4})(?!\w|\.\d)"),
+    ("phone number", r"(?<![\w.])(?:(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}|\(\d{3}\) ?\d{3}[ -]\d{4}|\d{3}[-. ]\d{3}[-. ]\d{4}|0\d{2,4}[- ]\d{6,8})(?!\w|\.\d)"),
     ("phone number", r"(?<![\w.])\+\d{1,3}(?:[ -]?\d){8,12}(?!\w|\.\d)|\btel:\+?\d|\bwa\.me/\+?\d"),
     ("email address", r"(?<![\w.+-])(?!noreply@|support@github\.com)[\w.+-]+(?:@|%40)(?!users\.noreply\.github\.com)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}"),
     ("street address", r"(?i)\b(?:flat|house|h\.|plot|apartment|apt\.?|door)\s*(?:no\.?|number|#)\s*[:#]?\s*\w*\d"),
@@ -37,11 +37,12 @@ INJECTION = [
     r"(?i)\bdo not (?:tell|inform|alert|mention (?:this )?to) (?:the )?(?:user|owner|human)\b",
 ]
 CODE_RULES = [
-    ("third-party script, frame or stylesheet", r"(?i)<(?:script|iframe|object|embed)\b[^>]*\b(?:src|data)\s*=\s*[\"']?(?:https?:)?//|<link\b[^>]*stylesheet[^>]*href\s*=\s*[\"']?(?:https?:)?//|@import\s+(?:url\()?[\"']?(?:https?:)?//"),
+    ("third-party script, frame or stylesheet", r"(?i)<(?:script|iframe|object|embed)\b[^>]*\b(?:src|data)\s*=\s*[\"']?(?:https?:)?//|<link\b(?=[^>]*\b(?:stylesheet|preload|modulepreload|prefetch|preconnect)\b)[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//|@import\s+(?:url\()?[\"']?(?:https?:)?//"),
     ("network request from the page", r"\b(?:fetch|sendBeacon|importScripts|WebSocket|EventSource)\s*\(\s*[\"'`](?:https?:|wss?:|//)|\bXMLHttpRequest\b"),
     ("dynamic or obfuscated code", r"\beval\s*\(|\bnew Function\b|\bdocument\.write\b|\batob\s*\(|\bString\.fromCharCode\b"),
     ("remote image, font or other resource", r"(?i)<img\b[^>]*\bsrc\s*=\s*[\"']?(?:https?:)?//|\.src\s*=\s*[\"'`](?:https?:)?//|url\(\s*[\"']?(?:https?:)?//"),
     ("unescaped output in a template", r"\bsafe(?:HTML|HTMLAttr|JS|JSStr|URL|CSS)\b|\binnerHTML\s*\+?="),
+    ("remote import or form target", r"(?i)\bimport\s*(?:\(\s*)?[\"'`](?:https?:)?//|\bfrom\s+[\"'](?:https?:)?//|<form\b[^>]*\baction\s*=\s*[\"']?(?:https?:)?//"),
     ("download piped to a shell", r"(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b"),
 ]
 DEPENDENCY = re.compile(
@@ -75,7 +76,9 @@ def added_lines(base, head, path):
 
 def hidden(ch):
     """Format characters: zero-width, joiners, soft hyphen, direction overrides, tags."""
-    return unicodedata.category(ch) == "Cf"
+    code = ord(ch)
+    return (unicodedata.category(ch) == "Cf" or 0xFE00 <= code <= 0xFE0E or 0xE0100 <= code <= 0xE01EF
+            or code in (0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0))
 
 
 def injection(text):
@@ -119,16 +122,40 @@ def decoded_findings(base, head, path):
         yield from text_findings(text)
 
 
+NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com)$")
+TEXT_FILE = re.compile(r"(?i)\.(?:html?|js|mjs|css|json|md|txt|ya?ml|toml|py|sh|gotmpl|xml|csv)$")
+
+
+def is_binary(old, new, path):
+    """True for real binaries. A text file with a stray NUL is still read."""
+    counts = git("diff", "--numstat", "--no-renames", old, new, "--", path)
+    return counts.startswith("-\t-") and not TEXT_FILE.search(path)
+
+
 def history_findings(base, head):
     """Something added and removed again inside the branch is still in its history."""
-    for commit in git("rev-list", "--no-merges", f"{base}..{head}").split():
-        changed = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", f"{commit}^", commit)
+    for commit in git("rev-list", f"{base}..{head}").split():
+        author, committer, parents = git("log", "-1", "--format=%ae%x00%ce%x00%P", commit).strip().split("\0")
+        short = commit[:8]
+        if not (NOREPLY.match(author) and NOREPLY.match(committer)):
+            yield "commit author", 0, "personal email address on a commit", short
+        parent = parents.split()[0]
+        if " " in parents:
+            # A merge: only files that differ from every parent were written by it.
+            changed = git("diff-tree", "--no-commit-id", "-r", "-c", "--name-only", "-z", commit)
+        else:
+            changed = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", parent, commit)
         for path in filter(None, changed.split("\0")):
-            if git("diff", "--numstat", "--no-renames", f"{commit}^", commit, "--", path).startswith("-\t-"):
+            for rule in text_findings(path):
+                yield path, 0, rule, short
+            if DEPENDENCY.search(path):
+                yield path, 0, "new dependency or third-party code", short
+            if is_binary(parent, commit, path):
+                yield path, 0, "binary file", short
                 continue
-            for number, line in added_lines(f"{commit}^", commit, path):
+            for number, line in added_lines(parent, commit, path):
                 for rule in text_findings(line):
-                    yield path, number, rule, commit[:8]
+                    yield path, number, rule, short
 
 
 def escape(text, in_property=False):
@@ -182,7 +209,12 @@ def main():
     for where in ("PR_TITLE", "PR_BODY"):
         for number, line in enumerate(os.environ.get(where, "").splitlines(), 1):
             blocked += [(where, number, rule) for rule in text_findings(line)]
-    for number, line in enumerate(git("log", "--format=%B", f"{base}..{head}").splitlines(), 1):
+    messages = git("log", "--format=%B", f"{base}..{head}")
+    for where, text in (("PR_TITLE", os.environ.get("PR_TITLE", "")), ("PR_BODY", os.environ.get("PR_BODY", "")),
+                        ("commit messages", messages)):
+        if injection(" ".join(text.split())):
+            blocked.append((where, 0, "possible prompt injection"))
+    for number, line in enumerate(messages.splitlines(), 1):
         blocked += [("commit messages", number, rule) for rule in text_findings(line)]
 
     # Code and dependency findings stop everyone but the owner; Dependabot's are
@@ -197,8 +229,7 @@ def main():
             continue
         if DEPENDENCY.search(path):
             soft.append((path, 0, "new dependency or third-party code"))
-        counts = git("diff", "--numstat", "--no-renames", base, head, "--", path)
-        if counts.startswith("-\t-"):
+        if is_binary(base, head, path):
             soft.append((path, 0, "binary file"))
             continue
         blocked += [(path, 0, rule) for rule in text_findings(path)]
@@ -210,7 +241,7 @@ def main():
             if path.endswith(".md") and "<!--" in line:
                 soft.append((path, number, "hidden comment"))
             blocked += [(path, number, rule) for rule in text_findings(line)]
-            if CODE_FILE.search(path.lower()) and not path.endswith(".md") and path != "scripts/check_pr.py":
+            if CODE_FILE.search(path.lower()) and path != "scripts/check_pr.py":
                 soft += [(path, number, rule) for rule, pattern in CODE_RULES if re.search(pattern, line)]
             if path.startswith(".github/workflows/") and re.search(r"\buses:", line):
                 soft.append((path, number, "GitHub Action added or changed"))
@@ -224,7 +255,9 @@ def main():
     # What the final diff no longer shows but an earlier commit still holds.
     current = {(path, rule) for path, _, rule in blocked}
     for path, number, rule, commit in history_findings(base, head):
-        if (path, rule) not in current:
+        if rule in ("binary file", "new dependency or third-party code") and author == OWNER:
+            warned.append((path, number, f"{rule} in commit {commit}"))
+        elif (path, rule) not in current:
             blocked.append((path, number, f"{rule} in the history, commit {commit}"))
 
     for label, found in (("error", blocked), ("warning", warned)):
