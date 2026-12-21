@@ -1,0 +1,11 @@
+{{- /* A yyyy-mm range end rendered as "Jun 2022"; years, "now" and blanks pass through. */ -}}
+{{- $s := . -}}
+{{- $out := $s -}}
+{{- if and $s (findRE `^[0-9]{4}-[0-9]{2}$` $s) -}}
+  {{- $y := substr $s 0 4 -}}
+  {{- $m := replaceRE "^0+" "" (substr $s 5 2) -}}
+  {{- $months := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
+  {{- $i := sub (int $m) 1 -}}
+  {{- $out = printf "%s %s" (index $months $i) $y -}}
+{{- end -}}
+{{- return $out -}}
