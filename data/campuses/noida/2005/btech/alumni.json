@@ -536,11 +536,11 @@
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "owner",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "",
-  "no_profile": true,
-  "caveat": "Profile link removed on 21 December 2026: linkedin.com/in/ankurgoyal-ai belongs to a Jaypee graduate of 2003 to 2007, not to this row, so the link, the photo and the career read from it are gone. The row rests on the 2005 placement record, which lists him with Accenture, and on the batch record for the branch.",
+  "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is his. LinkedIn would not serve the profile publicly that evening, so nothing on this row was read from it: the company is the 2005 placement record's, Accenture, and the role stays unstated. The link rests on that hand check rather than on anything the site read.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -728,7 +728,7 @@
   "name_inferred": true,
   "role": "Director of Product Management",
   "company": "Tavant",
-  "location": "United States",
+  "location": "Dallas-Fort Worth Metroplex",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "profile",
@@ -911,16 +911,11 @@
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-crop_800_800/B4DZ0vZXvsJ4AI-/0/1774616676883?e=1799280000&v=beta&t=OHWsWJCx6Q4WN0kOT_joTGI8hUkCjAA5cz7zxcT1wfQ",
+  "photo_source": "socialtap.dev",
   "no_profile": false,
-  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
+  "caveat": "Her profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts her first role at Infosys from September 2005, which matches the 2005 placement record that put her there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where she is Senior Consultant in Mumbai. The name change is hers: she wrote to the site on 21 December 2026 saying she now goes by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
+  "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date": true,
@@ -1388,13 +1383,13 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://www.linkedin.com/in/dhruvchd",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHJiufZhVu1Nw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517713578136?e=1799280000&v=beta&t=H8bed_boZnQEfPiQBXpsS4iEe3iqEmFiMyC-YRnaeik",
+  "photo_source": "socialtap.dev",
   "lat": 30.7333,
   "lng": 76.7794,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
+  "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology"
@@ -1588,16 +1583,13 @@
   "caveat": "Her LinkedIn profile states the degree itself: Jaypee University of Information Technology, B Tech in Computer Science, 2001-2005, read through Social Fetch on 21 December 2026, so the link now rests on the profile's own education line rather than on a hand check against the batch record alone. The profile lists three concurrent Ericsson roles, Solution Architect from November 2014, Technical Lead from October 2019 and Lead - Technical and Sales Support from July 2024, and says it holds four earlier roles that the public view does not date. The 2005 placement page lists her with Infosys. The photo is the one LinkedIn returns for this exact profile; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [
    {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   },
-   {
     "label": "LinkedIn profile",
     "url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520"
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "out_of_date": false
  },
  {
   "name": "Gaurav Gaur",
@@ -2006,13 +1998,13 @@
   "branch_manual": "",
   "branch_source": "profile",
   "profile_url": "https://www.linkedin.com/in/kalyan-chaitanya-6aa8298",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEtlgaGf4-w2g/profile-displayphoto-crop_800_800/B4DaDUE11JKgAI-/0/1790264436505?e=1799280000&v=beta&t=X-W1O-3Rv__33MdQjJxiVCC3pOGJLOXO_kQJPqe9IBg",
+  "photo_source": "socialtap.dev",
   "lat": 17.4065,
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
+  "caveat": "The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical"
@@ -2336,19 +2328,19 @@
  },
  {
   "name": "Naveen kr. Vemulapalli",
-  "name_note": "",
+  "name_note": "His profile shows the shorter name, Naveen Vemulapalli. The row keeps the spelling the 2005 placement page prints.",
   "name_inferred": false,
-  "role": "",
-  "company": "vCustomer",
-  "location": "Not stated on the record",
+  "role": "IT Architect, Application Architect",
+  "company": "IBM",
+  "location": "Bengaluru, Karnataka, India",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
+  "profile_url": "https://www.linkedin.com/in/naveen-vemulapalli-394769a",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "The profile link on record was a different man: it shows a University of Bridgeport degree and a career in Virginia, with no Jaypee line. That link has been cleared. What remains is the 2005 placement record, which lists him under Electronics and Communication as placed with vCustomer. Nothing else is known.",
+  "no_profile": false,
+  "caveat": "His profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Electronics and Communications Engineering, 2001 to 2005, which matches the placement record's branch and batch. It lists eight roles from 2005, of which six carry dates in the public view: Accenture from 2007 to 2010, a second Accenture role to 2011, Capgemini from 2011 to 2017 including a Toronto posting, a Capgemini management role in 2017 and 2018, and IBM as IT Architect since 2018. The two earliest roles are hidden from the public view, so the vCustomer placement is not confirmed from the profile and stays in the timeline as the record. No photo shows on the public view of the profile.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -2377,18 +2369,13 @@
   "caveat": "Her profile was read on 21 December 2026 through SocialTap: it states B.Tech in Computer Science at Jaypee Institute of Information Technology, 2001-2005, and eight dated roles running from Accenture in October 2007 to ServiceNow since September 2022. The profile holds eleven roles in all; the three earliest are not dated in the public view. The profile itself was supplied by the person who compiled this list on 20 December 2026, along with the employer Quark, which stays in the timeline as the record. No photo shows on the public view of the profile.",
   "sources": [
    {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   },
-   {
     "label": "LinkedIn profile",
     "url": "https://www.linkedin.com/in/bneelima"
    }
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date": true,
-  "out_of_date_note": "2005 record, not current"
+  "out_of_date": false
  },
  {
   "name": "Neha Jain",
@@ -3443,7 +3430,8 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical"
- }, {
+ },
+ {
   "name": "Saurabh Gangwal",
   "name_note": "",
   "name_inferred": false,
@@ -4111,16 +4099,13 @@
   "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.TECH, COMPUTER SCIENCE at Jaypee University of Information Technology 2001 - 2005\", read through Social Fetch on 21 December 2026. The same profile shows State Bank of India from November 2008, Assistant General Manager since April 2022, and CFA Level 2 in the headline. The 2005 placement page lists them with Interra IT, a role the profile does not show, so that record line stays undated. No photo shows on the public view of his profile, so the row keeps its initials; a headshot that LinkedIn hides from logged-out visitors would not appear there.",
   "sources": [
    {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   },
-   {
     "label": "LinkedIn profile",
     "url": "https://linkedin.com/in/vaibhav-sharma-b1b8a214"
    }
   ],
   "branch_label": "Computer Science",
-  "branch_group": "Computer Science"
+  "branch_group": "Computer Science",
+  "out_of_date": false
  },
  {
   "name": "Varun Mahajan",

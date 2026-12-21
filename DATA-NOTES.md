@@ -20,6 +20,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `photo_url` | A link to the person's public photo, or their profile URL when no image link was recoverable. No image files live in this repository. |
 | `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
+| source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
