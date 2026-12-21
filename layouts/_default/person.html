@@ -10,7 +10,7 @@
         {{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
         {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
       </p>
-      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
+      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
     </div>
@@ -58,7 +58,7 @@
       {{ if eq .kind "work" }}
       <li class="career-stop career-work">
         <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ else }}No dates{{ end }}</span>
-        <span class="career-body"><span class="career-co">{{ .co }}</span>{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}</span>
+        <span class="career-body">{{ if .co }}<span class="career-co">{{ .co }}</span>{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}{{ else }}{{ with .qual }}<span class="career-co">{{ . }}</span>{{ end }}{{ end }}</span>
       </li>
       {{ else if eq .kind "education" }}
       <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
