@@ -122,15 +122,15 @@
       {{ end }}
       {{ if eq (len $titles) 1 }}
       <li class="career-stop career-work">
-        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ else }}No dates{{ end }}</span>
+        <span class="career-when">{{ if .from }}{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}{{ else }}No dates{{ end }}</span>
         <span class="career-body">{{ if .co }}<span class="career-co">{{ .co }}</span>{{ with .qual }} <span class="career-role">{{ . }}</span>{{ else }}{{ if and (eq .co $company) $role }} <span class="career-role">{{ $role }}</span>{{ end }}{{ end }}{{ else }}{{ with .qual }}<span class="career-co">{{ . }}</span>{{ end }}{{ end }}</span>
       </li>
       {{ else }}
       <li class="career-stop career-work career-group">
-        <span class="career-when">{{ $lastFrom }} &ndash; {{ if $chainTo }}{{ $chainTo }}{{ else }}{{ $prevTo }}{{ end }}</span>
+        <span class="career-when">{{ partial "when.html" $lastFrom }} &ndash; {{ if $chainTo }}{{ partial "when.html" $chainTo }}{{ else }}{{ partial "when.html" $prevTo }}{{ end }}</span>
         <span class="career-body"><span class="career-co">{{ .co }}</span>
           <span class="career-titles">
-            {{ range $titles }}<span class="career-title"><span class="career-title-when">{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}</span> <span class="career-role">{{ .qual }}</span></span>{{ end }}
+            {{ range $titles }}<span class="career-title"><span class="career-title-when">{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}</span> <span class="career-role">{{ .qual }}</span></span>{{ end }}
           </span>
         </span>
       </li>
@@ -138,7 +138,7 @@
       {{ end }}
       {{ else if eq .kind "education" }}
       <li class="career-stop career-edu{{ if .closing }} career-jp{{ end }}">
-        <span class="career-when">{{ if .from }}{{ .from }}{{ with .to }} &ndash; {{ . }}{{ end }}{{ else }}No dates{{ end }}</span>
+        <span class="career-when">{{ if .from }}{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}{{ else }}No dates{{ end }}</span>
         <span class="career-body"><span class="career-lead">Studied at</span> <span class="career-co">{{ .co }}</span>{{ if or .qual .field }} <span class="career-role">{{ with .qual }}{{ . }}{{ end }}{{ if and .qual .field }}, {{ end }}{{ with .field }}{{ . }}{{ end }}</span>{{ end }}</span>
       </li>
       {{ end }}
@@ -150,6 +150,6 @@
 
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
   {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
-  <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ (time.AsTime $b.meta.updated_iso).Format "January 2006" }}.</p>
+  <p class="person-source">Last updated from {{ if $srcURL }}<a href="{{ $srcURL }}" target="_blank" rel="noopener nofollow">{{ $srcLabel }}</a>{{ else }}{{ $srcLabel }}{{ end }}, {{ with $p.updated_at }}{{ (time.AsTime .).Format "2 January 2006" }}{{ else }}{{ (time.AsTime $b.meta.updated_iso).Format "January 2006" }}{{ end }}.</p>
 </article>
 {{ end }}

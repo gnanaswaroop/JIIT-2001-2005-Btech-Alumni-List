@@ -23,6 +23,7 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | `photo_source` | Where the image link came from: `licdn` for LinkedIn's hosts, or the name of the viewer that produced it. `profile-link` means no verified image, and the row shows initials. |
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
+| status rule | Status follows what the row's current role rests on. A current role confirmed from the person's own profile is Verified. A current role from anything else - an institute page, an alumni network card, a public copy, their own website - is Unverified. Out of date is only for a row with no current role at all, where the placement record is the whole of what we know. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
