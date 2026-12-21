@@ -2,7 +2,8 @@
 baseURL = "https://jiitalumni.com/"
 languageCode = "en-gb"
 title = "JIIT alumni directories"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
 
 [params]
   description = "Public LinkedIn profiles of Jaypee Institute of Information Technology, Noida, alumni, by batch."
