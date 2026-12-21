@@ -10,8 +10,8 @@
         {{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">branch not recorded</span>{{ end }}
         {{ if eq $p.branch_source "manual" }}<span class="badge badge-manual">tagged by hand</span>{{ end }}
       </p>
-      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") }}{{ $company = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
-      {{ with $p.location }}<p class="detail muted">{{ . }}</p>{{ end }}
+      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}</p>{{ end }}
+      {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}
     </div>
   </header>
@@ -25,7 +25,7 @@
     {{ if $p.out_of_date }}{{ $need = $need | append "what they are doing now" }}{{ end }}
     {{ $needText := "Tell us what is wrong on this row and what it should say." }}
     {{ if $need }}{{ $needText = printf "Please send %s." (delimit $need ", ") }}{{ end }}
-    <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $p.location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
+    <button type="button" class="share" data-share data-share-title="{{ $p.name }} · JIIT 2001-2005 alumni profiles" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
     <a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-branch="{{ $p.branch_group }}" data-fix-page="{{ printf "persons/%s/" $p.slug | absURL | replaceRE "^http://" "https://" }}" data-fix-need="{{ $needText }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Fix this info</span></a>
   </p>
 
