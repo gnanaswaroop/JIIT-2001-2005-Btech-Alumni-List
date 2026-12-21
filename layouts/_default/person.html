@@ -46,6 +46,7 @@
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}{{ with $tenure }} · {{ . }}{{ end }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
+      {{ with $p.name_note }}<p class="detail muted name-note">{{ . }}</p>{{ end }}
     </div>
   </header>
 
