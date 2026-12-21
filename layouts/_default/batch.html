@@ -9,7 +9,7 @@
     {{ range $c.alumni }}{{ $people = $people | append (merge . (dict "course" $cid "course_label" $c.course.label)) }}{{ end }}
   {{ end }}
 {{ end }}
-{{ partial "site-header.html" (dict "link" false "meta" $meta "people" $people) }}
+{{ partial "site-header.html" (dict "link" false "crumb" true "meta" $meta "people" $people) }}
 
 {{ partial "map.html" (dict "people" $people "world" site.Data.shared.world "metro" site.Data.shared.metro "note" $meta.map_note) }}
 

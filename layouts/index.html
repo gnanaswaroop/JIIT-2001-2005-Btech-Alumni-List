@@ -1,19 +1,57 @@
 {{ define "main" }}
+{{ $home := site.Data.shared.home }}
+
+{{/* Years, newest first. */}}
+{{ $years := slice }}
+{{ range $y, $_ := site.Data.batches }}{{ $years = $years | append $y }}{{ end }}
+{{ $years = collections.Reverse ($years | sort) }}
+
+{{/* Totals across every batch and course. */}}
+{{ $total := 0 }}
+{{ $courses := 0 }}
+{{ range $years }}
+  {{ $b := index site.Data.batches . }}
+  {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
+    {{ $total = add $total (len $c.alumni) }}
+    {{ $courses = add $courses 1 }}
+  {{ end }}{{ end }}
+{{ end }}
+
 <header class="head">
-  <p class="kicker">Public profiles</p>
-  <h1>JIIT alumni directories</h1>
-  <p class="counts">Choose a batch.</p>
+  <p class="kicker">{{ $home.kicker }}</p>
+  <h1>{{ $home.title }}</h1>
+  <p class="counts">{{ $home.intro }}</p>
 </header>
 
+<section class="stats" aria-label="Totals across all batches">
+  <p class="stat"><span class="stat-n">{{ $total }}</span> {{ if eq $total 1 }}alumnus{{ else }}alumni{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ len $years }}</span> {{ if eq (len $years) 1 }}batch{{ else }}batches{{ end }}</p>
+  <p class="stat"><span class="stat-n">{{ $courses }}</span> {{ if eq $courses 1 }}course{{ else }}courses{{ end }}</p>
+</section>
+
+{{ with index $years 0 }}
+<p class="start">
+  <a class="start-link" href="{{ printf "%s/" . | relURL }}">Start with the {{ . }} batch <span aria-hidden="true">→</span></a>
+</p>
+{{ end }}
+
 <section class="batches" aria-label="Batches">
-  {{ range $year, $b := site.Data.batches }}
+  {{ range $years }}
+  {{ $y := . }}
+  {{ $b := index site.Data.batches $y }}
   {{ $n := 0 }}
   {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
-  <a class="batch-card" href="{{ printf "%s/" $year | relURL }}">
-    <h2>{{ $b.meta.title }}</h2>
+  <article class="batch-card">
+    <h2><a href="{{ printf "%s/" $y | relURL }}">{{ $b.meta.title }}</a></h2>
     <p class="detail muted">{{ $b.meta.rule }}</p>
+    <ul class="course-counts">
+      {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
+      <li>{{ $c.course.label }} <span class="muted">{{ len $c.alumni }}</span></li>
+      {{ end }}{{ end }}
+    </ul>
     <p class="detail muted">{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }} · updated {{ $b.meta.updated_short }}</p>
-  </a>
+    <p><a class="batch-open" href="{{ printf "%s/" $y | relURL }}">Open the {{ $y }} batch →</a></p>
+  </article>
   {{ end }}
 </section>
 {{ end }}

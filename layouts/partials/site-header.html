@@ -2,6 +2,7 @@
 {{ $meta := .meta }}
 {{ $noBranch := 0 }}
 {{ range $people }}{{ if not .branch_group }}{{ $noBranch = add $noBranch 1 }}{{ end }}{{ end }}
+{{ with .crumb }}<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ site.BaseURL }}">All batches</a></nav>{{ end }}
 <header class="head">
   <p class="kicker">{{ $meta.kicker }}</p>
   <h1>{{ if .link }}<a class="head-home" href="{{ .home }}">{{ $meta.title }}</a>{{ else }}{{ $meta.title }}{{ end }}</h1>
