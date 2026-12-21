@@ -88,13 +88,13 @@
       {{ range $dated }}
       {{ if eq .kind "work" }}{{ $wi = add $wi 1 }}{{ end }}
       {{ if eq .kind "work" }}
-      {{/* consecutive roles at one company with adjacent or overlapping windows read as one stop */}}
+      {{/* every role at one company reads as one stop, whatever the count and whatever the gaps */}}
       {{ $isHead := true }}
       {{ if gt $wi 0 }}
         {{ $prevW := index $workOnly (sub $wi 1) }}
         {{ if eq $prevW.co .co }}
           {{ $joined := false }}
-          {{ if eq $prevW.to "now" }}{{ $joined = true }}{{ else if and $prevW.to .to }}{{ $joined = ge (partial "ym.html" .to) (sub (partial "ym.html" $prevW.from) 1) }}{{ end }}
+          {{/* Every role at one company belongs under that company, however many there are and however the dates fall. */}}{{ $joined = true }}
           {{ if $joined }}{{ $isHead = false }}{{ end }}
         {{ end }}
       {{ end }}
@@ -110,7 +110,7 @@
         {{ if le $j $wi }}{{ continue }}{{ end }}
         {{ $joined := false }}
         {{ if eq $f.co $co }}
-          {{ if eq $prevTo "now" }}{{ $joined = true }}{{ else if and $prevTo $f.to }}{{ $joined = ge (partial "ym.html" $f.to) (sub (partial "ym.html" $prevFrom) 1) }}{{ end }}
+          {{ $joined = true }}
         {{ end }}
         {{ if not $joined }}{{ break }}{{ end }}
         {{ $titles = $titles | append $f }}
