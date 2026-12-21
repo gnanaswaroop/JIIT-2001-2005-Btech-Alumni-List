@@ -416,7 +416,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Bharti Airtel",
+     "co": "Jio (Reliance Jio)",
      "qual": "",
      "field": "",
      "from": "",
@@ -435,7 +435,7 @@
    ],
    "path": [
     {
-     "co": "Bharti Airtel",
+     "co": "Jio (Reliance Jio)",
      "from": "",
      "to": "",
      "tag": "record"
@@ -540,7 +540,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Quark",
+     "co": "Sandisk",
      "qual": "",
      "field": "",
      "from": "",
@@ -559,7 +559,7 @@
    ],
    "path": [
     {
-     "co": "Quark",
+     "co": "Sandisk",
      "from": "",
      "to": "",
      "tag": "record"
@@ -1473,7 +1473,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "vCustomer",
+     "co": "EY-Parthenon",
      "qual": "",
      "field": "",
      "from": "",
@@ -1492,7 +1492,7 @@
    ],
    "path": [
     {
-     "co": "vCustomer",
+     "co": "EY-Parthenon",
      "from": "",
      "to": "",
      "tag": "record"
@@ -1879,7 +1879,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "HCL Technologies",
+     "co": "National University of Singapore",
      "qual": "",
      "field": "",
      "from": "",
@@ -1898,7 +1898,7 @@
    ],
    "path": [
     {
-     "co": "HCL Technologies",
+     "co": "National University of Singapore",
      "from": "",
      "to": "",
      "tag": "record"
@@ -2178,7 +2178,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Infosys",
+     "co": "Deutsche Bank",
      "qual": "",
      "field": "",
      "from": "",
@@ -2197,7 +2197,7 @@
    ],
    "path": [
     {
-     "co": "Infosys",
+     "co": "Deutsche Bank",
      "from": "",
      "to": "",
      "tag": "record"
@@ -2362,7 +2362,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Kapteyn Astronomical Institute",
+     "co": "Canadian Institute for Theoretical Astrophysics (CITA), University of Toronto",
      "qual": "",
      "field": "",
      "from": "",
@@ -2381,7 +2381,7 @@
    ],
    "path": [
     {
-     "co": "Kapteyn Astronomical Institute",
+     "co": "Canadian Institute for Theoretical Astrophysics (CITA), University of Toronto",
      "from": "",
      "to": "",
      "tag": "record"
@@ -2501,7 +2501,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Birlasoft",
+     "co": "Sainsbury's",
      "qual": "",
      "field": "",
      "from": "",
@@ -2520,7 +2520,7 @@
    ],
    "path": [
     {
-     "co": "Birlasoft",
+     "co": "Sainsbury's",
      "from": "",
      "to": "",
      "tag": "record"
@@ -2903,17 +2903,25 @@
    "url": "https://www.linkedin.com/in/isha-jain-691a9012",
    "branch": "Information Technology",
    "current": {
-    "co": "Pearson Education",
-    "from": "2014-08"
+    "co": "Cognizant",
+    "from": ""
    },
    "timeline": [
+    {
+     "kind": "record",
+     "co": "Cognizant",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
     {
      "kind": "work",
      "co": "Pearson Education",
      "qual": "",
      "field": "",
      "from": "2014-08",
-     "to": "now"
+     "to": ""
     },
     {
      "kind": "work",
@@ -2976,9 +2984,15 @@
    ],
    "path": [
     {
+     "co": "Cognizant",
+     "from": "",
+     "to": "",
+     "tag": "record"
+    },
+    {
      "co": "Pearson Education",
      "from": "2014-08",
-     "to": "now",
+     "to": "",
      "tag": ""
     },
     {
@@ -3028,7 +3042,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Broadcom India",
+     "co": "flynas",
      "qual": "",
      "field": "",
      "from": "",
@@ -3047,7 +3061,7 @@
    ],
    "path": [
     {
-     "co": "Broadcom India",
+     "co": "flynas",
      "from": "",
      "to": "",
      "tag": "record"
@@ -3098,7 +3112,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Accenture",
+     "co": "Microsoft",
      "qual": "",
      "field": "",
      "from": "",
@@ -3117,7 +3131,7 @@
    ],
    "path": [
     {
-     "co": "Accenture",
+     "co": "Microsoft",
      "from": "",
      "to": "",
      "tag": "record"
@@ -3168,7 +3182,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "HCL Comnet Limited",
+     "co": "DXC Technology",
      "qual": "",
      "field": "",
      "from": "",
@@ -3187,7 +3201,7 @@
    ],
    "path": [
     {
-     "co": "HCL Comnet Limited",
+     "co": "DXC Technology",
      "from": "",
      "to": "",
      "tag": "record"
@@ -3346,7 +3360,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Colruyt India",
+     "co": "HCA Healthcare - India",
      "qual": "",
      "field": "",
      "from": "",
@@ -3365,7 +3379,7 @@
    ],
    "path": [
     {
-     "co": "Colruyt India",
+     "co": "HCA Healthcare - India",
      "from": "",
      "to": "",
      "tag": "record"
@@ -3590,17 +3604,25 @@
    "url": "https://www.linkedin.com/in/mkyl",
    "branch": "Electronics and Telecommunication",
    "current": {
-    "co": "KPMG",
-    "from": "2014-09"
+    "co": "ANSR",
+    "from": ""
    },
    "timeline": [
+    {
+     "kind": "record",
+     "co": "ANSR",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
     {
      "kind": "work",
      "co": "KPMG",
      "qual": "",
      "field": "",
      "from": "2014-09",
-     "to": "now"
+     "to": ""
     },
     {
      "kind": "work",
@@ -3623,9 +3645,15 @@
    ],
    "path": [
     {
+     "co": "ANSR",
+     "from": "",
+     "to": "",
+     "tag": "record"
+    },
+    {
      "co": "KPMG",
      "from": "2014-09",
-     "to": "now",
+     "to": "",
      "tag": ""
     },
     {
@@ -4085,7 +4113,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "vCustomer",
+     "co": "MakeMyTrip",
      "qual": "",
      "field": "",
      "from": "",
@@ -4104,7 +4132,7 @@
    ],
    "path": [
     {
-     "co": "vCustomer",
+     "co": "MakeMyTrip",
      "from": "",
      "to": "",
      "tag": "record"
@@ -4348,7 +4376,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Syncata",
+     "co": "Roku Inc.",
      "qual": "",
      "field": "",
      "from": "",
@@ -4367,7 +4395,7 @@
    ],
    "path": [
     {
-     "co": "Syncata",
+     "co": "Roku Inc.",
      "from": "",
      "to": "",
      "tag": "record"
@@ -4708,7 +4736,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "RBS",
+     "co": "NatWest Group",
      "qual": "",
      "field": "",
      "from": "",
@@ -4727,7 +4755,7 @@
    ],
    "path": [
     {
-     "co": "RBS",
+     "co": "NatWest Group",
      "from": "",
      "to": "",
      "tag": "record"
@@ -4883,7 +4911,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Infosys",
+     "co": "Riflexions Consulting (A Nityo Infotech subsidiary)",
      "qual": "",
      "field": "",
      "from": "",
@@ -4902,7 +4930,7 @@
    ],
    "path": [
     {
-     "co": "Infosys",
+     "co": "Riflexions Consulting (A Nityo Infotech subsidiary)",
      "from": "",
      "to": "",
      "tag": "record"
@@ -4918,7 +4946,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Infosys",
+     "co": "UnitedHealth Group",
      "qual": "",
      "field": "",
      "from": "",
@@ -4937,7 +4965,7 @@
    ],
    "path": [
     {
-     "co": "Infosys",
+     "co": "UnitedHealth Group",
      "from": "",
      "to": "",
      "tag": "record"
@@ -4953,7 +4981,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "vCustomer",
+     "co": "Ampere",
      "qual": "",
      "field": "",
      "from": "",
@@ -4972,7 +5000,7 @@
    ],
    "path": [
     {
-     "co": "vCustomer",
+     "co": "Ampere",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5249,7 +5277,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Kronos",
+     "co": "IAG",
      "qual": "",
      "field": "",
      "from": "",
@@ -5268,7 +5296,7 @@
    ],
    "path": [
     {
-     "co": "Kronos",
+     "co": "IAG",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5284,7 +5312,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "vCustomer",
+     "co": "Cognizant",
      "qual": "",
      "field": "",
      "from": "",
@@ -5303,7 +5331,7 @@
    ],
    "path": [
     {
-     "co": "vCustomer",
+     "co": "Cognizant",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5389,7 +5417,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Infosys",
+     "co": "Life360",
      "qual": "",
      "field": "",
      "from": "",
@@ -5408,7 +5436,7 @@
    ],
    "path": [
     {
-     "co": "Infosys",
+     "co": "Life360",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5494,7 +5522,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Alcatel-Lucent",
+     "co": "Nokia",
      "qual": "",
      "field": "",
      "from": "",
@@ -5513,7 +5541,7 @@
    ],
    "path": [
     {
-     "co": "Alcatel-Lucent",
+     "co": "Nokia",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5599,7 +5627,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Nucleus Software",
+     "co": "Icreon",
      "qual": "",
      "field": "",
      "from": "",
@@ -5618,7 +5646,7 @@
    ],
    "path": [
     {
-     "co": "Nucleus Software",
+     "co": "Icreon",
      "from": "",
      "to": "",
      "tag": "record"
@@ -5704,7 +5732,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Infosys",
+     "co": "HSBC",
      "qual": "",
      "field": "",
      "from": "",
@@ -5723,7 +5751,7 @@
    ],
    "path": [
     {
-     "co": "Infosys",
+     "co": "HSBC",
      "from": "",
      "to": "",
      "tag": "record"
@@ -6412,7 +6440,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "HCL Technologies",
+     "co": "Infosys",
      "qual": "",
      "field": "",
      "from": "",
@@ -6431,7 +6459,7 @@
    ],
    "path": [
     {
-     "co": "HCL Technologies",
+     "co": "Infosys",
      "from": "",
      "to": "",
      "tag": "record"
@@ -6807,7 +6835,7 @@
    "timeline": [
     {
      "kind": "record",
-     "co": "Light & Wonder",
+     "co": "BrainZym",
      "qual": "",
      "field": "",
      "from": "",
@@ -6826,7 +6854,7 @@
    ],
    "path": [
     {
-     "co": "Light & Wonder",
+     "co": "BrainZym",
      "from": "",
      "to": "",
      "tag": "record"
