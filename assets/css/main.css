@@ -712,16 +712,11 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-status .status-verified { color: var(--accent); border-color: currentColor; }
   .row .branch { display: none; }
   .row .branch-short { display: inline-block; margin-left: 6px; padding: 0 4px; border-radius: var(--r-sm); background: var(--raised); color: var(--ink-3); font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.04em; vertical-align: 1px; }
-  /* Role and company on one line. The role keeps most of it and the company
-     takes what is left, so a long role cuts at the end and a long company
-     shortens on its own. */
-  .row-career { grid-area: career; display: flex; gap: 0 4px; min-width: 0; }
-  .row-career .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* The role keeps its own width up to 62%, and the company gives way instead:
-     a long company used to squeeze the role to three letters. */
-  .row-career .detail.role { flex: 0 0 auto; max-width: 62%; }
-  .row-career .detail.muted { flex: 1 1 auto; }
-  .row-career .detail.muted::before { content: "\00b7 "; }
+  /* Role and company take a line each, as they do on the profile. On one line
+     with a dot between them, a phone cut the role short and glued the dot to
+     the company ("Principal Software E… ·Microsoft"), which read as a typo. */
+  .row-career { grid-area: career; display: block; min-width: 0; }
+  .row-career .detail { min-width: 0; overflow-wrap: anywhere; }
   /* The icon keeps its accessible name, so the word can go and the place gets the room. */
   .row-links .row-out span { display: none; }
   /* On a phone the LinkedIn badge leaves the controls line and sits at the row's
@@ -960,3 +955,10 @@ html.card-open, html.card-open body { overflow: hidden; }
   color: var(--rust);
   text-decoration: underline;
 }
+
+/* A duration in brackets stays on one line: "1 yr 11 mo" split across two lines
+   reads as two separate facts. */
+.tenure { white-space: nowrap; }
+/* The map card's role and company lines wrap instead of being cut off, so the
+   company name survives on a phone. */
+.map-card-line.map-card-career { white-space: normal; text-overflow: clip; }
