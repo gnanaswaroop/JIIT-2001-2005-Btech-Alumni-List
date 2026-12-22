@@ -337,6 +337,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var pickedName = '';
     var pickedPlaces = 0;
     var pickedPin = null;
+    // A card the reader closed stays closed until they pick a place again.
+    var dismissed = false;
 
     // The list rows are the single rendering of a person, so the card borrows
     // them instead of describing people a second time.
@@ -368,6 +370,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
         setFull(false, true);
+        dismissed = true;
         card.hidden = true;
         JIIT.showAll();
         var list = document.getElementById('list');
@@ -510,7 +513,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     function buildCard() {
-        if (!picked || !picked.length) {
+        if (dismissed || !picked || !picked.length) {
             card.hidden = true;
             return;
         }
@@ -535,6 +538,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     function pick(keys, list, pin, name) {
+        dismissed = false;
         picked = keys.slice();
         pickedName = name || (list ? nameForPlaces(list) : '');
         // Places are the locations people name, not the dots on the map: two
@@ -575,6 +579,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // chip under the filters says which place, so nothing is lost by reading on.
     function dismissCard() {
         if (card.hidden) return;
+        dismissed = true;
         card.hidden = true;
         placeCard();
     }

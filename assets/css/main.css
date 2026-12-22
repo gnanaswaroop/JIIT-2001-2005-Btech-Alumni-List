@@ -93,6 +93,7 @@
 }
 /* The reader's own choice beats the system setting either way; the head sets
    this before the first paint, so there is no flash of the other scheme. */
+:root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
     color-scheme: dark;
     --page: #121a16;
@@ -662,7 +663,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   :is(#list, #review) .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* With its form open the control goes back to a row of its own, full width,
      above the fields, the way it sits on the wide list. */
-  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-edit { grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
+  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-edit { position: static; margin-right: 0; grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
   :is(#list, #review) .row:has(.row-place .detail.stale):has(.row-place .detail.muted):has(.edit-form:not([hidden])) .row-edit { grid-row: 5 / 6; }
   :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-links { padding-right: 0; }
 }

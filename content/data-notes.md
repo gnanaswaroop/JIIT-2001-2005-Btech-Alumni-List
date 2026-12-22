@@ -10,7 +10,7 @@ This is the plain-language version of the notes the people who maintain the list
 - **Name.** From the person's own public profile where there is one, otherwise from an institute or alumni page that lists them.
 - **Batch and course.** From the year and programme the record shows.
 - **Branch.** From the person's own profile where it says, otherwise from the institute's own list of the batch. A row that came from the institute list says so on its page.
-- **Role, company and location.** From the person's own profile, as it reads today. Where the profile gives no dates for a role, the page says the entry is unconfirmed rather than presenting it as current.
+- **Role, company and location.** From the person's own profile, as it reads today. Where the profile gives no dates for a role, the person's page lists it as the current job, without dates.
 - **Photo.** Only from the person's own profile, and only when the image belongs to the same profile the row links to. Where there is no photo, the row shows initials, and it stays that way rather than borrowing an image from somewhere else.
 - **Career timeline.** Built from what the profile shows: roles, companies, dates and degrees. It is a reading of the record, not a reconstruction.
 
@@ -27,7 +27,7 @@ It does not publish contact details, and it does not guess. Where the record is 
 
 ## When something is wrong
 
-Use **Fix this info** on any person page, or the pencil on a row in the directory. It opens a draft in your own mail app, addressed to the maintainer, with the row's details already in it. Nothing is saved on this site.
+Use **Fix this info** on a person page to open a draft in your own mail app. The pencil on a row in the directory opens a short form first: change what is wrong, then choose **Open email**. Either way the draft is addressed to the maintainer, with the row's details already in it. Nothing is saved on this site.
 
 You can ask for a correction, for a photo to be taken down, or for a row to be removed. Messages go only to the maintainer.
 
