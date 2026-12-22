@@ -11008,14 +11008,6 @@
    "current": null,
    "timeline": [
     {
-     "kind": "record",
-     "co": "vCustomer",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
-    },
-    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
