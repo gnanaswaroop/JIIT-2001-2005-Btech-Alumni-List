@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.className += " js";try{var t=localStorage.getItem("jiit-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
@@ -106,14 +107,13 @@
 {{- range slice "inter" "lora" }}
 <link rel="preload" href="{{ printf "fonts/%s-latin-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
-<link rel="icon" href="{{ "icon.svg" | relURL }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-inner">
-    <a class="brand" href="{{ site.BaseURL }}"><span class="brand-mark" aria-hidden="true">J</span>JIIT Alumni</a>
+    <a class="brand" href="{{ site.BaseURL }}"><img class="brand-mark" src="{{ "favicon.svg" | relURL }}" alt="" width="25" height="25">JIIT Alumni</a>
     <nav class="site-nav" aria-label="Site">
       <a class="nav-wide" href="{{ site.BaseURL }}">Directory</a>
       <a class="nav-wide" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">Data notes <span aria-hidden="true">&#8599;</span></a>

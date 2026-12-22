@@ -291,9 +291,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     var zoom = document.createElement('div');
     zoom.className = 'map-zoom';
-    zoom.innerHTML = '<button type="button" aria-label="Zoom in">+</button>' +
-        '<button type="button" aria-label="Zoom out">&minus;</button>' +
-        '<button type="button" aria-label="Show the whole world">Reset</button>';
+    zoom.innerHTML = '<button type="button"><span aria-hidden="true">+</span><span class="visually-hidden">Zoom in</span></button>' +
+        '<button type="button"><span aria-hidden="true">&minus;</span><span class="visually-hidden">Zoom out</span></button>' +
+        '<button type="button"><span aria-hidden="true">Reset</span><span class="visually-hidden">Reset to the whole world</span></button>';
     frame.appendChild(zoom);
     var zoomInButton = zoom.children[0];
     var zoomOutButton = zoom.children[1];
