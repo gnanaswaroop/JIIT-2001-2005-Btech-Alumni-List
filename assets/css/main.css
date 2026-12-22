@@ -189,6 +189,39 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
 .map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
+/* Full screen: the map takes the viewport, the page behind it stays put. */
+.map-full-toggle { position: absolute; right: 8px; top: 8px; z-index: 6; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
+.map-full-toggle:hover { background: var(--raised); }
+.map-full-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.map-full-toggle svg { display: block; }
+.map-full-toggle .icon-close { display: none; }
+.map-block.is-full .map-full-toggle .icon-open { display: none; }
+.map-block.is-full .map-full-toggle .icon-close { display: block; }
+html.map-full-open, html.map-full-open body { overflow: hidden; }
+.map-block.is-full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; margin: 0; border: 0; border-radius: 0; background: var(--map-water); overscroll-behavior: contain; }
+.map-block.is-full .map-frame { width: min(100%, calc((100vh - 120px) * 2)); width: min(100%, calc((100dvh - 120px) * 2)); margin: 0 auto; flex: none; }
+.map-block.is-full .map { border-radius: 0; }
+.map-block.is-full .map-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 12px 16px; background: var(--raised); border-top: 1px solid var(--hairline); }
+.map-block.is-full .map-panel .eyebrow { display: none; }
+.map-block.is-full .map-panel .legend { margin: 0; }
+.map-block.is-full .map-how summary { margin: 0; }
+.map-block.is-full .map-pin-dot { width: 13px; height: 13px; box-shadow: 0 0 0 2.5px var(--map-water); }
+.map-block.is-full .map-pin.region .map-pin-dot { width: 11px; height: 11px; }
+.map-block.is-full .map-zoom { right: 12px; bottom: 12px; gap: 6px; }
+.map-block.is-full .map-zoom button { min-width: 38px; height: 38px; }
+.map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y; }
+.map-block.is-full .map-card.is-sheet, .map-card.is-sheet { position: fixed; left: 8px; right: 8px; bottom: 52px; width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
+/* On a phone the way out belongs in the corner of the screen, not the map. */
+.map-block.is-full .map-full-toggle { position: fixed; top: 12px; right: 12px; }
+@media (max-width: 759px) {
+  /* The map sits under the heading and the legend on the bottom edge, so a card
+     opening at the foot of the screen never covers the map it came from. */
+  .map-block.is-full.has-sheet { justify-content: flex-start; }
+  .map-block.is-full.has-sheet .map-frame { margin-top: 48px; }
+  .map-block.is-full .map-panel { position: fixed; left: 0; right: 0; bottom: 0; }
+  /* The heading moves to the top corner, opposite the way out. */
+  .map-block.is-full .map-panel .section-title { display: block; position: fixed; top: 12px; left: 16px; margin: 0; font-size: var(--fs-small); }
+}
 
 /* The card a pin opens: the people at that place, anchored on the pin. */
 .map-card { position: absolute; z-index: 5; width: 340px; max-width: calc(100% - 24px); background: var(--page); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }

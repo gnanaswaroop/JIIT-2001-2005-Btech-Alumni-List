@@ -142,7 +142,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var frame = document.querySelector('[data-map]');
     var mapBlock = document.querySelector('.map-block');
     if (!frame) return;
-    var svg = frame.querySelector('svg');
+    // The world map itself: the corner control holds its own small SVGs, so the
+    // first svg in the frame is no longer the map.
+    var svg = frame.querySelector('svg.map') || frame.querySelector('svg');
     var circles = Array.prototype.slice.call(frame.querySelectorAll('circle.pin'));
     if (!svg || !circles.length) return;
 
@@ -301,6 +303,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // The list is already filtered to these people; only the card steps out
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
+        setFull(false, true);
         card.hidden = true;
         JIIT.showAll();
         var list = document.getElementById('list');
@@ -308,7 +311,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !card.hidden) clearPick();
+        if (event.key !== 'Escape') return;
+        // Escape steps out one layer at a time: the pin card first, then the
+        // full screen map.
+        if (!card.hidden) { clearPick(); return; }
+        if (fullOpen) setFull(false);
     });
 
     function cardRowFor(row) {
@@ -366,7 +373,22 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // into the page under the map and pushes the filters and the list down.
     function placeCard() {
         if (!mapBlock) return;
-        var phone = frame.clientWidth < 640;
+        // Full screen has the whole viewport to work with, so the card only
+        // stops floating when the screen itself is narrow. On a phone held
+        // upright it becomes a sheet at the foot of the screen, and the map
+        // stays exactly where it was when the pin was tapped.
+        var narrow = window.innerWidth < 640;
+        var phone = fullOpen ? narrow : frame.clientWidth < 640;
+        var sheet = fullOpen && narrow;
+        card.classList.toggle('is-sheet', sheet);
+        // A sheet at the foot of the screen makes the map move up out of its
+        // way; with no card the map sits in the middle of the screen.
+        if (mapBlock) mapBlock.classList.toggle('has-sheet', sheet && !card.hidden);
+        if (sheet) {
+            card.classList.remove('is-inflow');
+            if (card.parentNode !== frame) frame.appendChild(card);
+            return;
+        }
         card.classList.toggle('is-inflow', phone);
         if (phone) {
             if (card.parentNode !== mapBlock) mapBlock.insertBefore(card, frame.nextSibling);
@@ -377,8 +399,16 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function positionCard() {
         if (!pickedPin) return;
+        if (card.classList.contains('is-sheet')) {
+            card.style.left = '';
+            card.style.top = '';
+            return;
+        }
         var width = frame.clientWidth;
-        if (width < 640) {
+        // A narrow frame puts the card in the flow, where the page places it.
+        // Full screen keeps it floating even on a narrow frame, because there
+        // is no page under it to place anything in.
+        if (width < 640 && !fullOpen) {
             card.style.left = '';
             card.style.top = '';
             return;
@@ -465,6 +495,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         JIIT.fromMap = false;
         render();
         card.hidden = true;
+        placeCard();
     }
 
     function render() {
@@ -574,6 +605,83 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         render();
     }
 
+    // Full screen: the same map filling the viewport, with the page behind it
+    // held still. The block around the frame goes full screen, so the legend
+    // and the panel come with it and the zoom controls stay where they were.
+    var fullButton = document.querySelector('[data-map-full]');
+    var fullOpen = false;
+    var fullReturn = null;
+    var fullScroll = 0;
+
+    // The page behind stays out of the way for the keyboard too: the tab order
+    // runs through the map only while it is open.
+    var inerted = [];
+    function setBackgroundInert(on) {
+        if (!mapBlock) return;
+        if (on) {
+            for (var node = mapBlock; node && node.parentNode && node !== document.body; node = node.parentNode) {
+                (function (current) {
+                    Array.prototype.forEach.call(current.parentNode.children, function (sibling) {
+                        if (sibling === current || sibling.hasAttribute('inert')) return;
+                        sibling.setAttribute('inert', '');
+                        inerted.push(sibling);
+                    });
+                })(node);
+            }
+        } else {
+            inerted.forEach(function (element) { element.removeAttribute('inert'); });
+            inerted = [];
+        }
+    }
+
+    function blockWheel(event) {
+        // The card scrolls its own rows; everything else on the held map is blocked.
+        if (event.target.closest && event.target.closest('.map-card')) return;
+        event.preventDefault();
+    }
+
+    function setFull(on, keepPlace) {
+        if (!fullButton || !mapBlock || fullOpen === on) return;
+        // Read the page's position before the map leaves the flow: the page
+        // shrinks behind it and the browser can clamp the offset under us.
+        if (on) fullScroll = window.scrollY || window.pageYOffset || 0;
+        fullOpen = on;
+        mapBlock.classList.toggle('is-full', on);
+        document.documentElement.classList.toggle('map-full-open', on);
+        document.body.classList.toggle('map-full-open', on);
+        // The page behind is held still: nothing here scrolls, so a wheel over
+        // the panel cannot bank a scroll that lands after the map closes.
+        if (on) mapBlock.addEventListener('wheel', blockWheel, { passive: false });
+        else mapBlock.removeEventListener('wheel', blockWheel, { passive: false });
+        setBackgroundInert(on);
+        fullButton.setAttribute('aria-expanded', on ? 'true' : 'false');
+        var label = on ? 'Close full screen map' : 'Open the map full screen';
+        fullButton.setAttribute('aria-label', label);
+        fullButton.title = label;
+        // The frame is a different size now, so the pins and any open card are
+        // drawn again against it.
+        applyView();
+        placeCard();
+        if (picked) positionCard();
+        if (on) {
+            fullReturn = document.activeElement;
+            fullButton.focus();
+        } else {
+            if (fullReturn && fullReturn.focus && fullReturn !== document.body) fullReturn.focus();
+            // The list behind can change height while the map is open (a pin
+            // filters it), so the page goes back where it was rather than
+            // wherever the last reflow left it.
+            if (!keepPlace) {
+                window.scrollTo(0, fullScroll);
+                requestAnimationFrame(function () { window.scrollTo(0, fullScroll); });
+            }
+        }
+    }
+
+    if (fullButton) {
+        fullButton.addEventListener('click', function () { setFull(!fullOpen); });
+    }
+
     zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
     zoomOutButton.addEventListener('click', function () { clearPick(); zoomAt(1 / 1.8, 0.5, 0.5); });
     resetButton.addEventListener('click', function () {
@@ -603,6 +711,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointerup', function () { drag = null; });
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
+        // The card's own rows scroll; a wheel there is not a zoom.
+        if (event.target.closest && event.target.closest('.map-card')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();
