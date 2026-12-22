@@ -19,7 +19,7 @@
       {{ partial "status-mark.html" .status }}
     </span>
     <div>
-      <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h3>
+      <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}{{ with .branch_group }}<span class="branch-short" aria-label="{{ partial "branch-label.html" . }}">{{ partial "branch-short.html" . }}</span>{{ end }}</h3>
       <p class="row-status"><span class="status {{ if eq .status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq .status "verified" }}Verified{{ else }}Not verified{{ end }}</span></p>
       <p class="branch">
         {{ with .branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
