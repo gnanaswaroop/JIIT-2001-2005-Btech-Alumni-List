@@ -1530,13 +1530,21 @@ initLightbox(document);
     // also written straight after a click, which is when a reader needs it.
     toggle.addEventListener('click', function () { setTimeout(sync, 0); });
     sync();
+    function close() { menu.open = false; sync(); }
+    // Heard on the way down, so one Escape closes the menu and does not also
+    // undo something on the map behind it.
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape' || !menu.open) return;
-        menu.open = false;
-        sync();
+        event.stopPropagation();
+        close();
         toggle.focus();
+    }, true);
+    // pointerdown, because iOS Safari sends no click to the document for a tap
+    // on plain page text.
+    document.addEventListener('pointerdown', function (event) {
+        if (menu.open && !menu.contains(event.target)) close();
     });
-    document.addEventListener('click', function (event) {
-        if (menu.open && !menu.contains(event.target)) { menu.open = false; sync(); }
+    menu.addEventListener('focusout', function (event) {
+        if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) close();
     });
 })();

@@ -116,8 +116,7 @@
     <a class="brand" href="{{ site.BaseURL }}"><img class="brand-mark" src="{{ "favicon.svg" | relURL }}" alt="" width="25" height="25">JIIT Alumni</a>
     {{- /* The header's own menu. A native details element, so with scripts off it
            still opens and every link in it is reachable; the script only adds
-           Escape and a click outside. On a wide screen the panel is laid out
-           inline and the control is hidden. */ -}}
+           Escape and a click outside. */ -}}
     <details class="site-menu">
       <summary class="menu-toggle"><span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-toggle-word">Menu</span></summary>
       <div class="menu-panel">
@@ -132,7 +131,7 @@
 </header>
 <main class="wrap" id="main">
 {{ block "main" . }}{{ end }}
-<p class="note no-js-note">The correction controls and the map need JavaScript. Without it every profile still reads; to send a correction, use Contribute at the top of the page.</p>
+<p class="note no-js-note">The correction controls and the map need JavaScript. Without it every profile still reads; to send a correction, use Contribute, in the Menu at the top of the page.</p>
 </main>
 <footer class="site-footer">
   <div class="site-inner">
