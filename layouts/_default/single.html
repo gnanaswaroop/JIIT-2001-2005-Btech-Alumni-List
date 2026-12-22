@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" .Title)) }}
 <article class="about-page">
   <h1 class="about-h">{{ .Title }}</h1>
   {{ .Content }}

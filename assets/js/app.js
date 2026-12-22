@@ -56,7 +56,62 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (empty) empty.hidden = count > 0;
         if (foot) foot.hidden = onPage >= count;
         if (pageStatus) pageStatus.textContent = 'Showing ' + onPage + ' of ' + count + ' profiles';
+        updateFilterUI();
         if (!keepPage) document.dispatchEvent(new Event('listfilter'));
+    }
+
+    // What the reader has narrowed to, shown under the filters so it can be seen
+    // and undone: the place a map card was about, and one action that clears
+    // everything at once.
+    var chip = document.getElementById('place-chip');
+    var chipLabel = document.getElementById('place-chip-label');
+    var clearBtn = document.getElementById('clear-filters');
+
+    function updateFilterUI() {
+        if (clearBtn) clearBtn.hidden = !(query || branch || stale || JIIT.filter.keys);
+        if (chip) {
+            var show = !!(JIIT.filter.keys && JIIT.placeLabel);
+            if (show) chipLabel.textContent = JIIT.placeLabel;
+            chip.hidden = !show;
+        }
+        // A letter with nobody behind it cannot be a jump, so it says so.
+        Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
+            var letter = key.getAttribute('data-letter');
+            var has = rows.some(function (row) {
+                if (row.hidden) return false;
+                var names = (row.getAttribute('data-name') || '').toUpperCase().split('|')
+                    .concat((row.getAttribute('data-aka') || '').toUpperCase().split('|'));
+                return names.some(function (n) { return n.indexOf(letter) === 0; });
+            });
+            key.classList.toggle('is-empty', !has);
+            key.disabled = !has;
+        });
+    }
+
+    JIIT.updateFilterUI = updateFilterUI;
+    JIIT.placeLabel = '';
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            query = '';
+            branch = '';
+            stale = '';
+            if (search) search.value = '';
+            if (branchSelect) branchSelect.value = '';
+            if (staleSelect) staleSelect.value = '';
+            if (JIIT.clearPlace) JIIT.clearPlace();
+            JIIT.filter.keys = null;
+            apply();
+        });
+    }
+
+    if (chip) {
+        chip.addEventListener('click', function () {
+            if (JIIT.clearPlace) JIIT.clearPlace();
+            JIIT.filter.keys = null;
+            JIIT.placeLabel = '';
+            apply();
+        });
     }
 
     JIIT.apply = apply;
@@ -282,6 +337,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var pickedName = '';
     var pickedPlaces = 0;
     var pickedPin = null;
+    // A card the reader closed stays closed until they pick a place again.
+    var dismissed = false;
 
     // The list rows are the single rendering of a person, so the card borrows
     // them instead of describing people a second time.
@@ -296,7 +353,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'People at this place');
     card.innerHTML = '<div class="map-card-head"><div><h3 class="map-card-title"></h3><p class="map-card-sub"></p></div>' +
-        '<button type="button" class="map-card-close" aria-label="Close">\u00d7</button></div>' +
+        '<button type="button" class="map-card-close" aria-label="Close this card">\u00d7</button></div>' +
         '<ul class="map-card-rows"></ul>' +
         '<button type="button" class="map-card-all"></button>';
     frame.appendChild(card);
@@ -304,7 +361,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var cardSub = card.querySelector('.map-card-sub');
     var cardRows = card.querySelector('.map-card-rows');
     var cardAll = card.querySelector('.map-card-all');
-    card.querySelector('.map-card-close').addEventListener('click', function () { clearPick(); });
+    card.querySelector('.map-card-close').addEventListener('click', function () { dismissCard(); });
 
     // The card's link takes the reader to the list it already filtered, rather
     // than opening a second view of the same people.
@@ -313,6 +370,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
         setFull(false, true);
+        dismissed = true;
         card.hidden = true;
         JIIT.showAll();
         var list = document.getElementById('list');
@@ -321,9 +379,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
-        // Escape steps out one layer at a time: the pin card first, then the
-        // full screen map.
-        if (!card.hidden) { clearPick(); return; }
+        // Escape steps out one layer at a time: the pin card first, then the place
+        // it was about, then the full screen map.
+        if (!card.hidden) { dismissCard(); return; }
+        if (picked) { clearPick(); return; }
         if (fullOpen) setFull(false);
     });
 
@@ -354,6 +413,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (profile) {
             var link = profile.cloneNode(true);
             link.textContent = 'Profile';
+            // Several rows in one card each carry a Profile link, so the name
+            // says whose it is rather than leaving a list of links all called
+            // Profile.
+            link.setAttribute('aria-label', 'Profile of ' + (row.getAttribute('data-name') || ''));
             who.appendChild(link);
         }
         li.appendChild(who);
@@ -450,7 +513,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     function buildCard() {
-        if (!picked || !picked.length) {
+        if (dismissed || !picked || !picked.length) {
             card.hidden = true;
             return;
         }
@@ -475,6 +538,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     function pick(keys, list, pin, name) {
+        dismissed = false;
         picked = keys.slice();
         pickedName = name || (list ? nameForPlaces(list) : '');
         // Places are the locations people name, not the dots on the map: two
@@ -483,6 +547,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         (list || []).forEach(function (place) { pickedPlaces += (place.labels || []).length || 1; });
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
+        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + picked.length + (picked.length === 1 ? ' person' : ' people');
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -499,10 +564,22 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedPlaces = 0;
         pickedPin = null;
         JIIT.filter.keys = null;
+        JIIT.placeLabel = '';
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
         render();
+        card.hidden = true;
+        placeCard();
+    }
+
+    JIIT.clearPlace = clearPick;
+
+    // Closing a card keeps the place it was about: the list stays narrowed and the
+    // chip under the filters says which place, so nothing is lost by reading on.
+    function dismissCard() {
+        if (card.hidden) return;
+        dismissed = true;
         card.hidden = true;
         placeCard();
     }
@@ -1033,7 +1110,7 @@ initLightbox(document);
 })();
 
 // Corrections: a card that is not confirmed can be edited, in the directory and
-// on the review page. Nothing is stored or posted; "Save" opens the sender's own
+// on the review page. Nothing is stored or posted; "Open email" opens the sender's own
 // mail app with the changes, addressed to the Instinct mailbox.
 (function () {
     var review = document.getElementById('review');
@@ -1133,14 +1210,14 @@ initLightbox(document);
         form.appendChild(field('Anything else?', 'Note', '', note));
 
         var actions = element('div', 'edit-actions');
-        var save = element('button', 'btn', 'Save');
+        var save = element('button', 'btn', 'Open email');
         save.type = 'submit';
-        var cancel = element('button', 'btn btn-ghost', 'Cancel');
+        var cancel = element('button', 'btn btn-ghost', 'Close');
         cancel.type = 'button';
         actions.appendChild(save);
         actions.appendChild(cancel);
         form.appendChild(actions);
-        var hint = 'Save opens an email with your changes in your own mail app. Nothing is saved on this site.';
+        var hint = 'Open email writes your change into your own mail app, addressed to the list\u2019s maintainer. Nothing is saved on this site.';
         var said = element('p', 'edit-status', hint);
         said.setAttribute('aria-live', 'polite');
         form.appendChild(said);
@@ -1404,5 +1481,33 @@ initLightbox(document);
         var href = personLink.getAttribute('href') || '';
         if (href.indexOf('persons/') === -1) return;
         window.location.assign(href);
+    });
+})();
+
+
+// The theme is optional: it follows the system until the reader picks one, and the
+// choice is remembered. The head applies it before the first paint.
+(function () {
+    var button = document.querySelector('[data-theme-toggle]');
+    if (!button) return;
+    var order = ['auto', 'light', 'dark'];
+    var names = { auto: 'System', light: 'Light', dark: 'Dark' };
+    var current = 'auto';
+    try {
+        var saved = localStorage.getItem('jiit-theme');
+        if (saved && order.indexOf(saved) !== -1) current = saved;
+    } catch (error) {}
+    function show(choice) {
+        if (choice === 'auto') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', choice);
+        button.textContent = 'Theme: ' + names[choice];
+        button.setAttribute('aria-label', 'Colour theme: ' + names[choice] + '. Click to change.');
+        try { localStorage.setItem('jiit-theme', choice); } catch (error) {}
+    }
+    show(current);
+    button.hidden = false;
+    button.addEventListener('click', function () {
+        current = order[(order.indexOf(current) + 1) % order.length];
+        show(current);
     });
 })();

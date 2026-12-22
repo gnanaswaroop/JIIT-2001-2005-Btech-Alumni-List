@@ -1,0 +1,9 @@
+{{- /* The two- or three-letter form of a branch group, for the phone list where the
+       full label does not fit on the row. The group value stays the key; anything
+       not listed here falls back to its full label. */ -}}
+{{- $shorts := dict
+      "Electronics and Electrical" "ECE"
+      "Information Technology" "IT"
+      "Computer Science" "CSE" -}}
+{{- $label := partial "branch-label.html" . -}}
+{{- return (index $shorts . | default $label) -}}
