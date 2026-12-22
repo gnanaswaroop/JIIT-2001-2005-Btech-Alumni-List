@@ -67,7 +67,17 @@ def rows_by_name(payload, key=None):
     """
     rows = payload[key] if key else payload
     rows = [r for r in rows if isinstance(r, dict) and r.get("name")]
-    keys = slug_list(rows) if key is None else [r.get("slug") or anchorize(r.get("name")) for r in rows]
+    computed = slug_list(rows)
+    keys, taken = [], set()
+    for i, row in enumerate(rows):
+        slug = row.get("slug") or computed[i]
+        if slug in taken:
+            # An entry without a slug must not take a key another row already holds.
+            slug, n = computed[i], 2
+            while slug in taken:
+                slug, n = "%s-%d" % (computed[i], n), n + 1
+        taken.add(slug)
+        keys.append(slug)
     return dict(zip(keys, rows))
 
 
