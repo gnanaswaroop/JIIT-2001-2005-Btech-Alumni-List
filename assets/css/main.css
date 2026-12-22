@@ -419,10 +419,12 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .person { position: relative; }
 .person-head { display: flex; gap: 20px; align-items: flex-start; padding: 28px; border-radius: 12px; background: var(--raised); }
 .person-photo-wrap { display: inline-flex; flex: none; }
-.person-head .status-mark { width: 18px; height: 18px; right: -3px; bottom: -3px; box-shadow: 0 0 0 2px var(--raised); }
-.person-head .status-mark svg { width: 16px; height: 16px; }
+/* The hero carries the same mark as a row: a filled dot on the tile's corner,
+   ringed in the page's own colour. The words are on the page already, under the
+   branch line, so the dot itself is decoration. */
+.person-photo-wrap.is-verified::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--raised); z-index: 2; }
 .person-head > div { min-width: 0; }
-.person-photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
+.person-photo { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
 .person-head h1 { margin: 0 0 8px; font-size: var(--fs-name); }
 .person-head .branch { margin: 6px 0; font-size: var(--fs-body); }
 .person-head .detail { font-size: var(--fs-body); }
@@ -466,6 +468,9 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
    so it spilled past the circle and the face sat low and right of centre. */
 .row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
 .person-head .photo-button::before { font-size: var(--fs-body); }
+/* The hero is a tile, so its button, its placeholder and its focus ring are too. */
+.person-head .photo-button { border-radius: 12px; }
+.person-head .photo-button::before { border-radius: inherit; }
 .photo-button img { position: relative; }
 .photo-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 4vmin; background: var(--scrim); }
@@ -719,8 +724,6 @@ html.card-open, html.card-open body { overflow: hidden; }
    the state of a row reads the same on a phone as on a wide screen. Only verified
    records carry it: an unmarked row is simply one nobody has verified, which is
    the default state and needs no mark of its own. */
-.status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
-.status-mark svg { display: block; }
 
 .row-avatar, .person-photo-wrap { position: relative; }
 /* The verified mark is a filled dot on the tile's bottom-right corner, ringed in
@@ -751,7 +754,6 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
   /* What the marks mean, once, at the top of the list. */
   .list-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 0 14px; font-size: var(--fs-caption); color: var(--ink-3); }
-  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0 2px 0 0; background: none; box-shadow: none; vertical-align: -2px; }
   .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
   .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
   .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
@@ -800,7 +802,6 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* Every control a thumb has to find gets a 44px box: the letter keys, the map's
      zoom and full-screen controls, the card's close, and the pencil, whose target
      grows to 44 square without the icon changing size. */
-  .az { gap: 2px; }
   .az-key { width: 44px; height: 44px; }
   .map-zoom button, .map-block.is-full .map-zoom button { min-width: 44px; height: 44px; }
   .map-full-toggle { width: 44px; height: 44px; }
@@ -810,5 +811,13 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* On a phone the state is a green ring around the photo itself, the same green
      as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
-  .row-avatar > .status-mark { display: none; }
+}
+
+/* On a touch screen the letters are one line that scrolls sideways, not four wrapped
+   rows. A mouse cannot scroll a hidden scrollbar, so a narrow desktop window still
+   wraps them. The padding keeps the focus ring from being clipped. */
+@media (max-width: 759px) and (pointer: coarse) {
+  .az { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px; margin: 10px -4px -4px; }
+  .az::-webkit-scrollbar { display: none; }
+  .az-label, .az-key { flex: none; }
 }
