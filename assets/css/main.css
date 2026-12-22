@@ -146,7 +146,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-footer .site-inner { padding: 28px 16px; }
 .site-footer p { margin: 0; font-size: var(--fs-caption); color: var(--ink-3); }
 .site-footer .brand-foot { font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
-.site-footer nav { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: var(--fs-caption); }
 .site-footer a, .site-nav a { text-decoration: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--fs-body); color: var(--ink); text-decoration: none; }
 .brand-mark { width: 25px; height: 25px; display: block; flex: none; }
