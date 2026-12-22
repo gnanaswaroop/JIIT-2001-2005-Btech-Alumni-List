@@ -19,12 +19,12 @@
       {{- $nowCo := "" -}}
       {{- with index $cmap .name -}}{{- range .timeline -}}{{- if and (eq .kind "work") (eq .to "now") -}}{{- $nowCo = .co -}}{{- end -}}{{- end -}}{{- end -}}
       {{- $headerCurrent := and $nowCo .company (eq $nowCo .company) -}}
-      {{- /* A verified card is taken as correct, so it is offered no correction.
+      {{- /* A verified card is taken as correct, so it is offered no correction,
+             with one exception: a verified row that is missing a branch or a
+             profile link is incomplete, so it stays open to a correction too.
              Everything else, whether the record is out of date or unverified,
-             stays open to a correction and is listed on the review page. The
-             career record's own status does not decide this: an unverified row
-             with a confirmed career is still unverified. */ -}}
-      {{- $needsReview := ne .status "verified" -}}
+             is open to a correction and listed on the review page. */ -}}
+      {{- $needsReview := or (ne .status "verified") (not .profile_url) (not .branch_group) -}}
       {{- $people = $people | append (merge . (dict "needsReview" $needsReview "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
     {{- end -}}
   {{- end -}}
