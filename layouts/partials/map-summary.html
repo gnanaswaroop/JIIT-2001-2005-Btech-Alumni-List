@@ -1,0 +1,31 @@
+{{/* The map's cumulative summary: the counts and the points it draws, taken
+     from every batch on the site at build time and published as
+     /map/summary.json. The home page draws from that file, so the browser
+     never parses the per-batch data. */}}
+{{ $batches := partialCached "batch-list.html" . "batches" }}
+{{ $points := slice }}
+{{ $people := 0 }}{{ $pinned := 0 }}{{ $city := 0 }}{{ $region := 0 }}
+{{ $places := slice }}{{ $campuses := slice }}
+{{ range $batches }}
+  {{ $campuses = $campuses | append .campus }}
+  {{ range .people }}
+    {{ $people = add $people 1 }}
+    {{ with .location }}{{ $places = $places | append . }}{{ end }}
+    {{ if .lat }}
+      {{ $pinned = add $pinned 1 }}
+      {{ $isRegion := default false .region_pin }}
+      {{ if $isRegion }}{{ $region = add $region 1 }}{{ else }}{{ $city = add $city 1 }}{{ end }}
+      {{ $points = $points | append (dict "lat" .lat "lng" .lng "region" $isRegion) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return (jsonify (dict
+  "counts" (dict
+    "people" $people
+    "pinned" $pinned
+    "city_pins" $city
+    "region_pins" $region
+    "places" (len (uniq $places))
+    "campuses" (len (uniq $campuses))
+    "batches" (len $batches))
+  "points" $points)) }}
