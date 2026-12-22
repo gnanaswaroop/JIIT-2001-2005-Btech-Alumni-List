@@ -5944,39 +5944,8 @@
   "last_source": ""
  },
  {
-  "name": "Tulika Chowdhary",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Empire Safety Council",
-  "location": "New York, United States",
-  "branch": "Information Technology",
-  "branch_manual": "",
-  "branch_source": "profile",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "lat": 40.7128,
-  "lng": -74.006,
-  "region_pin": true,
-  "no_profile": true,
-  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of their name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York, and gives the employer as Empire Safety Council since November 2009, with the role as Social Marketing Administrator and Nucleus Software from July 2005 to January 2007 before it.",
-  "sources": [
-   {
-    "label": "Alumnius listing",
-    "url": "https://alumnius.net/jaypee_university_of-3523-year-2005-2008"
-   }
-  ],
-  "branch_label": "Information Technology",
-  "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T19:53:34+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
- },
- {
   "name": "Tulika Girdhar",
-  "name_note": "",
+  "name_note": "The institute's records carry this person as Tulika Girdhar; the public listing that records their later career carries the name Tulika Chowdhary. The two rows were the same person and are now one, which the owner of this list confirmed on 22 December 2026.",
   "name_inferred": false,
   "role": "",
   "company": "vCustomer",
@@ -5988,7 +5957,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with vCustomer, and again under Information Technology among Appnetix's names. JIIT's own list of the 2001-2005 batch puts them under Information Technology too. No profile or photo is on record, and there is no address on the record. Tulika Chowdhary is the name on the public listing of their later career, kept here as an alias so the person is found under either name.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -5997,10 +5966,17 @@
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
+   },
+   {
+    "label": "Alumnius listing (records the name Tulika Chowdhary)",
+    "url": "https://alumnius.net/jaypee_university_of-3523-year-2005-2008"
    }
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
+  "also_known_as": [
+   "Tulika Chowdhary"
+  ],
   "out_of_date_note": "2005 record, not current",
   "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
