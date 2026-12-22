@@ -11034,39 +11034,147 @@
    ]
   },
   {
-   "name": "P. Vishnu Chaitanya",
-   "status": "unresolved",
-   "url": "",
-   "branch": "Computer Science",
-   "current": null,
-   "timeline": [
-    {
-     "kind": "record",
-     "co": "Naturesoft",
-     "qual": "",
-     "field": "",
-     "from": "",
-     "to": ""
+    "name": "Vishnu Paturi",
+    "status": "record",
+    "url": "https://www.linkedin.com/in/vpaturi/",
+    "branch": "Computer Science",
+    "current": {
+      "co": "Amazon Web Services",
+      "from": "2020"
     },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Computer Science",
-     "from": "2001",
-     "to": "2005",
-     "source": "record",
-     "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Naturesoft",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
-   ]
+    "timeline": [
+      {
+        "kind": "work",
+        "co": "Amazon Web Services",
+        "qual": "Senior Manager, AWS Security (Product Security Engineering)",
+        "field": "",
+        "from": "2020",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Citi",
+        "qual": "Senior Vice President, Information Security",
+        "field": "",
+        "from": "2016-11",
+        "to": "2020-09"
+      },
+      {
+        "kind": "work",
+        "co": "Bloomberg BNA",
+        "qual": "Manager, Application Security and Attack Surface Management",
+        "field": "",
+        "from": "2014-07",
+        "to": "2016-11"
+      },
+      {
+        "kind": "work",
+        "co": "FINRA (Financial Industry Regulatory Authority)",
+        "qual": "Senior Application Security Consultant",
+        "field": "",
+        "from": "2010-10",
+        "to": "2014-06"
+      },
+      {
+        "kind": "work",
+        "co": "Swift",
+        "qual": "Security Analyst",
+        "field": "",
+        "from": "2007-09",
+        "to": "2010-10"
+      },
+      {
+        "kind": "work",
+        "co": "Integrio Technologies LLC (formerly Spectrum Systems), a Sysorex Company",
+        "qual": "Consultant",
+        "field": "",
+        "from": "2007-01",
+        "to": "2010-01"
+      },
+      {
+        "kind": "work",
+        "co": "Naturesoft",
+        "qual": "Technical Project Associate",
+        "field": "",
+        "from": "2004-08",
+        "to": "2005-12"
+      },
+      {
+        "kind": "education",
+        "co": "George Mason University - Volgenau School of Engineering",
+        "qual": "MS",
+        "field": "Information Security and Assurance",
+        "from": "2006",
+        "to": "2007",
+        "source": "record"
+      },
+      {
+        "kind": "education",
+        "co": "Jaypee Institute of Information Technology",
+        "qual": "B.Tech",
+        "field": "Computer Science",
+        "from": "2001",
+        "to": "2005",
+        "source": "record",
+        "closing": true
+      }
+    ],
+    "path": [
+      {
+        "co": "Amazon Web Services",
+        "from": "2020",
+        "to": "now",
+        "tag": ""
+      },
+      {
+        "co": "Citi",
+        "from": "2016-11",
+        "to": "2020-09",
+        "tag": ""
+      },
+      {
+        "co": "Bloomberg BNA",
+        "from": "2014-07",
+        "to": "2016-11",
+        "tag": ""
+      },
+      {
+        "co": "FINRA (Financial Industry Regulatory Authority)",
+        "from": "2010-10",
+        "to": "2014-06",
+        "tag": ""
+      },
+      {
+        "co": "Swift",
+        "from": "2007-09",
+        "to": "2010-10",
+        "tag": ""
+      },
+      {
+        "co": "Integrio Technologies LLC (formerly Spectrum Systems), a Sysorex Company",
+        "from": "2007-01",
+        "to": "2010-01",
+        "tag": ""
+      },
+      {
+        "co": "Naturesoft",
+        "from": "2004-08",
+        "to": "2005-12",
+        "tag": ""
+      },
+      {
+        "co": "George Mason University - Volgenau School of Engineering",
+        "from": "2006",
+        "to": "2007",
+        "tag": ""
+      },
+      {
+        "co": "Jaypee Institute of Information Technology",
+        "from": "2001",
+        "to": "2005",
+        "tag": ""
+      }
+    ]
   },
   {
    "name": "Pallav Paliwal",
