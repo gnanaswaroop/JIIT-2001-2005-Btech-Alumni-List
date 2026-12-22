@@ -69,3 +69,25 @@ test('the batch and a person page fit a phone without sideways scrolling', async
   await page.goto(href);
   expect(await sideways()).toBeLessThanOrEqual(1);
 });
+
+test('a profile opened from the full screen map can be used and closed', async ({ page }) => {
+  const problems = trackProblems(page);
+  await page.goto('/noida/2005/');
+  await page.locator('[data-map-full]').click();
+  await page.locator('.map-pin').first().waitFor();
+  const link = page.locator('.map-card a[href*="persons/"]').first();
+  const pins = page.locator('.map-pin');
+  for (let i = 0; i < (await pins.count()) && !(await link.isVisible()); i++) {
+    await pins.nth(i).click({ force: true });
+  }
+  await link.click();
+  const card = page.locator('#person-card');
+  await expect(card.locator('.person')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(card).toBeHidden();
+  await expect(link).toBeVisible();
+  await link.click();
+  await card.locator('[data-card-close]').click({ timeout: 3000 });
+  await expect(card).toBeHidden();
+  expect(problems).toEqual([]);
+});

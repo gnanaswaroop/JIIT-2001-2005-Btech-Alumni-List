@@ -389,6 +389,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
+        // A person card or an enlarged photo over the map takes the key itself.
+        if (document.querySelector('.person-card:not([hidden]), .lightbox:not([hidden])')) return;
         // Escape steps out one layer at a time: the pin card first, then the place
         // it was about, then the full screen map.
         if (!card.hidden) { dismissCard(); return; }
@@ -732,6 +734,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 (function (current) {
                     Array.prototype.forEach.call(current.parentNode.children, function (sibling) {
                         if (sibling === current || sibling.hasAttribute('inert')) return;
+                        // The person card and the enlarged photo open on top of the
+                        // map, so they are not part of the page behind it.
+                        if (sibling.matches('.person-card, .lightbox')) return;
                         sibling.setAttribute('inert', '');
                         inerted.push(sibling);
                     });
