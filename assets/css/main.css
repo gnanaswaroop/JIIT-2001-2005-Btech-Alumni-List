@@ -672,12 +672,13 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-career .detail.muted::before { content: "\00b7 "; }
   /* The icon keeps its accessible name, so the word can go and the place gets the room. */
   .row-links .row-out span { display: none; }
-  .row-links .row-out { gap: 0; position: relative; }
-  /* The controls line is three 16px icons: the way into the row, LinkedIn, and
-     the pencil. Each keeps a 28 by 40 target inside the row's own padding, and
-     the gap between them is wide enough that the targets only touch. */
-  .row-links { gap: 2px 12px; }
-  .row-links .row-out::after { content: ""; position: absolute; inset: -12px -6px; }
+  /* On a phone the LinkedIn badge leaves the controls line and sits at the row's
+     top right, where it is the first thing read after the name and does not share
+     a line with the pencil. Its target is 44 by 40 from the row's own top edge. */
+  .row .row-out { gap: 0; position: absolute; top: 9px; right: 12px; }
+  .row .row-out::after { content: ""; position: absolute; inset: -9px -12px -15px -16px; }
+  /* The name stops short of the badge so a long one cannot run under it. */
+  .name { padding-right: 26px; }
   /* The whole row is the way in on a phone, on both pages, so the View more
      control goes: what is left on the line are the two controls that go
      somewhere else, LinkedIn and the pencil. */
@@ -695,7 +696,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* Room on the right of the controls line for the pencil, which sits at the row's
      own right edge. Without it the pencil was placed outside the card and the
      list, which clips its corners, cut the right of it off. */
-  .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; padding-right: 22px; }
+  .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; padding-right: 22px; min-height: 20px; }
   /* The way into a correction, on both pages: the small pencil the wide list
      uses, with no word, joining the controls at the end of the place line
      instead of taking a line of its own. The box is the icon, so no row gets
@@ -836,7 +837,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .map-full-toggle { width: 44px; height: 44px; }
   .map-card-close { width: 44px; height: 44px; }
   .place-chip, .clear-filters { min-height: 44px; }
-  :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px -14px -6px; }
+  :is(#list, #review) .row-edit .edit-open::after { inset: -4px -14px -14px -6px; }
   /* On a phone the state is a green ring around the photo itself, the same green
      as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
