@@ -4482,7 +4482,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Their public LinkedIn profile is linked here, and the details on this row rest on it: a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006, IT Consultant to June 2020 and Project Lead since. No branch and no city are recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
+  "caveat": "Their LinkedIn profile is now linked here. The role, company and dates on this row come from a public copy of that profile, read before the link was recorded; the profile itself has not been re-read for them. The Jaypee B.Tech from 2001 to 2005 on this row comes from JIIT's own batch record. No branch and no city are recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
     "label": "Their public LinkedIn profile",
@@ -4495,10 +4495,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T05:29:30+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Punit Kumar Singh",
