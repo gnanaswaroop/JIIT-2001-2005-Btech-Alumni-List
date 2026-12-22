@@ -11046,10 +11046,42 @@
     {
      "kind": "work",
      "co": "Amazon Web Services (AWS)",
-     "qual": "Product Security Engineering Leader",
+     "qual": "Product Security Engineering",
      "field": "",
      "from": "2020",
      "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Citi",
+     "qual": "SVP, Information Security",
+     "field": "",
+     "from": "2016",
+     "to": "2020"
+    },
+    {
+     "kind": "work",
+     "co": "Bloomberg BNA",
+     "qual": "Manager, Application Security & Attack Surface Management",
+     "field": "",
+     "from": "2014",
+     "to": "2016"
+    },
+    {
+     "kind": "work",
+     "co": "Financial Industry Regulatory Authority",
+     "qual": "Senior Application Security Consultant",
+     "field": "",
+     "from": "2010",
+     "to": "2014"
+    },
+    {
+     "kind": "work",
+     "co": "SWIFT",
+     "qual": "Security Analyst (consulting)",
+     "field": "",
+     "from": "2007",
+     "to": "2010"
     },
     {
      "kind": "record",
@@ -11063,13 +11095,13 @@
      "kind": "education",
      "co": "George Mason University",
      "qual": "M.S.",
-     "field": "Information Security & Assurance",
+     "field": "Information Security Assurance, Computer and Information Systems Security/Information Assurance",
      "from": "",
      "to": ""
     },
     {
      "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
+     "co": "Jaypee Institute of Information Technology University",
      "qual": "B.Tech",
      "field": "Computer Science",
      "from": "2001",
@@ -11086,6 +11118,30 @@
      "tag": ""
     },
     {
+     "co": "Citi",
+     "from": "2016",
+     "to": "2020",
+     "tag": ""
+    },
+    {
+     "co": "Bloomberg BNA",
+     "from": "2014",
+     "to": "2016",
+     "tag": ""
+    },
+    {
+     "co": "Financial Industry Regulatory Authority",
+     "from": "2010",
+     "to": "2014",
+     "tag": ""
+    },
+    {
+     "co": "SWIFT",
+     "from": "2007",
+     "to": "2010",
+     "tag": ""
+    },
+    {
      "co": "Naturesoft",
      "from": "",
      "to": "",
@@ -11098,7 +11154,7 @@
      "tag": ""
     },
     {
-     "co": "Jaypee Institute of Information Technology",
+     "co": "Jaypee Institute of Information Technology University",
      "from": "2001",
      "to": "2005",
      "tag": ""
