@@ -536,3 +536,29 @@ html.card-open, html.card-open body { overflow: hidden; }
   #review .row-edit { grid-area: edit; }
   #review .row-edit .edit-open { min-height: 32px; }
 }
+
+/* The review page is a work list: cards you scan and correct, not a directory.
+   On a wide screen the Edit button sits in the Profile column beside View more,
+   instead of on a line of its own that made every card taller than its content. */
+@media (min-width: 760px) {
+  .review-list .row { grid-template-rows: auto auto; }
+  .review-list .row-alum,
+  .review-list .row-career,
+  .review-list .row-place { grid-row: 1 / span 2; }
+  .review-list .row-links { grid-row: 1; }
+  .review-list .row-edit { grid-column: 4; grid-row: 2; justify-self: end; }
+  /* An opened form needs the whole width, so it takes the row back. */
+  .review-list .row.is-editing .row-edit { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; }
+}
+
+/* The instructions sat in a narrow column with half the page empty beside them.
+   On a wide screen the title and the instructions share the header instead. */
+@media (min-width: 1000px) {
+  .review-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33em); gap: 0 40px; align-items: start; }
+  .review-head .lede { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
+/* How many cards the filters left, beside the filters themselves. On a phone
+   it takes its own line, where there is no room beside the branch select. */
+.controls .list-total { margin-left: auto; align-self: center; }
+@media (max-width: 759px) { .controls .list-total { flex-basis: 100%; margin-left: 0; } }
