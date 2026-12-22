@@ -1042,6 +1042,12 @@ initLightbox(document);
     var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
     var batch = list.getAttribute('data-batch');
     var branches = (list.getAttribute('data-branches') || '').split('|').filter(Boolean);
+    // The words a branch is called, when they differ from the group value it is stored as.
+    var branchLabels = {};
+    (list.getAttribute('data-branch-labels') || '').split('|').forEach(function (pair) {
+        var cut = pair.indexOf('=');
+        if (cut > 0) branchLabels[pair.slice(0, cut)] = pair.slice(cut + 1);
+    });
     // Some mail apps cut or refuse a long mailto link, so past this the message
     // is copied for the sender to paste instead.
     var MAX_LINK = 1900;
@@ -1110,7 +1116,7 @@ initLightbox(document);
         }
         var pick = element('select', 'select');
         [''].concat(branches).forEach(function (name) {
-            var option = element('option', '', name || 'Not recorded');
+            var option = element('option', '', name ? (branchLabels[name] || name) : 'Not recorded');
             option.value = name;
             pick.appendChild(option);
         });

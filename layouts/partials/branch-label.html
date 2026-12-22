@@ -1,0 +1,5 @@
+{{- /* The words a branch group is shown as. The group value stays the key: it is what the
+       filter, the branch pages and the form all compare against, and it is not renamed by
+       this label. Anything not listed here is shown as it is. */ -}}
+{{- $labels := site.Data.shared.branch_labels | default dict -}}
+{{- return (index $labels . | default .) -}}

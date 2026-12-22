@@ -303,7 +303,11 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; align-items: center; }
 }
 @container (min-width: 660px) {
-  .list-head, .row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, 1fr) 100px; gap: 14px; }
+  /* The alum column carries the branch as well as the name, and the branch names are the
+     long ones ("Electronics and Communication"), so it takes a little of the career
+     column's width: 234px against 171px at 1280. The words then fit on one line and a row
+     keeps its height. */
+  .list-head, .row { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1.18fr) minmax(0, 1fr) 100px; gap: 14px; }
   .row.is-paged { display: none; }
   .row { align-items: start; }
   .row .row-status { margin: 3px 0 0; }

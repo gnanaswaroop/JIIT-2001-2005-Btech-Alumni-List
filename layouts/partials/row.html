@@ -10,7 +10,7 @@
   data-branch="{{ .branch_group }}"
   data-stale="{{ if ne .status "verified" }}1{{ end }}"
   {{ $aka := "" }}{{ with .also_known_as }}{{ $aka = delimit . " " }}{{ end }}
-  data-search="{{ printf "%s %s %s %s %s %s" .name $aka .role .company .location .branch_group | lower }}">
+  data-search="{{ printf "%s %s %s %s %s %s %s" .name $aka .role .company .location .branch_group (partial "branch-label.html" .branch_group) | lower }}">
   {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
   {{ $url := printf "%s/%s/persons/%s/" $campus $batch .slug | relURL }}
   <div class="row-alum">
@@ -22,7 +22,7 @@
       <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h3>
       <p class="row-status"><span class="status {{ if eq .status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq .status "verified" }}Verified{{ else }}Not verified{{ end }}</span></p>
       <p class="branch">
-        {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
+        {{ with .branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
         
       </p>
     </div>

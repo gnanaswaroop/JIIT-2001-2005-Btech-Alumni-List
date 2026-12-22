@@ -16,7 +16,7 @@
     <label class="visually-hidden" for="branch-filter">Filter by branch</label>
     <select id="branch-filter" class="select">
       <option value="">All branches</option>
-      {{ range $groups }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      {{ range $groups }}<option value="{{ . }}">{{ partial "branch-label.html" . }}</option>{{ end }}
       <option value="__none">Not recorded</option>
     </select>
     {{ if gt $stale 0 }}

@@ -39,7 +39,7 @@
       <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
       <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
       <p class="branch"><span class="branch-label">Branch</span>
-        <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
+        <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
         
       </p>
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}{{ with $tenure }} · {{ . }}{{ end }}</p>{{ end }}

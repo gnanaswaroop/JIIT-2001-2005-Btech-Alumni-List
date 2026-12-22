@@ -19,7 +19,7 @@
     <label class="visually-hidden" for="review-branch">Filter by branch</label>
     <select id="review-branch" class="select">
       <option value="">All branches</option>
-      {{ range $branches }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      {{ range $branches }}<option value="{{ . }}">{{ partial "branch-label.html" . }}</option>{{ end }}
       <option value="__none">Not recorded</option>
     </select>
     <p class="list-total" id="review-count">Showing all {{ len $people }}</p>
@@ -35,7 +35,7 @@
 
 <noscript><p class="notice">Editing needs JavaScript. Without it, use Contribute at the top of the page.</p></noscript>
 
-<div class="review-list list" id="review" data-batch="{{ $b.meta.title }}" data-branches="{{ delimit $branches "|" }}">
+<div class="review-list list" id="review" data-batch="{{ $b.meta.title }}" data-branches="{{ delimit $branches "|" }}" data-branch-labels="{{ partial "branch-label-pairs.html" $branches }}">
   <div class="list-head" aria-hidden="true"><span>Alum</span><span>Career</span><span>Location</span><span>Profile</span></div>
   {{ partial "status-legend.html" . }}
   {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch "newTab" true) }}{{ end }}
