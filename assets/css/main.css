@@ -479,16 +479,19 @@ html.map-full-open .split-map { position: static; }
 
 /* Person pages, and the same card opened over the list. */
 .person { position: relative; }
-.person-head { display: flex; gap: 20px; align-items: flex-start; padding: 28px 60px 28px 28px; border-radius: var(--r-lg); background: var(--raised); }
+.person-head { --profile-photo-size: 76px; --profile-photo-radius: var(--r-lg); padding: 28px; border-radius: var(--r-lg); background: var(--raised); }
+/* The Close button shares only the kicker line, not the identity or metadata. */
+.person-head .kicker { margin: 0 0 12px; padding-inline-end: 40px; }
+.identity-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.identity-row h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-name); overflow-wrap: break-word; }
+.meta-block { border-top: 1px solid var(--hairline); padding-top: 14px; overflow-wrap: anywhere; }
 .person-photo-wrap { display: inline-flex; flex: none; }
 /* The hero carries the same mark as a row: a filled dot on the tile's corner,
    ringed in the page's own colour. The words are on the page already, under the
    branch line, so the dot itself is decoration. */
 .person-photo-wrap.is-verified::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 14px; height: 14px; border-radius: var(--r-round); background: var(--accent); box-shadow: 0 0 0 2px var(--raised); z-index: 2; }
-.person-head > div { min-width: 0; overflow-wrap: anywhere; }
-.person-photo { width: 76px; height: 76px; border-radius: var(--r-lg); object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
-.person-head h1 { margin: 0 0 8px; font-size: var(--fs-name); }
-.person-head .branch { margin: 6px 0; font-size: var(--fs-body); }
+.person-photo { width: var(--profile-photo-size); height: var(--profile-photo-size); border-radius: var(--profile-photo-radius); object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
+.person-head .branch { margin: 0 0 6px; font-size: var(--fs-body); }
 .person-head .detail { font-size: var(--fs-body); }
 .person-head .detail.muted { font-size: var(--fs-body); }
 .branch-label { display: inline-block; font-size: var(--fs-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.35rem; }
@@ -534,7 +537,7 @@ html.map-full-open .split-map { position: static; }
 .row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
 .person-head .photo-button::before { font-size: var(--fs-body); }
 /* The hero is a tile, so its button, its placeholder and its focus ring are too. */
-.person-head .photo-button { border-radius: var(--r-lg); }
+.person-head .photo-button { border-radius: var(--profile-photo-radius); }
 .person-head .photo-button::before { border-radius: inherit; }
 /* The letter behind the photo is only useful if it can be seen while the image is
    on its way: an img paints its own background over anything behind it, so the
@@ -595,9 +598,13 @@ html.card-open, html.card-open body { overflow: hidden; }
 .career-stop { grid-template-columns: 160px minmax(0, 1fr); padding: 16px 20px; border-bottom: 1px solid var(--hairline); }
 .career-stop:last-child { border-bottom: 0; }
 .career-stop::before, .career-stop::after { display: none; }
-@media (641px <= width < 760px) { .person-head { padding-right: 64px; } }
 @media (max-width: 640px) {
-  .person-head { flex-direction: column; gap: 12px; padding: 20px 16px; }
+  .person-head { --profile-photo-size: 56px; --profile-photo-radius: 10px; padding: 18px 16px; }
+  .person-head .kicker { min-height: 24px; }
+  .identity-row { gap: 12px; margin-bottom: 14px; }
+  .identity-row h1 { font-size: 27px; line-height: 1.1; }
+  .meta-block { padding-top: 12px; }
+  .person-photo-wrap.is-verified::after { width: 12px; height: 12px; right: -3px; bottom: -3px; }
   .career-stop { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 16px; }
   .person-card { padding: 0; }
   .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 14px 14px 16px; }
