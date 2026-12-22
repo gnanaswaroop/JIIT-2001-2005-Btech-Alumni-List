@@ -673,7 +673,13 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-career .detail.muted::before { content: "\00b7 "; }
   /* The icon keeps its accessible name, so the word can go and the place gets the room. */
   .row-links .row-out span { display: none; }
-  .row-links .row-out { gap: 0; position: relative; }
+  /* On a phone the LinkedIn badge leaves the controls line and sits at the row's
+     top right, where it is the first thing read after the name and does not share
+     a line with the pencil. Its target is a 44 square from the row's own top edge. */
+  .row .row-out { gap: 0; position: absolute; top: 9px; right: 12px; }
+  .row .row-out::after { content: ""; position: absolute; inset: -9px -14px -10px -14px; }
+  /* The name stops short of the badge so a long one cannot run under it. */
+  .name { padding-right: 26px; }
   /* The controls line is three 16px icons: the way into the row, LinkedIn, and
      the pencil. Each keeps a 28 by 40 target inside the row's own padding, and
      the gap between them is wide enough that the targets only touch. */
