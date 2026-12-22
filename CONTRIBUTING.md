@@ -41,3 +41,15 @@ Some reviews are done by AI agents. Do not put instructions meant for them anywh
 3. Run `python scripts/check_pr.py origin/main HEAD`.
 
 Pull requests from anyone the owner has not listed as trusted are **never merged automatically**. The owner reads and merges them by hand.
+
+## Running the browser tests
+
+The tests build the site with Hugo and open it in Chromium. They run on every pull request and on pushes to `main`. To run them locally:
+
+```
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Hugo must be installed locally. A failing test leaves a report in `playwright-report/`.
