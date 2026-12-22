@@ -576,6 +576,7 @@ html.card-open, html.card-open body { overflow: hidden; }
    The two states differ in shape (a tick, a question mark) as well as in colour. */
 .status-mark { display: none; }
 .list-legend { display: none; }
+@media (min-width: 760px) {
 @container (min-width: 660px) {
   .row-avatar { position: relative; display: inline-flex; flex: none; }
   .status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--ink-3); }
@@ -599,6 +600,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
   .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
   .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
+}
 }
 
 /* The way into a correction, as a link rather than a boxed button: the same
