@@ -547,7 +547,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         (list || []).forEach(function (place) { pickedPlaces += (place.labels || []).length || 1; });
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
-        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + picked.length + (picked.length === 1 ? ' person' : ' people');
+        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + pickedPlaces + (pickedPlaces === 1 ? ' location' : ' locations');
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -605,6 +605,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         overlay.innerHTML = '';
         clusters.forEach(function (cluster) {
             var total = cluster.places.reduce(function (n, p) { return n + visiblePeople(p).length; }, 0);
+            // A pin counts the places people name, not the people: eighteen
+            // alumni in eleven cities reads 11. The list's own counts stay
+            // people, because the list is people.
+            var clusterPlaces = placeCount(cluster.places);
             var spot = cluster.places[0];
             var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
             var named = nameForPlaces(cluster.places);
@@ -628,10 +632,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                     otherPlaces = placeCount(cluster.places) - placeCount(byMetro[bestMetro]);
                 }
             }
-            var named_places = placeCount(cluster.places);
-            var label = named
-                ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
-                : total + ' people in ' + named_places + (named_places === 1 ? ' place' : ' places');
+            var named_places = clusterPlaces;
+            var label = (named
+                ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') + ', ' : ', ')
+                : '') + clusterPlaces + (clusterPlaces === 1 ? ' location' : ' locations');
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
@@ -641,7 +645,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             button.title = label;
             button.innerHTML = single
                 ? '<span class="map-pin-dot"></span>'
-                : '<span class="map-pin-count">' + total + '</span>';
+                : '<span class="map-pin-count">' + clusterPlaces + '</span>';
             // A cluster named for a metro opens that metro, not the stray
             // places that happen to sit close to it on the map.
             var pickPlaces = cluster.places;
@@ -659,12 +663,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 // While its card is open the pin counts what the card shows, so
                 // pin, card and list agree. Closed, it goes back to the whole
                 // pixel cluster.
-                if (pickKeys.length !== total) {
-                    var picked_places = placeCount(pickPlaces);
-                    var pickedLabel = named
-                        ? named + ', ' + pickKeys.length + (pickKeys.length === 1 ? ' person' : ' people')
-                        : pickKeys.length + ' people in ' + picked_places + (picked_places === 1 ? ' place' : ' places');
-                    if (!single) button.innerHTML = '<span class="map-pin-count">' + pickKeys.length + '</span>';
+                var picked_places = placeCount(pickPlaces);
+                if (picked_places !== clusterPlaces) {
+                    var pickedLabel = (named ? named + ', ' : '') + picked_places + (picked_places === 1 ? ' location' : ' locations');
+                    var count = button.querySelector('.map-pin-count');
+                    if (count) count.textContent = picked_places;
                     button.setAttribute('aria-label', pickedLabel);
                     button.title = pickedLabel;
                 }
