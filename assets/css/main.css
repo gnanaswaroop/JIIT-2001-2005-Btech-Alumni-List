@@ -312,7 +312,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
   .row-links { grid-column: 4; grid-row: 1; align-self: start; }
   .row .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
   .row .row-edit .edit-open { min-height: 24px; padding: 0 10px; }
-  .row .row-edit:has(.edit-form) { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+  .row .row-edit:has(.edit-form:not([hidden])) { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
   .list-head { padding: 11px 18px; background: var(--raised); border-bottom: 1px solid var(--hairline); font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
   .row-links { flex-direction: column; align-items: flex-start; }
 }
@@ -591,12 +591,44 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row > .row-links { flex-direction: column; align-items: flex-start; row-gap: 6px; }
   .row > .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
   .row:has(.row-edit) > .row-links { padding-bottom: 30px; }
-  .row:has(.edit-form) > .row-edit { grid-column: 1 / -1; align-self: stretch; }
-  .row:has(.edit-form) > .row-links { padding-bottom: 0; }
+  .row:has(.edit-form:not([hidden])) > .row-edit { grid-column: 1 / -1; align-self: stretch; }
+  .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
   /* What the marks mean, once, at the top of the list. */
   .list-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 0 14px; font-size: var(--fs-caption); color: var(--ink-3); }
   .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0 2px 0 0; background: none; box-shadow: none; vertical-align: -2px; }
   .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
   .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
   .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
+}
+
+/* The way into a correction, as a link rather than a boxed button: the same
+   16px icon and 5px gap as the LinkedIn link above it, the same caption text and
+   ink, on the same left guide. The word stays, so the icon is never the only cue,
+   and a hover target sits around the pair so it is easy to hit. Only the wide
+   list changes: the phone list has no Edit, and the review page keeps its own
+   boxed button. */
+.edit-icon { display: none; }
+@container (min-width: 660px) {
+  /* One caption line, and the gap the column keeps between its items. */
+  #list .row { --link-line: calc(var(--fs-caption) * 1.55); --link-gap: 6px; }
+  /* The wrapper stops adding a line box around the button, so the item sits
+     exactly where it is told: one link's line under the last link, in a short
+     row and in a tall one alike. */
+  #list .row > .row-edit { display: flex; align-self: start; margin-top: calc(var(--link-line) + var(--link-gap)); }
+  #list .row:has(.row-out) > .row-edit { margin-top: calc(var(--link-line) * 2 + var(--link-gap) * 2); }
+  #list .row > .row-edit .edit-open { display: inline-flex; align-items: center; gap: 5px; height: 20px; min-height: 0; padding: 0; font-size: var(--fs-caption); font-weight: 400; color: var(--ink); background: none; border: 0; border-radius: 0; position: relative; cursor: pointer; }
+  #list .row > .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; flex: none; }
+  #list .row > .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); }
+  #list .row > .row-edit .edit-open:hover .edit-word { text-decoration: underline; }
+  #list .row > .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  /* A comfortable target around the pair without moving either: 30px tall, and
+     wide enough to cover the word plus a margin, still clear of the link above. */
+  #list .row > .row-edit .edit-open::after { content: ""; position: absolute; inset: -4px -10px -6px -6px; }
+  /* The links cell keeps room for the item, so it never crowds the last link:
+     the item's own 20px plus the 6px the column leaves between items. */
+  #list .row:has(.row-edit) > .row-links { padding-bottom: 26px; }
+  /* With the form open the button goes back to the top of the row's own line,
+     above the form, and the column stops keeping room for it. */
+  #list .row:has(.edit-form:not([hidden])) > .row-edit { display: block; margin-top: 0; align-self: stretch; }
+  #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
 }

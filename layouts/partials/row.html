@@ -42,7 +42,7 @@
   {{ if .needsReview }}
   {{ $bits := slice }}{{ range slice $role $company $location }}{{ with . }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   <div class="row-edit" data-role="{{ $role }}" data-company="{{ $company }}" data-location="{{ $location }}" data-profile="{{ .profile_url }}" data-now="{{ delimit (append (.branch_group | default "branch not recorded") $bits) " | " }}">
-    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" hidden>Edit</button>
+    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" title="Edit details for {{ .name }}" hidden><svg class="edit-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.1 12.9 3.8 10l6.8-6.8a1.5 1.5 0 0 1 2.1 0l.9.9a1.5 1.5 0 0 1 0 2.1L6.8 13l-2.9.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.6 4.2 11.8 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="edit-word">Edit</span></button>
   </div>
   {{ end }}
 </article>
