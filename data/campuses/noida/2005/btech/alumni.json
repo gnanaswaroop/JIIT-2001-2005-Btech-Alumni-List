@@ -2727,7 +2727,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": false,
-  "caveat": "Their profile was read on 21 December 2026 through SocialTap: it states B.Tech in Computer Science at Jaypee Institute of Information Technology, 2001-2005, and eight dated roles running from Accenture in October 2007 to ServiceNow since September 2022. The profile holds eleven roles in all; the three earliest are not dated in the public view. The profile itself was supplied by the person who compiled this list on 20 December 2026, along with the employer Quark, which stays in the timeline as the record. No photo shows on the public view of the profile.",
+  "caveat": "Their profile was read on 21 December 2026 through SocialTap: it states B.Tech in Computer Science at Jaypee Institute of Information Technology, 2001-2005, and eight dated roles running from Accenture in October 2007 to ServiceNow since September 2022. The profile holds eleven roles in all; the three earliest are not dated in the public view. The profile itself was supplied by the person who compiled this list on 20 December 2026. No photo shows on the public view of the profile.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -2736,7 +2736,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T09:36:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
