@@ -345,12 +345,14 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .share.linkedin, .share.fixinfo { gap: 0.5rem; }
 .share.linkedin .share-icon, .share.fixinfo .share-icon { width: 16px; height: 16px; }
 @media (min-width: 760px) { .share.linkedin, .share.fixinfo { padding: 5.75px 9.7px; } }
-/* On a phone the two labelled buttons take too much of the row, so they become
-   44x44 icon buttons and the name gets the width. The labels stay in the page as
-   visually hidden text, so both links keep their accessible names. */
+/* On a phone the LinkedIn button becomes a 44x44 icon and the name gets the
+   width. The label stays in the page as visually hidden text, so the link keeps
+   its accessible name. The correction button keeps its label: on a phone this is
+   the way into a correction, since the list rows no longer carry Edit. */
 @media (max-width: 759px) {
-  .share.linkedin, .share.fixinfo { width: 44px; padding: 0; justify-content: center; }
-  .share.linkedin > span, .share.fixinfo > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .share.linkedin { width: 44px; padding: 0; justify-content: center; }
+  .share.linkedin > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .share.fixinfo { min-height: 44px; }
 }
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
@@ -519,6 +521,10 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-place { grid-area: place; display: flex; gap: 0 8px; min-width: 0; }
   .row-place .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; }
-  .row-edit { grid-area: edit; }
-  .row-edit .edit-open { min-height: 32px; }
+  /* On a phone the Edit button belongs on the person's own page, not under a row
+     in the list. The review page keeps its own, because that page is where
+     corrections are made in bulk. */
+  #list .row-edit { display: none; }
+  #review .row-edit { grid-area: edit; }
+  #review .row-edit .edit-open { min-height: 32px; }
 }
