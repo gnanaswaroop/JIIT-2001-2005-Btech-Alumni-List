@@ -42,3 +42,13 @@ Append an object to `data/campuses/<campus>/<year>/<course>/alumni.json` with th
 
 - **branch not recorded**: the profile does not display a branch. The row says so quietly and the filter keeps these people reachable under "Not recorded".
 - **caveat text**: everything the row cannot prove, stated in the row's own words.
+
+## Alumni events
+
+`data/events.json` is the public event list for the /events/ page. It is empty until an event can be checked against a public announcement or organiser's page. An event record has these fields:
+
+- `id`: a unique, stable, lowercase slug with hyphens, used for links from the calendar to the event.
+- `title`: the name in the source announcement.
+- `start`: the first calendar date, in `YYYY-MM-DD` format. `end` is optional and inclusive, in the same format. Omit it for a one-day event. Keep an event in the upcoming list through its final day, using India time for the day boundary.
+- `source_url`: the public organiser's event page or announcement. This is also the link readers use for details, times and registration.
+- `location` and `summary`: optional plain text. Use a public city or venue name for a place, or "Online" where the source says so. Do not add private contact information.

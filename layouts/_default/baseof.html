@@ -139,6 +139,7 @@
       <summary class="menu-toggle"><span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-toggle-word">Menu</span></summary>
       <div class="menu-panel">
         <nav class="menu-nav" aria-label="Site">
+          <a class="menu-item{{ if eq .Layout "events" }} is-current{{ end }}" href="{{ "events/" | relURL }}"{{ if eq .Layout "events" }} aria-current="page"{{ end }}>Events</a>
           <a class="menu-item{{ if eq .RelPermalink "/data-notes/" }} is-current{{ end }}" href="{{ "data-notes/" | relURL }}"{{ if eq .RelPermalink "/data-notes/" }} aria-current="page"{{ end }}>Data notes</a>
         </nav>
         <button type="button" class="theme-toggle menu-theme" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden><span class="menu-word">Theme</span><span class="menu-value" data-theme-value>System</span></button>
@@ -160,5 +161,9 @@
 {{- if or (eq .Layout "batch") (eq .Layout "review") }}{{ partial "icon-sprite.html" . }}{{ end }}
 {{ $js := resources.Get "js/app.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ if eq .Layout "events" }}
+{{ $eventsJS := resources.Get "js/events.js" | minify | fingerprint }}
+<script src="{{ $eventsJS.RelPermalink }}" integrity="{{ $eventsJS.Data.Integrity }}" defer></script>
+{{ end }}
 </body>
 </html>
