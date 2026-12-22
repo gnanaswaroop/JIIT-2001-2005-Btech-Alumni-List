@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className += " js";</script>
+<script>document.documentElement.className += " js";try{var t=localStorage.getItem("jiit-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
@@ -115,6 +115,7 @@
     <nav class="site-nav" aria-label="Site">
       <a class="nav-wide" href="{{ site.BaseURL }}">Directory</a>
       <a class="nav-wide" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">Data notes <span aria-hidden="true">&#8599;</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden>Theme: System</button>
       <a class="btn btn-ghost" href="https://github.com/gnanaswaroop/JIIT-Alumni">Contribute <span aria-hidden="true">&#8599;</span></a>
     </nav>
   </div>

@@ -56,7 +56,8 @@
 /* Dark follows the device: no toggle, nothing stored. Every value here is a
    token override, so no component rule is repeated for dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* Only when the reader has not chosen a theme of their own. */
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --page: #121a16;
     --raised: #1a251f;
@@ -90,6 +91,41 @@
     --photo-bg: #ffffff;
   }
 }
+/* The reader's own choice beats the system setting either way; the head sets
+   this before the first paint, so there is no flash of the other scheme. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #121a16;
+    --raised: #1a251f;
+    --surface: #18221c;
+    --surface-hover: #223029;
+    --ink: #eef3ee;
+    --ink-2: #c7d2c9;
+    --ink-3: #98a59b;
+    --chip-ink: #98a59b;
+    --hairline: #47564c;
+    --border-strong: #5d6d62;
+    --control-line: #63756a;
+    --accent: #a9cdb9;
+    --on-accent: #10180f;
+    --rust: #e08a70;
+    --land: #22302a;
+    --land-stroke: #3f5147;
+    --map-water: #0e1511;
+    --warn-border: #7a6435;
+    --warn-bg: #2b2415;
+    --warn-ink: #e0c68a;
+    --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.55);
+    --shadow-menu: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-pick: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-photo: 0 18px 60px rgba(0, 0, 0, 0.6);
+    --scrim: rgba(0, 0, 0, 0.8);
+    --scrim-button: rgba(255, 255, 255, 0.16);
+    --scrim-button-hover: rgba(255, 255, 255, 0.26);
+    --on-scrim: #f4f1ea;
+    --scrim-ring: rgba(255, 255, 255, 0.4);
+    --photo-bg: #ffffff;
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-text); font-size: var(--fs-body); line-height: 1.55; }
@@ -114,6 +150,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; }
 .site-nav { display: flex; align-items: center; gap: 24px; font-size: var(--fs-body); }
 .site-nav .nav-wide { color: var(--ink-2); }
+.theme-toggle { font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--control-line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.theme-toggle:hover { background: var(--surface-hover); color: var(--ink); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: 0.45; cursor: default; }

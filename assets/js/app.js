@@ -1478,3 +1478,31 @@ initLightbox(document);
         window.location.assign(href);
     });
 })();
+
+
+// The theme is optional: it follows the system until the reader picks one, and the
+// choice is remembered. The head applies it before the first paint.
+(function () {
+    var button = document.querySelector('[data-theme-toggle]');
+    if (!button) return;
+    var order = ['auto', 'light', 'dark'];
+    var names = { auto: 'System', light: 'Light', dark: 'Dark' };
+    var current = 'auto';
+    try {
+        var saved = localStorage.getItem('jiit-theme');
+        if (saved && order.indexOf(saved) !== -1) current = saved;
+    } catch (error) {}
+    function show(choice) {
+        if (choice === 'auto') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', choice);
+        button.textContent = 'Theme: ' + names[choice];
+        button.setAttribute('aria-label', 'Colour theme: ' + names[choice] + '. Click to change.');
+        try { localStorage.setItem('jiit-theme', choice); } catch (error) {}
+    }
+    show(current);
+    button.hidden = false;
+    button.addEventListener('click', function () {
+        current = order[(order.indexOf(current) + 1) % order.length];
+        show(current);
+    });
+})();
