@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
