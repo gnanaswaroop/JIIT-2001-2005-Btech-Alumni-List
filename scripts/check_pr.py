@@ -250,8 +250,9 @@ def main():
             blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
         if re.match(r"data/.*/alumni\.json$", path):
             for number, rule in data_findings(base, head, path):
-                # A moved pin is for the owner to look at, not a fault in itself.
-                (warned if rule == "map pin changed" else blocked).append((path, number, rule))
+                # A moved pin is for the owner to look at, not a fault in itself. Two rows that share
+                # a name are a warning too: the batch has people who do.
+                (warned if rule in ("map pin changed", "two rows with one name") else blocked).append((path, number, rule))
 
     # What the final diff no longer shows but an earlier commit still holds.
     current = {(path, rule) for path, _, rule in blocked}
