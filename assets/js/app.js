@@ -816,11 +816,16 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 dot.className = 'map-pin-dot';
                 dot.setAttribute('aria-hidden', 'true');
                 button.appendChild(dot);
+                // The card lists the people the dot is labelled with.
+                var keys = matched.map(function (circle) { return circle.getAttribute('data-key'); });
                 button.addEventListener('click', function () {
-                    // The card lists the people the dot is labelled with.
-                    var keys = matched.map(function (circle) { return circle.getAttribute('data-key'); });
-                    pick(keys, [hit.place], button, nameForPlaces([hit.place]));
+                    pick(keys, null, button, nameForPlaces([hit.place]));
                 });
+                // The redraw replaces the button the card is anchored to.
+                if (picked && picked.length === keys.length && keys.every(function (key) { return picked.indexOf(key) !== -1; })) {
+                    button.classList.add('is-picked');
+                    pickedPin = button;
+                }
                 overlay.appendChild(button);
             });
         });
@@ -939,7 +944,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // Enter takes the map to the matches, so a single person found by name
         // is brought into view without hunting for the dot.
         findInput.addEventListener('keydown', function (event) {
-            if (event.key !== 'Enter') return;
+            // Enter that only confirms composed text is not a request to search.
+            if (event.key !== 'Enter' || event.isComposing) return;
             event.preventDefault();
             var matched = [];
             places.forEach(function (place) {
@@ -992,6 +998,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         zoomAt(event.deltaY < 0 ? 1.25 : 0.8, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     }, { passive: false });
     frame.addEventListener('dblclick', function (event) {
+        // Double-clicking a word in the search field selects it.
+        if (event.target.closest && event.target.closest('.map-find, .map-card')) return;
         var rect = frame.getBoundingClientRect();
         zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     });

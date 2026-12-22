@@ -276,8 +276,8 @@ html:not(.js) .no-js-note { display: block; }
    share a point the one that matched reads on top instead of under a neighbour. */
 .map-pin.is-dim { opacity: 0.22; }
 .map-pin.is-hit { z-index: 4; }
-.map-pin.is-hit .map-pin-dot { width: 14px; height: 14px; background: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
-.map-pin.is-hit.region .map-pin-dot { width: 13px; height: 13px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
+.map-pin.is-hit .map-pin-dot, .map-block.is-full .map-pin.is-hit .map-pin-dot { width: 14px; height: 14px; background: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
+.map-pin.is-hit.region .map-pin-dot, .map-block.is-full .map-pin.is-hit.region .map-pin-dot { width: 13px; height: 13px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
 @media (max-width: 759px) {
   /* On a phone the heading owns the top corner, so the field sits under it and
      runs the width of the screen. */
@@ -362,6 +362,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
 .map-pick button:hover { background: var(--page); }
 .map-pin.is-picked .map-pin-count, .map-pin.is-picked .map-pin-dot { background: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
+.map-block.is-full .map-pin.is-hit.is-picked .map-pin-dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
 
 
 /* Directory: search, filters, letter jump, then the list. */
