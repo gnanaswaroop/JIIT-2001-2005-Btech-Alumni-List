@@ -122,7 +122,6 @@
       <summary class="menu-toggle"><span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-toggle-word">Menu</span></summary>
       <div class="menu-panel">
         <nav class="menu-nav" aria-label="Site">
-          <a class="menu-item{{ if eq .RelPermalink "/" }} is-current{{ end }}" href="{{ site.BaseURL }}"{{ if eq .RelPermalink "/" }} aria-current="page"{{ end }}>Directory</a>
           <a class="menu-item{{ if eq .RelPermalink "/data-notes/" }} is-current{{ end }}" href="{{ "data-notes/" | relURL }}"{{ if eq .RelPermalink "/data-notes/" }} aria-current="page"{{ end }}>Data notes</a>
         </nav>
         <button type="button" class="theme-toggle menu-theme" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden><span class="menu-word">Theme</span><span class="menu-value" data-theme-value>System</span></button>
@@ -139,6 +138,7 @@
   <div class="site-inner">
     <div><p class="brand-foot">JIIT Alumni</p><p>An unofficial, independent directory.</p></div>
     <nav aria-label="Footer">
+      <a href="{{ site.BaseURL }}">Directory</a>
       <a href="{{ "about/" | relURL }}">About this list</a>
       <a href="{{ "data-notes/" | relURL }}">Data notes</a>
       <a href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">How the list is compiled <span aria-hidden="true">&#8599;</span></a>
