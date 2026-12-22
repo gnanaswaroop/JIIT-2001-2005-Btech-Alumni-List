@@ -112,8 +112,12 @@
        theme; a reader who has picked a theme of their own loads the other file
        from the stylesheet instead. */ -}}
 {{- if eq .Layout "batch" }}
-<link rel="preload" as="image" href="{{ $assets.light }}" media="(prefers-color-scheme: light)">
-<link rel="preload" as="image" href="{{ $assets.dark }}" media="(prefers-color-scheme: dark)">
+{{- /* The land file this page will actually draw: the same choice the stylesheet
+       makes, so a reader whose saved theme is the opposite of the device theme
+       preloads the file the map uses instead of the other one. A saved dark theme
+       wins over a light device and the other way round; with no saved choice the
+       device decides. */ -}}
+<script>(function(){var r=document.documentElement,t=r.getAttribute('data-theme'),dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches),l=document.createElement('link');l.rel='preload';l.as='image';l.href=dark?'{{ $assets.dark }}':'{{ $assets.light }}';document.head.appendChild(l);})();</script>
 {{- else if .IsHome }}
 <link rel="preload" as="image" href="{{ $assets.atlas }}">
 {{- end }}
