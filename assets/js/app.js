@@ -1134,6 +1134,7 @@ initLightbox(document);
                 control.value = control.getAttribute('data-was');
             });
             form.hidden = true;
+            row.classList.remove('is-editing');
             said.textContent = hint;
             dropCopies();
             var open = box.querySelector('.edit-open');
@@ -1195,6 +1196,7 @@ initLightbox(document);
         said.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
         bad[0].hidden = false;
         bad[0].querySelector('.edit-form').hidden = false;
+        bad[0].classList.add('is-editing');
         bad[0].querySelector('.edit-open').setAttribute('aria-expanded', 'true');
         bad[0].querySelector('.edit-form [data-key="Profile"]').focus();
         return true;
@@ -1298,6 +1300,7 @@ initLightbox(document);
         if (!form) form = build(row);
         else form.hidden = !form.hidden;
         open.setAttribute('aria-expanded', String(!form.hidden));
+        row.classList.toggle('is-editing', !form.hidden);
         if (!form.hidden) form.querySelector('input').focus();
     });
 
@@ -1307,17 +1310,36 @@ initLightbox(document);
     if (review) {
         var search = document.getElementById('review-search');
         var branch = document.getElementById('review-branch');
+        var count = document.getElementById('review-count');
         var narrow = function () {
             var query = search.value.trim().toLowerCase();
             var wanted = branch.value;
+            var shown = 0;
             rows.forEach(function (row) {
                 var value = row.getAttribute('data-branch') || '';
                 row.hidden = !((!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
                     (!wanted || (wanted === '__none' ? value === '' : value === wanted)));
+                if (!row.hidden) shown++;
             });
+            if (count) count.textContent = shown === rows.length ? 'Showing all ' + rows.length : 'Showing ' + shown + ' of ' + rows.length;
         };
         search.addEventListener('input', narrow);
         branch.addEventListener('change', narrow);
+
+        // Jump to a letter: scroll to the first card whose name starts with it.
+        Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
+            key.addEventListener('click', function () {
+                var letter = key.getAttribute('data-letter');
+                function first(attribute) {
+                    return rows.filter(function (row) {
+                        return !row.hidden && (row.getAttribute(attribute) || '').toUpperCase().split('|')
+                            .some(function (name) { return name.indexOf(letter) === 0; });
+                    })[0];
+                }
+                var target = first('data-name') || first('data-aka');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
     }
 
     window.addEventListener('beforeunload', function (event) {

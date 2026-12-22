@@ -6,7 +6,7 @@
 {{ $branches := partial "branch-names.html" $everyone }}
 {{ $people := where $everyone "needsReview" true }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
-<header class="head">
+<header class="head review-head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
   <h1>Confirm details in bulk</h1>
   <p class="lede">Confirmed cards are taken as correct. These are the {{ len $people }} of {{ len $everyone }} that are not yet complete. Press Edit on a card, change what is wrong and Save: that opens an email to the Instinct mailbox with your change, which you send from your own mail app. To send several at once, edit them all and use Send at the bottom. Nothing is saved on this site.</p>
@@ -22,6 +22,14 @@
       {{ range $branches }}<option value="{{ . }}">{{ . }}</option>{{ end }}
       <option value="__none">Not recorded</option>
     </select>
+    <p class="list-total" id="review-count">Showing all {{ len $people }}</p>
+  </div>
+  {{ $letters := slice }}
+  {{ range $people }}{{ $letters = $letters | append (substr .name 0 1 | upper) }}{{ end }}
+  {{ $letters = $letters | uniq | sort }}
+  <div class="az" role="group" aria-label="Jump to a letter">
+    <span class="az-label">Jump to:</span>
+    {{ range $letters }}<button type="button" class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
   </div>
 </section>
 
