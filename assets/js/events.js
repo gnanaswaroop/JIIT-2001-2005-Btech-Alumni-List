@@ -51,6 +51,21 @@
     page.querySelectorAll('[data-events-section]').forEach(function (section) {
         section.hidden = section.dataset.eventsSection === 'all';
     });
+    // A page left in the foreground never fires visibilitychange, so one timer
+    // waits for the next midnight in India and re-arms itself after each fire.
+    var DAY_MS = 86400000;
+    var IST_OFFSET_MS = 19800000; // India keeps UTC+5:30 all year, with no daylight saving.
+    function armMidnight() {
+        var untilMidnight = DAY_MS - ((Date.now() + IST_OFFSET_MS) % DAY_MS);
+        setTimeout(function () {
+            if (indiaToday() !== today) {
+                today = indiaToday();
+                splitLists();
+                render();
+            }
+            armMidnight();
+        }, untilMidnight + 1000);
+    }
 
     function eventsOn(key) {
         return events.filter(function (event) { return event.start <= key && event.end >= key; });
@@ -131,5 +146,6 @@
         });
     });
     render();
+    armMidnight();
     calendar.hidden = false;
 })();
