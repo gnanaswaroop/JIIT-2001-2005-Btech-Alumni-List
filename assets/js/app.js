@@ -389,6 +389,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
+        // A person card or an enlarged photo over the map takes the key itself.
+        if (document.querySelector('.person-card:not([hidden]), .lightbox:not([hidden])')) return;
         // Escape steps out one layer at a time: the pin card first, then the place
         // it was about, then the full screen map.
         if (!card.hidden) { dismissCard(); return; }
@@ -732,6 +734,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 (function (current) {
                     Array.prototype.forEach.call(current.parentNode.children, function (sibling) {
                         if (sibling === current || sibling.hasAttribute('inert')) return;
+                        // The person card and the enlarged photo open on top of the
+                        // map, so they are not part of the page behind it.
+                        if (sibling.matches('.person-card, .lightbox')) return;
                         sibling.setAttribute('inert', '');
                         inerted.push(sibling);
                     });
@@ -1055,6 +1060,8 @@ initLightbox(document);
     }
 
     function openCard(href) {
+        // A second press while the card is loading must not add another history entry.
+        if (!modal.hidden) return;
         opener = document.activeElement;
         pushed = true;
         history.pushState({ card: href }, '', href);
@@ -1068,6 +1075,7 @@ initLightbox(document);
         document.documentElement.classList.remove('card-open');
         if (!fromHistory && pushed) {
             pushed = false;
+            if (opener && opener.focus) opener.focus({ preventScroll: true });
             history.back();
             return;
         }
@@ -1119,6 +1127,8 @@ initLightbox(document);
 
     document.addEventListener('keydown', function (event) {
         if (modal.hidden) return;
+        // An enlarged photo over the card takes the key first.
+        if (document.querySelector('.lightbox:not([hidden])')) return;
         if (event.key === 'Escape' || event.key === 'Esc') {
             event.preventDefault();
             closeCard(false);
