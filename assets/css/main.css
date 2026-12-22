@@ -396,7 +396,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .person-title { grid-area: title; align-self: center; padding-right: 36px; }
 .person-title .kicker { margin-bottom: 6px; }
 .person-facts { grid-area: facts; }
-.person-facts .branch { margin-top: 0; }
+.person-head .person-facts .branch { margin-top: 0; }
 .person-head > .person-photo-wrap { grid-area: photo; align-self: start; }
 .person-photo-wrap { display: inline-flex; flex: none; }
 .person-head .status-mark { width: 18px; height: 18px; right: -3px; bottom: -3px; box-shadow: 0 0 0 2px var(--raised); }
@@ -507,6 +507,11 @@ html.card-open, html.card-open body { overflow: hidden; }
   .person-head { padding: 20px 16px; }
   .person-head { grid-template-areas: "photo title" "facts facts"; grid-template-rows: auto auto; column-gap: 14px; }
   .person-head .person-photo { width: 80px; height: 80px; }
+  /* The name shares its row with the photo here, so it is set smaller, and only the
+     top line keeps clear of the close button: a long first name then fits whole. */
+  .person-title { padding-right: 0; }
+  .person-title .kicker { padding-right: 36px; }
+  .person-head h1 { font-size: 24px; overflow-wrap: anywhere; }
   .career-stop { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 16px; }
   .person-card { padding: 0; }
   .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 14px 14px 16px; }
