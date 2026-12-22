@@ -97,7 +97,9 @@ wait, and a visitor never waits on GitHub Pages.
 
 A cheaper first step, needing no token: an Edge TTL of a few minutes on the HTML
 with `stale-while-revalidate`. Pages then stay up to a few minutes old after a
-deploy, and the TTFB drops to the edge's.
+deploy, and the TTFB drops to the edge's. An old page also points at the old
+hashed CSS, JS and map files, which a new deploy no longer publishes, so it can
+render unstyled until it expires. Prefer this only together with a purge.
 
 ## The map
 

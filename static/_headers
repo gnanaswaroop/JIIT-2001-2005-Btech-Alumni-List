@@ -21,7 +21,5 @@
 /map/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The pages themselves are not hashed, so they are revalidated on every visit.
-# They are the only thing a deploy has to invalidate.
-/*
-  Cache-Control: public, max-age=0, must-revalidate
+# The pages are left alone: Cloudflare Pages already revalidates them, and a rule for
+# every path would be joined onto the four above and contradict them.
