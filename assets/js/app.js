@@ -488,17 +488,19 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             branchLine.innerHTML = branch.innerHTML;
             li.appendChild(branchLine);
         }
-        // One role line, the way the row renders it. The place is what the card
-        // is about, so the row's location line would only repeat the title.
-        var career = Array.prototype.map.call(row.querySelectorAll('.row-career .detail'), function (part) {
-            return part.textContent.trim();
-        }).filter(Boolean).join(' \u00b7 ');
-        if (career) {
+        // The role and the company keep their own lines, as they do on the row
+        // and the profile. Joined by a dot on one line, the company was cut off
+        // with an ellipsis on a phone, and the dot could end a line and read as a
+        // full stop. The place is what the card is about, so the row's location
+        // line would only repeat the title.
+        Array.prototype.forEach.call(row.querySelectorAll('.row-career .detail'), function (part) {
+            var text = part.textContent.trim();
+            if (!text) return;
             var line = document.createElement('p');
-            line.className = 'map-card-line muted';
-            line.textContent = career;
+            line.className = 'map-card-line muted map-card-career';
+            line.textContent = text;
             li.appendChild(line);
-        }
+        });
         return li;
     }
 

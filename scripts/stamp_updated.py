@@ -6,12 +6,10 @@ commits that touched each file, compare every row's own object between a
 commit and its parent, and keep the timestamp of the last commit that changed
 that row. Nothing is typed by hand and the field stays right as the data moves.
 
-status is derived from what the data already records:
-  verified     the row has a branch and a LinkedIn profile URL, which is the
-               owner's rule as set on 23 December 2026; failing that, a current
-               role confirmed from the person's own profile also counts
-  out_of_date  the row rests on the 2005 placement record and nothing newer
-  unverified   the row rests on a public copy of a profile
+status is derived from the row itself:
+  verified     a branch, a LinkedIn profile URL and a current role, all three
+  unverified   a current role, but no LinkedIn profile or no branch
+  out_of_date  no current role
 """
 import json
 import re
@@ -83,29 +81,22 @@ def sources_added(before, after):
     return added[0] if len(added) == 1 else ""
 
 
-def status_for(row, person):
-    """Status follows the owner's rule, then what the row's current role rests on.
+def status_for(row):
+    """The owner's rule, set on 23 December 2026.
 
-    The owner's rule, set on 23 December 2026: a row counts as verified when it
-    has a branch and a LinkedIn profile URL. Everything else keeps the earlier
-    reading, which follows the source of the current role:
-      - a current role confirmed from the person's own profile is verified
-      - a current role from anything else is unverified
-      - out of date is only for a row with no current role at all, where the
-        placement record is the whole of what we know
+    A row is verified only when it has all three: a branch, a LinkedIn profile
+    URL and a current role. A link on its own is not enough. Of the rest, a row
+    with a current role is unverified, and a row without one is out of date.
     """
-    if (row.get("branch") or "").strip() and "linkedin.com/in/" in (row.get("profile_url") or "").lower():
+    role = (row.get("role") or "").strip()
+    if role.startswith(("Not stated", "Not shown", "Not named")):
+        role = ""
+    linked = "linkedin.com/in/" in (row.get("profile_url") or "").lower()
+    if role and linked and (row.get("branch") or "").strip():
         return "verified", "Verified"
-    timeline = (person or {}).get("timeline") or []
-    has_current = any(
-        t.get("kind") == "work" and str(t.get("to", "")).lower() == "now" for t in timeline
-    )
-    career_status = (person or {}).get("status", "")
-    if not has_current and career_status == "record":
-        return "out_of_date", "Out of date"
-    if career_status == "confirmed":
-        return "verified", "Verified"
-    return "unverified", "Unverified"
+    if role:
+        return "unverified", "Unverified"
+    return "out_of_date", "Out of date"
 
 
 def row_spans(text):
@@ -158,13 +149,10 @@ def put_fields(text, lo, hi, row):
 def main():
     root = Path(git("rev-parse", "--show-toplevel").strip())
     alumni_path = root / ALUMNI
-    careers_path = root / CAREERS
     alumni = json.loads(alumni_path.read_text(encoding="utf-8"))
-    careers = json.loads(careers_path.read_text(encoding="utf-8"))
 
     alumni_when = last_change_per_row(ALUMNI)
     careers_when = last_change_per_row(CAREERS, key="people")
-    people = rows_by_name(careers, key="people")
 
     counts = {}
     for row in alumni:
@@ -175,7 +163,7 @@ def main():
             row["updated_at"] = max(stamps)
         # the source behind that change, when the commit that made it added exactly one
         row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
-        slug, label = status_for(row, people.get(name))
+        slug, label = status_for(row)
         row["status"] = slug
         row["status_label"] = label
         counts[slug] = counts.get(slug, 0) + 1

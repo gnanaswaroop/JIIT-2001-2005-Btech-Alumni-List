@@ -140,8 +140,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -555,8 +555,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-21T19:53:34+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": ""
  },
  {
@@ -953,8 +953,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -1938,8 +1938,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -3453,8 +3453,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -3561,8 +3561,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -3941,8 +3941,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -4093,8 +4093,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-21T19:53:34+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": ""
  },
  {
@@ -4496,8 +4496,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -4803,8 +4803,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -4896,8 +4896,8 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -5240,30 +5240,37 @@
   "name": "Saurabh Upadhyay",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Infosys",
-  "location": "Not stated on the record",
+  "role": "Senior Engineering Manager",
+  "company": "British Telecom",
+  "location": "Bengaluru, Karnataka, India",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 12.9629,
+  "lng": 77.5775,
+  "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Self-reported: a correction email on 22 December 2026, from an address presented as this person's, gives Senior Engineering Manager at British Telecom in Bengaluru. That mailbox is not yet linked to this alumnus in the sources here, so the identity is unverified. JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys, and that remains the only record on file.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "Correction email from the person, 22 December 2026",
+    "url": null
    }
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "out_of_date_note": "2005 record, not current",
+  "out_of_date_note": "",
   "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": ""
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "Correction email from the person, 22 December 2026"
  },
  {
   "name": "Setu Garg",
@@ -5315,8 +5322,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -6149,8 +6156,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -6177,8 +6184,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -6233,8 +6240,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -6353,8 +6360,8 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "verified",
-  "status_label": "Verified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {

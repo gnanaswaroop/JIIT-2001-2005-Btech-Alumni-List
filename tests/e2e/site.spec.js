@@ -124,3 +124,123 @@ test('the profile header keeps the identity together and changes photo size at 6
   await page.setViewportSize({ width: 641, height: 800 });
   await expect(photo).toHaveCSS('width', '76px');
 });
+
+// A browser behind India, so a date taken from the visitor's clock would fail.
+test.describe('events', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  test('the Events menu link opens the calendar and a month can be browsed', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-31T20:00:00Z'));
+    await page.goto('/');
+    await page.locator('.menu-toggle').click();
+    await page.getByRole('link', { name: 'Events', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Alumni events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Past events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('1');
+    await page.getByRole('button', { name: 'Previous month' }).click();
+    await expect(page.getByRole('heading', { name: 'December 2026' })).toBeVisible();
+    await page.getByRole('button', { name: 'Next month' }).click();
+    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+  });
+
+  // Nobody touches the tab here: only the midnight timer can move the event.
+  test('a page left open in the foreground catches up when midnight passes', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-19T18:28:00Z') }); // 23:58 in India, on the event's day
+    await page.goto('/events');
+    const upcoming = page.locator('[data-events-list="upcoming"]');
+    const past = page.locator('[data-events-list="past"]');
+    await expect(upcoming.locator('li')).toHaveCount(1);
+    await expect(past).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('19');
+
+    await page.clock.fastForward('03:00'); // 00:01 on 20 December in India
+
+    await expect(past.locator('li')).toHaveCount(1);
+    await expect(upcoming).toBeHidden();
+    await expect(page.locator('[data-events-list="all"]')).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
+  });
+
+  test('a tab that comes back after midnight catches up too', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-19T18:28:00Z') });
+    await page.goto('/events');
+    const upcoming = page.locator('[data-events-list="upcoming"]');
+    const past = page.locator('[data-events-list="past"]');
+    await expect(upcoming.locator('li')).toHaveCount(1);
+
+    // A background tab has its timers slowed, so the clock moves without them firing.
+    await page.clock.setSystemTime(new Date('2026-12-20T04:00:00Z'));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+    await expect(past.locator('li')).toHaveCount(1);
+    await expect(upcoming).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
+  });
+});
+
+// A dot separator that lands at the start or the end of a line reads as a bullet
+// or a full stop. This walks every character of every paragraph carrying one and
+// reports the lines where it is stranded.
+async function strandedDots(page) {
+  return page.evaluate(() => {
+    const found = [];
+    document.querySelectorAll('p').forEach((el) => {
+      if (!el.textContent.includes('\u00b7')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const chars = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        for (let i = 0; i < node.nodeValue.length; i++) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rect = range.getClientRects()[0];
+          if (rect) chars.push({ ch: node.nodeValue[i], top: Math.round(rect.top) });
+        }
+      }
+      const lines = [];
+      chars.forEach((c) => {
+        const line = lines.find((l) => Math.abs(l.top - c.top) <= 2);
+        if (line) line.chars.push(c);
+        else lines.push({ top: c.top, chars: [c] });
+      });
+      lines.forEach((line) => {
+        const visible = line.chars.filter((c) => c.ch.trim());
+        if (!visible.length) return;
+        if (visible[0].ch === '\u00b7' || visible[visible.length - 1].ch === '\u00b7') {
+          found.push(el.textContent.trim().slice(0, 60));
+        }
+      });
+    });
+    return found;
+  });
+}
+
+test('the role and the company never share a line through a dot on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/noida/2005/');
+  expect(await strandedDots(page), 'the batch page').toEqual([]);
+  await page.goto('/noida/');
+  expect(await strandedDots(page), 'the campus page').toEqual([]);
+  const href = await page.goto('/noida/2005/').then(() => page.locator('.row-more').first().getAttribute('href'));
+  await page.goto(href);
+  const header = await page.locator('.person-head .detail').evaluateAll((els) =>
+    els.slice(0, 2).map((el) => el.textContent.trim()));
+  expect(header.join(' ')).not.toContain('\u00b7');
+  expect(await strandedDots(page), 'the profile header').toEqual([]);
+});
+
+test('the map card gives the role and the company a line each', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/noida/2005/');
+  const pin = page.locator('circle.pin').first();
+  await pin.scrollIntoViewIfNeeded();
+  await pin.click({ force: true });
+  await page.locator('.map-card:not([hidden])').waitFor();
+  const lines = await page.locator('.map-card:not([hidden]) .map-card-row').first().evaluate((row) =>
+    Array.from(row.querySelectorAll('.map-card-line'), (line) => line.textContent.trim()));
+  expect(lines.join(' ')).not.toContain('\u00b7');
+  expect(await strandedDots(page), 'the map card').toEqual([]);
+});

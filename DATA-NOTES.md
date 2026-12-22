@@ -26,7 +26,8 @@ Each course in a batch has its own `data/campuses/<campus>/<year>/<course>/alumn
 | photo rule | A photo ships only when the image belongs to the profile the row links to: compare the image asset id in `photo_url` with the image LinkedIn returns for that exact `profile_url`. A namesake with a similar profile URL is the failure mode that put a stranger's face on a row once; when the asset cannot be checked, leave `photo_source` at `profile-link` and show initials. |
 | source rule | LinkedIn is the primary source wherever it is available. A copy fills only what the profile itself does not show. |
 | `last_source` | Written by `scripts/stamp_updated.py`, not by hand: the label of the source that the commit making the row's most recent change added, and empty when that change added none. The footer names it, so a row never says "last updated from" a source that did not update it. When it is empty the footer falls back to the profile, then to the first source. |
-| status rule | A row counts as Verified when it has a branch and a LinkedIn profile URL. That is the rule, and it is the first thing `scripts/stamp_updated.py` checks: with both on the row, the status is Verified whatever the role rests on. It is what makes the 13 rows in the 2005 batch data Verified now, where the older reading had them as Unverified or Out of date. Failing that, status follows what the row's current role rests on. A current role confirmed from the person's own profile is Verified. A current role from anything else - an institute page, an alumni network card, a public copy, their own website - is Unverified. Out of date is only for a row with no current role at all, where the placement record is the whole of what we know. The site shows two states only: Verified, and Not verified, which covers both Unverified and Out of date. The three values stay in the data so the difference is not lost. |
+| status rule | A row is Verified only when it has all three: a branch, a LinkedIn profile URL and a current role. A link on its own is not enough. A row with a current role but missing the link or branch is Unverified; a row with no current role is Out of date. The site shows two states only: Verified, and Not verified, which covers the other two. |
+| profile source | When a person has a LinkedIn profile, it is the source to use. Third-party profile viewer sites are not used. |
 | `lat`, `lng` | The pin position: the city the profile states, or the centre of a country, state or metro area. |
 | `region_pin` | `true` when the pin marks an area rather than a city; the pin is drawn hollow. |
 | `no_profile` | `true` for people with no LinkedIn profile on record. |
@@ -42,3 +43,13 @@ Append an object to `data/campuses/<campus>/<year>/<course>/alumni.json` with th
 
 - **branch not recorded**: the profile does not display a branch. The row says so quietly and the filter keeps these people reachable under "Not recorded".
 - **caveat text**: everything the row cannot prove, stated in the row's own words.
+
+## Alumni events
+
+`data/events.json` is the public event list for the /events/ page. It is empty until an event can be checked against a public announcement or organiser's page. An event record has these fields:
+
+- `id`: a unique, stable, lowercase slug with hyphens, used for links from the calendar to the event.
+- `title`: the name in the source announcement.
+- `start`: the first calendar date, in `YYYY-MM-DD` format. `end` is optional and inclusive, in the same format. Omit it for a one-day event. Keep an event in the upcoming list through its final day, using India time for the day boundary.
+- `source_url`: the public organiser's event page or announcement. This is also the link readers use for details, times and registration.
+- `location` and `summary`: optional plain text. Use a public city or venue name for a place, or "Online" where the source says so. Do not add private contact information.

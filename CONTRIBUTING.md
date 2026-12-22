@@ -14,6 +14,8 @@ You do not need a pull request. Use **Edit** or **Fix this info** on the site; i
 - Current location: **city, state or region, and country only**
 - The public LinkedIn profile link, a public photo link and public sources
 
+If you are not on the trusted list and your pull request adds or changes a person, fill in their LinkedIn profile link (`profile_url`, a `linkedin.com/in/` address). The review asks for it if it is missing.
+
 ## What never goes in
 
 - Phone numbers, of any kind
