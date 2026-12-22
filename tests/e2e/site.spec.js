@@ -85,7 +85,7 @@ test('a profile opened from the full screen map can be used and closed', async (
   await expect(card.locator('.person')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(card).toBeHidden();
-  await expect(link).toBeVisible();
+  await expect(link).toBeFocused();
   await link.click();
   await card.locator('[data-card-close]').click({ timeout: 3000 });
   await expect(card).toBeHidden();

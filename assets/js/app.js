@@ -1060,6 +1060,8 @@ initLightbox(document);
     }
 
     function openCard(href) {
+        // A second press while the card is loading must not add another history entry.
+        if (!modal.hidden) return;
         opener = document.activeElement;
         pushed = true;
         history.pushState({ card: href }, '', href);
@@ -1073,6 +1075,7 @@ initLightbox(document);
         document.documentElement.classList.remove('card-open');
         if (!fromHistory && pushed) {
             pushed = false;
+            if (opener && opener.focus) opener.focus({ preventScroll: true });
             history.back();
             return;
         }
@@ -1124,6 +1127,8 @@ initLightbox(document);
 
     document.addEventListener('keydown', function (event) {
         if (modal.hidden) return;
+        // An enlarged photo over the card takes the key first.
+        if (document.querySelector('.lightbox:not([hidden])')) return;
         if (event.key === 'Escape' || event.key === 'Esc') {
             event.preventDefault();
             closeCard(false);
