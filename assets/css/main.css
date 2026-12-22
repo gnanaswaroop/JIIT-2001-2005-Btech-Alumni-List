@@ -256,6 +256,35 @@ html:not(.js) .no-js-note { display: block; }
 .map-pin-count { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-caption); font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--map-water); }
 .map-pin:hover .map-pin-count, .map-pin:focus-visible .map-pin-count { background: var(--ink); }
 .map-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
+/* Finding a person on the full screen map. The field lights the people who
+   match where they already sit and dims the rest; nothing is moved into a panel
+   beside the map. */
+/* The field rides on the screen, not on the map drawing, so a phone with a
+   short map still shows it clear of the pins. */
+.map-find { position: fixed; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); z-index: 6; display: none; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(340px, calc(100% - 96px)); pointer-events: none; }
+.map-find > * { pointer-events: auto; }
+.map-block.is-full .map-find { display: flex; }
+.map-find input { flex: 1 1 160px; min-width: 0; height: 32px; padding: 0 10px; font: inherit; font-size: var(--fs-caption); color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; }
+.map-find input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.map-find input::-webkit-search-cancel-button { display: none; }
+.map-find-clear { flex: none; width: 26px; height: 26px; padding: 0; font: inherit; font-size: var(--fs-small); line-height: 1; color: var(--ink-3); background: var(--page); border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer; }
+.map-find-clear[hidden] { display: none; }
+.map-find-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.map-find-status { flex-basis: 100%; width: max-content; max-width: 100%; margin: 0; padding: 3px 8px; font-size: var(--fs-caption); color: var(--ink-2); background: var(--page); border-radius: 6px; }
+.map-find-status:empty { display: none; }
+/* A match keeps a ring and sits above the dimmed pins, so where several people
+   share a point the one that matched reads on top instead of under a neighbour. */
+.map-pin.is-dim { opacity: 0.22; }
+.map-pin.is-hit { z-index: 4; }
+.map-pin.is-hit .map-pin-dot, .map-block.is-full .map-pin.is-hit .map-pin-dot { width: 14px; height: 14px; background: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
+.map-pin.is-hit.region .map-pin-dot, .map-block.is-full .map-pin.is-hit.region .map-pin-dot { width: 13px; height: 13px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
+@media (max-width: 759px) {
+  /* On a phone the heading owns the top corner, so the field sits under it and
+     runs the width of the screen. */
+  .map-block.is-full .map-find { top: calc(52px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); max-width: none; }
+  /* Under 16px, iOS zooms the page when the field is tapped. */
+  .map-block.is-full .map-find input { height: 36px; font-size: 16px; }
+}
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
 .map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
@@ -333,6 +362,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
 .map-pick button:hover { background: var(--page); }
 .map-pin.is-picked .map-pin-count, .map-pin.is-picked .map-pin-dot { background: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
+.map-block.is-full .map-pin.is-hit.is-picked .map-pin-dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
 
 
 /* Directory: search, filters, letter jump, then the list. */
