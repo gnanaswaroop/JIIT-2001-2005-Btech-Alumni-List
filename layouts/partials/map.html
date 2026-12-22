@@ -4,9 +4,6 @@
   <div class="map-frame" data-map>
     <button type="button" class="map-full-toggle" data-map-full aria-expanded="false" aria-label="Open the map full screen" title="Open the map full screen"><svg class="icon-open" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 2H2v4M10 2h4v4M14 10v4h-4M2 10v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-close" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <svg class="map" viewBox="0 0 {{ $world.width }} {{ $world.height }}" role="img" aria-label="World map of where alumni are">
-      <g class="land">
-        {{ range $world.paths }}<path d="{{ . }}"></path>{{ end }}
-      </g>
       <g class="pins">
         {{ range $people }}
           {{ if .lat }}
