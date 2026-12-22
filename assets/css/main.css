@@ -512,7 +512,7 @@ html.card-open, html.card-open body { overflow: hidden; }
 .about-link { margin: 8px 0 0; font-size: var(--fs-body); }
 .about-link a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
 .about-link a:hover, .about-link a:focus { color: var(--ink); }
-.about-page { max-width: 680px; }
+.about-page { max-width: 62ch; }
 .about-h.about-h { font-size: var(--fs-title); }
 .about-h { font-size: var(--fs-section); line-height: 1.2; margin: 0.4rem 0 0.9rem; }
 .about-page h2 { font-size: var(--fs-body); margin: 1.5rem 0 0.4rem; }
