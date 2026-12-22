@@ -227,7 +227,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     zoom.className = 'map-zoom';
     zoom.innerHTML = '<button type="button"><span aria-hidden="true">+</span><span class="visually-hidden">Zoom in</span></button>' +
         '<button type="button"><span aria-hidden="true">&minus;</span><span class="visually-hidden">Zoom out</span></button>' +
-        '<button type="button"><span aria-hidden="true">Reset</span><span class="visually-hidden">Show the whole world</span></button>';
+        '<button type="button"><span aria-hidden="true">Reset</span><span class="visually-hidden">Reset to the whole world</span></button>';
     frame.appendChild(zoom);
     var zoomInButton = zoom.children[0];
     var zoomOutButton = zoom.children[1];
