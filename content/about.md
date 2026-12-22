@@ -24,7 +24,7 @@ Where the record is thin, the page says so instead of guessing. "Unconfirmed" on
 - **Campus**: the college campus, for example JIIT Noida. It comes first in every address.
 - **Batch**: the graduation year, for example 2005.
 - **Course**: the programme within the batch, for example B.Tech, M.Tech, MBA or BBA.
-- **Branch**: for B.Tech and other branch-based courses, the specialisation the profile shows, such as Computer Science or Electronics and Electrical.
+- **Branch**: for B.Tech and other branch-based courses, the specialisation the profile shows, such as Computer Science or Electronics and Communication.
 
 ## Getting something fixed
 
@@ -34,4 +34,4 @@ You can ask for a correction, for a photo to be taken down, or for a row to be r
 
 ## How it is built
 
-The site is a public repository, built with Hugo. Contribute, at the top of the page, opens it, and DATA-NOTES.md there describes how the list was compiled and what each field means.
+The site is a public repository, built with Hugo. Contribute, at the top of the page, opens it. The [data notes]({{< relref "data-notes.md" >}}) page says where each field comes from in plain language, and DATA-NOTES.md in the repository is the technical version behind it.

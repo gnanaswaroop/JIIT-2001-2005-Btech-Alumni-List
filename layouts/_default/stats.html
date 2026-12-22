@@ -10,6 +10,8 @@
   <p class="lede">Verified careers and confirmed branches for the batch, course by course.</p>
 </header>
 
+{{/* How many courses the batch has: with one course the total row repeats it. */}}
+{{ $courses := 0 }}{{ range $cid0, $c0 := $b }}{{ if ne $cid0 "meta" }}{{ $courses = add $courses 1 }}{{ end }}{{ end }}
 {{/* Totals first: the tiles and the last table row both use them. */}}
     {{ $tp := 0 }}{{ $tcc := 0 }}{{ $tcn := 0 }}{{ $tbc := 0 }}{{ $tbn := 0 }}
     {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
@@ -69,6 +71,7 @@
         <td>{{ $bn }}</td>
       </tr>
     {{ end }}{{ end }}
+    {{ if gt $courses 1 }}
     <tr class="stats-total">
       <th scope="row">All courses</th>
       <td>{{ $tp }}</td>
@@ -77,13 +80,15 @@
       <td>{{ $tbc }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tbc) $tp }}%{{ else }}–{{ end }})</span></td>
       <td>{{ $tbn }}</td>
     </tr>
+    {{ end }}
   </tbody>
 </table>
 </div>
 
 <section class="stats-notes">
   <h2 class="section-title">What counts as confirmed</h2>
-  <p><strong>Verified:</strong> the person's career entry has the status <em>confirmed</em>, which means their own profile was read. Anything else (a directory record, or an unresolved entry, or no career entry at all) shows as not verified.</p>
-  <p><strong>Branch confirmed:</strong> the branch was read from the person's profile, or checked by the owner. A branch taken from an institution page or tagged by hand counts as not confirmed, and so does a missing branch.</p>
+  <p><strong>Verified:</strong> the career entry was read from the person's own profile. Anything else - a directory record, or a role nobody has checked - counts as not verified, and an unmarked row in the directory is one of those.</p>
+  <p><strong>Branch confirmed:</strong> the branch came from the person's profile or from the owner. A branch taken from an institution page, or tagged by hand, counts as unconfirmed even when the name matches.</p>
+  <p>Every number here counts records, not careers. The <a href="{{ "data-notes/" | relURL }}">data notes</a> say where each field comes from and how to fix one.</p>
 </section>
 {{ end }}

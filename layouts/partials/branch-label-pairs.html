@@ -1,0 +1,5 @@
+{{- /* The branch groups as "value=label" pairs, so a form can show the words a branch is
+       called while sending the group value it already uses. */ -}}
+{{- $out := slice -}}
+{{- range . -}}{{- $out = $out | append (printf "%s=%s" . (partial "branch-label.html" .)) -}}{{- end -}}
+{{- return (delimit $out "|") -}}

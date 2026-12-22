@@ -10,16 +10,18 @@
   data-branch="{{ .branch_group }}"
   data-stale="{{ if ne .status "verified" }}1{{ end }}"
   {{ $aka := "" }}{{ with .also_known_as }}{{ $aka = delimit . " " }}{{ end }}
-  data-search="{{ printf "%s %s %s %s %s %s" .name $aka .role .company .location .branch_group | lower }}">
+  data-search="{{ printf "%s %s %s %s %s %s %s" .name $aka .role .company .location .branch_group (partial "branch-label.html" .branch_group) | lower }}">
   {{ $role := .role }}{{ $company := .company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := .location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}
   {{ $url := printf "%s/%s/persons/%s/" $campus $batch .slug | relURL }}
   <div class="row-alum">
-    {{ if and .photo_url (ne .photo_source "profile-link") }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar no-photo'}))"></button>{{ else }}<span class="avatar no-photo" aria-hidden="true"></span>{{ end }}
+    <span class="row-avatar{{ if eq .status "verified" }} is-verified{{ end }}">
+      {{ if and .photo_url (ne .photo_source "profile-link") }}<button type="button" class="photo-button avatar-button" data-lightbox data-lightbox-alt="{{ .name }}" data-initial="{{ substr .name 0 1 }}" aria-label="Enlarge photo of {{ .name }}"><img class="avatar" src="{{ .photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar-initials',textContent:'{{ substr .name 0 1 }}'}))"></button>{{ else }}<span class="avatar avatar-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+    </span>
     <div>
-      <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h3>
+      <h3 class="name"><a class="person-link" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ with .also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}{{ with .branch_group }}<span class="branch-short"><span aria-hidden="true">{{ partial "branch-short.html" . }}</span><span class="visually-hidden">{{ partial "branch-label.html" . }}</span></span>{{ end }}</h3>
       <p class="row-status"><span class="status {{ if eq .status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq .status "verified" }}Verified{{ else }}Not verified{{ end }}</span></p>
       <p class="branch">
-        {{ with .branch_group }}{{ . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
+        {{ with .branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">Branch not recorded</span>{{ end }}
         
       </p>
     </div>
@@ -39,7 +41,7 @@
   {{ if .needsReview }}
   {{ $bits := slice }}{{ range slice $role $company $location }}{{ with . }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   <div class="row-edit" data-role="{{ $role }}" data-company="{{ $company }}" data-location="{{ $location }}" data-profile="{{ .profile_url }}" data-now="{{ delimit (append (.branch_group | default "branch not recorded") $bits) " | " }}">
-    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" hidden>Edit</button>
+    <button type="button" class="edit-open" aria-expanded="false" aria-label="Edit details for {{ .name }}" title="Edit details for {{ .name }}" hidden><svg class="edit-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.1 12.9 3.8 10l6.8-6.8a1.5 1.5 0 0 1 2.1 0l.9.9a1.5 1.5 0 0 1 0 2.1L6.8 13l-2.9.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.6 4.2 11.8 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="edit-word">Edit</span></button>
   </div>
   {{ end }}
 </article>

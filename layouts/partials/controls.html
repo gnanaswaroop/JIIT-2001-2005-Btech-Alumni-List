@@ -8,6 +8,8 @@
 {{ $groups = $groups | uniq | sort }}
 {{ $stale := 0 }}
 {{ range $people }}{{ if ne .status "verified" }}{{ $stale = add $stale 1 }}{{ end }}{{ end }}
+{{ $unfiled := 0 }}
+{{ range $people }}{{ if eq (.branch_group | default "") "" }}{{ $unfiled = add $unfiled 1 }}{{ end }}{{ end }}
 {{ $letters = $letters | uniq | sort }}
 <section class="controls" aria-label="Search and filter">
   <div class="filter-row">
@@ -16,8 +18,8 @@
     <label class="visually-hidden" for="branch-filter">Filter by branch</label>
     <select id="branch-filter" class="select">
       <option value="">All branches</option>
-      {{ range $groups }}<option value="{{ . }}">{{ . }}</option>{{ end }}
-      <option value="__none">Not recorded</option>
+      {{ range $groups }}<option value="{{ . }}">{{ partial "branch-label.html" . }}</option>{{ end }}
+      {{ if gt $unfiled 0 }}<option value="__none">Not recorded ({{ $unfiled }})</option>{{ end }}
     </select>
     {{ if gt $stale 0 }}
     <label class="visually-hidden" for="stale-filter">Filter by whether the record is verified</label>
@@ -26,6 +28,10 @@
       <option value="1">Not verified ({{ $stale }})</option>
     </select>
     {{ end }}
+  </div>
+  <div class="filter-active">
+    <button type="button" class="place-chip" id="place-chip" hidden aria-label="Clear the place filter"><span id="place-chip-label"></span><span class="place-chip-x" aria-hidden="true">&times;</span></button>
+    <button type="button" class="clear-filters" id="clear-filters" hidden>Clear filters</button>
   </div>
   <div class="az" role="group" aria-label="Jump to a letter">
     <span class="az-label">Jump to:</span>

@@ -28,6 +28,10 @@
   --chip-ink: #5d6b63;
   --hairline: #d8e0d7;
   --border-strong: #bcc8bd;
+  /* The edge of a control, as opposed to a divider: 3.4:1 on the page and on
+     a surface, so a button or a field is visible as one without relying on
+     its label alone. */
+  --control-line: #7c8a7c;
   --accent: #24483a;
   --on-accent: #ffffff;
   --rust: #a2402a;
@@ -52,7 +56,8 @@
 /* Dark follows the device: no toggle, nothing stored. Every value here is a
    token override, so no component rule is repeated for dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* Only when the reader has not chosen a theme of their own. */
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --page: #121a16;
     --raised: #1a251f;
@@ -64,6 +69,7 @@
     --chip-ink: #98a59b;
     --hairline: #47564c;
     --border-strong: #5d6d62;
+    --control-line: #63756a;
     --accent: #a9cdb9;
     --on-accent: #10180f;
     --rust: #e08a70;
@@ -84,6 +90,42 @@
     --scrim-ring: rgba(255, 255, 255, 0.4);
     --photo-bg: #ffffff;
   }
+}
+/* The reader's own choice beats the system setting either way; the head sets
+   this before the first paint, so there is no flash of the other scheme. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #121a16;
+    --raised: #1a251f;
+    --surface: #18221c;
+    --surface-hover: #223029;
+    --ink: #eef3ee;
+    --ink-2: #c7d2c9;
+    --ink-3: #98a59b;
+    --chip-ink: #98a59b;
+    --hairline: #47564c;
+    --border-strong: #5d6d62;
+    --control-line: #63756a;
+    --accent: #a9cdb9;
+    --on-accent: #10180f;
+    --rust: #e08a70;
+    --land: #22302a;
+    --land-stroke: #3f5147;
+    --map-water: #0e1511;
+    --warn-border: #7a6435;
+    --warn-bg: #2b2415;
+    --warn-ink: #e0c68a;
+    --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.55);
+    --shadow-menu: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-pick: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-photo: 0 18px 60px rgba(0, 0, 0, 0.6);
+    --scrim: rgba(0, 0, 0, 0.8);
+    --scrim-button: rgba(255, 255, 255, 0.16);
+    --scrim-button-hover: rgba(255, 255, 255, 0.26);
+    --on-scrim: #f4f1ea;
+    --scrim-ring: rgba(255, 255, 255, 0.4);
+    --photo-bg: #ffffff;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -109,10 +151,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; }
 .site-nav { display: flex; align-items: center; gap: 24px; font-size: var(--fs-body); }
 .site-nav .nav-wide { color: var(--ink-2); }
+.theme-toggle { font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--control-line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.theme-toggle:hover { background: var(--surface-hover); color: var(--ink); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--hairline); color: var(--accent); }
+.btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--control-line); color: var(--accent); }
 .btn-ghost:hover { background: var(--raised); }
 .arrow-link { font-weight: 600; font-size: var(--fs-body); text-decoration: none; white-space: nowrap; }
 
@@ -129,6 +174,8 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .head-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
 .head-actions { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
 .counts { margin: 0; font-size: var(--fs-body); color: var(--ink-3); }
+.no-js-note { display: none; }
+html:not(.js) .no-js-note { display: block; }
 .note { margin: 6px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
 .crumbs { margin: 0 0 18px; font-size: var(--fs-caption); }
 .crumbs a { text-decoration: none; }
@@ -187,8 +234,45 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-pin:hover .map-pin-count, .map-pin:focus-visible .map-pin-count { background: var(--ink); }
 .map-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
-.map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
+.map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
+/* Full screen: the map takes the viewport, the page behind it stays put. */
+.map-full-toggle { position: absolute; right: 8px; top: 8px; z-index: 6; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
+.map-full-toggle:hover { background: var(--raised); }
+.map-full-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.map-full-toggle svg { display: block; }
+.map-full-toggle .icon-close { display: none; }
+.map-block.is-full .map-full-toggle .icon-open { display: none; }
+.map-block.is-full .map-full-toggle .icon-close { display: block; }
+html.map-full-open, html.map-full-open body { overflow: hidden; }
+.map-block.is-full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; margin: 0; border: 0; border-radius: 0; background: var(--map-water); overscroll-behavior: contain; }
+.map-block.is-full .map-frame { width: min(100%, calc((100vh - 120px) * 2)); width: min(100%, calc((100dvh - 120px) * 2)); margin: 0 auto; flex: none; }
+.map-block.is-full .map { border-radius: 0; }
+.map-block.is-full .map-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 12px calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); background: var(--raised); border-top: 1px solid var(--hairline); }
+.map-block.is-full .map-panel .eyebrow { display: none; }
+.map-block.is-full .map-panel .legend { margin: 0; }
+.map-block.is-full .map-how summary { margin: 0; }
+.map-block.is-full .map-pin-dot { width: 13px; height: 13px; box-shadow: 0 0 0 2.5px var(--map-water); }
+.map-block.is-full .map-pin.region .map-pin-dot { width: 11px; height: 11px; }
+/* A phone held in landscape puts a notch on one side and a home indicator at the
+   foot, so the controls and the panel step in by the safe area, which is zero on
+   every device that has neither. */
+.map-block.is-full .map-full-toggle { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
+.map-block.is-full .map-zoom { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); gap: 6px; }
+.map-block.is-full .map-zoom button { min-width: 38px; height: 38px; }
+.map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y; }
+.map-block.is-full .map-card.is-sheet, .map-card.is-sheet { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); bottom: calc(52px + env(safe-area-inset-bottom)); width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
+/* On a phone the way out belongs in the corner of the screen, not the map. */
+.map-block.is-full .map-full-toggle { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+@media (max-width: 759px) {
+  /* The map sits under the heading and the legend on the bottom edge, so a card
+     opening at the foot of the screen never covers the map it came from. */
+  .map-block.is-full.has-sheet { justify-content: flex-start; }
+  .map-block.is-full.has-sheet .map-frame { margin-top: 48px; }
+  .map-block.is-full .map-panel { position: fixed; left: 0; right: 0; bottom: 0; }
+  /* The heading moves to the top corner, opposite the way out. */
+  .map-block.is-full .map-panel .section-title { display: block; position: fixed; top: 12px; left: 16px; margin: 0; font-size: var(--fs-small); }
+}
 
 /* The card a pin opens: the people at that place, anchored on the pin. */
 .map-card { position: absolute; z-index: 5; width: 340px; max-width: calc(100% - 24px); background: var(--page); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
@@ -204,7 +288,7 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-card-rows { list-style: none; margin: 0; padding: 0; }
 .map-card-row { padding: 9px 14px; border-top: 1px solid var(--hairline); }
 .map-card-who { display: flex; align-items: center; gap: 8px; }
-.map-card-who .avatar { width: 26px; height: 26px; font-size: var(--fs-caption); }
+.map-card-who .avatar { width: 26px; height: 26px; border-radius: 7px; font-size: var(--fs-caption); }
 .map-card-name { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 600; }
 .map-card-name a { color: inherit; text-decoration: none; }
 .map-card-name a:hover { text-decoration: underline; }
@@ -214,9 +298,9 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-card-all:hover { background: var(--surface-hover); }
 .map-card-all:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
-.map-pick { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px; background: var(--page); border: 1px solid var(--hairline); border-radius: 999px; font-size: var(--fs-caption); color: var(--ink-2); box-shadow: var(--shadow-pick); }
+.map-pick { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px; background: var(--page); border: 1px solid var(--hairline); border-radius: 999px; font-size: var(--fs-caption); color: var(--ink-2); box-shadow: var(--shadow-pick); border-color: var(--control-line); }
 .map-pick[hidden] { display: none; }
-.map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
+.map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
 .map-pick button:hover { background: var(--page); }
 .map-pin.is-picked .map-pin-count, .map-pin.is-picked .map-pin-dot { background: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
 
@@ -224,13 +308,20 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 /* Directory: search, filters, letter jump, then the list. */
 .controls { margin: 0 0 16px; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.search, .select { min-height: 44px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; }
+.search, .select { min-height: 44px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: 8px; }
 .search { flex: 1 1 240px; min-width: 0; padding: 0 14px; }
 .select { flex: 1 1 130px; max-width: 100%; padding: 0 10px; }
 .az { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 14px; }
 .az-label { margin-right: 6px; font-size: var(--fs-caption); color: var(--ink-3); }
 .az-key { font: inherit; font-size: var(--fs-caption); font-weight: 600; width: 25px; height: 26px; border: 0; border-radius: 5px; background: transparent; color: var(--accent); cursor: pointer; }
 .az-key:hover { background: var(--raised); }
+.az-key.is-empty, .az-key:disabled { color: var(--ink-3); opacity: 0.4; cursor: default; background: transparent; }
+.filter-active { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.filter-active [hidden] { display: none; }
+.place-chip, .clear-filters { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--control-line); border-radius: 999px; cursor: pointer; }
+.place-chip { color: var(--ink); }
+.place-chip-x { color: var(--ink-3); font-size: var(--fs-body); line-height: 1; }
+.place-chip:hover, .clear-filters:hover { background: var(--surface-hover); }
 .list-total { margin: 0; font-size: var(--fs-caption); color: var(--ink-3); white-space: nowrap; }
 .split-list { container-type: inline-size; }
 .list { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); overflow: hidden; }
@@ -240,8 +331,10 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .row:hover { background: var(--page); }
 .row-alum { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .row-alum > div, .row-career, .row-place { min-width: 0; overflow-wrap: anywhere; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--raised); flex: none; }
+.avatar { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--raised); flex: none; }
+.avatar-initials { display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-3); }
 .name { margin: 0; font-size: var(--fs-body); font-weight: 600; }
+.branch-short { display: none; }
 .person-link { color: inherit; text-decoration: none; }
 .person-link:hover { text-decoration: underline; }
 .branch { margin: 1px 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
@@ -269,8 +362,20 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; align-items: center; }
 }
 @container (min-width: 660px) {
-  .list-head, .row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, 1fr) 100px; gap: 14px; }
+  /* The alum column carries the branch as well as the name, and the branch names are the
+     long ones ("Electronics and Communication"), so it takes a little of the career
+     column's width: 234px against 171px at 1280. The words then fit on one line and a row
+     keeps its height. */
+  .list-head, .row { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1.18fr) minmax(0, 1fr) 100px; gap: 14px; }
   .row.is-paged { display: none; }
+  .row { align-items: start; }
+  .row .row-status { margin: 3px 0 0; }
+  .row .branch { margin: 2px 0 0; }
+  .row .row-alum > div { align-self: flex-start; }
+  .row-links { grid-column: 4; grid-row: 1; align-self: start; }
+  .row .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
+  .row .row-edit .edit-open { min-height: 24px; padding: 0 10px; }
+  .row .row-edit:has(.edit-form:not([hidden])) { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
   .list-head { padding: 11px 18px; background: var(--raised); border-bottom: 1px solid var(--hairline); font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
   .row-links { flex-direction: column; align-items: flex-start; }
 }
@@ -292,16 +397,18 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .person-title .kicker { margin-bottom: 6px; }
 .person-facts { grid-area: facts; }
 .person-facts .branch { margin-top: 0; }
-.person-head > .photo-button, .person-head > .no-photo { grid-area: photo; align-self: start; }
-.no-photo { display: inline-block; flex: none; border-radius: 50%; background: #c9cdd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='15' r='7.5'/%3E%3Cpath d='M6 40c0-9 6.3-15 14-15s14 6 14 15z'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
-.person-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+.person-head > .person-photo-wrap { grid-area: photo; align-self: start; }
+.person-photo-wrap { display: inline-flex; flex: none; }
+.person-head .status-mark { width: 18px; height: 18px; right: -3px; bottom: -3px; box-shadow: 0 0 0 2px var(--raised); }
+.person-head .status-mark svg { width: 16px; height: 16px; }
+.person-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
 .person-head h1 { margin: 0; font-size: var(--fs-name); }
 .person-head .branch { margin: 6px 0; font-size: var(--fs-body); }
 .person-head .detail { font-size: var(--fs-body); }
 .person-head .detail.muted { font-size: var(--fs-body); }
 .branch-label { display: inline-block; font-size: var(--fs-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.35rem; }
 .branch-value { color: var(--ink-2); }
-.card-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2); text-decoration: none; cursor: pointer; }
+.card-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--control-line); background: var(--surface); color: var(--ink-2); text-decoration: none; cursor: pointer; }
 .card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
 .card-close-icon { display: block; width: 12px; height: 12px; margin: auto; flex: none; }
 .person-source { margin: 12px 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
@@ -317,17 +424,28 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .share.linkedin, .share.fixinfo { gap: 0.5rem; }
 .share.linkedin .share-icon, .share.fixinfo .share-icon { width: 16px; height: 16px; }
 @media (min-width: 760px) { .share.linkedin, .share.fixinfo { padding: 5.75px 9.7px; } }
-/* On a phone the two labelled buttons take too much of the row, so they become
-   44x44 icon buttons and the name gets the width. The labels stay in the page as
-   visually hidden text, so both links keep their accessible names. */
+/* On a phone the LinkedIn button becomes a 44x44 icon and the name gets the
+   width. The label stays in the page as visually hidden text, so the link keeps
+   its accessible name. The correction button keeps its label: on a phone this is
+   the way into a correction, since the list rows no longer carry Edit. */
 @media (max-width: 759px) {
-  .share.linkedin, .share.fixinfo { width: 44px; padding: 0; justify-content: center; }
-  .share.linkedin > span, .share.fixinfo > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .share.linkedin { width: 44px; padding: 0; justify-content: center; }
+  .share.linkedin > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .share.fixinfo { min-height: 44px; }
 }
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
 }
-.photo-button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; flex: none; line-height: 0; display: inline-flex; }
+.photo-button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; flex: none; line-height: 0; display: inline-flex; position: relative; }
+/* The initial sits behind the photo, so a slow or failed image shows a letter
+   rather than an empty circle. */
+.photo-button::before { content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--raised); color: var(--ink-3); font-weight: 600; line-height: 1; }
+.row-avatar .photo-button::before { font-size: var(--fs-caption); border-radius: inherit; }
+/* The image fills its tile exactly: it was 34px inside a 30px button on a phone,
+   so it spilled past the circle and the face sat low and right of centre. */
+.row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
+.person-head .photo-button::before { font-size: var(--fs-body); }
+.photo-button img { position: relative; }
 .photo-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 4vmin; background: var(--scrim); }
 .lightbox[hidden] { display: none; }
@@ -347,7 +465,7 @@ html.lightbox-open { overflow: hidden; }
 .person-card-panel { position: relative; width: 100%; max-width: 760px; margin: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 22px; }
 .person-card-body .person { max-width: none; }
 .card-loading { margin: 40px 0; text-align: center; color: var(--ink-3); }
-.card-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2); font-size: var(--fs-small); line-height: 1; text-decoration: none; cursor: pointer; }
+.card-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--control-line); background: var(--surface); color: var(--ink-2); font-size: var(--fs-small); line-height: 1; text-decoration: none; cursor: pointer; }
 .card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
 html.card-open, html.card-open body { overflow: hidden; }
 .career-block { margin: 22px 0 6px; border-top: 1px solid var(--hairline); padding-top: 16px; }
@@ -392,6 +510,9 @@ html.card-open, html.card-open body { overflow: hidden; }
   .career-stop { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 16px; }
   .person-card { padding: 0; }
   .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 14px 14px 16px; }
+  /* A phone card is taller than the screen, so the way out leaves the panel and
+     stays in the corner of the screen while the card scrolls under it. */
+  .person-card .card-close { position: fixed; top: 10px; right: 10px; z-index: 3; }
 }
 
 /* Stats. */
@@ -413,6 +534,14 @@ html.card-open, html.card-open body { overflow: hidden; }
 .review-list .row { cursor: default; }
 .review-list .row:hover { background: transparent; }
 .row-edit { grid-column: 1 / -1; cursor: auto; }
+
+/* On a wide screen the Edit button sits at the right edge of the row, in line
+   with the row's other actions, instead of at the left where it reads as the
+   start of a new line. An opened form still takes the whole width beneath it. */
+@media (min-width: 760px) {
+  #list .row-edit { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  #list .row-edit .edit-form { width: 100%; }
+}
 .edit-open { min-height: 32px; padding: 0 14px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
 .edit-open[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .edit-form { display: grid; gap: 10px; margin-top: 10px; }
@@ -430,7 +559,7 @@ html.card-open, html.card-open body { overflow: hidden; }
 .about-link { margin: 8px 0 0; font-size: var(--fs-body); }
 .about-link a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
 .about-link a:hover, .about-link a:focus { color: var(--ink); }
-.about-page { max-width: 680px; }
+.about-page { max-width: 62ch; }
 .about-h.about-h { font-size: var(--fs-title); }
 .about-h { font-size: var(--fs-section); line-height: 1.2; margin: 0.4rem 0 0.9rem; }
 .about-page h2 { font-size: var(--fs-body); margin: 1.5rem 0 0.4rem; }
@@ -444,11 +573,228 @@ html.card-open, html.card-open body { overflow: hidden; }
 
 /* Narrow screens. */
 @media (max-width: 759px) {
-  .site-nav .nav-wide { display: none; }
+  /* Directory and Data notes are the only way around the site, so they stay on a
+     phone: the navigation takes a line of its own under the brand rather than
+     dropping them. */
+  .site-nav { width: 100%; justify-content: space-between; gap: 12px; font-size: var(--fs-caption); }
+  .site-nav .nav-wide { display: inline; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .summary { grid-template-columns: minmax(0, 1fr); }
   .edit-open { min-height: 44px; }
   .edit-fields { grid-template-columns: minmax(0, 1fr); }
   .share { min-height: 44px; }
+}
+
+/* A phone list, not a phone page per person: the name and its status on one
+   line, the role and company on the next, the place beside the way in. The
+   branch is dropped here because it is on the person's own page, and the
+   avatar shrinks to sit beside the name rather than centred on a stack. */
+@media (max-width: 759px) {
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "av name word mark"
+      "av career career career"
+      "av place links links"
+      "edit edit edit edit";
+    column-gap: 9px;
+    row-gap: 1px;
+    padding: 9px 12px;
+    align-items: center;
+  }
+  /* The wrapper and its text column stop being boxes, so the name, the status,
+     the career and the place can take their own places in the row grid. */
+  .row-alum, .row-alum > div { display: contents; }
+  /* The avatar is a rounded tile pinned to the card's top left, so it lines up with
+     the name rather than floating in the middle of a three-line row. */
+  .row-avatar { grid-area: av; display: inline-flex; align-self: start; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { width: 30px; height: 30px; border-radius: 8px; }
+  .row-avatar .photo-button > img.avatar { width: 100%; height: 100%; }
+  .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
+  /* On a phone the state is a word with the mark beside it, on the name line,
+     so the legend under the heading has nothing left to explain. */
+  .row-status .status { display: inline-block; padding: 1px 5px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--ink-3); }
+  .row-status .status-verified { color: var(--accent); border-color: currentColor; }
+  .row .branch { display: none; }
+  .row .branch-short { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; background: var(--raised); color: var(--ink-3); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; vertical-align: 1px; }
+  /* Role and company on one line. The role keeps most of it and the company
+     takes what is left, so a long role cuts at the end and a long company
+     shortens on its own. */
+  .row-career { grid-area: career; display: flex; gap: 0 4px; min-width: 0; }
+  .row-career .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The role keeps its own width up to 62%, and the company gives way instead:
+     a long company used to squeeze the role to three letters. */
+  .row-career .detail.role { flex: 0 0 auto; max-width: 62%; }
+  .row-career .detail.muted { flex: 1 1 auto; }
+  .row-career .detail.muted::before { content: "\00b7 "; }
+  /* The icon keeps its accessible name, so the word can go and the place gets the room. */
+  .row-links .row-out span { display: none; }
+  .row-links .row-out { gap: 0; position: relative; }
+  /* The controls line is three 16px icons: the way into the row, LinkedIn, and
+     the pencil. Each keeps a 28 by 40 target inside the row's own padding, and
+     the gap between them is wide enough that the targets only touch. */
+  .row-links { gap: 2px 12px; }
+  .row-links .row-out::after { content: ""; position: absolute; inset: -12px -6px; }
+  /* The whole row is the way in on a phone, on both pages, so the View more
+     control goes: what is left on the line are the two controls that go
+     somewhere else, LinkedIn and the pencil. */
+  .row-links .row-more { display: none; }
+  .row-place { grid-area: place; display: flex; gap: 0 8px; min-width: 0; }
+  .row-place .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* A note that the record is stale is a warning, so it is never the line that
+     gets cut. Where a row carries both a place and a note and the two cannot
+     share the line, the note takes a line of its own under it, across the row,
+     and the place keeps the width it has on every other row. */
+  .row-place .detail.stale { flex: none; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place { display: contents; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.muted { grid-area: place; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.stale { grid-column: 2 / -1; grid-row: 4; }
+  .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; }
+  /* The way into a correction, on both pages: the small pencil the wide list
+     uses, with no word, joining the controls at the end of the place line
+     instead of taking a line of its own. The box is the icon, so no row gets
+     taller; the target around it is 36 by 44 and stops short of the LinkedIn
+     icon's own. */
+  /* The pencil is placed, not flowed: it sits in the row's own right padding, just
+     outside the links cell, so it takes no width from the column and no name has to
+     wrap to make room for it. */
+  .row { position: relative; }
+  :is(#list, #review) .row-edit { position: absolute; grid-area: links; justify-self: end; align-self: center; margin-right: -20px; display: flex; align-items: center; }
+  :is(#list, #review) .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
+  :is(#list, #review) .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; }
+  :is(#list, #review) .row-edit .edit-open .edit-word { display: none; }
+  :is(#list, #review) .row-edit .edit-open::after { content: ""; position: absolute; inset: -12px -6px; }
+  :is(#list, #review) .row-edit .edit-open:hover { background: var(--raised); }
+  :is(#list, #review) .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); background: var(--raised); }
+  :is(#list, #review) .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* With its form open the control goes back to a row of its own, full width,
+     above the fields, the way it sits on the wide list. */
+  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-edit { position: static; margin-right: 0; grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
+  :is(#list, #review) .row:has(.row-place .detail.stale):has(.row-place .detail.muted):has(.edit-form:not([hidden])) .row-edit { grid-row: 5 / 6; }
+  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-links { padding-right: 0; }
+}
+
+/* The review page is a work list: cards you scan and correct, not a directory.
+   On a wide screen the Edit button sits in the Profile column beside View more,
+   instead of on a line of its own that made every card taller than its content. */
+@media (min-width: 760px) {
+  .review-list .row { grid-template-rows: auto auto; }
+  .review-list .row-alum,
+  .review-list .row-career,
+  .review-list .row-place { grid-row: 1 / span 2; }
+  .review-list .row-links { grid-row: 1; }
+  .review-list .row-edit { grid-column: 4; grid-row: 2; justify-self: end; }
+  /* An opened form needs the whole width, so it takes the row back. */
+  .review-list .row.is-editing .row-edit { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; }
+}
+
+/* The instructions sat in a narrow column with half the page empty beside them.
+   On a wide screen the title and the instructions share the header instead. */
+@media (min-width: 1000px) {
+  .review-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33em); gap: 0 40px; align-items: start; }
+  .review-head .lede { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
+/* How many cards the filters left, beside the filters themselves. On a phone
+   it takes its own line, where there is no room beside the branch select. */
+.controls .list-total { margin-left: auto; align-self: center; }
+@media (max-width: 759px) { .controls .list-total { flex-basis: 100%; margin-left: 0; } }
+/* The tick that says a record was read from the person's own profile. It sits on
+   the photo's corner at every width, on a photo and on an initials disc alike, so
+   the state of a row reads the same on a phone as on a wide screen. Only verified
+   records carry it: an unmarked row is simply one nobody has verified, which is
+   the default state and needs no mark of its own. */
+.status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
+.status-mark svg { display: block; }
+
+.row-avatar, .person-photo-wrap { position: relative; }
+/* The verified mark is a filled dot on the tile's bottom-right corner, ringed in
+   the row's own colour so it separates from a photo or from a pale initials tile,
+   and set out far enough that it covers only the corner of the image. */
+.row-avatar.is-verified::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); z-index: 2; }
+.list-legend { display: none; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); margin: 0 4px 0 0; vertical-align: 0; }
+@media (min-width: 760px) {
+@container (min-width: 660px) {
+  .row-avatar { display: inline-flex; flex: none; align-self: start; }
+  .row-avatar.is-verified::after { width: 11px; height: 11px; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { border-radius: 8px; }
+  .row-avatar .photo-button > img.avatar { border-radius: inherit; }
+  /* The words are gone on this width, so the line that held them goes too. */
+  .row-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .row-alum > div { min-height: 0; }
+  /* Edit sits under the links in the Profile column. The links cell keeps room
+     for it, so the button never crowds the last link and never changes a height. */
+  /* The Profile column is one stack, left-aligned on a single guide, with the
+     same gap between every item, so View more, LinkedIn and Edit line up. */
+  .row > .row-links { flex-direction: column; align-items: flex-start; row-gap: 6px; }
+  /* The directory list stacks Edit under the links; the review page keeps its own
+     place for it (#109), so these two stay on the list. */
+  #list .row > .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
+  #list .row:has(.row-edit) > .row-links { padding-bottom: 30px; }
+  .row:has(.edit-form:not([hidden])) > .row-edit { grid-column: 1 / -1; align-self: stretch; }
+  .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
+  /* What the marks mean, once, at the top of the list. */
+  .list-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 0 14px; font-size: var(--fs-caption); color: var(--ink-3); }
+  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0 2px 0 0; background: none; box-shadow: none; vertical-align: -2px; }
+  .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
+  .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
+  .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
+}
+}
+
+/* The way into a correction, as a link rather than a boxed button: the same
+   16px icon and 5px gap as the LinkedIn link above it, the same caption text and
+   ink, on the same left guide. The word stays, so the icon is never the only cue,
+   and a hover target sits around the pair so it is easy to hit. Only the wide
+   list changes: the phone list has no Edit, and the review page keeps its own
+   boxed button. */
+.edit-icon { display: none; }
+@container (min-width: 660px) {
+  /* One caption line, and the gap the column keeps between its items. */
+  #list .row { --link-line: calc(var(--fs-caption) * 1.55); --link-gap: 6px; }
+  /* The wrapper stops adding a line box around the button, so the item sits
+     exactly where it is told: one link's line under the last link, in a short
+     row and in a tall one alike. */
+  #list .row > .row-edit { display: flex; align-self: start; margin-top: calc(var(--link-line) + var(--link-gap)); }
+  #list .row:has(.row-out) > .row-edit { margin-top: calc(var(--link-line) * 2 + var(--link-gap) * 2); }
+  #list .row > .row-edit .edit-open { display: inline-flex; align-items: center; gap: 5px; height: 20px; min-height: 0; padding: 0; font-size: var(--fs-caption); font-weight: 400; color: var(--ink); background: none; border: 0; border-radius: 0; position: relative; cursor: pointer; }
+  #list .row > .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; flex: none; }
+  #list .row > .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); }
+  #list .row > .row-edit .edit-open:hover .edit-word { text-decoration: underline; }
+  #list .row > .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  /* A comfortable target around the pair without moving either: 30px tall, and
+     wide enough to cover the word plus a margin, still clear of the link above. */
+  #list .row > .row-edit .edit-open::after { content: ""; position: absolute; inset: -4px -10px -6px -6px; }
+  /* The links cell keeps room for the item, so it never crowds the last link:
+     the item's own 20px plus the 6px the column leaves between items. */
+  #list .row:has(.row-edit) > .row-links { padding-bottom: 26px; }
+  /* With the form open the button goes back to the top of the row's own line,
+     above the form, and the column stops keeping room for it. */
+  #list .row:has(.edit-form:not([hidden])) > .row-edit { display: block; margin-top: 0; align-self: stretch; }
+  #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
+}
+
+/* On a phone the badge on the photo is the only statement of the state: no words
+   beside it and no legend under the heading, because there is nothing left to
+   explain. These rules come last so they hold across the whole phone width, where
+   the row's own container is already wide enough to switch the wide list on. */
+@media (max-width: 759px) {
+  .row-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .list-legend { display: none; }
+  /* Every control a thumb has to find gets a 44px box: the letter keys, the map's
+     zoom and full-screen controls, the card's close, and the pencil, whose target
+     grows to 44 square without the icon changing size. */
+  .az { gap: 2px; }
+  .az-key { width: 44px; height: 44px; }
+  .map-zoom button, .map-block.is-full .map-zoom button { min-width: 44px; height: 44px; }
+  .map-full-toggle { width: 44px; height: 44px; }
+  .map-card-close { width: 44px; height: 44px; }
+  .place-chip, .clear-filters { min-height: 44px; }
+  :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px; }
+  /* On a phone the state is a green ring around the photo itself, the same green
+     as the tick and drawn outside the disc, so it never covers the face or the
+     initial and it takes no room in the row. */
+  .row-avatar > .status-mark { display: none; }
 }
