@@ -968,13 +968,13 @@
   "branch_manual": "",
   "branch_source": "owner",
   "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
-  "photo_url": "https://www.linkedin.com/in/ankurgoyal-ai",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQG0Nz0V6pXzUw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1714598086499?e=1799280000&v=beta&t=I1ohYPEF1Kz1nIcbk_SvjUlnZl7Xwcm2DFaaeFSCidU",
+  "photo_source": "licdn",
   "lat": 47.6039,
   "lng": -122.33,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is theirs. The profile was read on 21 December 2026 through SocialTap: it places them in the Greater Seattle Area, at Microsoft as Senior Director of AI Product Management since May 2020, after Indeed from 2018, and its education block carries Carnegie Mellon's Tepper School for an MBA and Jaypee Institute of Information Technology for a B.S. in Computer Science. The Jaypee entry shows no years in the public view, so the 2001-2005 batch here rests on the institute's placement record and the owner's hand check rather than on the profile's dates. The header follows the profile rather than the 2005 placement record, which had Accenture. No photo is visible on the profile, so the row keeps its initials.",
+  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is theirs. The profile was read on 21 December 2026 through SocialTap: it places them in the Greater Seattle Area, at Microsoft as Senior Director of AI Product Management since May 2020, after Indeed from 2018, and its education block carries Carnegie Mellon's Tepper School for an MBA and Jaypee Institute of Information Technology for a B.S. in Computer Science. The Jaypee entry shows no years in the public view, so the 2001-2005 batch here rests on the institute's placement record and the owner's hand check rather than on the profile's dates. The header follows the profile rather than the 2005 placement record, which had Accenture. The photo here is the one the owner supplied on 22 December 2026; the profile itself shows none.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -5944,37 +5944,6 @@
   "last_source": ""
  },
  {
-  "name": "Tulika Chowdhary",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "Not stated on the record",
-  "company": "Not stated on the record",
-  "location": "New York, United States",
-  "branch": "Information Technology",
-  "branch_manual": "",
-  "branch_source": "profile",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "lat": 40.7128,
-  "lng": -74.006,
-  "region_pin": true,
-  "no_profile": true,
-  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of their name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York.",
-  "sources": [
-   {
-    "label": "Alumnius listing",
-    "url": "https://alumnius.net/jaypee_university_of-3523-year-2005-2008"
-   }
-  ],
-  "branch_label": "Information Technology",
-  "branch_group": "Information Technology",
-  "updated_at": "2026-12-21T19:53:34+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
- },
- {
   "name": "Tulika Girdhar",
   "name_note": "",
   "name_inferred": false,
@@ -5988,7 +5957,7 @@
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with vCustomer, and again under Information Technology among Appnetix's names. That is a placement record, not a current employer, and no profile is on record to show one. JIIT's own list of the 2001-2005 batch puts them under Information Technology too. No photo is on record, and there is no address on the record.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",

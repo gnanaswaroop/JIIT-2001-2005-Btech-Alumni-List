@@ -37,7 +37,7 @@
   }
  ],
  "stats": {
-  "people": 228
+  "people": 227
  },
  "people": [
   {
@@ -11001,48 +11001,10 @@
    ]
   },
   {
-   "name": "Tulika Chowdhary",
-   "status": "record",
-   "url": "",
-   "branch": "Information Technology",
-   "current": {
-    "co": "Empire Safety Council",
-    "from": "2009-11"
-   },
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "Empire Safety Council",
-     "qual": "",
-     "field": "",
-     "from": "2009-11",
-     "to": "now"
-    },
-    {
-     "kind": "work",
-     "co": "Nucleus Software",
-     "qual": "",
-     "field": "",
-     "from": "2005-07",
-     "to": "2007-01"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B. Tech",
-     "field": "Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "source": "profile",
-     "closing": true
-    }
-   ]
-  },
-  {
    "name": "Tulika Girdhar",
    "status": "record",
    "url": "",
-   "branch": "Computer Science",
+   "branch": "Information Technology",
    "current": null,
    "timeline": [
     {
@@ -11057,7 +11019,7 @@
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Computer Science",
+     "field": "Information Technology",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -13498,10 +13460,6 @@
   },
   {
    "name": "Emeritus",
-   "count": 1
-  },
-  {
-   "name": "Empire Safety Council",
    "count": 1
   },
   {
