@@ -1,7 +1,31 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{{- range .Data.Pages }}{{ if ne .Layout "review" }}
-  <url><loc>{{ .Permalink | replaceRE "^http://" "https://" }}</loc>
-  {{- if .Params.batch }}{{ with index site.Data.campuses .Params.campus .Params.batch }}<lastmod>{{ .meta.updated_iso }}</lastmod>{{ end }}{{ end }}</url>
+{{- /* Each page says when it last changed, not when the data last changed. A batch
+       page takes its own batch date; a campus page the newest of its batches; the
+       home page the newest of all of them; About and the other written pages their
+       own date. */ -}}
+{{- $allLatest := "" }}
+{{- range $cid, $cam := site.Data.campuses }}{{ range $bid, $b := $cam }}{{ if ne $bid "campus" }}{{ with $b.meta.updated_iso }}{{ if gt . $allLatest }}{{ $allLatest = . }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- $written := "" }}
+{{- range .Data.Pages }}{{ if and (not .Params.batch) (not .Params.campus) }}{{ with .Lastmod }}{{ if gt .Year 2000 }}{{ $d := .Format "2006-01-02" }}{{ if gt $d $written }}{{ $written = $d }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- range .Data.Pages }}{{ $p := . }}{{ if ne $p.Layout "review" }}
+  {{- $lastmod := "" }}
+  {{- if $p.IsHome }}
+    {{- $lastmod = $allLatest }}
+    {{- if gt $written $lastmod }}{{ $lastmod = $written }}{{ end }}
+  {{- else if $p.Params.batch }}
+    {{- $lastmod = $allLatest }}
+    {{- with index site.Data.campuses $p.Params.campus $p.Params.batch }}{{ with .meta.updated_iso }}{{ $lastmod = . }}{{ end }}{{ end }}
+  {{- else if $p.Params.campus }}
+    {{- $lastmod = "" }}
+    {{- with index site.Data.campuses $p.Params.campus }}
+      {{- range $bid, $b := . }}{{ if ne $bid "campus" }}{{ with $b.meta.updated_iso }}{{ if gt . $lastmod }}{{ $lastmod = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- end }}
+  {{- else }}
+    {{- with $p.Lastmod }}{{ if gt .Year 2000 }}{{ $lastmod = .Format "2006-01-02" }}{{ end }}{{ end }}
+    {{- if and (eq $lastmod "") $written }}{{ $lastmod = $written }}{{ end }}
+    {{- if and (eq $lastmod "") $allLatest }}{{ $lastmod = $allLatest }}{{ end }}
+  {{- end }}
+  <url><loc>{{ $p.Permalink | replaceRE "^http://" "https://" }}</loc>{{ with $lastmod }}<lastmod>{{ . }}</lastmod>{{ end }}</url>
 {{- end }}{{ end }}
 </urlset>

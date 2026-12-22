@@ -5,11 +5,13 @@
 {{ $everyone := partial "batch-people.html" $b }}
 {{ $branches := partial "branch-names.html" $everyone }}
 {{ $people := where $everyone "needsReview" true }}
+{{ $unfiled := 0 }}
+{{ range $people }}{{ if eq (.branch_group | default "") "" }}{{ $unfiled = add $unfiled 1 }}{{ end }}{{ end }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
 <header class="head review-head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
   <h1>Confirm details in bulk</h1>
-  <p class="lede">Confirmed cards are taken as correct. These are the {{ len $people }} of {{ len $everyone }} that are not yet complete. Press Edit on a card, change what is wrong and Save: that opens an email to the Instinct mailbox with your change, which you send from your own mail app. To send several at once, edit them all and use Send at the bottom. Nothing is saved on this site.</p>
+  <p class="lede">Confirmed cards are taken as correct. These are the {{ len $people }} of {{ len $everyone }} that are not yet complete. Press Edit on a card, change what is wrong and Open email: that opens a draft to the list's maintainer in your own mail app, with your change in it, which you send. To send several at once, edit them all and use Send at the bottom. Nothing is saved on this site.</p>
 </header>
 
 <section class="controls" aria-label="Narrow the rows">
@@ -20,7 +22,7 @@
     <select id="review-branch" class="select">
       <option value="">All branches</option>
       {{ range $branches }}<option value="{{ . }}">{{ partial "branch-label.html" . }}</option>{{ end }}
-      <option value="__none">Not recorded</option>
+      {{ if gt $unfiled 0 }}<option value="__none">Not recorded ({{ $unfiled }})</option>{{ end }}
     </select>
     <p class="list-total" id="review-count">Showing all {{ len $people }}</p>
   </div>
@@ -33,7 +35,7 @@
   </div>
 </section>
 
-<noscript><p class="notice">Editing needs JavaScript. Without it, use Contribute at the top of the page.</p></noscript>
+<p class="notice no-js-note">Editing needs JavaScript. Without it, use Contribute at the top of the page to send the correction.</p>
 
 <div class="review-list list" id="review" data-batch="{{ $b.meta.title }}" data-branches="{{ delimit $branches "|" }}" data-branch-labels="{{ partial "branch-label-pairs.html" $branches }}">
   <div class="list-head" aria-hidden="true"><span>Alum</span><span>Career</span><span>Location</span><span>Profile</span></div>
