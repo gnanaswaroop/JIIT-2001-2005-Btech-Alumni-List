@@ -389,6 +389,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
+        // The search field takes the key first: Escape empties it, and the next
+        // one steps out of the map.
+        if (findQuery && document.activeElement === findInput) { clearFind(); return; }
         // A person card or an enlarged photo over the map takes the key itself.
         if (document.querySelector('.person-card:not([hidden]), .lightbox:not([hidden])')) return;
         // Escape steps out one layer at a time: the pin card first, then the place
@@ -598,16 +601,75 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         placeCard();
     }
 
+    // Finding a person on the full screen map: the field lights the people who
+    // match where they already sit and dims the rest. Nothing is moved into a
+    // panel beside the map, and the pins the map already draws are the data.
+    var findInput = document.querySelector('[data-map-find-input]');
+    var findClear = document.querySelector('[data-map-find-clear]');
+    var findStatus = document.querySelector('[data-map-find-status]');
+    var findQuery = '';
+
+    function findTokens() {
+        return findQuery.toLowerCase().split(/\s+/).filter(function (token) { return token; });
+    }
+
+    // Every word typed has to appear in the person's search text, which already
+    // carries their name, role, company, location and branch.
+    function matchesFind(circle) {
+        var tokens = findTokens();
+        if (!tokens.length) return false;
+        var text = circle.getAttribute('data-search') || '';
+        for (var i = 0; i < tokens.length; i++) {
+            if (text.indexOf(tokens[i]) === -1) return false;
+        }
+        return true;
+    }
+
+    function findHits(place) {
+        return visiblePeople(place).filter(matchesFind);
+    }
+
+    function updateFindStatus(people, placeTotal) {
+        if (!findStatus) return;
+        if (!findTokens().length) { findStatus.textContent = ''; return; }
+        if (!people) { findStatus.textContent = 'No one matches'; return; }
+        findStatus.textContent = people + (people === 1 ? ' person' : ' people') +
+            (placeTotal > 1 ? ' in ' + placeTotal + ' places' : '');
+    }
+
+    function clearFind() {
+        findQuery = '';
+        if (findInput) findInput.value = '';
+        if (findClear) findClear.hidden = true;
+        updateFindStatus(0, 0);
+        render();
+    }
+
     function render() {
         var width = boxWidth();
         var height = width / 2;
         var scale = width / view.w;
         var clusters = [];
+        var hits = [];
+        // A search with no matches leaves the map alone: dimming every pin would
+        // read as the map having broken rather than as the word not matching.
+        var finding = false;
+        if (findTokens().length) {
+            finding = places.some(function (place) {
+                return visiblePeople(place).length && findHits(place).length;
+            });
+        }
         places.forEach(function (place) {
             if (!visiblePeople(place).length) return;
             var sx = (place.x - view.x0) * scale;
             var sy = (place.y - view.y0) * scale;
             if (sx < -30 || sy < -30 || sx > width + 30 || sy > height + 30) return;
+            // A place with a match is drawn on its own and on top, so a search
+            // can never leave the person it found hidden inside a cluster.
+            if (finding && findHits(place).length) {
+                hits.push({ x: sx, y: sy, place: place });
+                return;
+            }
             var near = null;
             for (var i = 0; i < clusters.length; i++) {
                 if (Math.hypot(clusters[i].x - sx, clusters[i].y - sy) < CLUSTER_PX) { near = clusters[i]; break; }
@@ -653,6 +715,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
+            if (finding) button.classList.add('is-dim');
             button.style.left = (cluster.x / width) * 100 + '%';
             button.style.top = (cluster.y / height) * 100 + '%';
             button.setAttribute('aria-label', label);
@@ -700,6 +763,61 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             });
             overlay.appendChild(button);
         });
+
+        if (finding) drawFindHits(hits, width, height);
+        else if (findTokens().length) updateFindStatus(0, 0);
+    }
+
+    // The matched places, drawn above everything else. Places that share a point
+    // would sit on top of one another, so a group of them is spread on a small
+    // ring around that point: every match stays its own dot, clickable and
+    // legible over the dimmed pins underneath.
+    function drawFindHits(hits, width, height) {
+        var groups = [];
+        hits.forEach(function (hit) {
+            for (var i = 0; i < groups.length; i++) {
+                if (Math.hypot(groups[i].x - hit.x, groups[i].y - hit.y) < 16) {
+                    groups[i].items.push(hit);
+                    return;
+                }
+            }
+            groups.push({ x: hit.x, y: hit.y, items: [hit] });
+        });
+        var people = 0;
+        groups.forEach(function (group) {
+            var n = group.items.length;
+            group.items.forEach(function (hit, i) {
+                var dx = 0;
+                var dy = 0;
+                if (n > 1) {
+                    var angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
+                    dx = Math.cos(angle) * 16;
+                    dy = Math.sin(angle) * 16;
+                }
+                var matched = findHits(hit.place);
+                people += matched.length;
+                // The circle's key is the person's name and the place they named.
+                var names = matched.map(function (circle) { return (circle.getAttribute('data-key') || '').split('|')[0]; });
+                var said = names.length > 3 ? names.slice(0, 3).join(', ') + ' and ' + (names.length - 3) + ' more' : names.join(', ');
+                var label = said + ' \u00b7 ' + hit.place.labels.join(' / ');
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'map-pin is-hit' + (hit.place.region ? ' region' : '');
+                button.style.left = ((hit.x + dx) / width) * 100 + '%';
+                button.style.top = ((hit.y + dy) / height) * 100 + '%';
+                button.setAttribute('aria-label', label);
+                button.title = label;
+                var dot = document.createElement('span');
+                dot.className = 'map-pin-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                button.appendChild(dot);
+                button.addEventListener('click', function () {
+                    pick(keysOf({ places: [hit.place] }), [hit.place], button, nameForPlaces([hit.place]));
+                });
+                overlay.appendChild(button);
+            });
+        });
+        updateFindStatus(people, hits.length);
     }
 
     function applyView() {
@@ -750,7 +868,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function blockWheel(event) {
         // The card scrolls its own rows; everything else on the held map is blocked.
-        if (event.target.closest && event.target.closest('.map-card')) return;
+        if (event.target.closest && event.target.closest('.map-card, .map-find')) return;
         event.preventDefault();
     }
 
@@ -760,6 +878,14 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // shrinks behind it and the browser can clamp the offset under us.
         if (on) fullScroll = window.scrollY || window.pageYOffset || 0;
         fullOpen = on;
+        // The field is only on screen in full view, so the map behind never
+        // stays dimmed by a search nobody can see.
+        if (!on && findQuery) {
+            findQuery = '';
+            if (findInput) findInput.value = '';
+            if (findClear) findClear.hidden = true;
+            if (findStatus) findStatus.textContent = '';
+        }
         mapBlock.classList.toggle('is-full', on);
         document.documentElement.classList.toggle('map-full-open', on);
         document.body.classList.toggle('map-full-open', on);
@@ -796,6 +922,31 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         fullButton.addEventListener('click', function () { setFull(!fullOpen); });
     }
 
+    if (findInput) {
+        findInput.addEventListener('input', function () {
+            findQuery = findInput.value.trim();
+            if (findClear) findClear.hidden = !findQuery;
+            render();
+        });
+        // Enter takes the map to the matches, so a single person found by name
+        // is brought into view without hunting for the dot.
+        findInput.addEventListener('keydown', function (event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            var matched = [];
+            places.forEach(function (place) {
+                if (visiblePeople(place).length && findHits(place).length) matched.push(place);
+            });
+            if (matched.length) fitPlaces(matched);
+        });
+    }
+    if (findClear) {
+        findClear.addEventListener('click', function () {
+            clearFind();
+            if (findInput) findInput.focus();
+        });
+    }
+
     zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
     zoomOutButton.addEventListener('click', function () { clearPick(); zoomAt(1 / 1.8, 0.5, 0.5); });
     resetButton.addEventListener('click', function () {
@@ -809,7 +960,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // Links and buttons inside the frame (the pin card's Profile link, for
         // one) must keep their own click. Capturing the pointer here would send
         // the click to the frame instead of the link.
-        if (event.target.closest('button, a')) {
+        if (event.target.closest('button, a, input, label, .map-find')) {
             drag = null;
             return;
         }
@@ -826,7 +977,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
         // The card's own rows scroll; a wheel there is not a zoom.
-        if (event.target.closest && event.target.closest('.map-card')) return;
+        if (event.target.closest && event.target.closest('.map-card, .map-find')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();
