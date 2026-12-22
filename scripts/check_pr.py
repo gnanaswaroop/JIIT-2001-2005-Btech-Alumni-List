@@ -164,6 +164,34 @@ def escape(text, in_property=False):
     return text.replace(":", "%3A").replace(",", "%2C") if in_property else text
 
 
+def keyed_rows(rows):
+    """(key, row) pairs: the name's anchor, with -2, -3 for later rows of the same name."""
+    seen, pairs = {}, []
+    for row in rows:
+        slug = anchorize(row.get("name"))
+        if slug in seen:
+            seen[slug] += 1
+            key = "%s-%d" % (slug, seen[slug])
+        else:
+            seen[slug] = 1
+            key = slug
+        pairs.append((key, row))
+    return pairs
+
+
+def anchorize(name):
+    """Hugo's anchorize: lower case, every run of non-alphanumerics becomes one dash."""
+    out, dash = [], False
+    for ch in str(name).lower():
+        if ch.isalnum():
+            out.append(ch)
+            dash = False
+        elif not dash:
+            out.append("-")
+            dash = True
+    return "".join(out).strip("-")
+
+
 def data_findings(base, head, path):
     """Field checks on the people files: city-level places and coarse pins."""
     def load(ref):
@@ -181,11 +209,13 @@ def data_findings(base, head, path):
     names = [row.get("name") for row in after]
     if len(set(map(str, names))) != len(names):
         yield 0, "two rows with one name"
-    known = {str(row.get("name")): row for row in before}
-    for row in after:
+    # Each row is compared with its own earlier row. Rows that share a name are told
+    # apart by a counter, the same way stamp_updated.py and the templates count them.
+    known = dict(keyed_rows(before))
+    for key, row in keyed_rows(after):
         if row in before:
             continue
-        old = known.get(str(row.get("name")), {})
+        old = known.get(key, {})
         place = str(row.get("location") or "")
         if place != str(old.get("location") or "") and (re.search(r"\d", place) or place.count(",") > 2):
             yield 0, "location finer than a city"
