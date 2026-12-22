@@ -178,9 +178,8 @@ def data_findings(base, head, path):
     except ValueError:
         yield 0, "broken JSON"
         return
-    names = [row.get("name") for row in after]
-    if len(set(map(str, names))) != len(names):
-        yield 0, "two rows with one name"
+    # Two rows may share a name: the batch has people who do, and each row is keyed by its own
+    # slug. The guardrail that used to block that was lifted by the owner on 22 December 2026.
     known = {str(row.get("name")): row for row in before}
     for row in after:
         if row in before:

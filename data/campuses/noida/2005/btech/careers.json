@@ -1,56 +1,6 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "outside": [
-  {
-   "name": "Ved Parveen Arya",
-   "status": "proposed",
-   "source": "alumnius.net Jaypee 2005 graduates page",
-   "why": "Education line states the batch. Not on the 169 under any spelling. First listed role is 2007, so the batch rests on the directory line alone.",
-   "timeline": [
-    {
-     "kind": "work",
-     "co": "UBS",
-     "qual": "",
-     "field": "",
-     "from": "2007-09",
-     "to": "2009-10"
-    },
-    {
-     "kind": "work",
-     "co": "Bank of America",
-     "qual": "",
-     "field": "",
-     "from": "2009-10",
-     "to": "2015-03"
-    },
-    {
-     "kind": "work",
-     "co": "JPMorgan Chase & Co.",
-     "qual": "",
-     "field": "",
-     "from": "2015-04",
-     "to": "2015-09"
-    },
-    {
-     "kind": "work",
-     "co": "UBS",
-     "qual": "",
-     "field": "",
-     "from": "2015-09",
-     "to": "now"
-    },
-    {
-     "kind": "education",
-     "co": "Jaypee University of Information Technology",
-     "qual": "B.E.",
-     "field": "Electronics & Communication",
-     "from": "2001",
-     "to": "2005",
-     "source": "profile",
-     "closing": true
-    }
-   ]
-  },
   {
    "name": "Aman Kant",
    "status": "weaker",
@@ -87,7 +37,7 @@
   }
  ],
  "stats": {
-  "people": 172
+  "people": 228
  },
  "people": [
   {
@@ -2717,7 +2667,8 @@
      "source": "record",
      "closing": true
     }
-   ]
+   ],
+   "slug": "ashutosh-sharma"
   },
   {
    "name": "Khushboo Goyal",
@@ -12302,6 +12253,1072 @@
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
      "field": "Computer Science and Engineering",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Abhishek Bhardwaj",
+   "status": "record",
+   "url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Abhishek Gupta",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Abhishek Srivastava",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Aditya Jayesh Kothari",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Aditya Vikram Agarwal",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ajay Mittal",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Amit Kumar Singh",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Amit Mishra",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Anand Vibhuti",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Anjuri Gupta",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ankita Agarwal",
+   "status": "record",
+   "url": "https://linkedin.com/in/ankita06-agarwal",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ankur Gupta",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Anshul Sharma",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Aradhika Sinha",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ashish Krishna",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ashish Shukla",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Chhavi Agarwal",
+   "status": "record",
+   "url": "https://linkedin.com/in/chhavi-agarwal-3831667",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Deepti Sharma",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Devayani Singh",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Dipika Mehta",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Gaurav Agrawal",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Gunjan Mullick",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Harsh Kumar Shahi",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Hiren Nagar",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Kumar Rahul",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Manish Batho",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Mayank Tripathi",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Mitesh Kumar Bizoara",
+   "status": "record",
+   "url": "https://linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Mohit Kumar",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Mrunal Moghe",
+   "status": "record",
+   "url": "https://linkedin.com/in/mrunalmoghe",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Namrata Bharti",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Oggu Prasheel Kiran",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Pallabi",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Parikh Jashan Shirish",
+   "status": "record",
+   "url": "https://linkedin.com/in/jashanparikh",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Pradeep Kumar",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Priyanka Kanwar",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Punit Kumar Singh",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ravesh Rahul",
+   "status": "record",
+   "url": "https://www.linkedin.com/in/ravesh-r-b7876212",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Robin Singh",
+   "status": "record",
+   "url": "https://linkedin.com/in/robin-singh-2b0bb04",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Sathi Konda Reddy",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Saurabh Sharma",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Shachi Shukla",
+   "status": "record",
+   "url": "https://linkedin.com/in/shachi-shukla",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Shruti Agarwal",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Shubhav Sharma",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Sidharth Thakur",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Srikanth Showri C.R.",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Taru Gupta",
+   "status": "record",
+   "url": "",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Vaibhav Srivastava",
+   "status": "record",
+   "url": "https://linkedin.com/in/vaibhav-srivastava-ab675818",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Valy Kumar Dwivdei",
+   "status": "record",
+   "url": "https://linkedin.com/in/valy-dwivedi",
+   "branch": "Information Technology",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Vani",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Varun Akurathi",
+   "status": "record",
+   "url": "https://linkedin.com/in/varunakurathi",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ved Praveen Arya",
+   "status": "record",
+   "url": "https://linkedin.com/in/parecejiit",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Vineet Kumar Pathak",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Yashwant Singh",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Ashutosh Sharma",
+   "slug": "ashutosh-sharma-2",
+   "status": "record",
+   "url": "",
+   "branch": "Electronics and Communication",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Abhishek Kumar Singh",
+   "slug": "abhishek-kumar-singh",
+   "status": "record",
+   "url": "",
+   "branch": "Computer Science",
+   "current": null,
+   "timeline": [
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Computer Science",
      "from": "2001",
      "to": "2005",
      "source": "record",

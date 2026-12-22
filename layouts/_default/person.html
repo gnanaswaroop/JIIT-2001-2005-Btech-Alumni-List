@@ -6,9 +6,11 @@
 {{ $people := slice }}
 {{ range $cid, $cc := $b }}{{ if ne $cid "meta" }}{{ range $cc.alumni }}{{ $people = $people | append . }}{{ end }}{{ end }}{{ end }}
 {{ $career := dict }}
-{{ range $c.careers.people }}
+{{/* A row's own career entry is the one carrying its slug. The profile URL and then the name are fallbacks for entries written before slugs, and for a name two people share. */}}
+{{ range $c.careers.people }}{{ if and $p.slug .slug (eq .slug $p.slug) }}{{ $career = . }}{{ end }}{{ end }}
+{{ if not $career }}{{ range $c.careers.people }}
   {{ if and $p.profile_url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $p.profile_url))) }}{{ $career = . }}{{ end }}
-{{ end }}
+{{ end }}{{ end }}
 {{ if not $career }}{{ range $c.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}{{ end }}
 {{/* The stale note belongs to the row's headline. When the headline already names the company of the job running now, it is current and the note would contradict it. */}}
 {{ $nowCo := "" }}
