@@ -1,7 +1,8 @@
 {{/* A still world map with a dot per person. Takes a slice of people. */}}
+{{/* The land behind these pins is drawn by the stylesheet, from the cached
+     file in /map/, so the home page carries only the dots. */}}
 {{ $world := site.Data.shared.world }}
 <svg class="map" viewBox="0 0 {{ $world.width }} {{ $world.height }}" role="img" aria-label="World map of where alumni are">
-  <g class="land">{{ range $world.paths }}<path d="{{ . }}"></path>{{ end }}</g>
   <g class="pins">
     {{ range . }}{{ if .lat }}
     <circle cx="{{ div (mul (add .lng 180.0) 1000.0) 360.0 }}" cy="{{ div (mul (sub 90.0 .lat) 500.0) 180.0 }}" r="3" class="pin{{ if .region_pin }} region{{ end }}"></circle>

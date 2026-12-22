@@ -1,7 +1,7 @@
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url({{ .inter }}) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url({{ .interExt }}) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url({{ .lora }}) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url({{ .loraExt }}) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 /* Two families, five sizes and one hero, declared once. Nothing below names a
    font or a size of its own: it asks for a token. */
 :root {
@@ -35,9 +35,12 @@
   --accent: #24483a;
   --on-accent: #ffffff;
   --rust: #a2402a;
-  --land: #d3e0d3;
   --map-water: #eaf0e8;
-  --land-stroke: #bccbbc;
+  /* The land is a content-hashed file of its own, drawn behind the pins, so it
+     is cached once across every page instead of sitting in each page's HTML.
+     These are the addresses of the light, dark and home-atlas drawings. */
+  --land-img: url({{ .light }});
+  --land-img-atlas: url({{ .atlas }});
   --warn-border: #dcc9a2;
   --warn-bg: #f7efdf;
   --warn-ink: #7a5c1f;
@@ -73,8 +76,7 @@
     --accent: #a9cdb9;
     --on-accent: #10180f;
     --rust: #e08a70;
-    --land: #22302a;
-    --land-stroke: #3f5147;
+    --land-img: url({{ .dark }});
     --map-water: #0e1511;
     --warn-border: #7a6435;
     --warn-bg: #2b2415;
@@ -110,8 +112,7 @@
     --accent: #a9cdb9;
     --on-accent: #10180f;
     --rust: #e08a70;
-    --land: #22302a;
-    --land-stroke: #3f5147;
+    --land-img: url({{ .dark }});
     --map-water: #0e1511;
     --warn-border: #7a6435;
     --warn-bg: #2b2415;
@@ -212,8 +213,7 @@ html:not(.js) .no-js-note { display: block; }
 .atlas-head, .atlas-foot { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 16px 20px; }
 .atlas-head span:first-child { font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .atlas-foot a { color: #f0b28c; font-weight: 600; text-decoration: none; }
-.atlas .map { border-radius: 0; background: #1a332b; }
-.atlas .map .land path { fill: #2b4c40; stroke: #3b5e50; }
+.atlas .map { border-radius: 0; background-color: #1a332b; background-image: var(--land-img-atlas); background-size: 100% 100%; background-repeat: no-repeat; }
 .atlas .map .pin { fill: #f0b28c; }
 .atlas .map .pin.region { fill: none; stroke: #f0b28c; stroke-width: 1.2; }
 .tile { display: flex; align-items: center; gap: 28px; padding: 22px 24px; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; }
@@ -230,8 +230,7 @@ html:not(.js) .no-js-note { display: block; }
 
 /* The map and its panel. */
 .map-block { margin: 0 0 8px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--raised); }
-.map { width: 100%; height: auto; display: block; background: var(--map-water); border-radius: 11px 11px 0 0; }
-.map .land path { fill: var(--land); stroke: var(--land-stroke); stroke-width: 0.5; }
+.map { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; height: auto; display: block; background-color: var(--map-water); background-image: var(--land-img); background-size: 100% 100%; background-repeat: no-repeat; border-radius: 11px 11px 0 0; }
 .map .pin { fill: var(--rust); }
 .map .pin.region { fill: none; stroke: var(--rust); stroke-width: 1.2; }
 .map-panel { padding: 20px 22px; }
@@ -800,6 +799,9 @@ html.card-open, html.card-open body { overflow: hidden; }
    list changes: the phone list has no Edit, and the review page keeps its own
    boxed button. */
 .edit-icon { display: none; }
+/* The icons a page repeats are defined once, in a zero-size svg at the end of
+   the body, and pointed at with <use>. It must not take up room of its own. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 @container (min-width: 660px) {
   /* One caption line, and the gap the column keeps between its items. */
   #list .row { --link-line: calc(var(--fs-caption) * 1.55); --link-gap: 6px; }

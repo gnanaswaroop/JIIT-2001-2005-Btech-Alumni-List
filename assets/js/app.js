@@ -702,6 +702,12 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function applyView() {
         svg.setAttribute('viewBox', view.x0 + ' ' + view.y0 + ' ' + view.w + ' ' + (view.w / 2));
+        // The land is a cached file behind the pins rather than part of this
+        // svg, so it is given the same window the viewBox shows: the file is
+        // scaled and offset to match, which keeps every dot on its country.
+        svg.style.backgroundSize = (W / view.w * 100) + '% ' + (H / (view.w / 2) * 100) + '%';
+        svg.style.backgroundPosition = (W > view.w ? view.x0 / (W - view.w) * 100 : 0) + '% ' +
+            (H > view.w / 2 ? view.y0 / (H - view.w / 2) * 100 : 0) + '%';
         var atWorld = view.w >= W - 0.5;
         resetButton.disabled = atWorld;
         zoomOutButton.disabled = atWorld;
