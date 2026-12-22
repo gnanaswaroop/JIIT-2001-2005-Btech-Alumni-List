@@ -341,6 +341,9 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 /* Person pages, and the same card opened over the list. */
 .person { position: relative; }
 .person-head { display: flex; gap: 20px; align-items: flex-start; padding: 28px; border-radius: 12px; background: var(--raised); }
+.person-photo-wrap { display: inline-flex; flex: none; }
+.person-head .status-mark { width: 18px; height: 18px; right: -3px; bottom: -3px; box-shadow: 0 0 0 2px var(--raised); }
+.person-head .status-mark svg { width: 16px; height: 16px; }
 .person-head > div { min-width: 0; }
 .person-photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: var(--fs-title); background: var(--surface); }
 .person-head h1 { margin: 0 0 8px; font-size: var(--fs-name); }
@@ -537,8 +540,9 @@ html.card-open, html.card-open body { overflow: hidden; }
   }
   /* The wrapper and its text column stop being boxes, so the name, the status,
      the career and the place can take their own places in the row grid. */
-  .row-alum, .row-alum > div, .row-alum > .row-avatar { display: contents; }
-  .row-avatar > .photo-button, .row-avatar > .avatar { grid-area: av; width: 30px; height: 30px; align-self: center; }
+  .row-alum, .row-alum > div { display: contents; }
+  .row-avatar { grid-area: av; display: inline-flex; align-self: center; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { width: 30px; height: 30px; }
   .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
   /* On a phone the state is a word with the mark beside it, on the name line,
      so the legend under the heading has nothing left to explain. */
@@ -625,18 +629,18 @@ html.card-open, html.card-open body { overflow: hidden; }
    it takes its own line, where there is no room beside the branch select. */
 .controls .list-total { margin-left: auto; align-self: center; }
 @media (max-width: 759px) { .controls .list-total { flex-basis: 100%; margin-left: 0; } }
-/* The state of a record as a mark on the name line. On the wide list the mark
-   takes the place of the status line, which is what makes the row shorter; on a
-   phone the pill still carries the words, so the mark stays out of the way there.
-   The two states differ in shape (a tick, a question mark) as well as in colour. */
-.status-mark { display: none; }
+/* The tick that says a record was read from the person's own profile. It sits on
+   the photo's corner at every width, on a photo and on an initials disc alike, so
+   the state of a row reads the same on a phone as on a wide screen. Only verified
+   records carry it: an unmarked row is simply one nobody has verified, which is
+   the default state and needs no mark of its own. */
+.status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
+.status-mark svg { display: block; }
+.row-avatar, .person-photo-wrap { position: relative; }
 .list-legend { display: none; }
 @media (min-width: 760px) {
 @container (min-width: 660px) {
-  .row-avatar { position: relative; display: inline-flex; flex: none; }
-  .status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--ink-3); }
-  .status-mark svg { display: block; }
-  .status-mark.is-verified { color: var(--accent); }
+  .row-avatar { display: inline-flex; flex: none; }
   /* The words are gone on this width, so the line that held them goes too. */
   .row-status { display: none; }
   .row-alum > div { min-height: 0; }
@@ -692,14 +696,11 @@ html.card-open, html.card-open body { overflow: hidden; }
   #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
 }
 
-/* The state on a phone is the word with the mark beside it, so the legend under
-   the heading is dropped there rather than saying the same thing twice. These
-   rules come last so they hold across the whole phone width, where the row's own
-   container is already wide enough to switch the wide list on. */
+/* On a phone the badge on the photo is the only statement of the state: no words
+   beside it and no legend under the heading, because there is nothing left to
+   explain. These rules come last so they hold across the whole phone width, where
+   the row's own container is already wide enough to switch the wide list on. */
 @media (max-width: 759px) {
-  .row-status { grid-area: word; margin: 0; display: inline-flex; align-items: center; justify-self: end; }
-  .row-avatar > .status-mark { grid-area: mark; position: static; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; align-self: center; justify-self: end; background: none; box-shadow: none; color: var(--ink-3); }
-  .row-avatar > .status-mark.is-verified { color: var(--accent); }
-  .row-avatar > .status-mark svg { display: block; width: 16px; height: 16px; }
+  .row-status { display: none; }
   .list-legend { display: none; }
 }
