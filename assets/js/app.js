@@ -1033,7 +1033,7 @@ initLightbox(document);
 })();
 
 // Corrections: a card that is not confirmed can be edited, in the directory and
-// on the review page. Nothing is stored or posted; "Save" opens the sender's own
+// on the review page. Nothing is stored or posted; "Open email" opens the sender's own
 // mail app with the changes, addressed to the Instinct mailbox.
 (function () {
     var review = document.getElementById('review');
@@ -1133,14 +1133,14 @@ initLightbox(document);
         form.appendChild(field('Anything else?', 'Note', '', note));
 
         var actions = element('div', 'edit-actions');
-        var save = element('button', 'btn', 'Save');
+        var save = element('button', 'btn', 'Open email');
         save.type = 'submit';
-        var cancel = element('button', 'btn btn-ghost', 'Cancel');
+        var cancel = element('button', 'btn btn-ghost', 'Close');
         cancel.type = 'button';
         actions.appendChild(save);
         actions.appendChild(cancel);
         form.appendChild(actions);
-        var hint = 'Save opens an email with your changes in your own mail app. Nothing is saved on this site.';
+        var hint = 'Open email writes your change into your own mail app, addressed to the list\u2019s maintainer. Nothing is saved on this site.';
         var said = element('p', 'edit-status', hint);
         said.setAttribute('aria-live', 'polite');
         form.appendChild(said);
