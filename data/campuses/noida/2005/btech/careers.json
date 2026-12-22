@@ -1,6 +1,41 @@
 {
  "generated": "2026-12-22",
- "outside": [],
+ "outside": [
+  {
+   "name": "Aman Kant",
+   "status": "weaker",
+   "source": "alumnius.net, 2006 tab",
+   "why": "Two Jaypee lines that conflict: 2002 - 2006 and 2001 - 2005, B.Tech Biotechnology. Biotechnology is not a branch on the record at all, and the two ranges cannot both be right.",
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "Creades Technologies",
+     "qual": "",
+     "field": "",
+     "from": "2005-04",
+     "to": "2006-07"
+    },
+    {
+     "kind": "work",
+     "co": "BioXcel Corporation",
+     "qual": "",
+     "field": "",
+     "from": "2006-06",
+     "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee University of Information Technology",
+     "qual": "B.Tech",
+     "field": "Biotechnology",
+     "from": "2002",
+     "to": "2006",
+     "source": "profile",
+     "closing": true
+    }
+   ]
+  }
+ ],
  "stats": {
   "people": 227
  },
@@ -10972,6 +11007,14 @@
    "branch": "Information Technology",
    "current": null,
    "timeline": [
+    {
+     "kind": "record",
+     "co": "vCustomer",
+     "qual": "",
+     "field": "",
+     "from": "",
+     "to": ""
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
