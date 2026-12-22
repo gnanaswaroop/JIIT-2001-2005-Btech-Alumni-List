@@ -11034,17 +11034,36 @@
    ]
   },
   {
-   "name": "P. Vishnu Chaitanya",
-   "status": "unresolved",
-   "url": "",
+   "name": "Vishnu Paturi",
+   "status": "confirmed",
+   "url": "https://www.linkedin.com/in/vpaturi/",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Amazon Web Services (AWS)",
+    "from": "2020"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Amazon Web Services (AWS)",
+     "qual": "Product Security Engineering Leader",
+     "field": "",
+     "from": "2020",
+     "to": "now"
+    },
     {
      "kind": "record",
      "co": "Naturesoft",
      "qual": "",
      "field": "",
+     "from": "",
+     "to": ""
+    },
+    {
+     "kind": "education",
+     "co": "George Mason University",
+     "qual": "M.S.",
+     "field": "Information Security & Assurance",
      "from": "",
      "to": ""
     },
@@ -11061,10 +11080,28 @@
    ],
    "path": [
     {
+     "co": "Amazon Web Services (AWS)",
+     "from": "2020",
+     "to": "now",
+     "tag": ""
+    },
+    {
      "co": "Naturesoft",
      "from": "",
      "to": "",
      "tag": "record"
+    },
+    {
+     "co": "George Mason University",
+     "from": "",
+     "to": "",
+     "tag": ""
+    },
+    {
+     "co": "Jaypee Institute of Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "tag": ""
     }
    ]
   },

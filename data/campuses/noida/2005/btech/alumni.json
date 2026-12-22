@@ -2861,35 +2861,6 @@
   "last_source": ""
  },
  {
-  "name": "P. Vishnu Chaitanya",
-  "name_note": "",
-  "name_inferred": false,
-  "role": "",
-  "company": "Nature Soft",
-  "location": "Not stated on the record",
-  "branch": "Computer Science",
-  "branch_manual": "",
-  "branch_source": "institution",
-  "profile_url": "",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "Unresolved: the LinkedIn URL this row used to carry is Chaitanya Ravi's profile, a different person, so it has been removed and no profile or photo is on record for this row. The branch and employer come from JIIT's own campus placement page for the 2005 batch, which lists this student under Computer Science as placed with Nature Soft. There is no address on the record.",
-  "sources": [
-   {
-    "label": "JIIT campus placement page, 2005 batch (archived)",
-    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-   }
-  ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T15:20:02+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
- },
- {
   "name": "Pallav Paliwal",
   "name_note": "",
   "name_inferred": false,
@@ -4974,6 +4945,38 @@
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
   "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
+ {
+  "name": "Vishnu Paturi",
+  "name_note": "",
+  "also_known_as": ["P. Vishnu Chaitanya"],
+  "name_inferred": false,
+  "role": "Product Security Engineering Leader",
+  "company": "Amazon Web Services (AWS)",
+  "location": "Arlington, Virginia, United States",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "https://www.linkedin.com/in/vpaturi/",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "lat": 38.8816,
+  "lng": -77.091,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "",
+  "sources": [
+   {
+    "label": "JIIT campus placement page, 2005 batch (archived)",
+    "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T08:52:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
