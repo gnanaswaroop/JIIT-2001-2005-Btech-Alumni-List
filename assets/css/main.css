@@ -579,29 +579,25 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.muted { grid-area: place; }
   .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.stale { grid-column: 2 / -1; grid-row: 4; }
   .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; }
-  /* On a phone the Edit button belongs on the person's own page, not under a row
-     in the list. The review page keeps its own, because that page is where
-     corrections are made in bulk. */
-  #list .row-edit { display: none; }
-  /* The review page keeps its way into a correction, but on a phone it is the
-     same small pencil as the wide list, with no word: it joins the controls at
-     the end of the place line instead of taking a line of its own. The box is
-     the icon, so no row gets taller; the target around it is 36 by 44 and stops
-     short of the LinkedIn icon's own. */
-  #review .row-edit { grid-area: links; justify-self: end; align-self: center; display: flex; align-items: center; }
-  #review .row:has(.row-edit) .row-links { padding-right: 36px; }
-  #review .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
-  #review .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; }
-  #review .row-edit .edit-open .edit-word { display: none; }
-  #review .row-edit .edit-open::after { content: ""; position: absolute; inset: -12px -6px; }
-  #review .row-edit .edit-open:hover { background: var(--raised); }
-  #review .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); background: var(--raised); }
-  #review .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* The way into a correction, on both pages: the small pencil the wide list
+     uses, with no word, joining the controls at the end of the place line
+     instead of taking a line of its own. The box is the icon, so no row gets
+     taller; the target around it is 36 by 44 and stops short of the LinkedIn
+     icon's own. */
+  :is(#list, #review) .row-edit { grid-area: links; justify-self: end; align-self: center; display: flex; align-items: center; }
+  :is(#list, #review) .row:has(.row-edit) .row-links { padding-right: 36px; }
+  :is(#list, #review) .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
+  :is(#list, #review) .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; }
+  :is(#list, #review) .row-edit .edit-open .edit-word { display: none; }
+  :is(#list, #review) .row-edit .edit-open::after { content: ""; position: absolute; inset: -12px -6px; }
+  :is(#list, #review) .row-edit .edit-open:hover { background: var(--raised); }
+  :is(#list, #review) .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); background: var(--raised); }
+  :is(#list, #review) .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* With its form open the control goes back to a row of its own, full width,
      above the fields, the way it sits on the wide list. */
-  #review .row:has(.edit-form:not([hidden])) .row-edit { grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
-  #review .row:has(.row-place .detail.stale):has(.row-place .detail.muted):has(.edit-form:not([hidden])) .row-edit { grid-row: 5 / 6; }
-  #review .row:has(.edit-form:not([hidden])) .row-links { padding-right: 0; }
+  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-edit { grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
+  :is(#list, #review) .row:has(.row-place .detail.stale):has(.row-place .detail.muted):has(.edit-form:not([hidden])) .row-edit { grid-row: 5 / 6; }
+  :is(#list, #review) .row:has(.edit-form:not([hidden])) .row-links { padding-right: 0; }
 }
 
 /* The review page is a work list: cards you scan and correct, not a directory.
