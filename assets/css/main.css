@@ -275,6 +275,13 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .az-label { margin-right: 6px; font-size: var(--fs-caption); color: var(--ink-3); }
 .az-key { font: inherit; font-size: var(--fs-caption); font-weight: 600; width: 25px; height: 26px; border: 0; border-radius: 5px; background: transparent; color: var(--accent); cursor: pointer; }
 .az-key:hover { background: var(--raised); }
+.az-key.is-empty, .az-key:disabled { color: var(--ink-3); opacity: 0.4; cursor: default; background: transparent; }
+.filter-active { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.filter-active [hidden] { display: none; }
+.place-chip, .clear-filters { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--control-line); border-radius: 999px; cursor: pointer; }
+.place-chip { color: var(--ink); }
+.place-chip-x { color: var(--ink-3); font-size: var(--fs-body); line-height: 1; }
+.place-chip:hover, .clear-filters:hover { background: var(--surface-hover); }
 .list-total { margin: 0; font-size: var(--fs-caption); color: var(--ink-3); white-space: nowrap; }
 .split-list { container-type: inline-size; }
 .list { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); overflow: hidden; }
@@ -731,6 +738,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .map-zoom button, .map-block.is-full .map-zoom button { min-width: 44px; height: 44px; }
   .map-full-toggle { width: 44px; height: 44px; }
   .map-card-close { width: 44px; height: 44px; }
+  .place-chip, .clear-filters { min-height: 44px; }
   :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px; }
   /* On a phone the state is a green ring around the photo itself, the same green
      as the tick and drawn outside the disc, so it never covers the face or the

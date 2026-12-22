@@ -56,7 +56,62 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (empty) empty.hidden = count > 0;
         if (foot) foot.hidden = onPage >= count;
         if (pageStatus) pageStatus.textContent = 'Showing ' + onPage + ' of ' + count + ' profiles';
+        updateFilterUI();
         if (!keepPage) document.dispatchEvent(new Event('listfilter'));
+    }
+
+    // What the reader has narrowed to, shown under the filters so it can be seen
+    // and undone: the place a map card was about, and one action that clears
+    // everything at once.
+    var chip = document.getElementById('place-chip');
+    var chipLabel = document.getElementById('place-chip-label');
+    var clearBtn = document.getElementById('clear-filters');
+
+    function updateFilterUI() {
+        if (clearBtn) clearBtn.hidden = !(query || branch || stale || JIIT.filter.keys);
+        if (chip) {
+            var show = !!(JIIT.filter.keys && JIIT.placeLabel);
+            if (show) chipLabel.textContent = JIIT.placeLabel;
+            chip.hidden = !show;
+        }
+        // A letter with nobody behind it cannot be a jump, so it says so.
+        Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
+            var letter = key.getAttribute('data-letter');
+            var has = rows.some(function (row) {
+                if (row.hidden) return false;
+                var names = (row.getAttribute('data-name') || '').toUpperCase().split('|')
+                    .concat((row.getAttribute('data-aka') || '').toUpperCase().split('|'));
+                return names.some(function (n) { return n.indexOf(letter) === 0; });
+            });
+            key.classList.toggle('is-empty', !has);
+            key.disabled = !has;
+        });
+    }
+
+    JIIT.updateFilterUI = updateFilterUI;
+    JIIT.placeLabel = '';
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            query = '';
+            branch = '';
+            stale = '';
+            if (search) search.value = '';
+            if (branchSelect) branchSelect.value = '';
+            if (staleSelect) staleSelect.value = '';
+            if (JIIT.clearPlace) JIIT.clearPlace();
+            JIIT.filter.keys = null;
+            apply();
+        });
+    }
+
+    if (chip) {
+        chip.addEventListener('click', function () {
+            if (JIIT.clearPlace) JIIT.clearPlace();
+            JIIT.filter.keys = null;
+            JIIT.placeLabel = '';
+            apply();
+        });
     }
 
     JIIT.apply = apply;
@@ -304,7 +359,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var cardSub = card.querySelector('.map-card-sub');
     var cardRows = card.querySelector('.map-card-rows');
     var cardAll = card.querySelector('.map-card-all');
-    card.querySelector('.map-card-close').addEventListener('click', function () { clearPick(); });
+    card.querySelector('.map-card-close').addEventListener('click', function () { dismissCard(); });
 
     // The card's link takes the reader to the list it already filtered, rather
     // than opening a second view of the same people.
@@ -321,9 +376,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
-        // Escape steps out one layer at a time: the pin card first, then the
-        // full screen map.
-        if (!card.hidden) { clearPick(); return; }
+        // Escape steps out one layer at a time: the pin card first, then the place
+        // it was about, then the full screen map.
+        if (!card.hidden) { dismissCard(); return; }
+        if (picked) { clearPick(); return; }
         if (fullOpen) setFull(false);
     });
 
@@ -487,6 +543,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         (list || []).forEach(function (place) { pickedPlaces += (place.labels || []).length || 1; });
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
+        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + picked.length + (picked.length === 1 ? ' person' : ' people');
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -503,10 +560,21 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedPlaces = 0;
         pickedPin = null;
         JIIT.filter.keys = null;
+        JIIT.placeLabel = '';
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
         render();
+        card.hidden = true;
+        placeCard();
+    }
+
+    JIIT.clearPlace = clearPick;
+
+    // Closing a card keeps the place it was about: the list stays narrowed and the
+    // chip under the filters says which place, so nothing is lost by reading on.
+    function dismissCard() {
+        if (card.hidden) return;
         card.hidden = true;
         placeCard();
     }

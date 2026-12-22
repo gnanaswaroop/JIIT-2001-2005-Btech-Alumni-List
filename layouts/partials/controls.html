@@ -29,6 +29,10 @@
     </select>
     {{ end }}
   </div>
+  <div class="filter-active">
+    <button type="button" class="place-chip" id="place-chip" hidden aria-label="Clear the place filter"><span id="place-chip-label"></span><span class="place-chip-x" aria-hidden="true">&times;</span></button>
+    <button type="button" class="clear-filters" id="clear-filters" hidden>Clear filters</button>
+  </div>
   <div class="az" role="group" aria-label="Jump to a letter">
     <span class="az-label">Jump to:</span>
     {{ range $letters }}<button type="button" class="az-key" data-letter="{{ . }}">{{ . }}</button>{{ end }}
