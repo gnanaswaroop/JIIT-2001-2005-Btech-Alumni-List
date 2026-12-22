@@ -164,34 +164,6 @@ def escape(text, in_property=False):
     return text.replace(":", "%3A").replace(",", "%2C") if in_property else text
 
 
-def keyed_rows(rows):
-    """(key, row) pairs: the name's anchor, with -2, -3 for later rows of the same name."""
-    seen, pairs = {}, []
-    for row in rows:
-        slug = anchorize(row.get("name"))
-        if slug in seen:
-            seen[slug] += 1
-            key = "%s-%d" % (slug, seen[slug])
-        else:
-            seen[slug] = 1
-            key = slug
-        pairs.append((key, row))
-    return pairs
-
-
-def anchorize(name):
-    """Hugo's anchorize: lower case, every run of non-alphanumerics becomes one dash."""
-    out, dash = [], False
-    for ch in str(name).lower():
-        if ch.isalnum():
-            out.append(ch)
-            dash = False
-        elif not dash:
-            out.append("-")
-            dash = True
-    return "".join(out).strip("-")
-
-
 def data_findings(base, head, path):
     """Field checks on the people files: city-level places and coarse pins."""
     def load(ref):
@@ -209,24 +181,28 @@ def data_findings(base, head, path):
     names = [row.get("name") for row in after]
     if len(set(map(str, names))) != len(names):
         yield 0, "two rows with one name"
-    # Each row is compared with its own earlier row. Rows that share a name are told
-    # apart by a counter, the same way stamp_updated.py and the templates count them.
-    known = dict(keyed_rows(before))
-    for key, row in keyed_rows(after):
+    # A new row is compared with every earlier row of the same name. A repeated name
+    # does not say which earlier row a new one belongs to, so a value that matches any
+    # of them is not a change, and no position or counter is trusted.
+    by_name = {}
+    for row in before:
+        by_name.setdefault(str(row.get("name")), []).append(row)
+    for row in after:
         if row in before:
             continue
-        old = known.get(key, {})
+        olds = by_name.get(str(row.get("name")), [])
         place = str(row.get("location") or "")
-        if place != str(old.get("location") or "") and (re.search(r"\d", place) or place.count(",") > 2):
+        if place not in {str(o.get("location") or "") for o in olds} and (re.search(r"\d", place) or place.count(",") > 2):
             yield 0, "location finer than a city"
         for key in ("lat", "lng"):
             value = row.get(key)
-            if value == old.get(key) or value is None:
+            if value is None or any(value == o.get(key) for o in olds):
                 continue
             yield 0, "map pin changed"
             if not isinstance(value, (int, float)) or Decimal(repr(value)).as_tuple().exponent < -4:
                 yield 0, "precise coordinates"
-        for key in set(row) - set(old):
+        known_keys = set().union(*(set(o) for o in olds)) if olds else set()
+        for key in set(row) - known_keys:
             if re.search(r"(?i)phone|mobile|address|e-?mail|gps|birth|dob", key):
                 yield 0, "personal-information field"
 
