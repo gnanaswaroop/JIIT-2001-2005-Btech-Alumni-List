@@ -30,55 +30,9 @@ def git(*args):
     return subprocess.check_output(["git", *args], encoding="utf-8", stderr=subprocess.DEVNULL)
 
 
-def anchorize(name):
-    """Hugo's anchorize: lower case, every run of non-alphanumerics becomes one dash."""
-    out, dash = [], False
-    for ch in str(name).lower():
-        if ch.isalnum():
-            out.append(ch)
-            dash = False
-        elif not dash:
-            out.append("-")
-            dash = True
-    return "".join(out).strip("-")
-
-
-def slug_list(rows):
-    """One slug per row, counted the way content/_content.gotmpl counts a repeated name."""
-    seen, out = {}, []
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        slug = anchorize(row.get("name"))
-        if slug in seen:
-            seen[slug] += 1
-            slug = "%s-%d" % (slug, seen[slug])
-        else:
-            seen[slug] = 1
-        out.append(slug)
-    return out
-
-
 def rows_by_name(payload, key=None):
-    """Rows keyed by slug, so two people who share a name stay apart.
-
-    An entry that carries its own slug uses it; anything else falls back to the
-    anchorized name, which is what the templates build for a name used once.
-    """
     rows = payload[key] if key else payload
-    rows = [r for r in rows if isinstance(r, dict) and r.get("name")]
-    computed = slug_list(rows)
-    keys, taken = [], set()
-    for i, row in enumerate(rows):
-        slug = row.get("slug") or computed[i]
-        if slug in taken:
-            # An entry without a slug must not take a key another row already holds.
-            slug, n = computed[i], 2
-            while slug in taken:
-                slug, n = "%s-%d" % (computed[i], n), n + 1
-        taken.add(slug)
-        keys.append(slug)
-    return dict(zip(keys, rows))
+    return {r.get("name"): r for r in rows if isinstance(r, dict) and r.get("name")}
 
 
 def rows_at(revision, path, key):
@@ -148,9 +102,9 @@ def status_for(row, person):
     return "unverified", "Unverified"
 
 
-def span(text, name, start=0):
+def span(text, name):
     key = '"name": "%s"' % name
-    i = text.index(key, start)
+    i = text.index(key)
     depth = 0
     j = i - 1
     while j >= 0:
@@ -214,30 +168,24 @@ def main():
     people = rows_by_name(careers, key="people")
 
     counts = {}
-    slugs = slug_list(alumni)
-    for row, row_slug in zip(alumni, slugs):
+    for row in alumni:
         name = row.get("name")
-        here, there = alumni_when.get(row_slug), careers_when.get(row_slug)
+        here, there = alumni_when.get(name), careers_when.get(name)
         stamps = [t[0] for t in (here, there) if t]
         if stamps:
             row["updated_at"] = max(stamps)
         # the source behind that change, when the commit that made it added exactly one
         row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
-        slug, label = status_for(row, people.get(row_slug))
+        slug, label = status_for(row, people.get(name))
         row["status"] = slug
         row["status_label"] = label
         counts[slug] = counts.get(slug, 0) + 1
 
     # write the fields back into the file text without reformatting it
-    # Two rows can share a name, so each block is found after the one written before it.
     text = alumni_path.read_text(encoding="utf-8")
-    cursor = 0
     for row in alumni:
         name = row.get("name")
-        lo, hi = span(text, name, cursor)
-        block = put_fields(text[lo:hi], name, row)
-        text = text[:lo] + block + text[hi:]
-        cursor = lo + len(block)
+        text = put_fields(text, name, row)
     alumni_path.write_text(text, encoding="utf-8", newline="\n")
     print("stamped", len(alumni), "rows:", counts)
 
