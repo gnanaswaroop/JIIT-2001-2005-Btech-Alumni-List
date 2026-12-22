@@ -441,6 +441,14 @@ html.card-open, html.card-open body { overflow: hidden; }
 .review-list .row { cursor: default; }
 .review-list .row:hover { background: transparent; }
 .row-edit { grid-column: 1 / -1; cursor: auto; }
+
+/* On a wide screen the Edit button sits at the right edge of the row, in line
+   with the row's other actions, instead of at the left where it reads as the
+   start of a new line. An opened form still takes the whole width beneath it. */
+@media (min-width: 760px) {
+  #list .row-edit { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  #list .row-edit .edit-form { width: 100%; }
+}
 .edit-open { min-height: 32px; padding: 0 14px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
 .edit-open[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .edit-form { display: grid; gap: 10px; margin-top: 10px; }
