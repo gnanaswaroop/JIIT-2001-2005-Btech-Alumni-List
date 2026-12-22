@@ -974,7 +974,7 @@
   "lng": -122.33,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is theirs. The profile was read on 21 December 2026 through SocialTap: it places them in the Greater Seattle Area, at Microsoft as Senior Director of AI Product Management since May 2020, after Indeed from 2018, and its education block carries Carnegie Mellon's Tepper School for an MBA and Jaypee Institute of Information Technology for a B.S. in Computer Science. The Jaypee entry shows no years in the public view, so the 2001-2005 batch here rests on the institute's placement record and the owner's hand check rather than on the profile's dates. The header follows the profile rather than the 2005 placement record, which had Accenture. No photo is visible on the profile, so the row keeps its initials.",
+  "caveat": "Profile supplied by the person who compiled this list on 20 December 2026 and checked by hand against the batch record; the URL is theirs. The profile was read on 21 December 2026 through SocialTap: it places them in the Greater Seattle Area, at Microsoft as Senior Director of AI Product Management since May 2020, after Indeed from 2018, and its education block carries Carnegie Mellon's Tepper School for an MBA and Jaypee Institute of Information Technology for a B.S. in Computer Science. The Jaypee entry shows no years in the public view, so the 2001-2005 batch here rests on the institute's placement record and the owner's hand check rather than on the profile's dates. The header follows the profile rather than the 2005 placement record, which had Accenture. The photo here is the one the owner supplied on 22 December 2026; the profile itself shows none.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -5960,7 +5960,7 @@
   "lng": -74.006,
   "region_pin": true,
   "no_profile": true,
-  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of their name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York.",
+  "caveat": "The year line here comes from a mirror listing, not from a profile page I could open: a search of their name and its common spellings found no LinkedIn profile. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Information Technology, New York, and gives the employer as Empire Safety Council since November 2009, with the role as Social Marketing Administrator and Nucleus Software from July 2005 to January 2007 before it.",
   "sources": [
    {
     "label": "Alumnius listing",
