@@ -232,7 +232,7 @@ html:not(.js) .no-js-note { display: block; }
 
 /* The map and its panel. */
 .map-block { margin: 0 0 8px; border: 1px solid var(--hairline); border-radius: var(--r-lg); background: var(--raised); }
-.map { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; height: auto; display: block; background-color: var(--map-water); background-image: var(--land-img); background-size: 100% 100%; background-repeat: no-repeat; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.map { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; height: auto; display: block; background-color: var(--map-water); background-image: var(--land-img); background-size: 100% 100%; background-repeat: no-repeat; border-radius: calc(var(--r-lg) - 1px) var(--r-lg) 0 0; }
 .map .pin { fill: var(--rust); }
 .map .pin.region { fill: none; stroke: var(--rust); stroke-width: 1.2; }
 .map-panel { padding: 20px 22px; }
@@ -891,7 +891,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .map-card-name a:hover { text-decoration: underline; }
   .map-card-all:hover { background: var(--surface-hover); }
   .map-pick button:hover { background: var(--page); }
-  .az-key:hover { background: var(--raised); }
+  .az-key:hover:not(:disabled):not(.is-empty) { background: var(--raised); }
   .place-chip:hover, .clear-filters:hover { background: var(--surface-hover); }
   .row:hover { background: var(--page); }
   .person-link:hover { text-decoration: underline; }

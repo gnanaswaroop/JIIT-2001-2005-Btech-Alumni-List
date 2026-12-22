@@ -24,6 +24,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 (function () {
     var pressed = null;
     var pointer = null;
+    var startX = 0;
+    var startY = 0;
     function release() {
         if (pressed) pressed.classList.remove('is-touch-pressed');
         pressed = null;
@@ -36,7 +38,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (!target || target.matches(':disabled, input, select, textarea')) return;
         pressed = target;
         pointer = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
         pressed.classList.add('is-touch-pressed');
+    }, { capture: true, passive: true });
+    // The map pans without cancelling the pointer, so a drag ends the press too.
+    document.addEventListener('pointermove', function (event) {
+        if (event.pointerId === pointer && Math.hypot(event.clientX - startX, event.clientY - startY) > 10) release();
     }, { capture: true, passive: true });
     ['pointerup', 'pointercancel'].forEach(function (type) {
         document.addEventListener(type, function (event) {
