@@ -372,7 +372,13 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 @media (max-width: 759px) {
   .share { min-height: 44px; padding: 0 0.9rem; }
 }
-.photo-button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; flex: none; line-height: 0; display: inline-flex; }
+.photo-button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; flex: none; line-height: 0; display: inline-flex; position: relative; }
+/* The initial sits behind the photo, so a slow or failed image shows a letter
+   rather than an empty circle. */
+.photo-button::before { content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--raised); color: var(--ink-3); font-weight: 600; line-height: 1; }
+.row-avatar .photo-button::before { font-size: var(--fs-caption); }
+.person-head .photo-button::before { font-size: var(--fs-body); }
+.photo-button img { position: relative; }
 .photo-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 4vmin; background: var(--scrim); }
 .lightbox[hidden] { display: none; }

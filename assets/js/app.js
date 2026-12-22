@@ -296,7 +296,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'People at this place');
     card.innerHTML = '<div class="map-card-head"><div><h3 class="map-card-title"></h3><p class="map-card-sub"></p></div>' +
-        '<button type="button" class="map-card-close" aria-label="Close">\u00d7</button></div>' +
+        '<button type="button" class="map-card-close" aria-label="Close this card">\u00d7</button></div>' +
         '<ul class="map-card-rows"></ul>' +
         '<button type="button" class="map-card-all"></button>';
     frame.appendChild(card);
