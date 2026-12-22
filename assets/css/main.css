@@ -15,11 +15,13 @@
   --fs-hero: clamp(40px, 7vw, 66px);
   /* the person's name keeps the size it had before the scale: the page's one hero. */
   --fs-name: clamp(34px, 5vw, 54px);
+  --fs-name-narrow: 27px;
   --r-sm: 4px;
   --r-md: 8px;
   --r-lg: 12px;
   --r-pill: 999px;
   --r-round: 50%;
+  --r-photo-narrow: 10px;
   --press-duration: 120ms;
   --close-target: 44px;
   color-scheme: light dark;
@@ -599,10 +601,10 @@ html.card-open, html.card-open body { overflow: hidden; }
 .career-stop:last-child { border-bottom: 0; }
 .career-stop::before, .career-stop::after { display: none; }
 @media (max-width: 640px) {
-  .person-head { --profile-photo-size: 56px; --profile-photo-radius: 10px; padding: 18px 16px; }
+  .person-head { --profile-photo-size: 56px; --profile-photo-radius: var(--r-photo-narrow); padding: 18px 16px; }
   .person-head .kicker { min-height: 24px; }
   .identity-row { gap: 12px; margin-bottom: 14px; }
-  .identity-row h1 { font-size: 27px; line-height: 1.1; }
+  .identity-row h1 { font-size: var(--fs-name-narrow); line-height: 1.1; }
   .meta-block { padding-top: 12px; }
   .person-photo-wrap.is-verified::after { width: 12px; height: 12px; right: -3px; bottom: -3px; }
   .career-stop { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 16px; }
