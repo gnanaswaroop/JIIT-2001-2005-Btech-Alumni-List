@@ -1,0 +1,6 @@
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "REVIEW_RULES.md"
+      - "CONTRIBUTING.md"

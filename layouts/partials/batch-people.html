@@ -6,7 +6,12 @@
 {{- range $cid, $c := . -}}
   {{- if ne $cid "meta" -}}
     {{- $cmap := dict -}}
-    {{- range $c.careers.people -}}{{- $cmap = merge $cmap (dict .name .) -}}{{- end -}}
+    {{- $smap := dict -}}
+    {{- range $c.careers.people -}}
+      {{- $entry := . -}}
+      {{- $cmap = merge $cmap (dict $entry.name $entry) -}}
+      {{- with $entry.slug -}}{{- $smap = merge $smap (dict . $entry) -}}{{- end -}}
+    {{- end -}}
     {{- range $c.alumni -}}
       {{- $slug := .name | anchorize -}}
       {{- if index $seen $slug -}}
@@ -16,13 +21,17 @@
       {{- else -}}
         {{- $seen = merge $seen (dict $slug 1) -}}
       {{- end -}}
+      {{- $career := index $smap $slug -}}
+      {{- if not $career -}}{{- $career = index $cmap .name -}}{{- end -}}
       {{- $nowCo := "" -}}
-      {{- with index $cmap .name -}}{{- range .timeline -}}{{- if and (eq .kind "work") (eq .to "now") -}}{{- $nowCo = .co -}}{{- end -}}{{- end -}}{{- end -}}
+      {{- with $career -}}{{- range .timeline -}}{{- if and (eq .kind "work") (eq .to "now") -}}{{- $nowCo = .co -}}{{- end -}}{{- end -}}{{- end -}}
       {{- $headerCurrent := and $nowCo .company (eq $nowCo .company) -}}
-      {{- /* A confirmed card is taken as correct; the rest can be edited. */ -}}
-      {{- $status := "" -}}
-      {{- with index $cmap .name -}}{{- $status = .status | default "" -}}{{- end -}}
-      {{- $needsReview := or (ne $status "confirmed") (not .profile_url) (not .branch_group) -}}
+      {{- /* A verified card is taken as correct, so it is offered no correction,
+             with one exception: a verified row that is missing a branch or a
+             profile link is incomplete, so it stays open to a correction too.
+             Everything else, whether the record is out of date or unverified,
+             is open to a correction and listed on the review page. */ -}}
+      {{- $needsReview := or (ne .status "verified") (not .profile_url) (not .branch_group) -}}
       {{- $people = $people | append (merge . (dict "needsReview" $needsReview "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
     {{- end -}}
   {{- end -}}

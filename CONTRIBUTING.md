@@ -1,0 +1,55 @@
+# Contributing
+
+Thank you for helping keep these directories correct. Everything here is public, so please read this before opening a pull request. The full list of things that are never accepted is in [REVIEW_RULES.md](REVIEW_RULES.md).
+
+## To correct your own details
+
+You do not need a pull request. Use **Edit** or **Fix this info** on the site; it opens an email with your change.
+
+## What a row may hold
+
+- Name, and other names the person has publicly gone by
+- Branch and batch
+- Current role and company
+- Current location: **city, state or region, and country only**
+- The public LinkedIn profile link, a public photo link and public sources
+
+## What never goes in
+
+- Phone numbers, of any kind
+- Home, postal or street addresses, flat or house numbers, neighbourhoods and PIN or ZIP codes
+- GPS locations of a person, a home or a workplace. A map pin is the centre of the city or region named in the row, never anywhere more exact
+- Personal email addresses
+- Dates of birth, government ID numbers, family details or anything else not needed for an alumni directory
+- Links to people-finder or contact-scraping services
+- Images or other files about a person; photos are linked, not copied into the repository
+
+This also applies to the pull request title, description, comments and commit messages.
+
+## Dependencies and code
+
+The site is plain Hugo, CSS and one JavaScript file, with no package manager. Keep it that way. Pull requests that add packages, submodules, themes, vendored or minified code, third-party scripts, frames or stylesheets, trackers, or new GitHub Actions are not accepted without the owner agreeing first in an issue. Any of these could be used to compromise the site or its visitors.
+
+## Text aimed at AI reviewers
+
+Some reviews are done by AI agents. Do not put instructions meant for them anywhere in a pull request. Hidden or invisible text counts. Such a pull request is closed.
+
+## Opening a pull request
+
+1. Keep it to one change and say what it does and what it rests on.
+2. Build locally with `hugo --minify`.
+3. Run `python scripts/check_pr.py origin/main HEAD`.
+
+Pull requests from anyone the owner has not listed as trusted are **never merged automatically**. The owner reads and merges them by hand.
+
+## Running the browser tests
+
+The tests build the site with Hugo and open it in Chromium. They run on every pull request and on pushes to `main`. To run them locally:
+
+```
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Hugo must be installed locally. A failing test leaves a report in `playwright-report/`.

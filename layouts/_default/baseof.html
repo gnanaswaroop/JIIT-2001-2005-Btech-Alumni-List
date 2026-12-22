@@ -50,7 +50,7 @@
   {{- with $.Params.company }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- with $.Params.location }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
   {{- $shareText = delimit $bits " · " }}
-  {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText . }}{{ end }}
+  {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText (partial "branch-label.html" .) }}{{ end }}
   {{- $shareImage = printf "preview/%s/%s/%s.png" $.Params.campus $.Params.batch $.Params.slug | absURL | replaceRE "^http://" "https://" }}
   {{- $shareAlt = printf "%s, %s" $.Params.name $b.meta.rule }}
   {{- $who := $.Params.name }}

@@ -142,7 +142,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var frame = document.querySelector('[data-map]');
     var mapBlock = document.querySelector('.map-block');
     if (!frame) return;
-    var svg = frame.querySelector('svg');
+    // The world map itself: the corner control holds its own small SVGs, so the
+    // first svg in the frame is no longer the map.
+    var svg = frame.querySelector('svg.map') || frame.querySelector('svg');
     var circles = Array.prototype.slice.call(frame.querySelectorAll('circle.pin'));
     if (!svg || !circles.length) return;
 
@@ -214,6 +216,15 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             });
         });
         return keys;
+    }
+
+    // How many places a set of map dots covers to a reader: the locations
+    // people name, so two spellings of one city count as two, the same way the
+    // card counts them.
+    function placeCount(list) {
+        var n = 0;
+        (list || []).forEach(function (place) { n += (place.labels || []).length || 1; });
+        return n;
     }
 
     var staticPins = svg.querySelector('.pins');
@@ -301,6 +312,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // The list is already filtered to these people; only the card steps out
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
+        setFull(false, true);
         card.hidden = true;
         JIIT.showAll();
         var list = document.getElementById('list');
@@ -308,7 +320,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !card.hidden) clearPick();
+        if (event.key !== 'Escape') return;
+        // Escape steps out one layer at a time: the pin card first, then the
+        // full screen map.
+        if (!card.hidden) { clearPick(); return; }
+        if (fullOpen) setFull(false);
     });
 
     function cardRowFor(row) {
@@ -366,7 +382,22 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // into the page under the map and pushes the filters and the list down.
     function placeCard() {
         if (!mapBlock) return;
-        var phone = frame.clientWidth < 640;
+        // Full screen has the whole viewport to work with, so the card only
+        // stops floating when the screen itself is narrow. On a phone held
+        // upright it becomes a sheet at the foot of the screen, and the map
+        // stays exactly where it was when the pin was tapped.
+        var narrow = window.innerWidth < 640;
+        var phone = fullOpen ? narrow : frame.clientWidth < 640;
+        var sheet = fullOpen && narrow;
+        card.classList.toggle('is-sheet', sheet);
+        // A sheet at the foot of the screen makes the map move up out of its
+        // way; with no card the map sits in the middle of the screen.
+        if (mapBlock) mapBlock.classList.toggle('has-sheet', sheet && !card.hidden);
+        if (sheet) {
+            card.classList.remove('is-inflow');
+            if (card.parentNode !== frame) frame.appendChild(card);
+            return;
+        }
         card.classList.toggle('is-inflow', phone);
         if (phone) {
             if (card.parentNode !== mapBlock) mapBlock.insertBefore(card, frame.nextSibling);
@@ -377,8 +408,16 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function positionCard() {
         if (!pickedPin) return;
+        if (card.classList.contains('is-sheet')) {
+            card.style.left = '';
+            card.style.top = '';
+            return;
+        }
         var width = frame.clientWidth;
-        if (width < 640) {
+        // A narrow frame puts the card in the flow, where the page places it.
+        // Full screen keeps it floating even on a narrow frame, because there
+        // is no page under it to place anything in.
+        if (width < 640 && !fullOpen) {
             card.style.left = '';
             card.style.top = '';
             return;
@@ -465,6 +504,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         JIIT.fromMap = false;
         render();
         card.hidden = true;
+        placeCard();
     }
 
     function render() {
@@ -508,12 +548,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 });
                 if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
                     named = bestMetro;
-                    otherPlaces = cluster.places.length - byMetro[bestMetro].length;
+                    otherPlaces = placeCount(cluster.places) - placeCount(byMetro[bestMetro]);
                 }
             }
+            var named_places = placeCount(cluster.places);
             var label = named
                 ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
-                : total + ' people in ' + cluster.places.length + ' places';
+                : total + ' people in ' + named_places + (named_places === 1 ? ' place' : ' places');
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
@@ -542,9 +583,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 // pin, card and list agree. Closed, it goes back to the whole
                 // pixel cluster.
                 if (pickKeys.length !== total) {
+                    var picked_places = placeCount(pickPlaces);
                     var pickedLabel = named
                         ? named + ', ' + pickKeys.length + (pickKeys.length === 1 ? ' person' : ' people')
-                        : pickKeys.length + ' people in ' + pickPlaces.length + ' places';
+                        : pickKeys.length + ' people in ' + picked_places + (picked_places === 1 ? ' place' : ' places');
                     if (!single) button.innerHTML = '<span class="map-pin-count">' + pickKeys.length + '</span>';
                     button.setAttribute('aria-label', pickedLabel);
                     button.title = pickedLabel;
@@ -572,6 +614,83 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         resetButton.disabled = atWorld;
         zoomOutButton.disabled = atWorld;
         render();
+    }
+
+    // Full screen: the same map filling the viewport, with the page behind it
+    // held still. The block around the frame goes full screen, so the legend
+    // and the panel come with it and the zoom controls stay where they were.
+    var fullButton = document.querySelector('[data-map-full]');
+    var fullOpen = false;
+    var fullReturn = null;
+    var fullScroll = 0;
+
+    // The page behind stays out of the way for the keyboard too: the tab order
+    // runs through the map only while it is open.
+    var inerted = [];
+    function setBackgroundInert(on) {
+        if (!mapBlock) return;
+        if (on) {
+            for (var node = mapBlock; node && node.parentNode && node !== document.body; node = node.parentNode) {
+                (function (current) {
+                    Array.prototype.forEach.call(current.parentNode.children, function (sibling) {
+                        if (sibling === current || sibling.hasAttribute('inert')) return;
+                        sibling.setAttribute('inert', '');
+                        inerted.push(sibling);
+                    });
+                })(node);
+            }
+        } else {
+            inerted.forEach(function (element) { element.removeAttribute('inert'); });
+            inerted = [];
+        }
+    }
+
+    function blockWheel(event) {
+        // The card scrolls its own rows; everything else on the held map is blocked.
+        if (event.target.closest && event.target.closest('.map-card')) return;
+        event.preventDefault();
+    }
+
+    function setFull(on, keepPlace) {
+        if (!fullButton || !mapBlock || fullOpen === on) return;
+        // Read the page's position before the map leaves the flow: the page
+        // shrinks behind it and the browser can clamp the offset under us.
+        if (on) fullScroll = window.scrollY || window.pageYOffset || 0;
+        fullOpen = on;
+        mapBlock.classList.toggle('is-full', on);
+        document.documentElement.classList.toggle('map-full-open', on);
+        document.body.classList.toggle('map-full-open', on);
+        // The page behind is held still: nothing here scrolls, so a wheel over
+        // the panel cannot bank a scroll that lands after the map closes.
+        if (on) mapBlock.addEventListener('wheel', blockWheel, { passive: false });
+        else mapBlock.removeEventListener('wheel', blockWheel, { passive: false });
+        setBackgroundInert(on);
+        fullButton.setAttribute('aria-expanded', on ? 'true' : 'false');
+        var label = on ? 'Close full screen map' : 'Open the map full screen';
+        fullButton.setAttribute('aria-label', label);
+        fullButton.title = label;
+        // The frame is a different size now, so the pins and any open card are
+        // drawn again against it.
+        applyView();
+        placeCard();
+        if (picked) positionCard();
+        if (on) {
+            fullReturn = document.activeElement;
+            fullButton.focus();
+        } else {
+            if (fullReturn && fullReturn.focus && fullReturn !== document.body) fullReturn.focus();
+            // The list behind can change height while the map is open (a pin
+            // filters it), so the page goes back where it was rather than
+            // wherever the last reflow left it.
+            if (!keepPlace) {
+                window.scrollTo(0, fullScroll);
+                requestAnimationFrame(function () { window.scrollTo(0, fullScroll); });
+            }
+        }
+    }
+
+    if (fullButton) {
+        fullButton.addEventListener('click', function () { setFull(!fullOpen); });
     }
 
     zoomInButton.addEventListener('click', function () { zoomAt(1.8, 0.5, 0.5); });
@@ -603,6 +722,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointerup', function () { drag = null; });
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
+        // The card's own rows scroll; a wheel there is not a zoom.
+        if (event.target.closest && event.target.closest('.map-card')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();
@@ -921,6 +1042,12 @@ initLightbox(document);
     var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
     var batch = list.getAttribute('data-batch');
     var branches = (list.getAttribute('data-branches') || '').split('|').filter(Boolean);
+    // The words a branch is called, when they differ from the group value it is stored as.
+    var branchLabels = {};
+    (list.getAttribute('data-branch-labels') || '').split('|').forEach(function (pair) {
+        var cut = pair.indexOf('=');
+        if (cut > 0) branchLabels[pair.slice(0, cut)] = pair.slice(cut + 1);
+    });
     // Some mail apps cut or refuse a long mailto link, so past this the message
     // is copied for the sender to paste instead.
     var MAX_LINK = 1900;
@@ -942,6 +1069,16 @@ initLightbox(document);
         if (className) node.className = className;
         if (text) node.textContent = text;
         return node;
+    }
+
+    // What the filters left, said beside them. One place, so a row that a
+    // refused save brings back into view is counted too.
+    function reviewCount() {
+        var el = document.getElementById('review-count');
+        if (!el) return;
+        var shown = 0;
+        rows.forEach(function (row) { if (!row.hidden) shown++; });
+        el.textContent = shown === rows.length ? 'Showing all ' + rows.length : 'Showing ' + shown + ' of ' + rows.length;
     }
 
     function dropCopies() {
@@ -979,7 +1116,7 @@ initLightbox(document);
         }
         var pick = element('select', 'select');
         [''].concat(branches).forEach(function (name) {
-            var option = element('option', '', name || 'Not recorded');
+            var option = element('option', '', name ? (branchLabels[name] || name) : 'Not recorded');
             option.value = name;
             pick.appendChild(option);
         });
@@ -1024,6 +1161,7 @@ initLightbox(document);
                 control.value = control.getAttribute('data-was');
             });
             form.hidden = true;
+            row.classList.remove('is-editing');
             said.textContent = hint;
             dropCopies();
             var open = box.querySelector('.edit-open');
@@ -1085,6 +1223,8 @@ initLightbox(document);
         said.textContent = 'A profile has to be a linkedin.com/in address: ' + bad.map(function (row) { return row.getAttribute('data-name'); }).join(', ') + '. Fix it or clear it.';
         bad[0].hidden = false;
         bad[0].querySelector('.edit-form').hidden = false;
+        bad[0].classList.add('is-editing');
+        reviewCount();
         bad[0].querySelector('.edit-open').setAttribute('aria-expanded', 'true');
         bad[0].querySelector('.edit-form [data-key="Profile"]').focus();
         return true;
@@ -1188,6 +1328,7 @@ initLightbox(document);
         if (!form) form = build(row);
         else form.hidden = !form.hidden;
         open.setAttribute('aria-expanded', String(!form.hidden));
+        row.classList.toggle('is-editing', !form.hidden);
         if (!form.hidden) form.querySelector('input').focus();
     });
 
@@ -1205,9 +1346,25 @@ initLightbox(document);
                 row.hidden = !((!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
                     (!wanted || (wanted === '__none' ? value === '' : value === wanted)));
             });
+            reviewCount();
         };
         search.addEventListener('input', narrow);
         branch.addEventListener('change', narrow);
+
+        // Jump to a letter: scroll to the first card whose name starts with it.
+        Array.prototype.forEach.call(document.querySelectorAll('.az-key'), function (key) {
+            key.addEventListener('click', function () {
+                var letter = key.getAttribute('data-letter');
+                function first(attribute) {
+                    return rows.filter(function (row) {
+                        return !row.hidden && (row.getAttribute(attribute) || '').toUpperCase().split('|')
+                            .some(function (name) { return name.indexOf(letter) === 0; });
+                    })[0];
+                }
+                var target = first('data-name') || first('data-aka');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
     }
 
     window.addEventListener('beforeunload', function (event) {
@@ -1217,3 +1374,35 @@ initLightbox(document);
     });
 })();
 
+// On the review page a tap on the row body opens the person's page: the row has no
+// person card there, so the row leads to the same page its name link and its View
+// more link do. The name link stays the control that takes focus; the row adds no
+// tab stop of its own, and a drag, a control, or a link to somewhere else is left
+// to do its own thing.
+(function () {
+    var review = document.getElementById('review');
+    if (!review) return;
+    var DRAG = 12;
+    var down = null;
+    review.addEventListener('pointerdown', function (event) {
+        down = event.button ? null : { x: event.clientX, y: event.clientY };
+    });
+    review.addEventListener('pointercancel', function () { down = null; });
+    review.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        if (down && (Math.abs(event.clientX - down.x) > DRAG || Math.abs(event.clientY - down.y) > DRAG)) return;
+        down = null;
+        var target = event.target;
+        // The pencil, an opened form and every other control keep their own click.
+        if (target.closest('button, [data-lightbox], .row-edit')) return;
+        var link = target.closest('a');
+        if (link) return;
+        var row = target.closest('.row');
+        if (!row) return;
+        var personLink = row.querySelector('a.person-link');
+        if (!personLink) return;
+        var href = personLink.getAttribute('href') || '';
+        if (href.indexOf('persons/') === -1) return;
+        window.location.assign(href);
+    });
+})();
