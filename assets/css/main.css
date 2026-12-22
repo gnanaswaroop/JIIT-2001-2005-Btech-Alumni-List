@@ -106,7 +106,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-footer nav { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: var(--fs-caption); }
 .site-footer a, .site-nav a { text-decoration: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--fs-body); color: var(--ink); text-decoration: none; }
-.brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; }
+.brand-mark { width: 25px; height: 25px; display: block; flex: none; }
 .site-nav { display: flex; align-items: center; gap: 24px; font-size: var(--fs-body); }
 .site-nav .nav-wide { color: var(--ink-2); }
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
