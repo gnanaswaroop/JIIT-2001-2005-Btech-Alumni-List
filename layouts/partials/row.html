@@ -34,7 +34,7 @@
   </div>
   <div class="row-links">
     <a class="row-more" href="{{ $url }}"{{ if $newTab }} target="_blank" rel="noopener"{{ end }} aria-label="View more about {{ .name }}">View more <span aria-hidden="true">&rarr;</span></a>
-    {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn"><img class="share-icon li-img" src="{{ "linkedin.svg" | relURL }}" width="16" height="16" alt=""><span>LinkedIn</span></a>{{ end }}
+    {{ if .profile_url }}<a class="row-out" href="{{ .profile_url }}" target="_blank" rel="noopener nofollow" aria-label="{{ .name }} on LinkedIn"><img class="share-icon li-img" src="{{ "linkedin.svg" | relURL }}" width="16" height="16" alt="" onerror="this.style.display=&#39;none&#39;"><span>LinkedIn</span></a>{{ end }}
   </div>
   {{ if .needsReview }}
   {{ $bits := slice }}{{ range slice $role $company $location }}{{ with . }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
