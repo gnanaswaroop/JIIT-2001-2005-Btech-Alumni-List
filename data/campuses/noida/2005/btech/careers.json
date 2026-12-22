@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "outside": [],
  "stats": {
   "people": 227
@@ -12181,11 +12181,88 @@
   },
   {
    "name": "Abhishek Bhardwaj",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "Samsung Electronics",
+    "from": "2023-03"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Samsung Electronics",
+     "qual": "Chief Manager",
+     "field": "",
+     "from": "2023-03",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Samsung Electronics",
+     "qual": "Manager",
+     "field": "",
+     "from": "2016-12",
+     "to": "2023-03"
+    },
+    {
+     "kind": "work",
+     "co": "Honeywell Security and Fire",
+     "qual": "AM Warehouse",
+     "field": "",
+     "from": "2013-07",
+     "to": "2016-11"
+    },
+    {
+     "kind": "work",
+     "co": "HCL Infosystems Ltd",
+     "qual": "Service Delivery Manager",
+     "field": "",
+     "from": "2012-09",
+     "to": "2013-06"
+    },
+    {
+     "kind": "work",
+     "co": "The Avon Company",
+     "qual": "Assistant Manager warehouse and Campaign Preparation",
+     "field": "",
+     "from": "2010-05",
+     "to": "2012-06"
+    },
+    {
+     "kind": "work",
+     "co": "The Avon Company",
+     "qual": "Executive campaign Preparation",
+     "field": "",
+     "from": "2008-03",
+     "to": "2010-05"
+    },
+    {
+     "kind": "work",
+     "co": "Future Group India",
+     "qual": "Business Support Executive",
+     "field": "",
+     "from": "2007-02",
+     "to": "2008-04"
+    },
+    {
+     "kind": "education",
+     "co": "Institute of Management Technology, Ghaziabad",
+     "qual": "PGDBM",
+     "field": "Logistics, Materials, and Supply Chain Management",
+     "from": "2010",
+     "to": "2011",
+     "source": "profile"
+    },
+    {
+     "kind": "education",
+     "co": "IPM",
+     "qual": "Post Graduate Diploma in Management",
+     "field": "Business Administration, Management and Operations",
+     "from": "2005",
+     "to": "2007",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12193,7 +12270,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -12371,11 +12448,96 @@
   },
   {
    "name": "Ankita Agarwal",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/ankita06-agarwal",
    "branch": "Information Technology",
-   "current": null,
+   "current": {
+    "co": "Kore.ai",
+    "from": "2025-01"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Kore.ai",
+     "qual": "Partner Sales Director",
+     "field": "",
+     "from": "2025-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Cognigy",
+     "qual": "Director Technical Alliances",
+     "field": "",
+     "from": "2022-01",
+     "to": "2025-12"
+    },
+    {
+     "kind": "work",
+     "co": "Talendeur Limited",
+     "qual": "NED",
+     "field": "",
+     "from": "2020-01",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Introhive",
+     "qual": "Director Strategic Alliances",
+     "field": "",
+     "from": "2019-01",
+     "to": "2020-12"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Global Strategic Alliances Manager",
+     "field": "",
+     "from": "2016-01",
+     "to": "2018-08"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Sales & Solutions Manager",
+     "field": "",
+     "from": "2010-01",
+     "to": "2016-12"
+    },
+    {
+     "kind": "work",
+     "co": "Tata Consultancy Services",
+     "qual": "Innovation Lead",
+     "field": "",
+     "from": "2008-01",
+     "to": "2010-12"
+    },
+    {
+     "kind": "work",
+     "co": "TCS",
+     "qual": "Application Developer",
+     "field": "",
+     "from": "2006-01",
+     "to": "2008-12"
+    },
+    {
+     "kind": "education",
+     "co": "Saïd Business School, University of Oxford",
+     "qual": "Executive Leadership Programme",
+     "field": "",
+     "from": "2020",
+     "to": "2020",
+     "source": "profile"
+    },
+    {
+     "kind": "education",
+     "co": "University of Wales, Cardiff",
+     "qual": "MBA",
+     "field": "",
+     "from": "2012",
+     "to": "2014",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12383,7 +12545,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -12485,16 +12647,44 @@
   },
   {
    "name": "Chhavi Agarwal",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/chhavi-agarwal-3831667",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "Ericsson",
+    "from": "2007-11"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Ericsson",
+     "qual": "Verification Specialist",
+     "field": "",
+     "from": "2007-11",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Honeywell Bangalore",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2006-01",
+     "to": "2007-11"
+    },
+    {
+     "kind": "education",
+     "co": "CDAC",
+     "qual": "Post Graduate Diploma in Advance Software Design & Development",
+     "field": "",
+     "from": "2005",
+     "to": "2006",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication",
+     "qual": "",
+     "field": "",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -12694,11 +12884,79 @@
   },
   {
    "name": "Mitesh Kumar Bizoara",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "Royal Enfield",
+    "from": "2025-11"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Royal Enfield",
+     "qual": "Lead - India Marketing",
+     "field": "",
+     "from": "2025-11",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Royal Enfield",
+     "qual": "Global Brand Lead - Cruisers (Group Manager), Brand",
+     "field": "",
+     "from": "2023-04",
+     "to": "2025-11"
+    },
+    {
+     "kind": "work",
+     "co": "Royal Enfield",
+     "qual": "Global Brand Lead - Cruisers (Team Manager), Brand",
+     "field": "",
+     "from": "2021-06",
+     "to": "2023-03"
+    },
+    {
+     "kind": "work",
+     "co": "Royal Enfield",
+     "qual": "Global Platform Lead (Team Manager), Product Strategy",
+     "field": "",
+     "from": "2014-06",
+     "to": "2021-07"
+    },
+    {
+     "kind": "work",
+     "co": "India Yamaha Motor Pvt. Ltd.",
+     "qual": "Manager, Product Planning & Strategy",
+     "field": "",
+     "from": "2007-08",
+     "to": "2014-06"
+    },
+    {
+     "kind": "work",
+     "co": "Indiamart Intermesh Limited",
+     "qual": "Category Manager",
+     "field": "",
+     "from": "2007-05",
+     "to": "2007-08"
+    },
+    {
+     "kind": "work",
+     "co": "JIL Information Technology Ltd.",
+     "qual": "System Administrator",
+     "field": "",
+     "from": "2005-01",
+     "to": "2005-05"
+    },
+    {
+     "kind": "education",
+     "co": "Amity International Business School",
+     "qual": "MBA",
+     "field": "Marketing & International Business",
+     "from": "2005",
+     "to": "2007",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12706,7 +12964,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -12738,10 +12996,91 @@
    "current": null,
    "timeline": [
     {
+     "kind": "work",
+     "co": "MERKUR BETS Sports Betting",
+     "qual": "Product Owner - Online",
+     "field": "",
+     "from": "2025-01",
+     "to": "2026-05"
+    },
+    {
+     "kind": "work",
+     "co": "Magna International",
+     "qual": "Senior Product Owner",
+     "field": "",
+     "from": "2023-10",
+     "to": "2024-12"
+    },
+    {
+     "kind": "work",
+     "co": "International Atomic Energy Agency (IAEA)",
+     "qual": "Freelance Product Owner",
+     "field": "",
+     "from": "2022-03",
+     "to": "2023-06"
+    },
+    {
+     "kind": "work",
+     "co": "PXP Financial",
+     "qual": "Product Owner",
+     "field": "",
+     "from": "2021-06",
+     "to": "2022-03"
+    },
+    {
+     "kind": "work",
+     "co": "Entain",
+     "qual": "Technical Product Manager",
+     "field": "",
+     "from": "2017-07",
+     "to": "2021-05"
+    },
+    {
+     "kind": "work",
+     "co": "IAEA",
+     "qual": "Business Analyst",
+     "field": "",
+     "from": "2016-06",
+     "to": "2017-07"
+    },
+    {
+     "kind": "work",
+     "co": "Silicus Technologies",
+     "qual": "Functional Analyst",
+     "field": "",
+     "from": "2014-12",
+     "to": "2016-06"
+    },
+    {
+     "kind": "work",
+     "co": "Cognizant Technology Solutions",
+     "qual": "Associate Operations Manager",
+     "field": "",
+     "from": "2014-05",
+     "to": "2014-12"
+    },
+    {
+     "kind": "work",
+     "co": "Systems Plus Solutions",
+     "qual": "Business Analyst",
+     "field": "",
+     "from": "2008-03",
+     "to": "2014-04"
+    },
+    {
+     "kind": "education",
+     "co": "International Institute of Information Technology, Pune",
+     "qual": "MBA",
+     "field": "Information Technology",
+     "from": "2006",
+     "to": "2008",
+     "source": "profile"
+    },
+    {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Information Technology",
+     "field": "Computer Engineering",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -12808,11 +13147,55 @@
   },
   {
    "name": "Parikh Jashan Shirish",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/jashanparikh",
    "branch": "Information Technology",
-   "current": null,
+   "current": {
+    "co": "Amazon",
+    "from": "2019-12"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Amazon",
+     "qual": "Senior Software Development Engineer",
+     "field": "",
+     "from": "2019-12",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Amazon",
+     "qual": "Software Development Engineer",
+     "field": "",
+     "from": "2015-11",
+     "to": "2019-11"
+    },
+    {
+     "kind": "work",
+     "co": "Schneider Electric",
+     "qual": "Software Developer",
+     "field": "",
+     "from": "2011-05",
+     "to": "2011-07"
+    },
+    {
+     "kind": "work",
+     "co": "NASDAQ OMX",
+     "qual": "Software Developer",
+     "field": "",
+     "from": "2008-11",
+     "to": "2011-04"
+    },
+    {
+     "kind": "education",
+     "co": "University of Melbourne",
+     "qual": "Master of Engineering",
+     "field": "Distributed Computing",
+     "from": "2006",
+     "to": "2008",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12820,7 +13203,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -12884,16 +13267,83 @@
   },
   {
    "name": "Ravesh Rahul",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://www.linkedin.com/in/ravesh-r-b7876212",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "Capgemini",
+    "from": "2026-04"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "Portfolio Manager (Associate Director)",
+     "field": "",
+     "from": "2026-04",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "Senior Manager",
+     "field": "",
+     "from": "2025-01",
+     "to": "2026-03"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "Senior Manager",
+     "field": "",
+     "from": "2022-01",
+     "to": "2024-12"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "Manager",
+     "field": "",
+     "from": "2019-01",
+     "to": "2021-12"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "QA/QE Manager, SDET",
+     "field": "",
+     "from": "2018-06",
+     "to": "2018-12"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "QE Manager, SDET",
+     "field": "",
+     "from": "2017-10",
+     "to": "2018-05"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "QE Manager, SDET",
+     "field": "",
+     "from": "2016-12",
+     "to": "2017-09"
+    },
+    {
+     "kind": "work",
+     "co": "Capgemini",
+     "qual": "QE Lead, SDET",
+     "field": "",
+     "from": "2014-08",
+     "to": "2016-12"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Electronics and Communication",
+     "field": "Electronics and Communication Engineering",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -12903,11 +13353,55 @@
   },
   {
    "name": "Robin Singh",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/robin-singh-2b0bb04",
    "branch": "Computer Science",
-   "current": null,
+   "current": {
+    "co": "Siemens",
+    "from": "2021-10"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Siemens",
+     "qual": "Embedded Software Engineer",
+     "field": "",
+     "from": "2021-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "YASKAWA Europe",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2017-01",
+     "to": "2021-09"
+    },
+    {
+     "kind": "work",
+     "co": "Texas Instruments",
+     "qual": "Senior Software Engineer",
+     "field": "",
+     "from": "2011-08",
+     "to": "2017-01"
+    },
+    {
+     "kind": "work",
+     "co": "Texas Instruments",
+     "qual": "Design Engineer",
+     "field": "",
+     "from": "2007-07",
+     "to": "2011-07"
+    },
+    {
+     "kind": "education",
+     "co": "International Institute of Information Technology",
+     "qual": "M.Tech",
+     "field": "VLSI & Embedded Systems",
+     "from": "2005",
+     "to": "2007",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12915,7 +13409,7 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -12960,11 +13454,55 @@
   },
   {
    "name": "Shachi Shukla",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/shachi-shukla",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "TVAM by Titiksha",
+    "from": "2025-05"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "TVAM by Titiksha",
+     "qual": "Founder",
+     "field": "",
+     "from": "2025-05",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "BNY Mellon",
+     "qual": "Agile Project Manager",
+     "field": "",
+     "from": "2018-07",
+     "to": "2024-02"
+    },
+    {
+     "kind": "work",
+     "co": "Societe Generale Global Solution Centre",
+     "qual": "Technical Lead",
+     "field": "",
+     "from": "2010-12",
+     "to": "2016-12"
+    },
+    {
+     "kind": "work",
+     "co": "Polaris Consulting & Services Ltd",
+     "qual": "Associate Consultant",
+     "field": "",
+     "from": "2009-12",
+     "to": "2010-06"
+    },
+    {
+     "kind": "education",
+     "co": "SP Jain School of Global Management",
+     "qual": "Executive MBA",
+     "field": "",
+     "from": "2022",
+     "to": "2024",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -12972,7 +13510,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -13080,24 +13618,30 @@
    "current": null,
    "timeline": [
     {
+     "kind": "work",
+     "co": "Lucid Softwares",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2008-04",
+     "to": "2009-09"
+    },
+    {
+     "kind": "work",
+     "co": "Commvault Systems",
+     "qual": "Software Engineer",
+     "field": "",
+     "from": "2007-07",
+     "to": "2008-01"
+    },
+    {
      "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "source": "profile",
-     "closing": true
-    }
-   ]
-  },
-  {
-   "name": "Valy Kumar Dwivdei",
-   "status": "record",
-   "url": "https://linkedin.com/in/valy-dwivedi",
-   "branch": "Information Technology",
-   "current": null,
-   "timeline": [
+     "co": "Indian Institute Of Information Technology Allahabad",
+     "qual": "M.Tech",
+     "field": "Computer Science",
+     "from": "2005",
+     "to": "2007",
+     "source": "profile"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
@@ -13105,7 +13649,101 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
+     "closing": true
+    }
+   ]
+  },
+  {
+   "name": "Valy Kumar Dwivdei",
+   "status": "confirmed",
+   "url": "https://linkedin.com/in/valy-dwivedi",
+   "branch": "Information Technology",
+   "current": {
+    "co": "REI",
+    "from": "2022-07"
+   },
+   "timeline": [
+    {
+     "kind": "work",
+     "co": "REI",
+     "qual": "SAP Principal SDET",
+     "field": "",
+     "from": "2022-07",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "Walgreens",
+     "qual": "SAP Test Manager",
+     "field": "",
+     "from": "2021-12",
+     "to": "2022-07"
+    },
+    {
+     "kind": "work",
+     "co": "REI",
+     "qual": "Test Manager/Test Lead - SAP Retail",
+     "field": "",
+     "from": "2016-10",
+     "to": "2021-12"
+    },
+    {
+     "kind": "work",
+     "co": "Harley-Davidson Motor Company",
+     "qual": "Test Process Lead - SAP SD (OTC)",
+     "field": "",
+     "from": "2012-09",
+     "to": "2016-10"
+    },
+    {
+     "kind": "work",
+     "co": "Capital One",
+     "qual": "Technical Test Lead - Siebel CRM",
+     "field": "",
+     "from": "2012-03",
+     "to": "2012-08"
+    },
+    {
+     "kind": "work",
+     "co": "Barclays",
+     "qual": "Technical Test Lead - SAP HCM",
+     "field": "",
+     "from": "2011-09",
+     "to": "2012-02"
+    },
+    {
+     "kind": "work",
+     "co": "Allstate",
+     "qual": "Technical Test Lead - SAP FS-CD",
+     "field": "",
+     "from": "2011-05",
+     "to": "2011-08"
+    },
+    {
+     "kind": "work",
+     "co": "AT&T",
+     "qual": "Test Analyst - SAP SD",
+     "field": "",
+     "from": "2008-07",
+     "to": "2011-04"
+    },
+    {
+     "kind": "work",
+     "co": "Infosys",
+     "qual": "Software Test Engineer - Web Testing",
+     "field": "",
+     "from": "2005-12",
+     "to": "2008-06"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Information Technology",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
      "closing": true
     }
    ]
@@ -13131,38 +13769,98 @@
   },
   {
    "name": "Varun Akurathi",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/varunakurathi",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "eClinicalWorks",
+    "from": "2007-01"
+   },
    "timeline": [
     {
-     "kind": "education",
-     "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication",
-     "from": "2001",
-     "to": "2005",
-     "source": "profile",
-     "closing": true
+     "kind": "work",
+     "co": "eClinicalWorks",
+     "qual": "Senior Engineering Manager",
+     "field": "",
+     "from": "2007-01",
+     "to": "now"
     }
    ]
   },
   {
    "name": "Ved Praveen Arya",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/parecejiit",
    "branch": "Electronics and Communication",
-   "current": null,
+   "current": {
+    "co": "Galaxy",
+    "from": "2021-10"
+   },
    "timeline": [
+    {
+     "kind": "work",
+     "co": "Galaxy",
+     "qual": "Vice President",
+     "field": "",
+     "from": "2021-10",
+     "to": "now"
+    },
+    {
+     "kind": "work",
+     "co": "UBS",
+     "qual": "AD Sr Software development Engineer",
+     "field": "",
+     "from": "2017-09",
+     "to": "2021-10"
+    },
+    {
+     "kind": "work",
+     "co": "Tradeweb",
+     "qual": "Vice President Of Software Development C++",
+     "field": "",
+     "from": "2017-04",
+     "to": "2017-09"
+    },
+    {
+     "kind": "work",
+     "co": "UBS",
+     "qual": "Sr Software Developer",
+     "field": "",
+     "from": "2015-09",
+     "to": "2017-04"
+    },
+    {
+     "kind": "work",
+     "co": "JPMorgan Chase & Co.",
+     "qual": "Sr Application Developer",
+     "field": "",
+     "from": "2015-04",
+     "to": "2015-09"
+    },
+    {
+     "kind": "work",
+     "co": "Bank of America",
+     "qual": "Assistant Vice President",
+     "field": "",
+     "from": "2009-10",
+     "to": "2015-03"
+    },
+    {
+     "kind": "work",
+     "co": "UBS",
+     "qual": "Sr Analyst",
+     "field": "",
+     "from": "2007-09",
+     "to": "2009-10"
+    },
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
-     "qual": "B.Tech",
-     "field": "Electronics and Communication",
+     "qual": "Bachelor's degree",
+     "field": "Electronics and Communication Engineering",
      "from": "2001",
      "to": "2005",
-     "source": "profile",
+     "source": "record",
      "closing": true
     }
    ]
@@ -13328,6 +14026,14 @@
    "count": 2
   },
   {
+   "name": "ANDREW an Amphenol company",
+   "count": 1
+  },
+  {
+   "name": "ANSR",
+   "count": 1
+  },
+  {
    "name": "Adobe",
    "count": 1
   },
@@ -13336,19 +14042,15 @@
    "count": 1
   },
   {
+   "name": "Amazon",
+   "count": 1
+  },
+  {
    "name": "American Express",
    "count": 1
   },
   {
    "name": "Ampere",
-   "count": 1
-  },
-  {
-   "name": "ANDREW an Amphenol company",
-   "count": 1
-  },
-  {
-   "name": "ANSR",
    "count": 1
   },
   {
@@ -13368,11 +14070,15 @@
    "count": 1
   },
   {
+   "name": "CITA, University of Toronto",
+   "count": 1
+  },
+  {
    "name": "Cadence",
    "count": 1
   },
   {
-   "name": "CITA, University of Toronto",
+   "name": "Capgemini",
    "count": 1
   },
   {
@@ -13388,6 +14094,14 @@
    "count": 1
   },
   {
+   "name": "DLF Limited",
+   "count": 1
+  },
+  {
+   "name": "DXC Technology",
+   "count": 1
+  },
+  {
    "name": "Dell Technologies",
    "count": 1
   },
@@ -13400,15 +14114,11 @@
    "count": 1
   },
   {
-   "name": "DLF Limited",
-   "count": 1
-  },
-  {
    "name": "Dubai Holding",
    "count": 1
   },
   {
-   "name": "DXC Technology",
+   "name": "EY-Parthenon",
    "count": 1
   },
   {
@@ -13420,15 +14130,15 @@
    "count": 1
   },
   {
-   "name": "EY-Parthenon",
-   "count": 1
-  },
-  {
-   "name": "flynas",
+   "name": "Ericsson",
    "count": 1
   },
   {
    "name": "Fresh Gravity",
+   "count": 1
+  },
+  {
+   "name": "Galaxy",
    "count": 1
   },
   {
@@ -13448,11 +14158,11 @@
    "count": 1
   },
   {
-   "name": "Howden",
+   "name": "HSBC",
    "count": 1
   },
   {
-   "name": "HSBC",
+   "name": "Howden",
    "count": 1
   },
   {
@@ -13468,10 +14178,6 @@
    "count": 1
   },
   {
-   "name": "Jaypee Institute of Information Technology",
-   "count": 1
-  },
-  {
    "name": "JPMorgan Chase & Co.",
    "count": 1
   },
@@ -13480,7 +14186,15 @@
    "count": 1
   },
   {
+   "name": "Jaypee Institute of Information Technology",
+   "count": 1
+  },
+  {
    "name": "King's College London",
+   "count": 1
+  },
+  {
+   "name": "Kore.ai",
    "count": 1
   },
   {
@@ -13524,15 +14238,27 @@
    "count": 1
   },
   {
+   "name": "NIIT Smartserve",
+   "count": 1
+  },
+  {
+   "name": "NSTRAT LLC",
+   "count": 1
+  },
+  {
+   "name": "NTT DATA North America",
+   "count": 1
+  },
+  {
+   "name": "NatWest Group",
+   "count": 1
+  },
+  {
    "name": "National University of Singapore",
    "count": 1
   },
   {
    "name": "Naturesoft",
-   "count": 1
-  },
-  {
-   "name": "NatWest Group",
    "count": 1
   },
   {
@@ -13548,19 +14274,7 @@
    "count": 1
   },
   {
-   "name": "NIIT Smartserve",
-   "count": 1
-  },
-  {
    "name": "Nokia",
-   "count": 1
-  },
-  {
-   "name": "NSTRAT LLC",
-   "count": 1
-  },
-  {
-   "name": "NTT DATA North America",
    "count": 1
   },
   {
@@ -13576,15 +14290,19 @@
    "count": 1
   },
   {
+   "name": "REI",
+   "count": 1
+  },
+  {
+   "name": "ROVIAL Space",
+   "count": 1
+  },
+  {
    "name": "Rakuten Symphony",
    "count": 1
   },
   {
    "name": "Red Hat",
-   "count": 1
-  },
-  {
-   "name": "reMarkable",
    "count": 1
   },
   {
@@ -13596,7 +14314,15 @@
    "count": 1
   },
   {
-   "name": "ROVIAL Space",
+   "name": "Royal Enfield",
+   "count": 1
+  },
+  {
+   "name": "SAP",
+   "count": 1
+  },
+  {
+   "name": "SAP Labs India",
    "count": 1
   },
   {
@@ -13608,15 +14334,15 @@
    "count": 1
   },
   {
+   "name": "Samsung Electronics",
+   "count": 1
+  },
+  {
    "name": "Sandisk",
    "count": 1
   },
   {
-   "name": "SAP",
-   "count": 1
-  },
-  {
-   "name": "SAP Labs India",
+   "name": "Siemens",
    "count": 1
   },
   {
@@ -13644,18 +14370,6 @@
    "count": 1
   },
   {
-   "name": "Tata Consultancy Services",
-   "count": 1
-  },
-  {
-   "name": "Tech Mahindra",
-   "count": 1
-  },
-  {
-   "name": "Telstra",
-   "count": 1
-  },
-  {
    "name": "TELUS",
    "count": 1
   },
@@ -13665,6 +14379,22 @@
   },
   {
    "name": "TELUS Health",
+   "count": 1
+  },
+  {
+   "name": "TVAM by Titiksha",
+   "count": 1
+  },
+  {
+   "name": "Tata Consultancy Services",
+   "count": 1
+  },
+  {
+   "name": "Tech Mahindra",
+   "count": 1
+  },
+  {
+   "name": "Telstra",
    "count": 1
   },
   {
@@ -13709,6 +14439,18 @@
   },
   {
    "name": "YAVICA",
+   "count": 1
+  },
+  {
+   "name": "eClinicalWorks",
+   "count": 1
+  },
+  {
+   "name": "flynas",
+   "count": 1
+  },
+  {
+   "name": "reMarkable",
    "count": 1
   }
  ]
