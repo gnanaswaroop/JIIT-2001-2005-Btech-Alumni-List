@@ -208,16 +208,20 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-block.is-full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; margin: 0; border: 0; border-radius: 0; background: var(--map-water); overscroll-behavior: contain; }
 .map-block.is-full .map-frame { width: min(100%, calc((100vh - 120px) * 2)); width: min(100%, calc((100dvh - 120px) * 2)); margin: 0 auto; flex: none; }
 .map-block.is-full .map { border-radius: 0; }
-.map-block.is-full .map-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 12px 16px; background: var(--raised); border-top: 1px solid var(--hairline); }
+.map-block.is-full .map-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 12px calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); background: var(--raised); border-top: 1px solid var(--hairline); }
 .map-block.is-full .map-panel .eyebrow { display: none; }
 .map-block.is-full .map-panel .legend { margin: 0; }
 .map-block.is-full .map-how summary { margin: 0; }
 .map-block.is-full .map-pin-dot { width: 13px; height: 13px; box-shadow: 0 0 0 2.5px var(--map-water); }
 .map-block.is-full .map-pin.region .map-pin-dot { width: 11px; height: 11px; }
-.map-block.is-full .map-zoom { right: 12px; bottom: 12px; gap: 6px; }
+/* A phone held in landscape puts a notch on one side and a home indicator at the
+   foot, so the controls and the panel step in by the safe area, which is zero on
+   every device that has neither. */
+.map-block.is-full .map-full-toggle { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
+.map-block.is-full .map-zoom { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); gap: 6px; }
 .map-block.is-full .map-zoom button { min-width: 38px; height: 38px; }
 .map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y; }
-.map-block.is-full .map-card.is-sheet, .map-card.is-sheet { position: fixed; left: 8px; right: 8px; bottom: 52px; width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
+.map-block.is-full .map-card.is-sheet, .map-card.is-sheet { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); bottom: calc(52px + env(safe-area-inset-bottom)); width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
 /* On a phone the way out belongs in the corner of the screen, not the map. */
 .map-block.is-full .map-full-toggle { position: fixed; top: 12px; right: 12px; }
 @media (max-width: 759px) {
@@ -386,7 +390,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .photo-button::before { content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--raised); color: var(--ink-3); font-weight: 600; line-height: 1; }
 .row-avatar .photo-button::before { font-size: var(--fs-caption); border-radius: inherit; }
 /* The image fills its tile exactly: it was 34px inside a 30px button on a phone,
-   so it spilled past the tile and the face sat low and right of centre. */
+   so it spilled past the circle and the face sat low and right of centre. */
 .row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
 .person-head .photo-button::before { font-size: var(--fs-body); }
 .photo-button img { position: relative; }
@@ -515,7 +519,11 @@ html.card-open, html.card-open body { overflow: hidden; }
 
 /* Narrow screens. */
 @media (max-width: 759px) {
-  .site-nav .nav-wide { display: none; }
+  /* Directory and Data notes are the only way around the site, so they stay on a
+     phone: the navigation takes a line of its own under the brand rather than
+     dropping them. */
+  .site-nav { width: 100%; justify-content: space-between; gap: 12px; font-size: var(--fs-caption); }
+  .site-nav .nav-wide { display: inline; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .summary { grid-template-columns: minmax(0, 1fr); }
@@ -715,8 +723,17 @@ html.card-open, html.card-open body { overflow: hidden; }
 @media (max-width: 759px) {
   .row-status { display: none; }
   .list-legend { display: none; }
+  /* Every control a thumb has to find gets a 44px box: the letter keys, the map's
+     zoom and full-screen controls, the card's close, and the pencil, whose target
+     grows to 44 square without the icon changing size. */
+  .az { gap: 2px; }
+  .az-key { width: 44px; height: 44px; }
+  .map-zoom button, .map-block.is-full .map-zoom button { min-width: 44px; height: 44px; }
+  .map-full-toggle { width: 44px; height: 44px; }
+  .map-card-close { width: 44px; height: 44px; }
+  :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px; }
   /* On a phone the state is a green ring around the photo itself, the same green
-     as the tick and drawn outside the tile, so it never covers the face or the
+     as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
   .row-avatar > .status-mark { display: none; }
   .row-avatar.is-verified .photo-button, .row-avatar.is-verified > .avatar { box-shadow: 0 0 0 2px var(--accent); }

@@ -2,7 +2,7 @@
 <html lang="{{ site.LanguageCode }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.className += " js";</script>
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
