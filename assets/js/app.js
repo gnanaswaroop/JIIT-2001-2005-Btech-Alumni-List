@@ -373,7 +373,12 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var padX = Math.max((maxX - minX) * 0.4, 8);
         var padY = Math.max((maxY - minY) * 0.4, 8);
         var w = Math.max((maxX - minX) + 2 * padX, ((maxY - minY) + 2 * padY) * 2);
-        view = clamp({ w: w, x0: (minX + maxX) / 2 - w / 2, y0: (minY + maxY) / 2 - w / 4 });
+        var cy = (minY + maxY) / 2;
+        // On a wide screen the found list covers the right edge of the map.
+        var panel = document.querySelector('[data-map-found]:not([hidden])');
+        var share = panel && window.innerWidth >= 760 ? Math.max(0.5, 1 - (panel.offsetWidth + 16) / boxWidth()) : 1;
+        w /= share;
+        view = clamp({ w: w, x0: (minX + maxX) / 2 - w * share / 2, y0: cy - w / 4 });
         applyView();
     }
 
@@ -426,7 +431,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (event.key !== 'Escape') return;
         // The search field takes the key first: Escape empties it, and the next
         // one steps out of the map.
-        if (findQuery && document.activeElement === findInput) { clearFind(); return; }
+        var foundPanel = document.querySelector('[data-map-found]');
+        var inList = !!foundPanel && foundPanel.contains(document.activeElement);
+        if (findQuery && (inList || document.activeElement === findInput)) {
+            clearFind();
+            if (inList) findInput.focus();
+            return;
+        }
         // A person card or an enlarged photo over the map takes the key itself.
         if (document.querySelector('.person-card:not([hidden]), .lightbox:not([hidden])')) return;
         // Escape steps out one layer at a time: the pin card first, then the place
@@ -642,18 +653,39 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var findInput = document.querySelector('[data-map-find-input]');
     var findClear = document.querySelector('[data-map-find-clear]');
     var findStatus = document.querySelector('[data-map-find-status]');
+    var foundWrap = document.querySelector('[data-map-found]');
+    var foundHead = document.querySelector('[data-map-found-head]');
+    var foundRows = document.querySelector('[data-map-found-rows]');
     var findQuery = '';
+    var focusKey = '';
+    var foundSignature = '';
+    // Two spellings of one city find the same people, so a search for either
+    // reads as that city rather than half of it.
+    var CITY_ALIASES = [['bengaluru', 'bangalore'], ['gurugram', 'gurgaon'], ['bombay', 'mumbai'], ['madras', 'chennai'], ['calcutta', 'kolkata']];
+
+    // Added to the text rather than rewritten in it, so a partly typed name
+    // finds people under either spelling.
+    function withAliases(text) {
+        var out = text || '';
+        CITY_ALIASES.forEach(function (pair) {
+            if (out.indexOf(pair[0]) !== -1) out += ' ' + pair[1];
+            else if (out.indexOf(pair[1]) !== -1) out += ' ' + pair[0];
+        });
+        return out;
+    }
 
     function findTokens() {
         return findQuery.toLowerCase().split(/\s+/).filter(function (token) { return token; });
     }
 
     // Every word typed has to appear in the person's search text, which already
-    // carries their name, role, company, location and branch.
+    // carries their name, role, company, location and branch. A city name is in
+    // there as part of the location, so a city finds its people the same way a
+    // name finds one person.
     function matchesFind(circle) {
         var tokens = findTokens();
         if (!tokens.length) return false;
-        var text = circle.getAttribute('data-search') || '';
+        var text = withAliases(circle.getAttribute('data-search') || '');
         for (var i = 0; i < tokens.length; i++) {
             if (text.indexOf(tokens[i]) === -1) return false;
         }
@@ -664,19 +696,112 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         return visiblePeople(place).filter(matchesFind);
     }
 
-    function updateFindStatus(people, placeTotal) {
+    function updateFindStatus(people, placeTotal, placeName) {
         if (!findStatus) return;
         if (!findTokens().length) { findStatus.textContent = ''; return; }
         if (!people) { findStatus.textContent = 'No one matches'; return; }
         findStatus.textContent = people + (people === 1 ? ' person' : ' people') +
-            (placeTotal > 1 ? ' in ' + placeTotal + ' places' : '');
+            (placeName ? ' in ' + placeName : (placeTotal > 1 ? ' in ' + placeTotal + ' places' : ''));
+    }
+
+    // The name a set of matches reads as. One place names itself; several
+    // spellings of one city still read as that city, so a search for Bangalore
+    // answers as Bangalore rather than as three places. The query has to be the
+    // whole name of one of them, so a half typed word is never shown as a place.
+    function findPlaceName(matches) {
+        if (!matches.length) return '';
+        if (matches.length === 1) return shortPlace(matches[0].labels.join(' / '));
+        var query = findTokens().join(' ');
+        var whole = ' ' + query + ' ';
+        var exact = '';
+        var everywhere = matches.every(function (place) {
+            var names = place.labels.map(shortPlace);
+            if (place.metro) names.push(place.metro);
+            return names.some(function (name) {
+                var lower = name.toLowerCase();
+                if (lower === query) exact = exact || name;
+                CITY_ALIASES.forEach(function (pair) {
+                    if ((lower === pair[0] && query === pair[1]) || (lower === pair[1] && query === pair[0])) {
+                        exact = exact || query.charAt(0).toUpperCase() + query.slice(1);
+                    }
+                });
+                return (' ' + withAliases(lower) + ' ').indexOf(whole) !== -1;
+            });
+        });
+        return everywhere ? exact : '';
+    }
+
+    // The people a search found, in the panel beside the map. A row takes the
+    // map to that person's pin, so the list and the map are the same answer.
+    function drawFoundList(rows, placeName) {
+        if (!foundWrap || !foundRows) return;
+        var signature = rows.map(function (person) { return person.key + '\n' + person.placeLabel; }).join('\n');
+        if (rows.length && signature === foundSignature) {
+            if (foundHead) foundHead.textContent = placeName || rows.length + (rows.length === 1 ? ' person' : ' people');
+            return;
+        }
+        foundSignature = signature;
+        while (foundRows.firstChild) foundRows.removeChild(foundRows.firstChild);
+        if (!rows.length) {
+            foundWrap.hidden = true;
+            if (foundHead) foundHead.textContent = '';
+            return;
+        }
+        if (foundHead) foundHead.textContent = placeName || rows.length + (rows.length === 1 ? ' person' : ' people');
+        var shown = rows.slice(0, 40);
+        shown.forEach(function (person) {
+            var li = document.createElement('li');
+            var button = document.createElement('button');
+            button.type = 'button';
+            var name = document.createElement('span');
+            name.className = 'map-found-name';
+            name.textContent = person.name;
+            var place = document.createElement('span');
+            place.className = 'map-found-place';
+            place.textContent = person.placeLabel;
+            button.appendChild(name);
+            button.appendChild(place);
+            button.addEventListener('click', function () {
+                focusKey = person.key;
+                fitPlaces([person.place]);
+            });
+            li.appendChild(button);
+            foundRows.appendChild(li);
+        });
+        if (rows.length > shown.length) {
+            var more = document.createElement('li');
+            more.className = 'map-found-more';
+            more.textContent = 'and ' + (rows.length - shown.length) + ' more';
+            foundRows.appendChild(more);
+        }
+        foundWrap.hidden = false;
+    }
+
+    // A name is placed only where it does not collide with another name or with
+    // a dot, so labels thin out rather than pile up as the map fills.
+    function placeLabels(candidates, boxes) {
+        candidates.forEach(function (item) {
+            if (!item.text) return;
+            var w = item.text.length * 6.2 + 10;
+            var box = { x0: item.x - w / 2, x1: item.x + w / 2, y0: item.y + 12, y1: item.y + 28 };
+            for (var i = 0; i < boxes.length; i++) {
+                if (box.x0 < boxes[i].x1 && boxes[i].x0 < box.x1 && box.y0 < boxes[i].y1 && boxes[i].y0 < box.y1) return;
+            }
+            boxes.push(box);
+            var label = document.createElement('span');
+            label.className = 'map-pin-label';
+            label.textContent = item.text;
+            item.button.appendChild(label);
+        });
     }
 
     function clearFind() {
         findQuery = '';
+        focusKey = '';
         if (findInput) findInput.value = '';
         if (findClear) findClear.hidden = true;
         updateFindStatus(0, 0);
+        drawFoundList([], '');
         render();
     }
 
@@ -686,17 +811,28 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var scale = width / view.w;
         var clusters = [];
         var hits = [];
+        // Names come in once the map is deep enough for pins to have separated;
+        // at world zoom they would sit on top of one another.
+        var labelOn = view.w <= 120;
+        var labels = [];
+        var boxes = [];
         // A search with no matches leaves the map alone: dimming every pin would
         // read as the map having broken rather than as the word not matching.
         var finding = false;
-        var found = { people: 0, places: 0 };
+        var found = { people: 0, places: [] };
+        var rows = [];
         if (findTokens().length) {
             places.forEach(function (place) {
-                var n = findHits(place).length;
-                if (!n) return;
-                found.people += n;
-                found.places += 1;
+                var matched = findHits(place);
+                if (!matched.length) return;
+                found.people += matched.length;
+                found.places.push(place);
+                matched.forEach(function (circle) {
+                    var key = circle.getAttribute('data-key') || '';
+                    rows.push({ key: key, name: key.split('|')[0], place: place, placeLabel: place.labels.join(' / ') });
+                });
             });
+            rows.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
             finding = found.people > 0;
         }
         places.forEach(function (place) {
@@ -802,17 +938,27 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 pick(pickKeys, pickPlaces, button, pickName);
             });
             overlay.appendChild(button);
+            // Every dot keeps its own room, so a name never covers a neighbour.
+            boxes.push({ x0: cluster.x - 8, x1: cluster.x + 8, y0: cluster.y - 8, y1: cluster.y + 8 });
+            if (labelOn && single) {
+                var who = visiblePeople(spot)[0];
+                if (who) labels.push({ x: cluster.x, y: cluster.y, text: (who.getAttribute('data-key') || '').split('|')[0], button: button });
+            }
         });
 
-        if (finding) drawFindHits(hits, width, height);
-        if (findTokens().length) updateFindStatus(found.people, found.places);
+        var placeName = findPlaceName(found.places);
+        // Matches claim their label room first, ahead of the dimmed pins.
+        if (finding) drawFindHits(hits, width, height, boxes, labelOn);
+        placeLabels(labels, boxes);
+        drawFoundList(rows, placeName);
+        if (findTokens().length) updateFindStatus(found.people, found.places.length, placeName);
     }
 
     // The matched places, drawn above everything else. Places that share a point
     // would sit on top of one another, so a group of them is spread on a small
     // ring around that point: every match stays its own dot, clickable and
     // legible over the dimmed pins underneath.
-    function drawFindHits(hits, width, height) {
+    function drawFindHits(hits, width, height, boxes, labelOn) {
         var groups = [];
         hits.forEach(function (hit) {
             for (var i = 0; i < groups.length; i++) {
@@ -823,6 +969,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             }
             groups.push({ x: hit.x, y: hit.y, items: [hit] });
         });
+        var labels = [];
         groups.forEach(function (group) {
             var n = group.items.length;
             // A wider ring for a bigger group, so the dots do not cover each other.
@@ -861,9 +1008,15 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                     button.classList.add('is-picked');
                     pickedPin = button;
                 }
+                if (focusKey && keys.indexOf(focusKey) !== -1) button.classList.add('is-focus');
+                boxes.push({ x0: hit.x + dx - 9, x1: hit.x + dx + 9, y0: hit.y + dy - 9, y1: hit.y + dy + 9 });
+                if (labelOn) {
+                    labels.push({ x: hit.x + dx, y: hit.y + dy, text: names[0] + (names.length > 1 ? ' +' + (names.length - 1) : ''), button: button });
+                }
                 overlay.appendChild(button);
             });
         });
+        placeLabels(labels, boxes);
     }
 
     function applyView() {
@@ -914,7 +1067,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function blockWheel(event) {
         // The card scrolls its own rows; everything else on the held map is blocked.
-        if (event.target.closest && event.target.closest('.map-card')) return;
+        if (event.target.closest && event.target.closest('.map-card, .map-found')) return;
         event.preventDefault();
     }
 
@@ -924,6 +1077,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // shrinks behind it and the browser can clamp the offset under us.
         if (on) fullScroll = window.scrollY || window.pageYOffset || 0;
         fullOpen = on;
+        if (!on) focusKey = '';
         // The field is only on screen in full view, so the map behind never
         // stays dimmed by a search nobody can see.
         if (!on && findQuery) {
@@ -971,6 +1125,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     if (findInput) {
         findInput.addEventListener('input', function () {
             findQuery = findInput.value.trim();
+            focusKey = '';
             // An open pin card belongs to the pins this search is about to redraw.
             clearPick();
             if (findClear) findClear.hidden = !findQuery;
@@ -1009,7 +1164,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // Links and buttons inside the frame (the pin card's Profile link, for
         // one) must keep their own click. Capturing the pointer here would send
         // the click to the frame instead of the link.
-        if (event.target.closest('button, a, input, label, .map-find')) {
+        if (event.target.closest('button, a, input, label, .map-find, .map-found')) {
             drag = null;
             return;
         }
@@ -1026,7 +1181,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
         // The card's own rows scroll; a wheel there is not a zoom.
-        if (event.target.closest && event.target.closest('.map-card')) return;
+        if (event.target.closest && event.target.closest('.map-card, .map-found')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();
@@ -1034,7 +1189,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }, { passive: false });
     frame.addEventListener('dblclick', function (event) {
         // Double-clicking a word in the search field selects it.
-        if (event.target.closest && event.target.closest('.map-find, .map-card')) return;
+        if (event.target.closest && event.target.closest('.map-find, .map-card, .map-found')) return;
         var rect = frame.getBoundingClientRect();
         zoomAt(2, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
     });
