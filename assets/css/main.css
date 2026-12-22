@@ -244,7 +244,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-card-rows { list-style: none; margin: 0; padding: 0; }
 .map-card-row { padding: 9px 14px; border-top: 1px solid var(--hairline); }
 .map-card-who { display: flex; align-items: center; gap: 8px; }
-.map-card-who .avatar { width: 26px; height: 26px; font-size: var(--fs-caption); }
+.map-card-who .avatar { width: 26px; height: 26px; border-radius: 7px; font-size: var(--fs-caption); }
 .map-card-name { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 600; }
 .map-card-name a { color: inherit; text-decoration: none; }
 .map-card-name a:hover { text-decoration: underline; }
@@ -384,7 +384,10 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 /* The initial sits behind the photo, so a slow or failed image shows a letter
    rather than an empty circle. */
 .photo-button::before { content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--raised); color: var(--ink-3); font-weight: 600; line-height: 1; }
-.row-avatar .photo-button::before { font-size: var(--fs-caption); }
+.row-avatar .photo-button::before { font-size: var(--fs-caption); border-radius: inherit; }
+/* The image fills its tile exactly: it was 34px inside a 30px button on a phone,
+   so it spilled past the tile and the face sat low and right of centre. */
+.row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
 .person-head .photo-button::before { font-size: var(--fs-body); }
 .photo-button img { position: relative; }
 .photo-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -541,8 +544,11 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* The wrapper and its text column stop being boxes, so the name, the status,
      the career and the place can take their own places in the row grid. */
   .row-alum, .row-alum > div { display: contents; }
-  .row-avatar { grid-area: av; display: inline-flex; align-self: center; }
-  .row-avatar > .photo-button, .row-avatar > .avatar { width: 30px; height: 30px; }
+  /* The avatar is a rounded tile pinned to the card's top left, so it lines up with
+     the name rather than floating in the middle of a three-line row. */
+  .row-avatar { grid-area: av; display: inline-flex; align-self: start; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { width: 30px; height: 30px; border-radius: 8px; }
+  .row-avatar .photo-button > img.avatar { width: 100%; height: 100%; }
   .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
   /* On a phone the state is a word with the mark beside it, on the name line,
      so the legend under the heading has nothing left to explain. */
@@ -639,15 +645,14 @@ html.card-open, html.card-open body { overflow: hidden; }
    the default state and needs no mark of its own. */
 .status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
 .status-mark svg { display: block; }
-/* A phone has no room for a badge on a 30px disc, so there the state is a small
-   filled dot after the name, the same green as the tick, with the words as its
-   accessible name. The wide list keeps the tick on the avatar. */
-.status-dot { display: none; }
+
 .row-avatar, .person-photo-wrap { position: relative; }
 .list-legend { display: none; }
 @media (min-width: 760px) {
 @container (min-width: 660px) {
-  .row-avatar { display: inline-flex; flex: none; }
+  .row-avatar { display: inline-flex; flex: none; align-self: start; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { border-radius: 8px; }
+  .row-avatar .photo-button > img.avatar { border-radius: inherit; }
   /* The words are gone on this width, so the line that held them goes too. */
   .row-status { display: none; }
   .row-alum > div { min-height: 0; }
@@ -710,6 +715,9 @@ html.card-open, html.card-open body { overflow: hidden; }
 @media (max-width: 759px) {
   .row-status { display: none; }
   .list-legend { display: none; }
-  .status-dot { display: inline-block; width: 9px; height: 9px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+  /* On a phone the state is a green ring around the photo itself, the same green
+     as the tick and drawn outside the tile, so it never covers the face or the
+     initial and it takes no room in the row. */
   .row-avatar > .status-mark { display: none; }
+  .row-avatar.is-verified .photo-button, .row-avatar.is-verified > .avatar { box-shadow: 0 0 0 2px var(--accent); }
 }
