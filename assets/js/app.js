@@ -654,10 +654,15 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // A search with no matches leaves the map alone: dimming every pin would
         // read as the map having broken rather than as the word not matching.
         var finding = false;
+        var found = { people: 0, places: 0 };
         if (findTokens().length) {
-            finding = places.some(function (place) {
-                return visiblePeople(place).length && findHits(place).length;
+            places.forEach(function (place) {
+                var n = findHits(place).length;
+                if (!n) return;
+                found.people += n;
+                found.places += 1;
             });
+            finding = found.people > 0;
         }
         places.forEach(function (place) {
             if (!visiblePeople(place).length) return;
@@ -765,7 +770,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         });
 
         if (finding) drawFindHits(hits, width, height);
-        else if (findTokens().length) updateFindStatus(0, 0);
+        if (findTokens().length) updateFindStatus(found.people, found.places);
     }
 
     // The matched places, drawn above everything else. Places that share a point
@@ -783,19 +788,19 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             }
             groups.push({ x: hit.x, y: hit.y, items: [hit] });
         });
-        var people = 0;
         groups.forEach(function (group) {
             var n = group.items.length;
+            // A wider ring for a bigger group, so the dots do not cover each other.
+            var radius = Math.max(16, n * 22 / (2 * Math.PI));
             group.items.forEach(function (hit, i) {
                 var dx = 0;
                 var dy = 0;
                 if (n > 1) {
                     var angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
-                    dx = Math.cos(angle) * 16;
-                    dy = Math.sin(angle) * 16;
+                    dx = Math.cos(angle) * radius;
+                    dy = Math.sin(angle) * radius;
                 }
                 var matched = findHits(hit.place);
-                people += matched.length;
                 // The circle's key is the person's name and the place they named.
                 var names = matched.map(function (circle) { return (circle.getAttribute('data-key') || '').split('|')[0]; });
                 var said = names.length > 3 ? names.slice(0, 3).join(', ') + ' and ' + (names.length - 3) + ' more' : names.join(', ');
@@ -812,12 +817,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 dot.setAttribute('aria-hidden', 'true');
                 button.appendChild(dot);
                 button.addEventListener('click', function () {
-                    pick(keysOf({ places: [hit.place] }), [hit.place], button, nameForPlaces([hit.place]));
+                    // The card lists the people the dot is labelled with.
+                    var keys = matched.map(function (circle) { return circle.getAttribute('data-key'); });
+                    pick(keys, [hit.place], button, nameForPlaces([hit.place]));
                 });
                 overlay.appendChild(button);
             });
         });
-        updateFindStatus(people, hits.length);
     }
 
     function applyView() {
@@ -868,7 +874,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function blockWheel(event) {
         // The card scrolls its own rows; everything else on the held map is blocked.
-        if (event.target.closest && event.target.closest('.map-card, .map-find')) return;
+        if (event.target.closest && event.target.closest('.map-card')) return;
         event.preventDefault();
     }
 
@@ -925,6 +931,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     if (findInput) {
         findInput.addEventListener('input', function () {
             findQuery = findInput.value.trim();
+            // An open pin card belongs to the pins this search is about to redraw.
+            clearPick();
             if (findClear) findClear.hidden = !findQuery;
             render();
         });
@@ -977,7 +985,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
         // The card's own rows scroll; a wheel there is not a zoom.
-        if (event.target.closest && event.target.closest('.map-card, .map-find')) return;
+        if (event.target.closest && event.target.closest('.map-card')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();

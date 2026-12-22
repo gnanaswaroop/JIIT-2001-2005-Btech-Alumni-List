@@ -261,7 +261,8 @@ html:not(.js) .no-js-note { display: block; }
    beside the map. */
 /* The field rides on the screen, not on the map drawing, so a phone with a
    short map still shows it clear of the pins. */
-.map-find { position: fixed; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); z-index: 6; display: none; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(340px, calc(100% - 96px)); }
+.map-find { position: fixed; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); z-index: 6; display: none; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(340px, calc(100% - 96px)); pointer-events: none; }
+.map-find > * { pointer-events: auto; }
 .map-block.is-full .map-find { display: flex; }
 .map-find input { flex: 1 1 160px; min-width: 0; height: 32px; padding: 0 10px; font: inherit; font-size: var(--fs-caption); color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; }
 .map-find input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -281,7 +282,8 @@ html:not(.js) .no-js-note { display: block; }
   /* On a phone the heading owns the top corner, so the field sits under it and
      runs the width of the screen. */
   .map-block.is-full .map-find { top: calc(52px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); max-width: none; }
-  .map-block.is-full .map-find input { height: 36px; }
+  /* Under 16px, iOS zooms the page when the field is tapped. */
+  .map-block.is-full .map-find input { height: 36px; font-size: 16px; }
 }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
 .map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
