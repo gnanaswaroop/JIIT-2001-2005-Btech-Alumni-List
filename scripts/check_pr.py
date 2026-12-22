@@ -178,24 +178,31 @@ def data_findings(base, head, path):
     except ValueError:
         yield 0, "broken JSON"
         return
-    # Two rows may share a name: the batch has people who do, and each row is keyed by its own
-    # slug. The guardrail that used to block that was lifted by the owner on 22 December 2026.
-    known = {str(row.get("name")): row for row in before}
+    names = [row.get("name") for row in after]
+    if len(set(map(str, names))) != len(names):
+        yield 0, "two rows with one name"
+    # A new row is compared with every earlier row of the same name. A repeated name
+    # does not say which earlier row a new one belongs to, so a value that matches any
+    # of them is not a change, and no position or counter is trusted.
+    by_name = {}
+    for row in before:
+        by_name.setdefault(str(row.get("name")), []).append(row)
     for row in after:
         if row in before:
             continue
-        old = known.get(str(row.get("name")), {})
+        olds = by_name.get(str(row.get("name")), [])
         place = str(row.get("location") or "")
-        if place != str(old.get("location") or "") and (re.search(r"\d", place) or place.count(",") > 2):
+        if place not in {str(o.get("location") or "") for o in olds} and (re.search(r"\d", place) or place.count(",") > 2):
             yield 0, "location finer than a city"
         for key in ("lat", "lng"):
             value = row.get(key)
-            if value == old.get(key) or value is None:
+            if value is None or any(value == o.get(key) for o in olds):
                 continue
             yield 0, "map pin changed"
             if not isinstance(value, (int, float)) or Decimal(repr(value)).as_tuple().exponent < -4:
                 yield 0, "precise coordinates"
-        for key in set(row) - set(old):
+        known_keys = set().union(*(set(o) for o in olds)) if olds else set()
+        for key in set(row) - known_keys:
             if re.search(r"(?i)phone|mobile|address|e-?mail|gps|birth|dob", key):
                 yield 0, "personal-information field"
 
@@ -249,8 +256,9 @@ def main():
             blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
         if re.match(r"data/.*/alumni\.json$", path):
             for number, rule in data_findings(base, head, path):
-                # A moved pin is for the owner to look at, not a fault in itself.
-                (warned if rule == "map pin changed" else blocked).append((path, number, rule))
+                # A moved pin is for the owner to look at, not a fault in itself. Two rows that share
+                # a name are a warning too: the batch has people who do.
+                (warned if rule in ("map pin changed", "two rows with one name") else blocked).append((path, number, rule))
 
     # What the final diff no longer shows but an earlier commit still holds.
     current = {(path, rule) for path, _, rule in blocked}
