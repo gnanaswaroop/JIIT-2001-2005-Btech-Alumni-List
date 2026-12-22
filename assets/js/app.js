@@ -1368,3 +1368,35 @@ initLightbox(document);
     });
 })();
 
+// On the review page a tap on the row body opens the person's page: the row has no
+// person card there, so the row leads to the same page its name link and its View
+// more link do. The name link stays the control that takes focus; the row adds no
+// tab stop of its own, and a drag, a control, or a link to somewhere else is left
+// to do its own thing.
+(function () {
+    var review = document.getElementById('review');
+    if (!review) return;
+    var DRAG = 12;
+    var down = null;
+    review.addEventListener('pointerdown', function (event) {
+        down = event.button ? null : { x: event.clientX, y: event.clientY };
+    });
+    review.addEventListener('pointercancel', function () { down = null; });
+    review.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        if (down && (Math.abs(event.clientX - down.x) > DRAG || Math.abs(event.clientY - down.y) > DRAG)) return;
+        down = null;
+        var target = event.target;
+        // The pencil, an opened form and every other control keep their own click.
+        if (target.closest('button, [data-lightbox], .row-edit')) return;
+        var link = target.closest('a');
+        if (link) return;
+        var row = target.closest('.row');
+        if (!row) return;
+        var personLink = row.querySelector('a.person-link');
+        if (!personLink) return;
+        var href = personLink.getAttribute('href') || '';
+        if (href.indexOf('persons/') === -1) return;
+        window.location.assign(href);
+    });
+})();

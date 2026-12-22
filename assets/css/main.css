@@ -428,6 +428,9 @@ html.card-open, html.card-open body { overflow: hidden; }
   .career-stop { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 16px; }
   .person-card { padding: 0; }
   .person-card-panel { border: 0; border-radius: 0; min-height: 100%; padding: 14px 14px 16px; }
+  /* A phone card is taller than the screen, so the way out leaves the panel and
+     stays in the corner of the screen while the card scrolls under it. */
+  .person-card .card-close { position: fixed; top: 10px; right: 10px; z-index: 3; }
 }
 
 /* Stats. */
@@ -519,7 +522,13 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-alum, .row-alum > div, .row-alum > .row-avatar { display: contents; }
   .row-avatar > .photo-button, .row-avatar > .avatar { grid-area: av; width: 30px; height: 30px; align-self: center; }
   .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
-  .row-status { grid-area: status; margin: 0; align-self: center; }
+  /* On a phone the status is the mark, not the words: the pill goes and the
+     mark takes its place at the end of the name line. The legend under the
+     list heading stays on the phone to say what the two shapes mean. */
+  .row-status { display: none; }
+  .row-avatar > .status-mark { grid-area: status; position: static; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; align-self: center; justify-self: end; background: none; box-shadow: none; color: var(--ink-3); }
+  .row-avatar > .status-mark.is-verified { color: var(--accent); }
+  .row-avatar > .status-mark svg { display: block; width: 16px; height: 16px; }
   .row-status .status { display: inline-block; padding: 1px 6px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; color: var(--ink-3); }
   .row-status .status-verified { color: var(--accent); border-color: currentColor; }
   .branch { display: none; }
@@ -528,21 +537,57 @@ html.card-open, html.card-open body { overflow: hidden; }
      shortens on its own. */
   .row-career { grid-area: career; display: flex; gap: 0 4px; min-width: 0; }
   .row-career .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-career .detail.role { flex: 0 1 auto; max-width: 62%; }
+  /* The role keeps its own width up to 62%, and the company gives way instead:
+     a long company used to squeeze the role to three letters. */
+  .row-career .detail.role { flex: 0 0 auto; max-width: 62%; }
   .row-career .detail.muted { flex: 1 1 auto; }
   .row-career .detail.muted::before { content: "\00b7 "; }
   /* The icon keeps its accessible name, so the word can go and the place gets the room. */
   .row-links .row-out span { display: none; }
-  .row-links .row-out { gap: 0; }
+  .row-links .row-out { gap: 0; position: relative; }
+  /* The controls line is three 16px icons: the way into the row, LinkedIn, and
+     the pencil. Each keeps a 28 by 40 target inside the row's own padding, and
+     the gap between them is wide enough that the targets only touch. */
+  .row-links { gap: 2px 12px; }
+  .row-links .row-out::after { content: ""; position: absolute; inset: -12px -6px; }
+  /* The whole row is the way in on a phone, on both pages, so the View more
+     control goes: what is left on the line are the two controls that go
+     somewhere else, LinkedIn and the pencil. */
+  .row-links .row-more { display: none; }
   .row-place { grid-area: place; display: flex; gap: 0 8px; min-width: 0; }
   .row-place .detail { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* A note that the record is stale is a warning, so it is never the line that
+     gets cut. Where a row carries both a place and a note and the two cannot
+     share the line, the note takes a line of its own under it, across the row,
+     and the place keeps the width it has on every other row. */
+  .row-place .detail.stale { flex: none; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place { display: contents; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.muted { grid-area: place; }
+  .row:has(.row-place .detail.stale):has(.row-place .detail.muted) .row-place .detail.stale { grid-column: 2 / -1; grid-row: 4; }
   .row-links { grid-area: links; gap: 2px 10px; justify-content: flex-end; }
   /* On a phone the Edit button belongs on the person's own page, not under a row
      in the list. The review page keeps its own, because that page is where
      corrections are made in bulk. */
   #list .row-edit { display: none; }
-  #review .row-edit { grid-area: edit; }
-  #review .row-edit .edit-open { min-height: 32px; }
+  /* The review page keeps its way into a correction, but on a phone it is the
+     same small pencil as the wide list, with no word: it joins the controls at
+     the end of the place line instead of taking a line of its own. The box is
+     the icon, so no row gets taller; the target around it is 36 by 44 and stops
+     short of the LinkedIn icon's own. */
+  #review .row-edit { grid-area: links; justify-self: end; align-self: center; display: flex; align-items: center; }
+  #review .row:has(.row-edit) .row-links { padding-right: 36px; }
+  #review .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
+  #review .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; }
+  #review .row-edit .edit-open .edit-word { display: none; }
+  #review .row-edit .edit-open::after { content: ""; position: absolute; inset: -12px -6px; }
+  #review .row-edit .edit-open:hover { background: var(--raised); }
+  #review .row-edit .edit-open[aria-expanded="true"] { color: var(--accent); background: var(--raised); }
+  #review .row-edit .edit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* With its form open the control goes back to a row of its own, full width,
+     above the fields, the way it sits on the wide list. */
+  #review .row:has(.edit-form:not([hidden])) .row-edit { grid-area: edit; justify-self: stretch; align-self: stretch; display: block; }
+  #review .row:has(.row-place .detail.stale):has(.row-place .detail.muted):has(.edit-form:not([hidden])) .row-edit { grid-row: 5 / 6; }
+  #review .row:has(.edit-form:not([hidden])) .row-links { padding-right: 0; }
 }
 
 /* The review page is a work list: cards you scan and correct, not a directory.
@@ -635,4 +680,17 @@ html.card-open, html.card-open body { overflow: hidden; }
      above the form, and the column stops keeping room for it. */
   #list .row:has(.edit-form:not([hidden])) > .row-edit { display: block; margin-top: 0; align-self: stretch; }
   #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
+}
+
+/* The two marks are the only statement of a row's status on a phone, so the line
+   that explains them stays there too. It wraps to two lines at 360 and costs the
+   list about 30px once, under the heading. */
+@media (max-width: 759px) {
+  /* One state per line, each mark beside its own words, and no separator: on a
+     phone the two sentences never share a line, so the dot has nothing to join. */
+  .list-legend { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; row-gap: 2px; align-items: baseline; margin: 0 0 12px; font-size: var(--fs-caption); color: var(--ink-3); }
+  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0; background: none; box-shadow: none; vertical-align: -2px; }
+  .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
+  .list-legend .legend-sep { display: none; }
+  .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
 }
