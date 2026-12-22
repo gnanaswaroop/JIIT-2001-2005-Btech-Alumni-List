@@ -28,6 +28,10 @@
   --chip-ink: #5d6b63;
   --hairline: #d8e0d7;
   --border-strong: #bcc8bd;
+  /* The edge of a control, as opposed to a divider: 3.4:1 on the page and on
+     a surface, so a button or a field is visible as one without relying on
+     its label alone. */
+  --control-line: #7c8a7c;
   --accent: #24483a;
   --on-accent: #ffffff;
   --rust: #a2402a;
@@ -64,6 +68,7 @@
     --chip-ink: #98a59b;
     --hairline: #47564c;
     --border-strong: #5d6d62;
+    --control-line: #63756a;
     --accent: #a9cdb9;
     --on-accent: #10180f;
     --rust: #e08a70;
@@ -112,7 +117,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--hairline); color: var(--accent); }
+.btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--control-line); color: var(--accent); }
 .btn-ghost:hover { background: var(--raised); }
 .arrow-link { font-weight: 600; font-size: var(--fs-body); text-decoration: none; white-space: nowrap; }
 
@@ -189,10 +194,10 @@ html:not(.js) .no-js-note { display: block; }
 .map-pin:hover .map-pin-count, .map-pin:focus-visible .map-pin-count { background: var(--ink); }
 .map-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 .map-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
-.map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
+.map-zoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
 /* Full screen: the map takes the viewport, the page behind it stays put. */
-.map-full-toggle { position: absolute; right: 8px; top: 8px; z-index: 6; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--hairline); border-radius: 6px; cursor: pointer; }
+.map-full-toggle { position: absolute; right: 8px; top: 8px; z-index: 6; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: 6px; cursor: pointer; }
 .map-full-toggle:hover { background: var(--raised); }
 .map-full-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .map-full-toggle svg { display: block; }
@@ -249,9 +254,9 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-card-all:hover { background: var(--surface-hover); }
 .map-card-all:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
-.map-pick { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px; background: var(--page); border: 1px solid var(--hairline); border-radius: 999px; font-size: var(--fs-caption); color: var(--ink-2); box-shadow: var(--shadow-pick); }
+.map-pick { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px; background: var(--page); border: 1px solid var(--hairline); border-radius: 999px; font-size: var(--fs-caption); color: var(--ink-2); box-shadow: var(--shadow-pick); border-color: var(--control-line); }
 .map-pick[hidden] { display: none; }
-.map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
+.map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
 .map-pick button:hover { background: var(--page); }
 .map-pin.is-picked .map-pin-count, .map-pin.is-picked .map-pin-dot { background: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
 
@@ -259,7 +264,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 /* Directory: search, filters, letter jump, then the list. */
 .controls { margin: 0 0 16px; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.search, .select { min-height: 44px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; }
+.search, .select { min-height: 44px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: 8px; }
 .search { flex: 1 1 240px; min-width: 0; padding: 0 14px; }
 .select { flex: 1 1 130px; max-width: 100%; padding: 0 10px; }
 .az { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 14px; }
@@ -344,7 +349,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .person-head .detail.muted { font-size: var(--fs-body); }
 .branch-label { display: inline-block; font-size: var(--fs-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.35rem; }
 .branch-value { color: var(--ink-2); }
-.card-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2); text-decoration: none; cursor: pointer; }
+.card-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--control-line); background: var(--surface); color: var(--ink-2); text-decoration: none; cursor: pointer; }
 .card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
 .card-close-icon { display: block; width: 12px; height: 12px; margin: auto; flex: none; }
 .person-source { margin: 12px 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
@@ -398,7 +403,7 @@ html.lightbox-open { overflow: hidden; }
 .person-card-panel { position: relative; width: 100%; max-width: 760px; margin: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 22px; }
 .person-card-body .person { max-width: none; }
 .card-loading { margin: 40px 0; text-align: center; color: var(--ink-3); }
-.card-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2); font-size: var(--fs-small); line-height: 1; text-decoration: none; cursor: pointer; }
+.card-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--control-line); background: var(--surface); color: var(--ink-2); font-size: var(--fs-small); line-height: 1; text-decoration: none; cursor: pointer; }
 .card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
 html.card-open, html.card-open body { overflow: hidden; }
 .career-block { margin: 22px 0 6px; border-top: 1px solid var(--hairline); padding-top: 16px; }
