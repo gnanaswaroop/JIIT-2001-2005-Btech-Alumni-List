@@ -1,0 +1,16 @@
+<section class="events-list" data-events-section="{{ .id }}" aria-labelledby="{{ .id }}-heading"{{ if .hidden }} hidden{{ end }}>
+  <h2 class="section-title" id="{{ .id }}-heading">{{ .heading }}</h2>
+  <p class="events-empty" data-events-empty="{{ .id }}"{{ if len .items }} hidden{{ end }}>{{ .empty }}</p>
+  <ol class="events-items" data-events-list="{{ .id }}"{{ if not (len .items) }} hidden{{ end }}>
+    {{ range .items }}
+    <li id="event-{{ .id }}" data-event-start="{{ .start }}" data-event-end="{{ default .start .end }}">
+      <p class="events-date"><time datetime="{{ .start }}">{{ dateFormat "2 January 2006" .start }}</time>
+        {{ if and .end (ne .end .start) }} &ndash; <time datetime="{{ .end }}">{{ dateFormat "2 January 2006" .end }}</time>{{ end }}</p>
+      <h3>{{ .title }}</h3>
+      {{ with .location }}<p>{{ . }}</p>{{ end }}
+      {{ with .summary }}<p>{{ . }}</p>{{ end }}
+      <p><a href="{{ .source_url }}" aria-label="Event details: {{ .title }}">Event details</a></p>
+    </li>
+    {{ end }}
+  </ol>
+</section>

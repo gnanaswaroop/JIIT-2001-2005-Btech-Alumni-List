@@ -15,6 +15,16 @@
         {{ end }}
       </g>
     </svg>
+    <div class="map-find" data-map-find>
+      <label class="visually-hidden" for="map-find-input">Find a person or a place on the map</label>
+      <input id="map-find-input" type="search" data-map-find-input placeholder="Find a person or a place" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="map-find-clear" data-map-find-clear aria-label="Clear the search" hidden>&times;</button>
+      <p class="map-find-status" data-map-find-status role="status" aria-live="polite"></p>
+    </div>
+    <div class="map-found" data-map-found hidden>
+      <p class="map-found-head" data-map-found-head></p>
+      <ul class="map-found-rows" data-map-found-rows></ul>
+    </div>
   </div>
   <div class="map-panel">
     <p class="eyebrow">Alumni geography</p>
