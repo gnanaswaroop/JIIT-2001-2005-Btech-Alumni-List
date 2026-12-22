@@ -23,6 +23,13 @@
         return fields.year + '-' + fields.month + '-' + fields.day;
     }
     var today = indiaToday();
+    function moveToToday() {
+        var showingToday = dateKey(current).slice(0, 7) === today.slice(0, 7);
+        today = indiaToday();
+        if (showingToday) current = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1, 1));
+        splitLists();
+        render();
+    }
     var current = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1, 1));
     var selected = '';
 
@@ -44,27 +51,22 @@
     // A tab left open overnight catches up when it is looked at again.
     document.addEventListener('visibilitychange', function () {
         if (document.hidden || indiaToday() === today) return;
-        today = indiaToday();
-        splitLists();
-        render();
+        moveToToday();
     });
     page.querySelectorAll('[data-events-section]').forEach(function (section) {
         section.hidden = section.dataset.eventsSection === 'all';
     });
-    // A page left in the foreground never fires visibilitychange, so one timer
-    // waits for the next midnight in India and re-arms itself after each fire.
+    // A page left in the foreground never fires visibilitychange, so a timer
+    // looks at the date. It waits a minute at most: a timer that slept with the
+    // computer would otherwise fire hours late.
     var DAY_MS = 86400000;
     var IST_OFFSET_MS = 19800000; // India keeps UTC+5:30 all year, with no daylight saving.
     function armMidnight() {
         var untilMidnight = DAY_MS - ((Date.now() + IST_OFFSET_MS) % DAY_MS);
         setTimeout(function () {
-            if (indiaToday() !== today) {
-                today = indiaToday();
-                splitLists();
-                render();
-            }
+            if (indiaToday() !== today) moveToToday();
             armMidnight();
-        }, untilMidnight + 1000);
+        }, Math.min(untilMidnight + 1000, 60000));
     }
 
     function eventsOn(key) {
