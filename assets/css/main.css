@@ -295,7 +295,8 @@ html:not(.js) .no-js-note { display: block; }
 /* A pin's own name, once the map is deep enough for the pins to have separated. */
 .map-pin-label { position: absolute; left: 50%; top: calc(100% - 8px); transform: translateX(-50%); padding: 1px 5px; font-size: 11px; line-height: 1.35; white-space: nowrap; color: var(--ink); background: var(--page); border-radius: 4px; box-shadow: 0 0 0 1px var(--hairline); pointer-events: none; }
 /* The person picked from the list keeps a rust ring while their pin is centred. */
-.map-pin.is-focus .map-pin-dot { background: var(--rust); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--rust); }
+/* An open pin card takes the list's place, so neither covers the other. */
+.map-block:has(.map-card:not([hidden])) .map-found { display: none; }
 @media (max-width: 759px) {
   /* On a phone the list is a sheet at the foot of the screen, above the legend. */
   .map-block.is-full .map-found { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); top: auto; bottom: calc(52px + env(safe-area-inset-bottom)); width: auto; max-height: 34vh; z-index: 7; }
@@ -380,6 +381,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-pick button { font: inherit; font-size: var(--fs-caption); padding: 3px 9px; border: 1px solid var(--control-line); border-radius: var(--r-pill); background: var(--raised); color: var(--ink); cursor: pointer; }
 .map-pin.is-picked .map-pin-count, .map-pin.is-picked .map-pin-dot { background: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
 .map-block.is-full .map-pin.is-hit.is-picked .map-pin-dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); }
+.map-block.is-full .map-pin.is-hit.is-focus .map-pin-dot { background: var(--rust); border-color: var(--rust); box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--rust); }
 
 
 /* Directory: search, filters, letter jump, then the list. */
