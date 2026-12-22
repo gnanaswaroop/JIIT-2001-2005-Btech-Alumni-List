@@ -198,7 +198,7 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .map-block.is-full .map-full-toggle .icon-open { display: none; }
 .map-block.is-full .map-full-toggle .icon-close { display: block; }
 html.map-full-open, html.map-full-open body { overflow: hidden; }
-.map-block.is-full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; margin: 0; border: 0; border-radius: 0; background: var(--map-water); touch-action: none; overscroll-behavior: contain; }
+.map-block.is-full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; margin: 0; border: 0; border-radius: 0; background: var(--map-water); overscroll-behavior: contain; }
 .map-block.is-full .map-frame { width: min(100%, calc((100vh - 120px) * 2)); width: min(100%, calc((100dvh - 120px) * 2)); margin: 0 auto; flex: none; }
 .map-block.is-full .map { border-radius: 0; }
 .map-block.is-full .map-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; padding: 12px 16px; background: var(--raised); border-top: 1px solid var(--hairline); }
@@ -209,7 +209,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-block.is-full .map-pin.region .map-pin-dot { width: 11px; height: 11px; }
 .map-block.is-full .map-zoom { right: 12px; bottom: 12px; gap: 6px; }
 .map-block.is-full .map-zoom button { min-width: 38px; height: 38px; }
-.map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; }
+.map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y; }
 .map-card.is-sheet { position: fixed; left: 8px; right: 8px; bottom: 52px; width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
 /* On a phone the way out belongs in the corner of the screen, not the map. */
 .map-block.is-full .map-full-toggle { position: fixed; top: 12px; right: 12px; }

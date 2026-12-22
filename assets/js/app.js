@@ -301,7 +301,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // The list is already filtered to these people; only the card steps out
         // of the way, and it steps out first so the page has settled when the
         // list is measured for the scroll.
-        setFull(false);
+        setFull(false, true);
         card.hidden = true;
         JIIT.showAll();
         var list = document.getElementById('list');
@@ -611,9 +611,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var fullReturn = null;
     var fullScroll = 0;
 
-    function blockWheel(event) { event.preventDefault(); }
+    function blockWheel(event) {
+        // The card scrolls its own rows; everything else on the held map is blocked.
+        if (event.target.closest && event.target.closest('.map-card')) return;
+        event.preventDefault();
+    }
 
-    function setFull(on) {
+    function setFull(on, keepPlace) {
         if (!fullButton || !mapBlock || fullOpen === on) return;
         fullOpen = on;
         mapBlock.classList.toggle('is-full', on);
@@ -641,8 +645,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             // The list behind can change height while the map is open (a pin
             // filters it), so the page goes back where it was rather than
             // wherever the last reflow left it.
-            window.scrollTo(0, fullScroll);
-            requestAnimationFrame(function () { window.scrollTo(0, fullScroll); });
+            if (!keepPlace) {
+                window.scrollTo(0, fullScroll);
+                requestAnimationFrame(function () { window.scrollTo(0, fullScroll); });
+            }
         }
     }
 
