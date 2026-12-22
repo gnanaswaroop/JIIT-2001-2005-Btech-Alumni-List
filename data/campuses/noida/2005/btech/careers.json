@@ -167,56 +167,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Microsoft",
-     "from": "2022-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2016-04",
-     "to": "2022-09",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2013-01",
-     "to": "2016-03",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2011-08",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2009-09",
-     "to": "2011-08",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2007-08",
-     "to": "2009-08",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Technology, Madras",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -286,50 +236,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "JPMorganChase",
-     "from": "2026-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Wells Fargo",
-     "from": "2025-10",
-     "to": "2026-07",
-     "tag": ""
-    },
-    {
-     "co": "UBS",
-     "from": "2022-10",
-     "to": "2025-10",
-     "tag": ""
-    },
-    {
-     "co": "Standard Chartered",
-     "from": "2021-01",
-     "to": "2022-10",
-     "tag": ""
-    },
-    {
-     "co": "Deutsche Bank",
-     "from": "2011-11",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "HCL",
-     "from": "2005-10",
-     "to": "2011-05",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -426,68 +332,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Oracle",
-     "from": "2016-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2015-01",
-     "to": "2015-01",
-     "tag": ""
-    },
-    {
-     "co": "Path Infotech Ltd.",
-     "from": "2014-01",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2011-01",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2010-01",
-     "to": "2011-01",
-     "tag": ""
-    },
-    {
-     "co": "Y K Almoayyed & Sons (B.S.C)",
-     "from": "2007-10",
-     "to": "2010-12",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2006-05",
-     "to": "2007-10",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-01",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management Ahmedabad",
-     "from": "2020",
-     "to": "2021",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -507,8 +351,7 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": []
+   ]
   },
   {
    "name": "Abhishek Santosh Gupta",
@@ -534,14 +377,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -606,44 +441,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Oracle",
-     "from": "2017-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Capita IT Services",
-     "from": "2013-04",
-     "to": "2017-10",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2009-01",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2005-07",
-     "to": "2008-12",
-     "tag": ""
-    },
-    {
-     "co": "Udai Pratap Autonomous College, Varanasi",
-     "from": "2000",
-     "to": "2001",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -670,14 +467,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Quark",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -789,80 +578,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Fresh Gravity",
-     "from": "2023-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Fresh Gravity",
-     "from": "2022-01",
-     "to": "2023-03",
-     "tag": ""
-    },
-    {
-     "co": "Fresh Gravity",
-     "from": "2021-01",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "Fresh Gravity",
-     "from": "2020-01",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "Woolworths Group",
-     "from": "2016-11",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini",
-     "from": "2011-11",
-     "to": "2016-11",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini",
-     "from": "2009-08",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2008-08",
-     "to": "2009-07",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2007-08",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2006-08",
-     "to": "2007-07",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2005-06",
-     "to": "2006-08",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -957,68 +672,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Jio",
-     "from": "2020-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Samsung India",
-     "from": "2019-02",
-     "to": "2020-03",
-     "tag": ""
-    },
-    {
-     "co": "Vodafone",
-     "from": "2015-05",
-     "to": "2019-01",
-     "tag": ""
-    },
-    {
-     "co": "Reliance Communication",
-     "from": "2010-04",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "Tellabs",
-     "from": "2008-10",
-     "to": "2010-04",
-     "tag": ""
-    },
-    {
-     "co": "ECI Telecom Ltd",
-     "from": "2007-10",
-     "to": "2008-10",
-     "tag": ""
-    },
-    {
-     "co": "GTL Limited",
-     "from": "2006-06",
-     "to": "2006-11",
-     "tag": ""
-    },
-    {
-     "co": "Almond Heights",
-     "from": "2006-01",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2005-06",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -1097,56 +750,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Apple",
-     "from": "2020-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Qualcomm",
-     "from": "2019-09",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Intel Corporation",
-     "from": "2017-04",
-     "to": "2019-08",
-     "tag": ""
-    },
-    {
-     "co": "UtopiaCompression Corporation",
-     "from": "2009-02",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "UtopiaCompression Corporation",
-     "from": "2008-05",
-     "to": "2008-12",
-     "tag": ""
-    },
-    {
-     "co": "VirtualWire Technologies",
-     "from": "2005-05",
-     "to": "2007-06",
-     "tag": ""
-    },
-    {
-     "co": "University of Southern California",
-     "from": "2007",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -1267,86 +870,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Sandisk",
-     "from": "2025-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Sandisk",
-     "from": "2025-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "WD",
-     "from": "2020-06",
-     "to": "2025-05",
-     "tag": ""
-    },
-    {
-     "co": "Intel",
-     "from": "2019-05",
-     "to": "2020-06",
-     "tag": ""
-    },
-    {
-     "co": "Molex",
-     "from": "2016-11",
-     "to": "2019-04",
-     "tag": ""
-    },
-    {
-     "co": "Molex",
-     "from": "2015-06",
-     "to": "2016-10",
-     "tag": ""
-    },
-    {
-     "co": "Sandisk",
-     "from": "2014-02",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "Sandisk",
-     "from": "2012-04",
-     "to": "2014-02",
-     "tag": ""
-    },
-    {
-     "co": "Tejas Networks",
-     "from": "2010-06",
-     "to": "2012-04",
-     "tag": ""
-    },
-    {
-     "co": "Tejas Networks",
-     "from": "2007-07",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Tejas Networks",
-     "from": "2007-01",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Technology, Guwahati",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -1366,8 +889,7 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": []
+   ]
   },
   {
    "name": "Akshay Jitendra Deuskar",
@@ -1393,14 +915,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -1505,74 +1019,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "TELUS",
-     "from": "2025-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2022-02",
-     "to": "2025-05",
-     "tag": ""
-    },
-    {
-     "co": "Rogers Communications",
-     "from": "2021-10",
-     "to": "2022-02",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2018-04",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2014-11",
-     "to": "2018-04",
-     "tag": ""
-    },
-    {
-     "co": "PwC",
-     "from": "2013-10",
-     "to": "2014-10",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2010-12",
-     "to": "2013-10",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2007-05",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "University of Virginia",
-     "from": "2021",
-     "to": "2021",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -1636,44 +1082,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Walmart Global Tech India",
-     "from": "2022-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Societe Generale Global Solution Centre",
-     "from": "2015-11",
-     "to": "2022-01",
-     "tag": ""
-    },
-    {
-     "co": "SAP Experience Center Bangalore",
-     "from": "2015-03",
-     "to": "2015-10",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2012-09",
-     "to": "2013-08",
-     "tag": ""
-    },
-    {
-     "co": "Raj Narain College (R.N. College), Hajipur",
-     "from": "2000",
-     "to": "2001",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -1727,38 +1135,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "King's College London",
-     "from": "2019-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2012-03",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2009-10",
-     "to": "2012-03",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2009-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -1912,110 +1288,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Socients AI and Robotics",
-     "from": "",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "ROVIAL Space",
-     "from": "2023-07",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "ROVIAL Space",
-     "from": "2023-01",
-     "to": "2023-07",
-     "tag": ""
-    },
-    {
-     "co": "ARTPARK",
-     "from": "2020-12",
-     "to": "2022-06",
-     "tag": ""
-    },
-    {
-     "co": "beingAI Corporation",
-     "from": "2020-11",
-     "to": "2022-12",
-     "tag": ""
-    },
-    {
-     "co": "Hanson Robotics Limited",
-     "from": "2019-09",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "Hanson Robotics Limited",
-     "from": "2019-04",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "IEEE Ro-Man 2019 (https://ro-man2019.org/)",
-     "from": "2017-10",
-     "to": "2019-10",
-     "tag": ""
-    },
-    {
-     "co": "Aldebaran",
-     "from": "2015-03",
-     "to": "2019-03",
-     "tag": ""
-    },
-    {
-     "co": "Aldebaran",
-     "from": "2014-03",
-     "to": "2015-02",
-     "tag": ""
-    },
-    {
-     "co": "Aldebaran",
-     "from": "2013-04",
-     "to": "2014-02",
-     "tag": ""
-    },
-    {
-     "co": "LAAS-CNRS",
-     "from": "2012-07",
-     "to": "2013-04",
-     "tag": ""
-    },
-    {
-     "co": "LAAS-CNRS",
-     "from": "2008-03",
-     "to": "2012-06",
-     "tag": ""
-    },
-    {
-     "co": "International Institute of Information Technology Hyderabad (IIITH)",
-     "from": "2005-07",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "LAAS-CNRS / INSA, University of Toulouse",
-     "from": "2008",
-     "to": "2012",
-     "tag": ""
-    },
-    {
-     "co": "International Institute of Information Technology Hyderabad (IIITH)",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2112,68 +1384,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Rakuten Symphony",
-     "from": "2023-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Reliance Jio Infocom Limited",
-     "from": "2014-12",
-     "to": "2023-02",
-     "tag": ""
-    },
-    {
-     "co": "Bharti Airtel Limited. (Airtel Enterprise Services)",
-     "from": "2012-07",
-     "to": "2014-12",
-     "tag": ""
-    },
-    {
-     "co": "Tulip Telecom",
-     "from": "2010-06",
-     "to": "2012-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Communications",
-     "from": "2006-07",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "Go IP solutions Limited",
-     "from": "2005-05",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaiprakash Industries Ltd",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
-    },
-    {
-     "co": "R.Ambedkar University",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Symbiosis",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2236,44 +1446,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Reliance Jio Infocom Limited",
-     "from": "2014-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Telesonic Networks Limited",
-     "from": "2012-07",
-     "to": "2014-12",
-     "tag": ""
-    },
-    {
-     "co": "Tulip Telecom",
-     "from": "2010-06",
-     "to": "2012-07",
-     "tag": ""
-    },
-    {
-     "co": "Vsnl (Tata Communication Limited)",
-     "from": "2006-07",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Go..Ip Solution Limited.(Formally Known As Kg Networks Private Limited",
-     "from": "2005-05",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2300,14 +1472,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Accenture",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -2420,80 +1584,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Nuvama Private",
-     "from": "2024-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "No Excuses Pvt. Ltd",
-     "from": "2021-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Unifolks & Outdo Online Pvt. Ltd",
-     "from": "2017-10",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Transtutors",
-     "from": "2017-01",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "Transtutors",
-     "from": "2013-04",
-     "to": "2017-01",
-     "tag": ""
-    },
-    {
-     "co": "Pint Maven Pvt. Ltd.",
-     "from": "2012-11",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Web Cocktail",
-     "from": "2010-03",
-     "to": "2012-11",
-     "tag": ""
-    },
-    {
-     "co": "Darashaw",
-     "from": "2009-06",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "iMarketing Advantage Pvt. Ltd.",
-     "from": "2008-04",
-     "to": "2008-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys Technologies Ltd.",
-     "from": "2006-02",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "Management Development Institute, Gurgaon",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2573,56 +1663,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Microsoft",
-     "from": "2020-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Indeed",
-     "from": "2018-01",
-     "to": "2020-01",
-     "tag": ""
-    },
-    {
-     "co": "Web.com",
-     "from": "2017-01",
-     "to": "2018-01",
-     "tag": ""
-    },
-    {
-     "co": "Progress Software",
-     "from": "2013-01",
-     "to": "2017-01",
-     "tag": ""
-    },
-    {
-     "co": "Travelers",
-     "from": "2009-01",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2005-01",
-     "to": "2008-01",
-     "tag": ""
-    },
-    {
-     "co": "Carnegie Mellon University - Tepper School of Business",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2649,14 +1689,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Accenture",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -2762,74 +1794,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Adobe",
-     "from": "2026-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Adobe",
-     "from": "2025-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Adobe",
-     "from": "2023-04",
-     "to": "2025-02",
-     "tag": ""
-    },
-    {
-     "co": "Adobe",
-     "from": "2019-04",
-     "to": "2023-04",
-     "tag": ""
-    },
-    {
-     "co": "Accenture Interactive",
-     "from": "2018-02",
-     "to": "2019-03",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2010-04",
-     "to": "2018-01",
-     "tag": ""
-    },
-    {
-     "co": "Tata Capital",
-     "from": "2009-07",
-     "to": "2010-04",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2005-06",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "SYMBIOSIS INTERNATIONAL UNIVERSITY",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "INSEAD",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2876,32 +1840,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Rohde & Schwarz",
-     "from": "2018-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Rohde & Schwarz",
-     "from": "2013-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Rohde & Schwarz",
-     "from": "2010-07",
-     "to": "2012-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -2929,14 +1867,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -2963,14 +1893,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infogain",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -3083,80 +2005,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "ServiceNow",
-     "from": "2022-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "BMC Software",
-     "from": "2019-12",
-     "to": "2022-05",
-     "tag": ""
-    },
-    {
-     "co": "BMC Software",
-     "from": "2017-10",
-     "to": "2019-11",
-     "tag": ""
-    },
-    {
-     "co": "BMC Software",
-     "from": "2015-07",
-     "to": "2017-09",
-     "tag": ""
-    },
-    {
-     "co": "BMC Software",
-     "from": "2011-12",
-     "to": "2015-06",
-     "tag": ""
-    },
-    {
-     "co": "BlackBerry",
-     "from": "2011-01",
-     "to": "2011-12",
-     "tag": ""
-    },
-    {
-     "co": "BlackBerry",
-     "from": "2010-01",
-     "to": "2010-12",
-     "tag": ""
-    },
-    {
-     "co": "Sabre",
-     "from": "2009-06",
-     "to": "2009-08",
-     "tag": ""
-    },
-    {
-     "co": "The University of Texas at Dallas",
-     "from": "2008-09",
-     "to": "2009-05",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2005-12",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "The University of Texas at Dallas",
-     "from": "2008",
-     "to": "2010",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -3183,14 +2031,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -3294,74 +2134,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Tavant",
-     "from": "2024-12",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tavant",
-     "from": "2024-01",
-     "to": "2024-11",
-     "tag": ""
-    },
-    {
-     "co": "Tavant",
-     "from": "2021-07",
-     "to": "2023-12",
-     "tag": ""
-    },
-    {
-     "co": "Tavant",
-     "from": "2019-04",
-     "to": "2021-06",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2016-10",
-     "to": "2019-03",
-     "tag": ""
-    },
-    {
-     "co": "DXC Technology",
-     "from": "2010-05",
-     "to": "2016-10",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2009-12",
-     "to": "2010-05",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2007-05",
-     "to": "2009-11",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2005-07",
-     "to": "2009-11",
-     "tag": ""
-    },
-    {
-     "co": "Institute of Management Technology, Ghaziabad",
-     "from": "2014",
-     "to": "2015",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -3529,122 +2301,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "LightFury Games",
-     "from": "2024-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "LivingCities",
-     "from": "2022-10",
-     "to": "2023-12",
-     "tag": ""
-    },
-    {
-     "co": "Improbable",
-     "from": "2021-06",
-     "to": "2022-05",
-     "tag": ""
-    },
-    {
-     "co": "Improbable",
-     "from": "2020-09",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "Improbable",
-     "from": "2019-06",
-     "to": "2020-09",
-     "tag": ""
-    },
-    {
-     "co": "Improbable",
-     "from": "2018-02",
-     "to": "2019-06",
-     "tag": ""
-    },
-    {
-     "co": "Rocksteady Studios Ltd",
-     "from": "2016-03",
-     "to": "2018-02",
-     "tag": ""
-    },
-    {
-     "co": "Ubisoft Singapore",
-     "from": "2014-08",
-     "to": "2016-03",
-     "tag": ""
-    },
-    {
-     "co": "Ubisoft Singapore",
-     "from": "2013-07",
-     "to": "2014-08",
-     "tag": ""
-    },
-    {
-     "co": "WB Games Montreal Inc.",
-     "from": "2013-02",
-     "to": "2013-07",
-     "tag": ""
-    },
-    {
-     "co": "WB Games Montreal Inc.",
-     "from": "2011-07",
-     "to": "2013-02",
-     "tag": ""
-    },
-    {
-     "co": "Ubisoft",
-     "from": "2009-05",
-     "to": "2011-07",
-     "tag": ""
-    },
-    {
-     "co": "Cisco Systems India Private Limited",
-     "from": "2008-11",
-     "to": "2009-04",
-     "tag": ""
-    },
-    {
-     "co": "Cisco Systems India Private Limited",
-     "from": "2007-05",
-     "to": "2008-11",
-     "tag": ""
-    },
-    {
-     "co": "Cisco Systems India Private Limited",
-     "from": "2006-04",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "Applied Research International Pvt L",
-     "from": "2005-10",
-     "to": "2006-04",
-     "tag": ""
-    },
-    {
-     "co": "Reliance Games",
-     "from": "2005-04",
-     "to": "2005-10",
-     "tag": ""
-    },
-    {
-     "co": "NatureSoft",
-     "from": "2005-01",
-     "to": "2005-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -3691,32 +2347,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Aegis Preflight",
-     "from": "2026-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2021-07",
-     "to": "2026-06",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2018-07",
-     "to": "2021-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -3743,14 +2373,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -3864,80 +2486,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Coupang",
-     "from": "2025-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "TikTok",
-     "from": "2024-03",
-     "to": "2025-08",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2022-08",
-     "to": "2024-03",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2021-07",
-     "to": "2022-07",
-     "tag": ""
-    },
-    {
-     "co": "Sony Interactive Entertainment",
-     "from": "2016-01",
-     "to": "2021-01",
-     "tag": ""
-    },
-    {
-     "co": "Sony Interactive Entertainment",
-     "from": "2015-01",
-     "to": "2016-01",
-     "tag": ""
-    },
-    {
-     "co": "PwC",
-     "from": "2012-01",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "Ernst & Young Global Consulting Services",
-     "from": "2009-01",
-     "to": "2012-01",
-     "tag": ""
-    },
-    {
-     "co": "Verizon",
-     "from": "2008-01",
-     "to": "2008-01",
-     "tag": ""
-    },
-    {
-     "co": "University of California, Berkeley, Haas School of Business",
-     "from": "2025",
-     "to": "2026",
-     "tag": ""
-    },
-    {
-     "co": "University of Massachusetts",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -4008,50 +2556,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "EY-Parthenon",
-     "from": "2021-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "EY-Parthenon",
-     "from": "2019-07",
-     "to": "2021-05",
-     "tag": ""
-    },
-    {
-     "co": "EY",
-     "from": "2015-11",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "CSC",
-     "from": "2010-11",
-     "to": "2015-11",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2007-04",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "International Institute of Information Technology, Pune",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -4213,116 +2717,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "DLF Limited",
-     "from": "2023-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Highbar Technocrat | SAP Gold Partner",
-     "from": "2022-04",
-     "to": "2023-08",
-     "tag": ""
-    },
-    {
-     "co": "Ceinsys Tech Limited",
-     "from": "2020-09",
-     "to": "2022-03",
-     "tag": ""
-    },
-    {
-     "co": "Ceinsys Tech Limited",
-     "from": "2020-02",
-     "to": "2020-07",
-     "tag": ""
-    },
-    {
-     "co": "Highbar Technocrat | SAP Gold Partner",
-     "from": "2018-03",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Highbar Technologies Ltd.",
-     "from": "2017-03",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Consultant / Independent",
-     "from": "2016-09",
-     "to": "2017-02",
-     "tag": ""
-    },
-    {
-     "co": "Highbar Technologies Ltd.",
-     "from": "2015-11",
-     "to": "2016-06",
-     "tag": ""
-    },
-    {
-     "co": "Neccon Power and Infra Limited",
-     "from": "2015-06",
-     "to": "2015-10",
-     "tag": ""
-    },
-    {
-     "co": "SAHAJ Energy & Infra",
-     "from": "2014-05",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "Highbar Technologies Ltd.",
-     "from": "2013-10",
-     "to": "2014-02",
-     "tag": ""
-    },
-    {
-     "co": "FLSmidth",
-     "from": "2012-05",
-     "to": "2013-08",
-     "tag": ""
-    },
-    {
-     "co": "SoftTech Engineers Ltd",
-     "from": "2012-03",
-     "to": "2012-04",
-     "tag": ""
-    },
-    {
-     "co": "Lanco",
-     "from": "2009-03",
-     "to": "2011-05",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2006-03",
-     "to": "2009-01",
-     "tag": ""
-    },
-    {
-     "co": "ATOS",
-     "from": "2013",
-     "to": "2013",
-     "tag": ""
-    },
-    {
-     "co": "NICMAR",
-     "from": "2010",
-     "to": "2012",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -4392,50 +2786,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Coforge",
-     "from": "2024-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Coforge",
-     "from": "2022-06",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "Trigyn Technologies",
-     "from": "2021-06",
-     "to": "2022-06",
-     "tag": ""
-    },
-    {
-     "co": "Trigyn Technologies",
-     "from": "2015-12",
-     "to": "2022-06",
-     "tag": ""
-    },
-    {
-     "co": "Polaris Software Labs",
-     "from": "2009-10",
-     "to": "2013-08",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2009-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -4548,80 +2898,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Gunship Technologies",
-     "from": "2026-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2024-06",
-     "to": "2026-11",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2022-02",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "3i Infotech Ltd.",
-     "from": "2021-09",
-     "to": "2022-02",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2020-02",
-     "to": "2021-09",
-     "tag": ""
-    },
-    {
-     "co": "Huawei",
-     "from": "2016-02",
-     "to": "2020-01",
-     "tag": ""
-    },
-    {
-     "co": "TSYS",
-     "from": "2011-10",
-     "to": "2016-01",
-     "tag": ""
-    },
-    {
-     "co": "Campus Consortium Foundation",
-     "from": "2008-08",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Indepay Networks",
-     "from": "2007-03",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "Schneider Electric",
-     "from": "2005-12",
-     "to": "2007-02",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management, Indore",
-     "from": "2021",
-     "to": "2022",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -4641,8 +2917,7 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": []
+   ]
   },
   {
    "name": "Avijit Nanda",
@@ -4709,50 +2984,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Hiver",
-     "from": "2024-02",
-     "to": "2026-01",
-     "tag": ""
-    },
-    {
-     "co": "MoEngage",
-     "from": "2021-07",
-     "to": "2024-01",
-     "tag": ""
-    },
-    {
-     "co": "Zycus-iContract",
-     "from": "2018-09",
-     "to": "2021-07",
-     "tag": ""
-    },
-    {
-     "co": "Enhancesys Innovations",
-     "from": "2012-11",
-     "to": "2018-09",
-     "tag": ""
-    },
-    {
-     "co": "Tecnotree Corporation",
-     "from": "2009-07",
-     "to": "2012-10",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-01",
-     "to": "2007-08",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -4816,32 +3047,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Red Hat",
-     "from": "2013-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Stratus Technologies",
-     "from": "2008-08",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Naturesoft",
-     "from": "2006-01",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "Bharti Airtel",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -4889,32 +3094,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "NSTRAT LLC",
-     "from": "2026-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "NSTRAT LLC",
-     "from": "2024-09",
-     "to": "2026-11",
-     "tag": ""
-    },
-    {
-     "co": "IIT Kharagpur - Vinod Gupta School of Management",
-     "from": "2006",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -4961,32 +3140,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Atos Syntel",
-     "from": "2018-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Ford Motor Company",
-     "from": "2011-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Symbiosis",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -5050,44 +3203,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "JPMorganChase",
-     "from": "2015-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "RBS",
-     "from": "2014-01",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "RBS",
-     "from": "2011-06",
-     "to": "2013-12",
-     "tag": ""
-    },
-    {
-     "co": "Mastek",
-     "from": "2008-08",
-     "to": "2011-06",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2008-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -5141,38 +3256,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "National University of Singapore",
-     "from": "2013-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2008-03",
-     "to": "2013-05",
-     "tag": ""
-    },
-    {
-     "co": "CSC",
-     "from": "2006-11",
-     "to": "2008-03",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -5243,50 +3326,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Semtech",
-     "from": "2024-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Semtech",
-     "from": "2012-09",
-     "to": "2024-09",
-     "tag": ""
-    },
-    {
-     "co": "City National Bank",
-     "from": "2007-01",
-     "to": "2008-01",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2006-01",
-     "to": "2012-09",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2006-01",
-     "to": "2012-05",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-02",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -5375,62 +3414,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Bloomberg News",
-     "from": "2017-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Bloomberg News",
-     "from": "2011-12",
-     "to": "2017-05",
-     "tag": ""
-    },
-    {
-     "co": "Bloomberg News",
-     "from": "2009-02",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "Lehman Brothers",
-     "from": "2008-05",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "Stony Brook University",
-     "from": "2007-08",
-     "to": "2008-12",
-     "tag": ""
-    },
-    {
-     "co": "CA Technologies",
-     "from": "2005-06",
-     "to": "2007-08",
-     "tag": ""
-    },
-    {
-     "co": "CA Technologies",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
-    },
-    {
-     "co": "Stony Brook University",
-     "from": "2007",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -5457,14 +3440,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Cognizant Technology Solutions",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -5561,68 +3536,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Monzo",
-     "from": "2023-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Monzo",
-     "from": "2021-04",
-     "to": "2023-05",
-     "tag": ""
-    },
-    {
-     "co": "Skyscanner",
-     "from": "2017-11",
-     "to": "2021-04",
-     "tag": ""
-    },
-    {
-     "co": "Philips",
-     "from": "2015-03",
-     "to": "2017-11",
-     "tag": ""
-    },
-    {
-     "co": "GetSocial, a Keywords Studio",
-     "from": "2014-04",
-     "to": "2015-02",
-     "tag": ""
-    },
-    {
-     "co": "The Walt Disney Company",
-     "from": "2011-11",
-     "to": "2014-04",
-     "tag": ""
-    },
-    {
-     "co": "CA Technologies",
-     "from": "2010-12",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2007-07",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Technology, Roorkee",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -5658,26 +3571,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Snap-on Business Solutions",
-     "from": "2005-06",
-     "to": "2011-01",
-     "tag": ""
-    },
-    {
-     "co": "Snap-on Business Solutions",
-     "from": "2005-01",
-     "to": "2009-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -5704,14 +3597,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Satyam",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -5783,50 +3668,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Deutsche Bank",
-     "from": "2016-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Barclays Investment Bank",
-     "from": "2013-01",
-     "to": "2016-02",
-     "tag": ""
-    },
-    {
-     "co": "UBS",
-     "from": "2012-04",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "Nationwide Building Society",
-     "from": "2008-04",
-     "to": "2011-12",
-     "tag": ""
-    },
-    {
-     "co": "BT Group",
-     "from": "2007-08",
-     "to": "2008-02",
-     "tag": ""
-    },
-    {
-     "co": "SunTrust",
-     "from": "2005-10",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -5854,14 +3695,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -5888,20 +3721,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "IBM",
-     "from": "2005-11",
-     "to": "2018-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -5974,50 +3793,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Apple.inc",
-     "from": "2016-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2015-08",
-     "to": "2016-07",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2012-09",
-     "to": "2015-07",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2010-11",
-     "to": "2012-08",
-     "tag": ""
-    },
-    {
-     "co": "Intuit",
-     "from": "2007-08",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "San José State University",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2000",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -6044,14 +3819,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -6133,56 +3900,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Kapteyn Institute, University of Groningen",
-     "from": "2016",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Durham University (Institute for Computational Cosmology)",
-     "from": "2015",
-     "to": "2016",
-     "tag": ""
-    },
-    {
-     "co": "University of Edinburgh (Institute for Astronomy)",
-     "from": "2011",
-     "to": "2015",
-     "tag": ""
-    },
-    {
-     "co": "Leibniz Institute for Astrophysics Potsdam",
-     "from": "2010",
-     "to": "2011",
-     "tag": ""
-    },
-    {
-     "co": "CITA, University of Toronto",
-     "from": "",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "SISSA, Trieste",
-     "from": "2006",
-     "to": "2010",
-     "tag": ""
-    },
-    {
-     "co": "University of Sussex",
-     "from": "2005",
-     "to": "2006",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -6209,14 +3926,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "University of Southern California",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -6312,68 +4021,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Sportsbet",
-     "from": "2018-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "dunnhumby",
-     "from": "2015-09",
-     "to": "2018-01",
-     "tag": ""
-    },
-    {
-     "co": "dunnhumby",
-     "from": "2014-04",
-     "to": "2015-09",
-     "tag": ""
-    },
-    {
-     "co": "dunnhumby",
-     "from": "2013-02",
-     "to": "2014-03",
-     "tag": ""
-    },
-    {
-     "co": "dunnhumby",
-     "from": "2011-07",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "dunnhumby",
-     "from": "2010-07",
-     "to": "2011-07",
-     "tag": ""
-    },
-    {
-     "co": "CPA Global",
-     "from": "2008-01",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2006-07",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "Nature-Soft",
-     "from": "2005-01",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -6460,62 +4107,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Sainsbury's",
-     "from": "2019-12",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Lloyds Banking Group",
-     "from": "2017-06",
-     "to": "2019-11",
-     "tag": ""
-    },
-    {
-     "co": "British Airways",
-     "from": "2015-07",
-     "to": "2017-06",
-     "tag": ""
-    },
-    {
-     "co": "British Airways",
-     "from": "2012-06",
-     "to": "2015-07",
-     "tag": ""
-    },
-    {
-     "co": "UK Power Networks",
-     "from": "2012-04",
-     "to": "2012-05",
-     "tag": ""
-    },
-    {
-     "co": "bp",
-     "from": "2010-02",
-     "to": "2012-03",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2007-07",
-     "to": "2010-01",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2005-03",
-     "to": "2007-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -6561,32 +4152,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Ericsson",
-     "from": "2024-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Ericsson",
-     "from": "2019-10",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Ericsson",
-     "from": "2014-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -6674,62 +4239,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "NTT DATA North America",
-     "from": "2026-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Publicis Sapient",
-     "from": "2021-01",
-     "to": "2026-05",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2018-01",
-     "to": "2021-01",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2015-04",
-     "to": "2018-07",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2011-05",
-     "to": "2015-03",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2009-12",
-     "to": "2011-04",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2007-01",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-01",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -6757,14 +4266,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -6791,14 +4292,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infogain",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -6946,104 +4439,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Irdeto",
-     "from": "2026-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Product School",
-     "from": "2026-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Irdeto",
-     "from": "2022-01",
-     "to": "2026-07",
-     "tag": ""
-    },
-    {
-     "co": "Irdeto",
-     "from": "2021-03",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "Irdeto",
-     "from": "2016-05",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "V-Nova Ltd.",
-     "from": "2015-05",
-     "to": "2016-05",
-     "tag": ""
-    },
-    {
-     "co": "Cisco",
-     "from": "2010-07",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2007-09",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Impetus",
-     "from": "2007-01",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "Quark Software",
-     "from": "2005-01",
-     "to": "2005-12",
-     "tag": ""
-    },
-    {
-     "co": "NDS service Pay TV Technology",
-     "from": "2005-01",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "Great Lakes Institute of Management",
-     "from": "2021",
-     "to": "2021",
-     "tag": ""
-    },
-    {
-     "co": "MIT Sloan School of Management",
-     "from": "2020",
-     "to": "2020",
-     "tag": ""
-    },
-    {
-     "co": "Amity University",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Management Centre Europe",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -7113,50 +4508,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Lumen Technologies",
-     "from": "2019-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Amdocs Canadian Managed Services",
-     "from": "2017-04",
-     "to": "2019-08",
-     "tag": ""
-    },
-    {
-     "co": "Amdocs",
-     "from": "2012-12",
-     "to": "2017-04",
-     "tag": ""
-    },
-    {
-     "co": "Amdocs Europe",
-     "from": "2010-10",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "Amdocs DVCI",
-     "from": "2007-04",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2008-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -7243,62 +4594,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "American Express",
-     "from": "2024-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "American Express",
-     "from": "2021-10",
-     "to": "2024-05",
-     "tag": ""
-    },
-    {
-     "co": "American Express",
-     "from": "2017-07",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "American Express",
-     "from": "2014-06",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "ServiceLink",
-     "from": "2014-04",
-     "to": "2014-06",
-     "tag": ""
-    },
-    {
-     "co": "Kroger",
-     "from": "2013-01",
-     "to": "2014-04",
-     "tag": ""
-    },
-    {
-     "co": "Bank of America",
-     "from": "2010-05",
-     "to": "2012-11",
-     "tag": ""
-    },
-    {
-     "co": "Sopra Steria",
-     "from": "2005-11",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -7411,80 +4706,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Neo Wealth and Asset Management",
-     "from": "2024-10",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cover Genius",
-     "from": "2020-10",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "Toffee Insurance",
-     "from": "2019-04",
-     "to": "2020-10",
-     "tag": ""
-    },
-    {
-     "co": "Paytm",
-     "from": "2016-05",
-     "to": "2019-04",
-     "tag": ""
-    },
-    {
-     "co": "ASKME.com",
-     "from": "2015-11",
-     "to": "2016-05",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2014-05",
-     "to": "2015-11",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2012-10",
-     "to": "2014-05",
-     "tag": ""
-    },
-    {
-     "co": "mCarbon Tech Innovations Pvt., Ltd.",
-     "from": "2009-08",
-     "to": "2012-09",
-     "tag": ""
-    },
-    {
-     "co": "Outlook india",
-     "from": "2008-04",
-     "to": "2008-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2007-06",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Foreign Trade",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -7547,44 +4768,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Howden",
-     "from": "2014-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Systems Plus",
-     "from": "2011-11",
-     "to": "2014-10",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2007-05",
-     "to": "2009-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "Symbiosis Institute of International Business",
-     "from": "2009",
-     "to": "2011",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -7680,68 +4863,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "YAVICA",
-     "from": "2023-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "A.P. Moller - Maersk",
-     "from": "2019-07",
-     "to": "2023-02",
-     "tag": ""
-    },
-    {
-     "co": "Saxo Bank CEE",
-     "from": "2017-04",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "Saxo Group - India",
-     "from": "2014-01",
-     "to": "2017-04",
-     "tag": ""
-    },
-    {
-     "co": "Clear2Pay",
-     "from": "2013-03",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini",
-     "from": "2009-11",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Royal Bank of Scotland Business",
-     "from": "2009-11",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2008-11",
-     "to": "2009-11",
-     "tag": ""
-    },
-    {
-     "co": "ABN AMRO Bank N.V.",
-     "from": "2005-10",
-     "to": "2008-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -7819,56 +4940,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Telstra",
-     "from": "2015-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Amadeus IT Pacific",
-     "from": "2014-09",
-     "to": "2015-03",
-     "tag": ""
-    },
-    {
-     "co": "NSW Department of Education",
-     "from": "2014-06",
-     "to": "2014-08",
-     "tag": ""
-    },
-    {
-     "co": "IP-Unity Communications Pvt Ltd ( Subsidiary of Globallogic Inc. )",
-     "from": "2009-08",
-     "to": "2014-03",
-     "tag": ""
-    },
-    {
-     "co": "Interwoven",
-     "from": "2009-01",
-     "to": "2009-08",
-     "tag": ""
-    },
-    {
-     "co": "Movius",
-     "from": "2008-04",
-     "to": "2008-11",
-     "tag": ""
-    },
-    {
-     "co": "Logica",
-     "from": "2005-10",
-     "to": "2008-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -7980,80 +5051,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Cognizant",
-     "from": "2022-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2014-08",
-     "to": "2022-06",
-     "tag": ""
-    },
-    {
-     "co": "Samsung Telecommunications America",
-     "from": "2014-01",
-     "to": "2014-08",
-     "tag": ""
-    },
-    {
-     "co": "Samsung Telecommunications America",
-     "from": "2013-10",
-     "to": "2014-03",
-     "tag": ""
-    },
-    {
-     "co": "Samsung Telecommunications America",
-     "from": "2013-06",
-     "to": "2014-08",
-     "tag": ""
-    },
-    {
-     "co": "Dell Technologies",
-     "from": "2010-11",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Dell Technologies",
-     "from": "2010-11",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Dell International Services Pvt Ltd",
-     "from": "2010-11",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Lime Labs LLC",
-     "from": "2008-08",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "SAIC",
-     "from": "2006-12",
-     "to": "2008-08",
-     "tag": ""
-    },
-    {
-     "co": "Lenovo",
-     "from": "2005-11",
-     "to": "2006-12",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -8123,50 +5120,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "flynas",
-     "from": "2023-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Broadcom",
-     "from": "2018-11",
-     "to": "2023-01",
-     "tag": ""
-    },
-    {
-     "co": "CA Technologies",
-     "from": "2015-07",
-     "to": "2018-10",
-     "tag": ""
-    },
-    {
-     "co": "CA Technologies",
-     "from": "2011-10",
-     "to": "2015-06",
-     "tag": ""
-    },
-    {
-     "co": "Arcot Systems",
-     "from": "2008-04",
-     "to": "2011-09",
-     "tag": ""
-    },
-    {
-     "co": "Aztecsoft",
-     "from": "2005-11",
-     "to": "2008-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -8263,68 +5216,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Accenture",
-     "from": "2020-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2019-09",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2019-01",
-     "to": "2020-11",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2016-07",
-     "to": "2019-01",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2014-05",
-     "to": "2016-06",
-     "tag": ""
-    },
-    {
-     "co": "Citi",
-     "from": "2008-11",
-     "to": "2011-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2007-02",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Snap-on Business Solutions (erstwhile Syncata and Proquest Business Solutions)",
-     "from": "2005-06",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management Bangalore",
-     "from": "2013",
-     "to": "2014",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -8419,68 +5310,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Microsoft",
-     "from": "2023-12",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Flair Data Systems",
-     "from": "2023-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Dell Technologies",
-     "from": "2022-08",
-     "to": "2023-08",
-     "tag": ""
-    },
-    {
-     "co": "Vendavo",
-     "from": "2020-04",
-     "to": "2022-07",
-     "tag": ""
-    },
-    {
-     "co": "Vendavo",
-     "from": "2019-12",
-     "to": "2020-04",
-     "tag": ""
-    },
-    {
-     "co": "Corporater",
-     "from": "2018-02",
-     "to": "2019-12",
-     "tag": ""
-    },
-    {
-     "co": "Prudential Financial",
-     "from": "2011-05",
-     "to": "2018-02",
-     "tag": ""
-    },
-    {
-     "co": "Robert Half",
-     "from": "2010-06",
-     "to": "2011-05",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2005-06",
-     "to": "2010-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -8507,14 +5336,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "HCL Comnet Limited",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -8577,44 +5398,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "DXC Technology",
-     "from": "2021-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2014-07",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2010-10",
-     "to": "2012-08",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2007-02",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2007-02",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -8734,86 +5517,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2021-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2016-06",
-     "to": "2021-02",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2015-11",
-     "to": "2016-05",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2014-10",
-     "to": "2016-06",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2013-01",
-     "to": "2014-08",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2012-07",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2011-12",
-     "to": "2012-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2010-12",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2010-01",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2009-01",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2006-05",
-     "to": "2008-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2006-01",
-     "to": "2006-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -8917,74 +5620,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Emeritus",
-     "from": "2023-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Emeritus",
-     "from": "2022-01",
-     "to": "2023-08",
-     "tag": ""
-    },
-    {
-     "co": "Emeritus",
-     "from": "2019-06",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "Amity University Online",
-     "from": "2018-12",
-     "to": "2019-05",
-     "tag": ""
-    },
-    {
-     "co": "Amity University Online",
-     "from": "2018-05",
-     "to": "2018-11",
-     "tag": ""
-    },
-    {
-     "co": "Talentedge_In",
-     "from": "2016-02",
-     "to": "2018-04",
-     "tag": ""
-    },
-    {
-     "co": "Transtutors",
-     "from": "2014-03",
-     "to": "2016-01",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2013-03",
-     "to": "2014-02",
-     "tag": ""
-    },
-    {
-     "co": "PINT MAVEN PRIVATE LIMITED",
-     "from": "2011-02",
-     "to": "2013-02",
-     "tag": ""
-    },
-    {
-     "co": "EABS Pune",
-     "from": "2010",
-     "to": "2011",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9048,44 +5683,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "HCA Healthcare - India",
-     "from": "2025-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Colruyt Group India",
-     "from": "2010-05",
-     "to": "2025-01",
-     "tag": ""
-    },
-    {
-     "co": "NIIT Technologies",
-     "from": "2006-01",
-     "to": "2009-04",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2005-12",
-     "tag": ""
-    },
-    {
-     "co": "IBS Hyderabad",
-     "from": "2009",
-     "to": "2010",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9132,32 +5729,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Oracle",
-     "from": "2018-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2013-02",
-     "to": "2018-03",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2010-12",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9184,14 +5755,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -9287,68 +5850,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Mastercard",
-     "from": "2021-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Mastercard",
-     "from": "2019-12",
-     "to": "2021-11",
-     "tag": ""
-    },
-    {
-     "co": "Mastercard",
-     "from": "2018-05",
-     "to": "2019-12",
-     "tag": ""
-    },
-    {
-     "co": "Lenovo",
-     "from": "2015-02",
-     "to": "2018-04",
-     "tag": ""
-    },
-    {
-     "co": "Railinc Corp.",
-     "from": "2013-11",
-     "to": "2015-03",
-     "tag": ""
-    },
-    {
-     "co": "Mann-India Technologies Pvt. Ltd.",
-     "from": "2010-04",
-     "to": "2013-11",
-     "tag": ""
-    },
-    {
-     "co": "3Pillar Global",
-     "from": "2009-09",
-     "to": "2010-04",
-     "tag": ""
-    },
-    {
-     "co": "SDG Corporation",
-     "from": "2007-08",
-     "to": "2009-09",
-     "tag": ""
-    },
-    {
-     "co": "FranConnect",
-     "from": "2005-07",
-     "to": "2007-08",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9375,14 +5876,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Nucleus Software",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -9454,50 +5947,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Publicis Sapient",
-     "from": "2021-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "J.P. Morgan",
-     "from": "2020-08",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "Altice USA",
-     "from": "2014-11",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Opus Technologies",
-     "from": "2011-04",
-     "to": "2014-11",
-     "tag": ""
-    },
-    {
-     "co": "Amdocs",
-     "from": "2007-07",
-     "to": "2011-04",
-     "tag": ""
-    },
-    {
-     "co": "NIIT Technologies Limited",
-     "from": "2005-05",
-     "to": "2007-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9551,38 +6000,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Mastercard",
-     "from": "2022-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "GE",
-     "from": "2017-09",
-     "to": "2022-07",
-     "tag": ""
-    },
-    {
-     "co": "GE",
-     "from": "2013-01",
-     "to": "2017-09",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2007-03",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -9658,56 +6075,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "",
-     "from": "2023-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2023-03",
-     "to": "2023-06",
-     "tag": ""
-    },
-    {
-     "co": "Cadila Pharmaceuticals Limited",
-     "from": "2021-03",
-     "to": "2023-02",
-     "tag": ""
-    },
-    {
-     "co": "Trident Group India",
-     "from": "2015-09",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "Sigma-Aldrich",
-     "from": "2014-01",
-     "to": "2015-09",
-     "tag": ""
-    },
-    {
-     "co": "PwC",
-     "from": "2009-10",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2005-06",
-     "to": "2009-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -9820,80 +6187,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "ANSR",
-     "from": "2024-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Atos",
-     "from": "2019-07",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "KPMG US",
-     "from": "2016-10",
-     "to": "2018-06",
-     "tag": ""
-    },
-    {
-     "co": "KPMG US",
-     "from": "2014-09",
-     "to": "2016-09",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2013-10",
-     "to": "2014-09",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2012-10",
-     "to": "2013-09",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2010-06",
-     "to": "2012-10",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2008-07",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2006-06",
-     "to": "2008-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-06",
-     "tag": ""
-    },
-    {
-     "co": "Birla Institute of Technology and Science, Pilani",
-     "from": "2023",
-     "to": "2025",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -9939,32 +6232,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Xavient Digital",
-     "from": "2010-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2007-03",
-     "to": "2010-05",
-     "tag": ""
-    },
-    {
-     "co": "Global Infoventures Pvt. Ltd.",
-     "from": "2006-03",
-     "to": "2007-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -10043,56 +6310,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "HCLTech",
-     "from": "2025-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2022-01",
-     "to": "2024-12",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2019-10",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2015-12",
-     "to": "2019-09",
-     "tag": ""
-    },
-    {
-     "co": "Sify Technologies Limited.",
-     "from": "2012-12",
-     "to": "2015-12",
-     "tag": ""
-    },
-    {
-     "co": "Akamai Technologies",
-     "from": "2012-02",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2012-02",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -10206,80 +6423,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "reMarkable",
-     "from": "2024-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2018-07",
-     "to": "2024-11",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2018-06",
-     "to": "2024-11",
-     "tag": ""
-    },
-    {
-     "co": "Ciber Norge",
-     "from": "2016-01",
-     "to": "2018-05",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2014-01",
-     "to": "2015-12",
-     "tag": ""
-    },
-    {
-     "co": "Solid Group AS",
-     "from": "2012-01",
-     "to": "2013-12",
-     "tag": ""
-    },
-    {
-     "co": "Vizrt",
-     "from": "2010-01",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2007-01",
-     "to": "2008-08",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "University of Mannheim",
-     "from": "2009",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "BI Norwegian Business School",
-     "from": "2008",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -10357,56 +6500,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "IBM",
-     "from": "2018",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini",
-     "from": "2017",
-     "to": "2018",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini Canada Inc",
-     "from": "2013",
-     "to": "2017",
-     "tag": ""
-    },
-    {
-     "co": "Capgemini",
-     "from": "2011",
-     "to": "2013",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2010",
-     "to": "2011",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2007",
-     "to": "2010",
-     "tag": ""
-    },
-    {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -10493,62 +6586,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "ServiceNow",
-     "from": "2022-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Pegasystems",
-     "from": "2020-04",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "Pegasystems",
-     "from": "2017-07",
-     "to": "2020-03",
-     "tag": ""
-    },
-    {
-     "co": "Pegasystems",
-     "from": "2015-07",
-     "to": "2017-06",
-     "tag": ""
-    },
-    {
-     "co": "Pegasystems",
-     "from": "2013-02",
-     "to": "2015-06",
-     "tag": ""
-    },
-    {
-     "co": "GXS",
-     "from": "2010-08",
-     "to": "2012-10",
-     "tag": ""
-    },
-    {
-     "co": "Aricent",
-     "from": "2008-11",
-     "to": "2010-08",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2007-10",
-     "to": "2008-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -10668,86 +6705,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Google",
-     "from": "2026-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2022-03",
-     "to": "2026-04",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2021-09",
-     "to": "2022-02",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2021-01",
-     "to": "2021-09",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2019-06",
-     "to": "2021-01",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2017-02",
-     "to": "2019-05",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2016-05",
-     "to": "2017-01",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2015-07",
-     "to": "2016-02",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2013-07",
-     "to": "2016-04",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2011-11",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "VMware",
-     "from": "2010-08",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Interra Information Technologies (InterraIT)",
-     "from": "2005-01",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -10775,14 +6732,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Satyam",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -10809,14 +6758,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -10945,92 +6886,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Warner Bros. Discovery",
-     "from": "2024-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Warner Bros. Discovery",
-     "from": "2021-01",
-     "to": "2024-04",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2017-04",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2015-12",
-     "to": "2017-03",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2015-08",
-     "to": "2015-11",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2015-06",
-     "to": "2015-11",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2013-09",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2011-07",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "Volvo Cars",
-     "from": "2011-06",
-     "to": "2013-08",
-     "tag": ""
-    },
-    {
-     "co": "Publicis Sapient",
-     "from": "2010-04",
-     "to": "2011-05",
-     "tag": ""
-    },
-    {
-     "co": "Ameriprise Financial Services, LLC",
-     "from": "2008-04",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "XLRI Jamshedpur",
-     "from": "2015",
-     "to": "2016",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -11058,14 +6913,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Naturesoft",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -11092,14 +6939,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "NIIT Smartserve",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -11170,50 +7009,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Spotline, Inc.",
-     "from": "2026-10",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nutanix",
-     "from": "2022-10",
-     "to": "2026-10",
-     "tag": ""
-    },
-    {
-     "co": "Nutanix",
-     "from": "2016-01",
-     "to": "2022-10",
-     "tag": ""
-    },
-    {
-     "co": "MapleLabs (A Xoriant Company)",
-     "from": "2013-09",
-     "to": "2015-12",
-     "tag": ""
-    },
-    {
-     "co": "Cisco",
-     "from": "2010-11",
-     "to": "2013-11",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2005-09",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -11342,92 +7137,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Dubai Holding",
-     "from": "2026-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2026-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Dubai Holding",
-     "from": "2025-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Dubai Holding",
-     "from": "2022-03",
-     "to": "2025-05",
-     "tag": ""
-    },
-    {
-     "co": "Dubai Holding",
-     "from": "2021-05",
-     "to": "2022-03",
-     "tag": ""
-    },
-    {
-     "co": "Dubai Airports",
-     "from": "2017-07",
-     "to": "2021-01",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2017-04",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "Andryan IT",
-     "from": "2017-04",
-     "to": "2017-06",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2006-11",
-     "to": "2017-03",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2006-11",
-     "to": "2017-03",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-11",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-11",
-     "tag": ""
-    },
-    {
-     "co": "Texas McCombs School of Business",
-     "from": "2021",
-     "to": "2021",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -11465,26 +7174,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "MakeMyTrip",
-     "from": "2013-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software Exports Limited Corporate Office",
-     "from": "2005-01",
-     "to": "2013-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -11564,56 +7253,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Medallia",
-     "from": "2021-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Medallia",
-     "from": "2020-05",
-     "to": "2021-11",
-     "tag": ""
-    },
-    {
-     "co": "Medallia",
-     "from": "2018-09",
-     "to": "2020-05",
-     "tag": ""
-    },
-    {
-     "co": "brightwheel",
-     "from": "2018-04",
-     "to": "2018-07",
-     "tag": ""
-    },
-    {
-     "co": "UnitedHealth Group",
-     "from": "2009-02",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "UnitedHealth Group",
-     "from": "2007-09",
-     "to": "2009-02",
-     "tag": ""
-    },
-    {
-     "co": "Interra Information Technologies (InterraIT)",
-     "from": "2005-01",
-     "to": "2007-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -11667,32 +7306,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Publicis Sapient",
-     "from": "2006-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tejas Networks",
-     "from": "2006-01",
-     "to": "2006-02",
-     "tag": ""
-    },
-    {
-     "co": "Visuals Art",
-     "from": "2005-06",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "Tata Teleservices Ltd",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
     }
    ]
   },
@@ -11771,56 +7384,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Cognizant",
-     "from": "2022-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2021-01",
-     "to": "2022-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2017-08",
-     "to": "2020-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2015-01",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2011-06",
-     "to": "2014-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2007-12",
-     "to": "2011-05",
-     "tag": ""
-    },
-    {
-     "co": "NIIT Technologies Limited",
-     "from": "2005-05",
-     "to": "2007-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -11925,74 +7488,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "LinkedIn",
-     "from": "2026-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "YouTube",
-     "from": "2024-08",
-     "to": "2026-03",
-     "tag": ""
-    },
-    {
-     "co": "YouTube",
-     "from": "2023-01",
-     "to": "2025-03",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2021-08",
-     "to": "2023-01",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2019-02",
-     "to": "2021-08",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2018-01",
-     "to": "2019-02",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2017-01",
-     "to": "2017-10",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2014-05",
-     "to": "2017-12",
-     "tag": ""
-    },
-    {
-     "co": "Google",
-     "from": "2008-02",
-     "to": "2011-01",
-     "tag": ""
-    },
-    {
-     "co": "University of Southern California",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -12078,62 +7573,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "TELUS Digital",
-     "from": "2024-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "doTERRA International LLC",
-     "from": "2017-11",
-     "to": "2024-05",
-     "tag": ""
-    },
-    {
-     "co": "Sling TV",
-     "from": "2016-02",
-     "to": "2017-11",
-     "tag": ""
-    },
-    {
-     "co": "Cox Communications",
-     "from": "2015-01",
-     "to": "2015-06",
-     "tag": ""
-    },
-    {
-     "co": "Xavient Digital",
-     "from": "2011-07",
-     "to": "2016-02",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2010-10",
-     "to": "2011-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2009-12",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2007-08",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -12245,80 +7684,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Roku",
-     "from": "2021-12",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Roku",
-     "from": "2019-07",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "Roku",
-     "from": "2017-01",
-     "to": "2019-06",
-     "tag": ""
-    },
-    {
-     "co": "Sony Interactive Entertainment",
-     "from": "2015-12",
-     "to": "2017-01",
-     "tag": ""
-    },
-    {
-     "co": "Sony DADC",
-     "from": "2013-07",
-     "to": "2016-03",
-     "tag": ""
-    },
-    {
-     "co": "Sony Pictures Entertainment",
-     "from": "2008-05",
-     "to": "2013-07",
-     "tag": ""
-    },
-    {
-     "co": "Deluxe",
-     "from": "2007-01",
-     "to": "2008-05",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2006-12",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2004-05",
-     "to": "2004-07",
-     "tag": ""
-    },
-    {
-     "co": "University of Southern California",
-     "from": "2005",
-     "to": "2006",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -12438,86 +7803,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Capital One",
-     "from": "2025-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "S&P Global",
-     "from": "2025-05",
-     "to": "2025-07",
-     "tag": ""
-    },
-    {
-     "co": "S&P Global",
-     "from": "2023-03",
-     "to": "2025-04",
-     "tag": ""
-    },
-    {
-     "co": "S&P Global",
-     "from": "2018-09",
-     "to": "2023-02",
-     "tag": ""
-    },
-    {
-     "co": "S&P Global",
-     "from": "2016-04",
-     "to": "2018-08",
-     "tag": ""
-    },
-    {
-     "co": "S&P Global",
-     "from": "2014-06",
-     "to": "2016-03",
-     "tag": ""
-    },
-    {
-     "co": "TRN Systems, Inc",
-     "from": "2013-11",
-     "to": "2014-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2010-10",
-     "to": "2013-10",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2009-04",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2007-04",
-     "to": "2009-03",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2007-03",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -12633,86 +7918,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2019-06",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2019-01",
-     "to": "2019-04",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2018-10",
-     "to": "2018-12",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2017-12",
-     "to": "2018-04",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2017-05",
-     "to": "2017-09",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2015-10",
-     "to": "2017-03",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2013-10",
-     "to": "2015-09",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2013-07",
-     "to": "2013-10",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2011-07",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2009-04",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2008-04",
-     "to": "2009-03",
-     "tag": ""
-    },
-    {
-     "co": "Keane India Ltd",
-     "from": "2005-10",
-     "to": "2008-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -12791,56 +7996,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Qualcomm",
-     "from": "2024-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2021-11",
-     "to": "2024-09",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2021-11",
-     "to": "2024-09",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2019-03",
-     "to": "2024-09",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2019-03",
-     "to": "2021-11",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2016-01",
-     "to": "2019-03",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2006-01",
-     "to": "2015-12",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -12912,50 +8067,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "SAP",
-     "from": "2021-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2014-12",
-     "to": "2021-04",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2008-07",
-     "to": "2014-11",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2006-01",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-01",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management, Kozhikode",
-     "from": "2011",
-     "to": "2013",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13017,44 +8128,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Wipro",
-     "from": "2023-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Wipro",
-     "from": "2019-06",
-     "to": "2023-07",
-     "tag": ""
-    },
-    {
-     "co": "Sapient",
-     "from": "2018-04",
-     "to": "2019-05",
-     "tag": ""
-    },
-    {
-     "co": "Sapient",
-     "from": "2009-11",
-     "to": "2018-03",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2009-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -13151,68 +8224,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Netflix",
-     "from": "2026-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Faire",
-     "from": "2025-02",
-     "to": "2026-01",
-     "tag": ""
-    },
-    {
-     "co": "Chime",
-     "from": "2022-10",
-     "to": "2025-02",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2016-09",
-     "to": "2022-10",
-     "tag": ""
-    },
-    {
-     "co": "SmartZip",
-     "from": "2015-08",
-     "to": "2016-08",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2010-06",
-     "to": "2012-11",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2008-06",
-     "to": "2010-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-12",
-     "to": "2008-05",
-     "tag": ""
-    },
-    {
-     "co": "San Jose State University",
-     "from": "2014",
-     "to": "2016",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13283,50 +8294,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Tavant",
-     "from": "2024-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cisco",
-     "from": "2021-01",
-     "to": "2024-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2011-11",
-     "to": "2021-01",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2008-01",
-     "to": "2010-10",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2006-03",
-     "to": "2007-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-12",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13364,26 +8331,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2020-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2006-02",
-     "to": "2020-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -13472,62 +8419,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Deloitte",
-     "from": "2017-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Deloitte",
-     "from": "2015-04",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "Deloitte",
-     "from": "2014-07",
-     "to": "2015-03",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2013-10",
-     "to": "2014-06",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2010-08",
-     "to": "2013-09",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2007-11",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "IBM",
-     "from": "2007-06",
-     "to": "2007-10",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Technology, Madras",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13608,56 +8499,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "NatWest Group",
-     "from": "2026-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2023-06",
-     "to": "2026-01",
-     "tag": ""
-    },
-    {
-     "co": "NatWest Group",
-     "from": "2021-09",
-     "to": "2023-06",
-     "tag": ""
-    },
-    {
-     "co": "RBS",
-     "from": "2019-04",
-     "to": "2021-09",
-     "tag": ""
-    },
-    {
-     "co": "RBS",
-     "from": "2011-07",
-     "to": "2023-06",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management, Lucknow",
-     "from": "2023",
-     "to": "2024",
-     "tag": ""
-    },
-    {
-     "co": "Great Lakes Institute of Management",
-     "from": "2018",
-     "to": "2019",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13685,14 +8526,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -13719,14 +8552,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -13823,68 +8648,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "ANDREW an Amphenol company",
-     "from": "2025-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "CommScope",
-     "from": "2020-04",
-     "to": "2025-05",
-     "tag": ""
-    },
-    {
-     "co": "CommScope",
-     "from": "2019-06",
-     "to": "2020-04",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2017-11",
-     "to": "2019-03",
-     "tag": ""
-    },
-    {
-     "co": "Nokia",
-     "from": "2013-04",
-     "to": "2017-11",
-     "tag": ""
-    },
-    {
-     "co": "Aricent",
-     "from": "2009-06",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2008-09",
-     "to": "2009-05",
-     "tag": ""
-    },
-    {
-     "co": "HCL Infosystems Ltd.",
-     "from": "2006-09",
-     "to": "2008-04",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management Ahmedabad",
-     "from": "2020",
-     "to": "2021",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -13911,14 +8674,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "SAP Labs India",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -14010,68 +8765,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "",
-     "from": "2025-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Appscribed",
-     "from": "2023-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "WalkingTree Technologies",
-     "from": "2021-05",
-     "to": "2022-09",
-     "tag": ""
-    },
-    {
-     "co": "eGov Foundation",
-     "from": "2018-04",
-     "to": "2021-05",
-     "tag": ""
-    },
-    {
-     "co": "Riflexions Consulting( A Nityo Infotech subsidiary)",
-     "from": "2014-06",
-     "to": "2018-09",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2013-05",
-     "to": "2014-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2010-04",
-     "to": "2013-04",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2008-10",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-10",
-     "to": "2008-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -14216,104 +8909,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "UnitedHealth Group",
-     "from": "2023-12",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "UnitedHealth Group",
-     "from": "2023-03",
-     "to": "2023-12",
-     "tag": ""
-    },
-    {
-     "co": "UnitedHealth Group",
-     "from": "2021-06",
-     "to": "2023-03",
-     "tag": ""
-    },
-    {
-     "co": "UnitedHealth Group",
-     "from": "2019-07",
-     "to": "2021-05",
-     "tag": ""
-    },
-    {
-     "co": "Verizon",
-     "from": "2016-08",
-     "to": "2019-07",
-     "tag": ""
-    },
-    {
-     "co": "Verizon",
-     "from": "2015-05",
-     "to": "2016-08",
-     "tag": ""
-    },
-    {
-     "co": "Verizon",
-     "from": "2012-03",
-     "to": "2015-05",
-     "tag": ""
-    },
-    {
-     "co": "DISYS",
-     "from": "2011-02",
-     "to": "2012-03",
-     "tag": ""
-    },
-    {
-     "co": "MassMutual",
-     "from": "2010-06",
-     "to": "2011-02",
-     "tag": ""
-    },
-    {
-     "co": "AT&T",
-     "from": "2008-01",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2011-02",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2008-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-02",
-     "to": "2005-03",
-     "tag": ""
-    },
-    {
-     "co": "National Informatics Center",
-     "from": "2002-05",
-     "to": "2002-06",
-     "tag": ""
-    },
-    {
-     "co": "Strayer University",
-     "from": "2015",
-     "to": "2018",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -14417,74 +9012,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Ampere",
-     "from": "2026-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2023-08",
-     "to": "2026-05",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2022-11",
-     "to": "2026-05",
-     "tag": ""
-    },
-    {
-     "co": "Meta",
-     "from": "2021-03",
-     "to": "2023-07",
-     "tag": ""
-    },
-    {
-     "co": "Intel",
-     "from": "2018-06",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "DAC",
-     "from": "2018-03",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "Qualcomm",
-     "from": "2012-10",
-     "to": "2018-05",
-     "tag": ""
-    },
-    {
-     "co": "AMD",
-     "from": "2007-08",
-     "to": "2012-10",
-     "tag": ""
-    },
-    {
-     "co": "AMD",
-     "from": "2007-01",
-     "to": "2007-05",
-     "tag": ""
-    },
-    {
-     "co": "Illinois Institute of Technology",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -14512,14 +9039,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
-    }
    ]
   },
   {
@@ -14539,8 +9058,7 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": []
+   ]
   },
   {
    "name": "Roopali Gupta",
@@ -14586,32 +9104,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Sun Microsystems",
-     "from": "2008-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Sun Microsystems",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "IIBM",
-     "from": "2010",
-     "to": "2012",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -14683,50 +9175,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "TELUS Health",
-     "from": "2024-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Paytm",
-     "from": "2022-05",
-     "to": "2023-08",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2014-07",
-     "to": "2022-04",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2008-07",
-     "to": "2014-07",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2006-02",
-     "to": "2008-07",
-     "tag": ""
-    },
-    {
-     "co": "",
-     "from": "2005-06",
-     "to": "2006-02",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -14753,14 +9201,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -14873,80 +9313,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Cranfield University",
-     "from": "2019-03",
-     "to": "2019-06",
-     "tag": ""
-    },
-    {
-     "co": "Jio",
-     "from": "2015-04",
-     "to": "2019-09",
-     "tag": ""
-    },
-    {
-     "co": "Jio",
-     "from": "2015-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Aircel Limited",
-     "from": "2014-05",
-     "to": "2015-04",
-     "tag": ""
-    },
-    {
-     "co": "EY",
-     "from": "2011-10",
-     "to": "2014-04",
-     "tag": ""
-    },
-    {
-     "co": "EY",
-     "from": "2009-09",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "EY",
-     "from": "2007-11",
-     "to": "2009-10",
-     "tag": ""
-    },
-    {
-     "co": "Network Security Solutions (I) Ltd.",
-     "from": "2006-10",
-     "to": "2007-11",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-09",
-     "tag": ""
-    },
-    {
-     "co": "Network Security Solutions (I) Ltd.",
-     "from": "2005-01",
-     "to": "2005-05",
-     "tag": ""
-    },
-    {
-     "co": "Cranfield University",
-     "from": "2019",
-     "to": "2019",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -15016,50 +9382,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "IAG",
-     "from": "2023-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "UKG",
-     "from": "2020-01",
-     "to": "2023-05",
-     "tag": ""
-    },
-    {
-     "co": "UKG",
-     "from": "2016-04",
-     "to": "2019-12",
-     "tag": ""
-    },
-    {
-     "co": "Fonantrix",
-     "from": "2012-04",
-     "to": "2016-04",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2010-03",
-     "to": "2012-04",
-     "tag": ""
-    },
-    {
-     "co": "Birlasoft",
-     "from": "2005-03",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -15139,56 +9461,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Cognizant",
-     "from": "2022-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2017-08",
-     "to": "2023-10",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2013-04",
-     "to": "2023-10",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2011-10",
-     "to": "2013-03",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2009-06",
-     "to": "2011-09",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2007-05",
-     "to": "2009-06",
-     "tag": ""
-    },
-    {
-     "co": "Symbiosis Centre for Management and Human Resource Development",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -15294,74 +9566,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2025-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2018-06",
-     "to": "2025-06",
-     "tag": ""
-    },
-    {
-     "co": "National Institute for R&D in Microtechnologies, IMT Bucharest",
-     "from": "2016-10",
-     "to": "2017-12",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2011-07",
-     "to": "2015-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2009-07",
-     "to": "2011-06",
-     "tag": ""
-    },
-    {
-     "co": "Cadence",
-     "from": "2008-05",
-     "to": "2009-06",
-     "tag": ""
-    },
-    {
-     "co": "Mentor Graphics",
-     "from": "2007-12",
-     "to": "2008-05",
-     "tag": ""
-    },
-    {
-     "co": "Essel Shyam Technologies Ltd.",
-     "from": "2005-06",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "University of Johannesburg",
-     "from": "2015",
-     "to": "2018",
-     "tag": ""
-    },
-    {
-     "co": "Centre for Development of Advanced Computing (C-DAC)",
-     "from": "2006",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -15465,74 +9669,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Life360",
-     "from": "2026-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Hotel Engine",
-     "from": "2025-10",
-     "to": "2026-04",
-     "tag": ""
-    },
-    {
-     "co": "Affirm",
-     "from": "2023-09",
-     "to": "2025-06",
-     "tag": ""
-    },
-    {
-     "co": "Dropbox",
-     "from": "2021-07",
-     "to": "2023-09",
-     "tag": ""
-    },
-    {
-     "co": "Dropbox",
-     "from": "2016-09",
-     "to": "2021-06",
-     "tag": ""
-    },
-    {
-     "co": "Expedia Group",
-     "from": "2014-10",
-     "to": "2016-09",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2006-12",
-     "to": "2014-10",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2006-12",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2005-03",
-     "to": "2005-09",
-     "tag": ""
-    },
-    {
-     "co": "UW Foster School of Business",
-     "from": "2012",
-     "to": "2013",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -15559,14 +9695,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -15694,92 +9822,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Walmart",
-     "from": "2025-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Balsam Brands",
-     "from": "2024-06",
-     "to": "2025-07",
-     "tag": ""
-    },
-    {
-     "co": "Balsam Brands",
-     "from": "2023-06",
-     "to": "2024-06",
-     "tag": ""
-    },
-    {
-     "co": "Merkle",
-     "from": "2022-02",
-     "to": "2023-06",
-     "tag": ""
-    },
-    {
-     "co": "LiveArea, a Merkle Company",
-     "from": "2017-09",
-     "to": "2022-02",
-     "tag": ""
-    },
-    {
-     "co": "PFS",
-     "from": "2016-04",
-     "to": "2017-08",
-     "tag": ""
-    },
-    {
-     "co": "CrossView Inc.",
-     "from": "2014-12",
-     "to": "2016-03",
-     "tag": ""
-    },
-    {
-     "co": "SkillNet Solutions, Inc.",
-     "from": "2010-09",
-     "to": "2014-10",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2009-08",
-     "to": "2010-09",
-     "tag": ""
-    },
-    {
-     "co": "woikr.com",
-     "from": "2008-08",
-     "to": "2014-04",
-     "tag": ""
-    },
-    {
-     "co": "Sapient",
-     "from": "2006-02",
-     "to": "2009-08",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-10",
-     "to": "2006-02",
-     "tag": ""
-    },
-    {
-     "co": "Interra Information Technologies (InterraIT)",
-     "from": "2005-01",
-     "to": "2005-10",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -15826,32 +9868,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Nokia",
-     "from": "2010-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nokia",
-     "from": "2007-08",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "Orange Business Services",
-     "from": "2006-01",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -15878,14 +9894,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -15965,56 +9973,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Neustar, Inc.",
-     "from": "2017-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Neustar, Inc.",
-     "from": "2013-10",
-     "to": "2016-12",
-     "tag": ""
-    },
-    {
-     "co": "Neustar, Inc.",
-     "from": "2010-05",
-     "to": "2013-09",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2010-02",
-     "to": "2010-08",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2006-03",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-10",
-     "to": "2006-03",
-     "tag": ""
-    },
-    {
-     "co": "World Technological Pvt. Ltd.",
-     "from": "2005-04",
-     "to": "2005-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -16085,50 +10043,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Icreon",
-     "from": "2021-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tecnotree Corporation",
-     "from": "2015-10",
-     "to": "2018-11",
-     "tag": ""
-    },
-    {
-     "co": "Tecnotree Corporation",
-     "from": "2012-02",
-     "to": "2015-09",
-     "tag": ""
-    },
-    {
-     "co": "Electra Card Services",
-     "from": "2009-07",
-     "to": "2011-10",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-07",
-     "to": "2007-08",
-     "tag": ""
-    },
-    {
-     "co": "K J Somaiya Institute of Management",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -16201,50 +10115,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Microsoft",
-     "from": "2015-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2009-02",
-     "to": "2015-01",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2008-06",
-     "to": "2008-08",
-     "tag": ""
-    },
-    {
-     "co": "Accenture India Pvt. Ltd",
-     "from": "2005-06",
-     "to": "2007-07",
-     "tag": ""
-    },
-    {
-     "co": "Larsen & Toubro Infotech",
-     "from": "2005-01",
-     "to": "2005-04",
-     "tag": ""
-    },
-    {
-     "co": "University of Southern California",
-     "from": "2007",
-     "to": "2008",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -16271,14 +10141,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -16373,68 +10235,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "HSBC",
-     "from": "2025-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "HSBC",
-     "from": "2024-03",
-     "to": "2025-04",
-     "tag": ""
-    },
-    {
-     "co": "HSBC",
-     "from": "2021-07",
-     "to": "2024-02",
-     "tag": ""
-    },
-    {
-     "co": "HSBC",
-     "from": "2019-01",
-     "to": "2021-07",
-     "tag": ""
-    },
-    {
-     "co": "HSBC",
-     "from": "2016-08",
-     "to": "2018-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2012-05",
-     "to": "2016-07",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2011-07",
-     "to": "2012-05",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2009-10",
-     "to": "2011-07",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2009-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -16546,80 +10346,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Solar Industries India Limited",
-     "from": "2026-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Bluecore",
-     "from": "2024-07",
-     "to": "2026-04",
-     "tag": ""
-    },
-    {
-     "co": "Zalando",
-     "from": "2023-01",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "Zalando",
-     "from": "2019-02",
-     "to": "2022-12",
-     "tag": ""
-    },
-    {
-     "co": "Tesco Bengaluru",
-     "from": "2016-06",
-     "to": "2019-01",
-     "tag": ""
-    },
-    {
-     "co": "Certes",
-     "from": "2015-01",
-     "to": "2016-04",
-     "tag": ""
-    },
-    {
-     "co": "Motorola Solutions",
-     "from": "2013-08",
-     "to": "2014-12",
-     "tag": ""
-    },
-    {
-     "co": "Leadles",
-     "from": "2012-06",
-     "to": "2013-09",
-     "tag": ""
-    },
-    {
-     "co": "Sony",
-     "from": "2011-06",
-     "to": "2013-07",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2008-01",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2005-12",
-     "to": "2011-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -16722,74 +10448,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Worldpay",
-     "from": "2022-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "FIS",
-     "from": "2022-09",
-     "to": "2024-02",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2021-10",
-     "to": "2022-08",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2018-01",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2016-09",
-     "to": "2018-01",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2014-01",
-     "to": "2016-09",
-     "tag": ""
-    },
-    {
-     "co": "Nagarro",
-     "from": "2011-11",
-     "to": "2014-01",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2010-11",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "CSC",
-     "from": "2008-05",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Interra Information Technologies (InterraIT)",
-     "from": "2005-07",
-     "to": "2008-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -16852,44 +10510,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Vodafone",
-     "from": "2015-09",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Tata Communications Transformation Services (TCTS)",
-     "from": "2011-07",
-     "to": "2015-09",
-     "tag": ""
-    },
-    {
-     "co": "Tata Communications Transformation Services (TCTS)",
-     "from": "2009-07",
-     "to": "2011-06",
-     "tag": ""
-    },
-    {
-     "co": "Tata Communications Transformation Services (TCTS)",
-     "from": "2007-07",
-     "to": "2009-06",
-     "tag": ""
-    },
-    {
-     "co": "airtel",
-     "from": "2005-05",
-     "to": "2007-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -16951,44 +10571,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Reliance Jio Infocomm Limited",
-     "from": "2014-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Ericsson",
-     "from": "2010-01",
-     "to": "2012-01",
-     "tag": ""
-    },
-    {
-     "co": "Ericsson",
-     "from": "2007-11",
-     "to": "2009-12",
-     "tag": ""
-    },
-    {
-     "co": "Reliance Communications",
-     "from": "2007-08",
-     "to": "2007-10",
-     "tag": ""
-    },
-    {
-     "co": "Reliance Communications",
-     "from": "2005-10",
-     "to": "2007-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -17076,62 +10658,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Texas Southern University",
-     "from": "2026-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Wolters Kluwer ELM Solutions",
-     "from": "2011-10",
-     "to": "2026-11",
-     "tag": ""
-    },
-    {
-     "co": "Systech Solutions, Inc",
-     "from": "2011-01",
-     "to": "2011-09",
-     "tag": ""
-    },
-    {
-     "co": "HCL TECHNOLOGIES",
-     "from": "2008-11",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Fullerton Financial Holdings",
-     "from": "2007-01",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "GMAC",
-     "from": "2005-01",
-     "to": "2008-01",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-01",
-     "to": "2008-10",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-01",
-     "to": "2005-01",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -17210,56 +10736,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Tech Mahindra",
-     "from": "2025-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "GlobalLogic",
-     "from": "2023-03",
-     "to": "2025-03",
-     "tag": ""
-    },
-    {
-     "co": "Tech Mahindra",
-     "from": "2014-03",
-     "to": "2023-03",
-     "tag": ""
-    },
-    {
-     "co": "Nokia",
-     "from": "2010-04",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "Samsung",
-     "from": "2007-09",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2006-11",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management Bangalore",
-     "from": "2014",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -17371,80 +10847,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "ServiceNow",
-     "from": "2024-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "ServiceNow",
-     "from": "2021-04",
-     "to": "2024-03",
-     "tag": ""
-    },
-    {
-     "co": "ServiceNow",
-     "from": "2019-06",
-     "to": "2021-04",
-     "tag": ""
-    },
-    {
-     "co": "ServiceNow",
-     "from": "2019-03",
-     "to": "2019-05",
-     "tag": ""
-    },
-    {
-     "co": "ServiceNow",
-     "from": "2017-08",
-     "to": "2019-02",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2016-12",
-     "to": "2017-08",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2014-11",
-     "to": "2016-11",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2011-11",
-     "to": "2014-10",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2009-03",
-     "to": "2011-11",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2008-03",
-     "to": "2009-02",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2008-02",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -17506,44 +10908,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Dell Technologies",
-     "from": "2021-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nexiilabs",
-     "from": "2019-08",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "Qcentum Technologies",
-     "from": "2015-01",
-     "to": "2016-11",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2010-08",
-     "to": "2014-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2010-07",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -17623,56 +10987,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "ElevenLabs",
-     "from": "2025-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "3LOQ",
-     "from": "2013-09",
-     "to": "2024-12",
-     "tag": ""
-    },
-    {
-     "co": "HARMAN International",
-     "from": "2010-05",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Qualcomm",
-     "from": "2007-07",
-     "to": "2010-05",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2006-01",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-01",
-     "to": "2006-01",
-     "tag": ""
-    },
-    {
-     "co": "STMicroelectronics",
-     "from": "2005-01",
-     "to": "2005-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -17711,20 +11025,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Empire Safety Council",
-     "from": "2009-11",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-07",
-     "to": "2007-01",
-     "tag": ""
-    }
    ]
   },
   {
@@ -17751,14 +11051,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "vCustomer",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -17853,68 +11145,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Marsh",
-     "from": "2026-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Marsh McLennan",
-     "from": "2025-11",
-     "to": "2025-12",
-     "tag": ""
-    },
-    {
-     "co": "Marsh McLennan",
-     "from": "2023-04",
-     "to": "2025-10",
-     "tag": ""
-    },
-    {
-     "co": "Marsh McLennan",
-     "from": "2022-09",
-     "to": "2023-03",
-     "tag": ""
-    },
-    {
-     "co": "Conduent",
-     "from": "2017-04",
-     "to": "2022-09",
-     "tag": ""
-    },
-    {
-     "co": "Cognizant",
-     "from": "2013-06",
-     "to": "2017-04",
-     "tag": ""
-    },
-    {
-     "co": "Xerox",
-     "from": "2009-07",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Satyam Computer Services Ltd",
-     "from": "2007-11",
-     "to": "2009-06",
-     "tag": ""
-    },
-    {
-     "co": "NIIT Technologies",
-     "from": "2005-08",
-     "to": "2007-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -18027,80 +11257,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Salesforce",
-     "from": "2022-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Salesforce",
-     "from": "2020-01",
-     "to": "2022-01",
-     "tag": ""
-    },
-    {
-     "co": "Salesforce",
-     "from": "2018-01",
-     "to": "2020-01",
-     "tag": ""
-    },
-    {
-     "co": "Nuance Communications",
-     "from": "2017-04",
-     "to": "2018-06",
-     "tag": ""
-    },
-    {
-     "co": "SAS",
-     "from": "2014-04",
-     "to": "2017-04",
-     "tag": ""
-    },
-    {
-     "co": "SAS",
-     "from": "2010-04",
-     "to": "2014-03",
-     "tag": ""
-    },
-    {
-     "co": "SAS",
-     "from": "2008-10",
-     "to": "2010-03",
-     "tag": ""
-    },
-    {
-     "co": "SAS",
-     "from": "2008-02",
-     "to": "2008-10",
-     "tag": ""
-    },
-    {
-     "co": "Maharashtra Knowledge Corporation Limited (MKCL)",
-     "from": "2005-08",
-     "to": "2008-02",
-     "tag": ""
-    },
-    {
-     "co": "A.P.N. Technology",
-     "from": "2003-08",
-     "to": "2005-07",
-     "tag": ""
-    },
-    {
-     "co": "Birla Institute of Technology and Science, Pilani",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -18127,14 +11283,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Interra Information Technologies",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -18230,68 +11378,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Synopsys Inc",
-     "from": "2025-02",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2022-01",
-     "to": "2025-02",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2020-01",
-     "to": "2021-12",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2018-02",
-     "to": "2019-12",
-     "tag": ""
-    },
-    {
-     "co": "GE HealthCare",
-     "from": "2015-08",
-     "to": "2018-02",
-     "tag": ""
-    },
-    {
-     "co": "GE HealthCare",
-     "from": "2012-07",
-     "to": "2015-07",
-     "tag": ""
-    },
-    {
-     "co": "GE HealthCare",
-     "from": "2009-04",
-     "to": "2012-06",
-     "tag": ""
-    },
-    {
-     "co": "Conexant",
-     "from": "2007-06",
-     "to": "2009-03",
-     "tag": ""
-    },
-    {
-     "co": "Conexant",
-     "from": "2005-06",
-     "to": "2007-06",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -18337,32 +11423,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "State Bank of India",
-     "from": "2022-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "State Bank of India",
-     "from": "2011-01",
-     "to": "2022-04",
-     "tag": ""
-    },
-    {
-     "co": "State Bank of India",
-     "from": "2008-11",
-     "to": "2010-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -18443,56 +11503,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Commonwealth Bank",
-     "from": "2022-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "JPMorganChase",
-     "from": "2017-07",
-     "to": "2022-03",
-     "tag": ""
-    },
-    {
-     "co": "PwC India",
-     "from": "2012-06",
-     "to": "2017-07",
-     "tag": ""
-    },
-    {
-     "co": "Tata Consultancy Services",
-     "from": "2007-04",
-     "to": "2012-06",
-     "tag": ""
-    },
-    {
-     "co": "Ericsson India Pvt. Ltd",
-     "from": "2007-01",
-     "to": "2007-03",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2007-01",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Management, Calcutta",
-     "from": "2013",
-     "to": "2014",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -18554,44 +11564,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Infosys",
-     "from": "2015-05",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Accenture",
-     "from": "2014-09",
-     "to": "2015-04",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2014-01",
-     "to": "2014-09",
-     "tag": ""
-    },
-    {
-     "co": "Oracle",
-     "from": "2010-03",
-     "to": "2013-12",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2010-02",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -18655,44 +11627,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "SBI Life Insurance Co. Ltd.",
-     "from": "2011-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "CRISIL Irevna UK Limited",
-     "from": "2010-02",
-     "to": "2010-12",
-     "tag": ""
-    },
-    {
-     "co": "Orissa Power Generation Corporation Limited",
-     "from": "2009-05",
-     "to": "2010-02",
-     "tag": ""
-    },
-    {
-     "co": "3i Infotech Ltd.",
-     "from": "2005-06",
-     "to": "2006-08",
-     "tag": ""
-    },
-    {
-     "co": "Xavier Institute of Management(XIM Bhubaneswar)",
-     "from": "2007",
-     "to": "2009",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -18796,74 +11730,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "HCLTech",
-     "from": "2025-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2020-01",
-     "to": "2024-12",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2017-10",
-     "to": "2020-01",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2015-10",
-     "to": "2017-09",
-     "tag": ""
-    },
-    {
-     "co": "Siemens",
-     "from": "2014-07",
-     "to": "2015-10",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2013-10",
-     "to": "2014-06",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2010-08",
-     "to": "2013-09",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2009-02",
-     "to": "2010-08",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2007-10",
-     "to": "2009-01",
-     "tag": ""
-    },
-    {
-     "co": "HCLTech",
-     "from": "2005-06",
-     "to": "2007-09",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -18890,14 +11756,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Accenture",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -18944,32 +11802,6 @@
      "to": "2005",
      "source": "profile",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Alert Enterprise",
-     "from": "2012-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "startupfarms.inc",
-     "from": "2008-11",
-     "to": "2012-01",
-     "tag": ""
-    },
-    {
-     "co": "SAP",
-     "from": "2005-07",
-     "to": "2008-11",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -19042,50 +11874,6 @@
      "source": "profile",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Appirio",
-     "from": "2021-04",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Traction on Demand",
-     "from": "2020-02",
-     "to": "2021-03",
-     "tag": ""
-    },
-    {
-     "co": "3Pillar Global",
-     "from": "2014-03",
-     "to": "2020-02",
-     "tag": ""
-    },
-    {
-     "co": "Astadia",
-     "from": "2012-02",
-     "to": "2014-02",
-     "tag": ""
-    },
-    {
-     "co": "Interra IT",
-     "from": "2005-01",
-     "to": "2012-01",
-     "tag": ""
-    },
-    {
-     "co": "Institute of Management Technology, Ghaziabad",
-     "from": "",
-     "to": "",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -19112,14 +11900,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Mastek",
-     "from": "",
-     "to": "",
-     "tag": "record"
     }
    ]
   },
@@ -19215,68 +11995,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Apple",
-     "from": "2026-03",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2024-08",
-     "to": "2026-03",
-     "tag": ""
-    },
-    {
-     "co": "Synopsys Inc",
-     "from": "2024-05",
-     "to": "2024-07",
-     "tag": ""
-    },
-    {
-     "co": "Apple",
-     "from": "2015-08",
-     "to": "2024-05",
-     "tag": ""
-    },
-    {
-     "co": "AMD",
-     "from": "2014-01",
-     "to": "2015-08",
-     "tag": ""
-    },
-    {
-     "co": "AMD",
-     "from": "2012-06",
-     "to": "2013-12",
-     "tag": ""
-    },
-    {
-     "co": "Avago Technologies",
-     "from": "2008-02",
-     "to": "2012-06",
-     "tag": ""
-    },
-    {
-     "co": "Nucleus Software",
-     "from": "2005-07",
-     "to": "2006-07",
-     "tag": ""
-    },
-    {
-     "co": "University of Southern California",
-     "from": "2006",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -19388,80 +12106,6 @@
      "source": "record",
      "closing": true
     }
-   ],
-   "path": [
-    {
-     "co": "Capital One",
-     "from": "2025-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Genpact",
-     "from": "2023-08",
-     "to": "2024-12",
-     "tag": ""
-    },
-    {
-     "co": "Shutterfly",
-     "from": "2021-11",
-     "to": "2023-08",
-     "tag": ""
-    },
-    {
-     "co": "Capital One",
-     "from": "2020-07",
-     "to": "2021-10",
-     "tag": ""
-    },
-    {
-     "co": "UBS",
-     "from": "2018-03",
-     "to": "2020-07",
-     "tag": ""
-    },
-    {
-     "co": "TierPoint",
-     "from": "2016-10",
-     "to": "2018-01",
-     "tag": ""
-    },
-    {
-     "co": "Lenovo",
-     "from": "2015-11",
-     "to": "2016-10",
-     "tag": ""
-    },
-    {
-     "co": "Reality Control",
-     "from": "2013-06",
-     "to": "2015-11",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2012-01",
-     "to": "2013-06",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2010-05",
-     "to": "2012-12",
-     "tag": ""
-    },
-    {
-     "co": "Infosys",
-     "from": "2005-09",
-     "to": "2010-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
-    }
    ]
   },
   {
@@ -19524,44 +12168,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "Microsoft",
-     "from": "2013-08",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2010-07",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2009-02",
-     "to": "2010-06",
-     "tag": ""
-    },
-    {
-     "co": "Microsoft",
-     "from": "2007-07",
-     "to": "2009-02",
-     "tag": ""
-    },
-    {
-     "co": "Indian Institute of Technology, Roorkee",
-     "from": "2005",
-     "to": "2007",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   },
@@ -19640,56 +12246,6 @@
      "to": "2005",
      "source": "record",
      "closing": true
-    }
-   ],
-   "path": [
-    {
-     "co": "BrainZym",
-     "from": "2025-06",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Cognirush Labs",
-     "from": "2024-01",
-     "to": "now",
-     "tag": ""
-    },
-    {
-     "co": "Light & Wonder",
-     "from": "2022-03",
-     "to": "2024-01",
-     "tag": ""
-    },
-    {
-     "co": "Scientific Games",
-     "from": "2014-11",
-     "to": "2022-03",
-     "tag": ""
-    },
-    {
-     "co": "Bally Technologies",
-     "from": "2009-05",
-     "to": "2014-11",
-     "tag": ""
-    },
-    {
-     "co": "Manhattan Associates",
-     "from": "2007-04",
-     "to": "2009-05",
-     "tag": ""
-    },
-    {
-     "co": "NatureSoft",
-     "from": "2005-01",
-     "to": "2007-04",
-     "tag": ""
-    },
-    {
-     "co": "Jaypee Institute of Information Technology",
-     "from": "2001",
-     "to": "2005",
-     "tag": ""
     }
    ]
   }
