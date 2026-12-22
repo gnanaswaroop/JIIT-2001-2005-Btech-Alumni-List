@@ -262,7 +262,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .map-block.is-full .map-card { width: 360px; max-height: calc(100% - 24px); overflow-y: auto; touch-action: pan-y; }
 .map-block.is-full .map-card.is-sheet, .map-card.is-sheet { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); bottom: calc(52px + env(safe-area-inset-bottom)); width: auto; max-width: none; max-height: 58vh; overflow-y: auto; z-index: 55; }
 /* On a phone the way out belongs in the corner of the screen, not the map. */
-.map-block.is-full .map-full-toggle { position: fixed; top: 12px; right: 12px; }
+.map-block.is-full .map-full-toggle { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
 @media (max-width: 759px) {
   /* The map sits under the heading and the legend on the bottom edge, so a card
      opening at the foot of the screen never covers the map it came from. */
@@ -714,7 +714,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-avatar > .photo-button, .row-avatar > .avatar { border-radius: 8px; }
   .row-avatar .photo-button > img.avatar { border-radius: inherit; }
   /* The words are gone on this width, so the line that held them goes too. */
-  .row-status { display: none; }
+  .row-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .row-alum > div { min-height: 0; }
   /* Edit sits under the links in the Profile column. The links cell keeps room
      for it, so the button never crowds the last link and never changes a height. */
@@ -773,7 +773,7 @@ html.card-open, html.card-open body { overflow: hidden; }
    explain. These rules come last so they hold across the whole phone width, where
    the row's own container is already wide enough to switch the wide list on. */
 @media (max-width: 759px) {
-  .row-status { display: none; }
+  .row-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .list-legend { display: none; }
   /* Every control a thumb has to find gets a 44px box: the letter keys, the map's
      zoom and full-screen controls, the card's close, and the pencil, whose target

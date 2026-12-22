@@ -37,7 +37,9 @@
   {{- with $.Params.course_label }}{{ $what = . }}{{ end }}
   {{- with $.Params.branch_label }}{{ $what = . }}{{ end }}
   {{- $single := "" }}
-  {{- range $cid2, $c2 := $b }}{{ if ne $cid2 "meta" }}{{ with $c2.course }}{{ $single = .label }}{{ end }}{{ end }}{{ end }}
+  {{- $courseCount := 0 }}
+  {{- range $cid2, $c2 := $b }}{{ if ne $cid2 "meta" }}{{ with $c2.course }}{{ $single = .label }}{{ $courseCount = add $courseCount 1 }}{{ end }}{{ end }}{{ end }}
+  {{- if gt $courseCount 1 }}{{ $single = "" }}{{ end }}
   {{- if or $.Params.course $.Params.branch }}
     {{- $pageTitle = printf "%s alumni, %s %s" $what $cam.campus.label $batch }}
     {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
