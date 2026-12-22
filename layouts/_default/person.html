@@ -44,7 +44,12 @@
         <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
         
       </p>
-      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}{{ with $tenure }} · {{ . }}{{ end }}</p>{{ end }}
+      {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{/* Role and company sit on their own lines. A dot between them was fine on a
+         wide screen, but on a phone it landed at the end of a line and read as a
+         full stop, so the company looked like a new sentence. The tenure keeps
+         its brackets and never splits. */}}
+      {{ if and $role $company }}<p class="detail">{{ $role }}</p>
+      <p class="detail">{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ else if or $role $company }}<p class="detail">{{ $role }}{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
       {{ with $p.updated_at }}<p class="detail muted updated"><span class="status {{ if eq $p.status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq $p.status "verified" }}Verified{{ else }}Not verified{{ end }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}

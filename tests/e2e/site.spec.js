@@ -179,3 +179,68 @@ test.describe('events', () => {
     await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
   });
 });
+
+// A dot separator that lands at the start or the end of a line reads as a bullet
+// or a full stop. This walks every character of every paragraph carrying one and
+// reports the lines where it is stranded.
+async function strandedDots(page) {
+  return page.evaluate(() => {
+    const found = [];
+    document.querySelectorAll('p').forEach((el) => {
+      if (!el.textContent.includes('\u00b7')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const chars = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        for (let i = 0; i < node.nodeValue.length; i++) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rect = range.getClientRects()[0];
+          if (rect) chars.push({ ch: node.nodeValue[i], top: Math.round(rect.top) });
+        }
+      }
+      const lines = [];
+      chars.forEach((c) => {
+        const line = lines.find((l) => Math.abs(l.top - c.top) <= 2);
+        if (line) line.chars.push(c);
+        else lines.push({ top: c.top, chars: [c] });
+      });
+      lines.forEach((line) => {
+        const visible = line.chars.filter((c) => c.ch.trim());
+        if (!visible.length) return;
+        if (visible[0].ch === '\u00b7' || visible[visible.length - 1].ch === '\u00b7') {
+          found.push(el.textContent.trim().slice(0, 60));
+        }
+      });
+    });
+    return found;
+  });
+}
+
+test('the role and the company never share a line through a dot on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/noida/2005/');
+  expect(await strandedDots(page), 'the batch page').toEqual([]);
+  await page.goto('/noida/');
+  expect(await strandedDots(page), 'the campus page').toEqual([]);
+  const href = await page.goto('/noida/2005/').then(() => page.locator('.row-more').first().getAttribute('href'));
+  await page.goto(href);
+  const header = await page.locator('.person-head .detail').evaluateAll((els) =>
+    els.slice(0, 2).map((el) => el.textContent.trim()));
+  expect(header.join(' ')).not.toContain('\u00b7');
+  expect(await strandedDots(page), 'the profile header').toEqual([]);
+});
+
+test('the map card gives the role and the company a line each', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/noida/2005/');
+  const pin = page.locator('circle.pin').first();
+  await pin.scrollIntoViewIfNeeded();
+  await pin.click({ force: true });
+  await page.locator('.map-card:not([hidden])').waitFor();
+  const lines = await page.locator('.map-card:not([hidden]) .map-card-row').first().evaluate((row) =>
+    Array.from(row.querySelectorAll('.map-card-line'), (line) => line.textContent.trim()));
+  expect(lines.join(' ')).not.toContain('\u00b7');
+  expect(await strandedDots(page), 'the map card').toEqual([]);
+});
