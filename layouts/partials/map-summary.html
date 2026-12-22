@@ -1,6 +1,6 @@
 {{/* The map's cumulative summary: the counts and the points it draws, taken
      from every batch on the site at build time and published as
-     /map/summary.json. The home page draws from that file, so the browser
+     /data/summary.json. The home page draws from that file, so the browser
      never parses the per-batch data. */}}
 {{ $batches := partialCached "batch-list.html" . "batches" }}
 {{ $points := slice }}
@@ -10,7 +10,7 @@
   {{ $campuses = $campuses | append .campus }}
   {{ range .people }}
     {{ $people = add $people 1 }}
-    {{ with .location }}{{ $places = $places | append . }}{{ end }}
+    {{ with .location }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $places = $places | append . }}{{ end }}{{ end }}
     {{ if .lat }}
       {{ $pinned = add $pinned 1 }}
       {{ $isRegion := default false .region_pin }}
