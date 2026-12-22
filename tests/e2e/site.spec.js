@@ -111,3 +111,16 @@ test('the narrow profile card has a 44px close button', async ({ page }) => {
   await close.click();
   await expect(page.locator('#person-card')).toBeHidden();
 });
+
+test('the profile header keeps the identity together and changes photo size at 640px', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 800 });
+  await page.goto('/noida/2005/persons/aakanksha-gagrani/');
+  const head = page.locator('.person-head');
+  const photo = head.locator('.identity-row .person-photo');
+  await expect(head.locator(':scope > .kicker')).toBeVisible();
+  await expect(head.locator('.identity-row h1')).toBeVisible();
+  await expect(head.locator(':scope > .meta-block .branch')).toBeVisible();
+  await expect(photo).toHaveCSS('width', '56px');
+  await page.setViewportSize({ width: 641, height: 800 });
+  await expect(photo).toHaveCSS('width', '76px');
+});
