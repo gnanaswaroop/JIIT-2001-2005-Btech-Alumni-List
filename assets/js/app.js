@@ -142,7 +142,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var frame = document.querySelector('[data-map]');
     var mapBlock = document.querySelector('.map-block');
     if (!frame) return;
-    var svg = frame.querySelector('svg');
+    // The world map itself: the corner control holds its own small SVGs, so the
+    // first svg in the frame is no longer the map.
+    var svg = frame.querySelector('svg.map') || frame.querySelector('svg');
     var circles = Array.prototype.slice.call(frame.querySelectorAll('circle.pin'));
     if (!svg || !circles.length) return;
 
@@ -611,6 +613,27 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var fullReturn = null;
     var fullScroll = 0;
 
+    // The page behind stays out of the way for the keyboard too: the tab order
+    // runs through the map only while it is open.
+    var inerted = [];
+    function setBackgroundInert(on) {
+        if (!mapBlock) return;
+        if (on) {
+            for (var node = mapBlock; node && node.parentNode && node !== document.body; node = node.parentNode) {
+                (function (current) {
+                    Array.prototype.forEach.call(current.parentNode.children, function (sibling) {
+                        if (sibling === current || sibling.hasAttribute('inert')) return;
+                        sibling.setAttribute('inert', '');
+                        inerted.push(sibling);
+                    });
+                })(node);
+            }
+        } else {
+            inerted.forEach(function (element) { element.removeAttribute('inert'); });
+            inerted = [];
+        }
+    }
+
     function blockWheel(event) {
         // The card scrolls its own rows; everything else on the held map is blocked.
         if (event.target.closest && event.target.closest('.map-card')) return;
@@ -619,6 +642,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
 
     function setFull(on, keepPlace) {
         if (!fullButton || !mapBlock || fullOpen === on) return;
+        // Read the page's position before the map leaves the flow: the page
+        // shrinks behind it and the browser can clamp the offset under us.
+        if (on) fullScroll = window.scrollY || window.pageYOffset || 0;
         fullOpen = on;
         mapBlock.classList.toggle('is-full', on);
         document.documentElement.classList.toggle('map-full-open', on);
@@ -627,6 +653,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // the panel cannot bank a scroll that lands after the map closes.
         if (on) mapBlock.addEventListener('wheel', blockWheel, { passive: false });
         else mapBlock.removeEventListener('wheel', blockWheel, { passive: false });
+        setBackgroundInert(on);
         fullButton.setAttribute('aria-expanded', on ? 'true' : 'false');
         var label = on ? 'Close full screen map' : 'Open the map full screen';
         fullButton.setAttribute('aria-label', label);
@@ -637,7 +664,6 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         placeCard();
         if (picked) positionCard();
         if (on) {
-            fullScroll = window.scrollY || window.pageYOffset || 0;
             fullReturn = document.activeElement;
             fullButton.focus();
         } else {
@@ -685,6 +711,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     frame.addEventListener('pointerup', function () { drag = null; });
     frame.addEventListener('pointercancel', function () { drag = null; });
     frame.addEventListener('wheel', function (event) {
+        // The card's own rows scroll; a wheel there is not a zoom.
+        if (event.target.closest && event.target.closest('.map-card')) return;
         event.preventDefault();
         var rect = frame.getBoundingClientRect();
         if (event.deltaY > 0) clearPick();
