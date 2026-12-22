@@ -1054,6 +1054,16 @@ initLightbox(document);
         return node;
     }
 
+    // What the filters left, said beside them. One place, so a row that a
+    // refused save brings back into view is counted too.
+    function reviewCount() {
+        var el = document.getElementById('review-count');
+        if (!el) return;
+        var shown = 0;
+        rows.forEach(function (row) { if (!row.hidden) shown++; });
+        el.textContent = shown === rows.length ? 'Showing all ' + rows.length : 'Showing ' + shown + ' of ' + rows.length;
+    }
+
     function dropCopies() {
         Array.prototype.forEach.call(document.querySelectorAll('.by-hand'), function (box) { box.remove(); });
         var fallback = document.getElementById('review-fallback');
@@ -1197,6 +1207,7 @@ initLightbox(document);
         bad[0].hidden = false;
         bad[0].querySelector('.edit-form').hidden = false;
         bad[0].classList.add('is-editing');
+        reviewCount();
         bad[0].querySelector('.edit-open').setAttribute('aria-expanded', 'true');
         bad[0].querySelector('.edit-form [data-key="Profile"]').focus();
         return true;
@@ -1310,18 +1321,15 @@ initLightbox(document);
     if (review) {
         var search = document.getElementById('review-search');
         var branch = document.getElementById('review-branch');
-        var count = document.getElementById('review-count');
         var narrow = function () {
             var query = search.value.trim().toLowerCase();
             var wanted = branch.value;
-            var shown = 0;
             rows.forEach(function (row) {
                 var value = row.getAttribute('data-branch') || '';
                 row.hidden = !((!query || row.getAttribute('data-search').indexOf(query) !== -1) &&
                     (!wanted || (wanted === '__none' ? value === '' : value === wanted)));
-                if (!row.hidden) shown++;
             });
-            if (count) count.textContent = shown === rows.length ? 'Showing all ' + rows.length : 'Showing ' + shown + ' of ' + rows.length;
+            reviewCount();
         };
         search.addEventListener('input', narrow);
         branch.addEventListener('change', narrow);

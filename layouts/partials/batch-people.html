@@ -21,11 +21,10 @@
       {{- $headerCurrent := and $nowCo .company (eq $nowCo .company) -}}
       {{- /* A verified card is taken as correct, so it is offered no correction.
              Everything else, whether the record is out of date or unverified,
-             stays open to a correction and is listed on the review page. */ -}}
-      {{- $status := "" -}}
-      {{- with index $cmap .name -}}{{- $status = .status | default "" -}}{{- end -}}
-      {{- $openToCorrection := ne .status "verified" -}}
-      {{- $needsReview := and $openToCorrection (or (ne $status "confirmed") (not .profile_url) (not .branch_group)) -}}
+             stays open to a correction and is listed on the review page. The
+             career record's own status does not decide this: an unverified row
+             with a confirmed career is still unverified. */ -}}
+      {{- $needsReview := ne .status "verified" -}}
       {{- $people = $people | append (merge . (dict "needsReview" $needsReview "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
     {{- end -}}
   {{- end -}}
