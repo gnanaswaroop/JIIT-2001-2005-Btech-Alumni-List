@@ -49,7 +49,7 @@
          full stop, so the company looked like a new sentence. The tenure keeps
          its brackets and never splits. */}}
       {{ if and $role $company }}<p class="detail">{{ $role }}</p>
-      <p class="detail">{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ else }}<p class="detail">{{ $role }}{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ end }}
+      <p class="detail">{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ else if or $role $company }}<p class="detail">{{ $role }}{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
       {{ with $p.updated_at }}<p class="detail muted updated"><span class="status {{ if eq $p.status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq $p.status "verified" }}Verified{{ else }}Not verified{{ end }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}
