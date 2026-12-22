@@ -278,7 +278,16 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     // card counts them.
     function placeCount(list) {
         var n = 0;
-        (list || []).forEach(function (place) { n += (place.labels || []).length || 1; });
+        // Only the places named by people on show: a search can leave one of a
+        // dot's two spellings with nobody behind it.
+        (list || []).forEach(function (place) {
+            var seen = [];
+            visiblePeople(place).forEach(function (circle) {
+                var label = circle.getAttribute('data-place') || '';
+                if (seen.indexOf(label) === -1) seen.push(label);
+            });
+            n += seen.length;
+        });
         return n;
     }
 
@@ -336,6 +345,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     var picked = null;
     var pickedName = '';
     var pickedPlaces = 0;
+    var pickedList = null;
     var pickedPin = null;
     // A card the reader closed stays closed until they pick a place again.
     var dismissed = false;
@@ -523,7 +533,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             if (row && !row.hidden) people.push(row);
         });
         var total = people.length;
-        var places = pickedPlaces || 1;
+        // Counted again here, since a search can change who is on show while the card is open.
+        var places = placeCount(pickedList) || pickedPlaces || 1;
         cardTitle.textContent = pickedName || (places + (places === 1 ? ' location' : ' locations'));
         cardSub.textContent = total + (total === 1 ? ' person' : ' people') + ' \u00b7 ' +
             places + (places === 1 ? ' location' : ' locations');
@@ -543,8 +554,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedName = name || (list ? nameForPlaces(list) : '');
         // Places are the locations people name, not the dots on the map: two
         // spellings of one city share a dot but are two places to a reader.
-        pickedPlaces = 0;
-        (list || []).forEach(function (place) { pickedPlaces += (place.labels || []).length || 1; });
+        pickedList = list || null;
+        pickedPlaces = placeCount(list);
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
         JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + pickedPlaces + (pickedPlaces === 1 ? ' location' : ' locations');
@@ -562,6 +573,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         picked = null;
         pickedName = '';
         pickedPlaces = 0;
+        pickedList = null;
         pickedPin = null;
         JIIT.filter.keys = null;
         JIIT.placeLabel = '';
