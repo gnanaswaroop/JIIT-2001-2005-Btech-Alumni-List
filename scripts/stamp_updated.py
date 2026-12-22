@@ -6,10 +6,10 @@ commits that touched each file, compare every row's own object between a
 commit and its parent, and keep the timestamp of the last commit that changed
 that row. Nothing is typed by hand and the field stays right as the data moves.
 
-status is derived from what the data already records:
-  out_of_date  the row rests on the 2005 placement record and nothing newer
-  unverified   the row rests on a public copy of a profile
-  verified     the row's facts come from the person's own profile
+status is derived from the row itself:
+  verified     a branch, a LinkedIn profile URL and a current role, all three
+  unverified   a current role, but no LinkedIn profile or no branch
+  out_of_date  no current role
 """
 import json
 import re
@@ -81,47 +81,35 @@ def sources_added(before, after):
     return added[0] if len(added) == 1 else ""
 
 
-def status_for(row, person):
-    """Status follows whatever the row's current role rests on.
+def status_for(row):
+    """The owner's rule, set on 23 December 2026.
 
-    LinkedIn is the primary source and everything else is secondary, so:
-      - a current role confirmed from the person's own profile is verified
-      - a current role from anything else is unverified
-      - out of date is only for a row with no current role at all, where the
-        placement record is the whole of what we know
+    A row is verified only when it has all three: a branch, a LinkedIn profile
+    URL and a current role. A link on its own is not enough. Of the rest, a row
+    with a current role is unverified, and a row without one is out of date.
     """
-    timeline = (person or {}).get("timeline") or []
-    has_current = any(
-        t.get("kind") == "work" and str(t.get("to", "")).lower() == "now" for t in timeline
-    )
-    career_status = (person or {}).get("status", "")
-    if not has_current and career_status == "record":
-        return "out_of_date", "Out of date"
-    if career_status == "confirmed":
+    role = (row.get("role") or "").strip()
+    if role.startswith(("Not stated", "Not shown", "Not named")):
+        role = ""
+    linked = "linkedin.com/in/" in (row.get("profile_url") or "").lower()
+    if role and linked and (row.get("branch") or "").strip():
         return "verified", "Verified"
-    return "unverified", "Unverified"
+    if role:
+        return "unverified", "Unverified"
+    return "out_of_date", "Out of date"
 
 
-def span(text, name):
-    key = '"name": "%s"' % name
-    i = text.index(key)
+def row_spans(text):
+    """Start and end offset of every object in the file's top-level array, in file order.
+
+    Rows are located by position, not by name: two people can share a name, and
+    looking a row up by name would write one person's fields into the other's.
+    """
+    spans = []
     depth = 0
-    j = i - 1
-    while j >= 0:
-        ch = text[j]
-        if ch == "}":
-            depth += 1
-        elif ch == "{":
-            if depth == 0:
-                start = j
-                break
-            depth -= 1
-        j -= 1
-    depth = 0
-    k = start
-    in_str = esc = False
-    while k < len(text):
-        ch = text[k]
+    start = None
+    in_str = esc = in_array = False
+    for i, ch in enumerate(text):
         if in_str:
             if esc:
                 esc = False
@@ -129,21 +117,23 @@ def span(text, name):
                 esc = True
             elif ch == '"':
                 in_str = False
-        else:
-            if ch == '"':
-                in_str = True
-            elif ch == "{":
-                depth += 1
-            elif ch == "}":
-                depth -= 1
-                if depth == 0:
-                    return start, k + 1
-        k += 1
-    raise ValueError("unbalanced object for " + name)
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "[" and not in_array:
+            in_array = True
+        elif ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                spans.append((start, i + 1))
+    return spans
 
 
-def put_fields(text, name, row):
-    lo, hi = span(text, name)
+def put_fields(text, lo, hi, row):
     obj = text[lo:hi]
     obj = re.sub(r',\n\s*"updated_at": "(?:[^"\\]|\\.)*"', "", obj)
     obj = re.sub(r',\n\s*"status": "(?:[^"\\]|\\.)*"', "", obj)
@@ -159,13 +149,10 @@ def put_fields(text, name, row):
 def main():
     root = Path(git("rev-parse", "--show-toplevel").strip())
     alumni_path = root / ALUMNI
-    careers_path = root / CAREERS
     alumni = json.loads(alumni_path.read_text(encoding="utf-8"))
-    careers = json.loads(careers_path.read_text(encoding="utf-8"))
 
     alumni_when = last_change_per_row(ALUMNI)
     careers_when = last_change_per_row(CAREERS, key="people")
-    people = rows_by_name(careers, key="people")
 
     counts = {}
     for row in alumni:
@@ -176,16 +163,18 @@ def main():
             row["updated_at"] = max(stamps)
         # the source behind that change, when the commit that made it added exactly one
         row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
-        slug, label = status_for(row, people.get(name))
+        slug, label = status_for(row)
         row["status"] = slug
         row["status_label"] = label
         counts[slug] = counts.get(slug, 0) + 1
 
     # write the fields back into the file text without reformatting it
     text = alumni_path.read_text(encoding="utf-8")
-    for row in alumni:
-        name = row.get("name")
-        text = put_fields(text, name, row)
+    spans = row_spans(text)
+    if len(spans) != len(alumni):
+        raise SystemExit("%s holds %d rows but %d objects" % (ALUMNI, len(alumni), len(spans)))
+    for (lo, hi), row in reversed(list(zip(spans, alumni))):
+        text = put_fields(text, lo, hi, row)
     alumni_path.write_text(text, encoding="utf-8", newline="\n")
     print("stamped", len(alumni), "rows:", counts)
 
