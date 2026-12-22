@@ -588,8 +588,11 @@ html.card-open, html.card-open body { overflow: hidden; }
      instead of taking a line of its own. The box is the icon, so no row gets
      taller; the target around it is 36 by 44 and stops short of the LinkedIn
      icon's own. */
-  :is(#list, #review) .row-edit { grid-area: links; justify-self: end; align-self: center; display: flex; align-items: center; }
-  :is(#list, #review) .row:has(.row-edit) .row-links { padding-right: 36px; }
+  /* The pencil is placed, not flowed: it sits in the row's own right padding, just
+     outside the links cell, so it takes no width from the column and no name has to
+     wrap to make room for it. */
+  .row { position: relative; }
+  :is(#list, #review) .row-edit { position: absolute; grid-area: links; justify-self: end; align-self: center; margin-right: -20px; display: flex; align-items: center; }
   :is(#list, #review) .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
   :is(#list, #review) .row-edit .edit-open .edit-icon { display: block; width: 16px; height: 16px; }
   :is(#list, #review) .row-edit .edit-open .edit-word { display: none; }
@@ -636,6 +639,10 @@ html.card-open, html.card-open body { overflow: hidden; }
    the default state and needs no mark of its own. */
 .status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
 .status-mark svg { display: block; }
+/* A phone has no room for a badge on a 30px disc, so there the state is a small
+   filled dot after the name, the same green as the tick, with the words as its
+   accessible name. The wide list keeps the tick on the avatar. */
+.status-dot { display: none; }
 .row-avatar, .person-photo-wrap { position: relative; }
 .list-legend { display: none; }
 @media (min-width: 760px) {
@@ -703,4 +710,6 @@ html.card-open, html.card-open body { overflow: hidden; }
 @media (max-width: 759px) {
   .row-status { display: none; }
   .list-legend { display: none; }
+  .status-dot { display: inline-block; width: 9px; height: 9px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+  .row-avatar > .status-mark { display: none; }
 }
