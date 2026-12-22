@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.className += " js";try{var t=localStorage.getItem("jiit-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
