@@ -427,8 +427,11 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 @media (min-width: 760px) and (max-height: 560px) {
   .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 24px; align-items: start; }
   .split-map { position: sticky; top: 8px; max-height: calc(100dvh - 16px); overflow-y: auto; }
+  .split-list .section-head { margin-top: 0; }
   .map-block { margin-bottom: 0; }
 }
+/* A sticky column would hold the full screen map under the rows beside it. */
+html.map-full-open .split-map { position: static; }
 
 /* Person pages, and the same card opened over the list. */
 .person { position: relative; }
@@ -450,7 +453,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .card-close:hover, .card-close:focus { background: var(--surface-hover); color: var(--ink); }
 .card-close-icon { display: block; width: 12px; height: 12px; margin: auto; flex: none; }
 /* The same 44px target as a phone, without moving the 34px disc on a card. */
-@media (min-width: 760px) { .card-close::after { content: ""; position: absolute; inset: -5px; } }
+@media (min-width: 760px) { .card-close::after { content: ""; position: absolute; inset: -6px; } }
 .person-source { margin: 12px 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
 .person-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.85rem 0 0.6rem; }
 .person-actions .plink { font-size: var(--fs-body); }
@@ -700,8 +703,8 @@ html.card-open, html.card-open body { overflow: hidden; }
      taller; the target around it is 36 by 44 and stops short of the LinkedIn
      icon's own. */
   /* The pencil is placed, not flowed: it sits in the row's own right padding, just
-     outside the links cell, so it takes no width from the column and no name has to
-     wrap to make room for it. */
+     outside the links cell, and the links cell keeps
+     room for it. */
   .row { position: relative; }
   :is(#list, #review) .row-edit { position: absolute; grid-area: links; justify-self: end; align-self: center; margin-right: 0; display: flex; align-items: center; }
   :is(#list, #review) .row-edit .edit-open { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); }
@@ -831,7 +834,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   .map-full-toggle { width: 44px; height: 44px; }
   .map-card-close { width: 44px; height: 44px; }
   .place-chip, .clear-filters { min-height: 44px; }
-  :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px; }
+  :is(#list, #review) .row-edit .edit-open::after { inset: -14px -14px -14px -6px; }
   /* On a phone the state is a green ring around the photo itself, the same green
      as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
