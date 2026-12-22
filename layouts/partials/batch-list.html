@@ -1,0 +1,19 @@
+{{/* Every batch on the site, newest first, each with its campus, year, link
+     and people. Computed once per build and shared by the home page and the
+     map summary, so a new batch in data/campuses appears in both without any
+     other change. */}}
+{{ $batches := slice }}
+{{ range $cid, $cam := site.Data.campuses }}
+  {{ $label := $cid }}
+  {{ with $cam.campus }}{{ with .label }}{{ $label = . }}{{ end }}{{ end }}
+  {{ range $y, $b := $cam }}
+    {{ if ne $y "campus" }}
+      {{ $people := slice }}
+      {{ range $cc, $c := $b }}
+        {{ if ne $cc "meta" }}{{ range $c.alumni }}{{ $people = $people | append . }}{{ end }}{{ end }}
+      {{ end }}
+      {{ $batches = $batches | append (dict "campus" $cid "label" $label "year" $y "url" (printf "%s/%s/" $cid $y) "count" (len $people) "people" $people) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return (sort $batches "year" "desc") }}
