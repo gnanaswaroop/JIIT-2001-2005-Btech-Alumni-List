@@ -5,6 +5,8 @@
 {{ $everyone := partial "batch-people.html" $b }}
 {{ $branches := partial "branch-names.html" $everyone }}
 {{ $people := where $everyone "needsReview" true }}
+{{ $unfiled := 0 }}
+{{ range $people }}{{ if eq (.branch_group | default "") "" }}{{ $unfiled = add $unfiled 1 }}{{ end }}{{ end }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Review")) }}
 <header class="head review-head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
@@ -20,7 +22,7 @@
     <select id="review-branch" class="select">
       <option value="">All branches</option>
       {{ range $branches }}<option value="{{ . }}">{{ partial "branch-label.html" . }}</option>{{ end }}
-      <option value="__none">Not recorded</option>
+      {{ if gt $unfiled 0 }}<option value="__none">Not recorded ({{ $unfiled }})</option>{{ end }}
     </select>
     <p class="list-total" id="review-count">Showing all {{ len $people }}</p>
   </div>
