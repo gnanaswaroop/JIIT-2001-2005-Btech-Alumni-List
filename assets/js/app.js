@@ -1500,7 +1500,9 @@ initLightbox(document);
     function show(choice) {
         if (choice === 'auto') document.documentElement.removeAttribute('data-theme');
         else document.documentElement.setAttribute('data-theme', choice);
-        button.textContent = 'Theme: ' + names[choice];
+        var value = button.querySelector('[data-theme-value]');
+        if (value) value.textContent = names[choice];
+        else button.textContent = 'Theme: ' + names[choice];
         button.setAttribute('aria-label', 'Colour theme: ' + names[choice] + '. Click to change.');
         try { localStorage.setItem('jiit-theme', choice); } catch (error) {}
     }
