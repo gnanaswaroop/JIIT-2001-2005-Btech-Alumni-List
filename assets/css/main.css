@@ -524,12 +524,12 @@ html.card-open, html.card-open body { overflow: hidden; }
    avatar shrinks to sit beside the name rather than centred on a stack. */
 @media (max-width: 759px) {
   .row {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-columns: 30px minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "av name status"
-      "av career career"
-      "av place links"
-      "edit edit edit";
+      "av name word mark"
+      "av career career career"
+      "av place links links"
+      "edit edit edit edit";
     column-gap: 9px;
     row-gap: 1px;
     padding: 9px 12px;
@@ -540,14 +540,9 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row-alum, .row-alum > div, .row-alum > .row-avatar { display: contents; }
   .row-avatar > .photo-button, .row-avatar > .avatar { grid-area: av; width: 30px; height: 30px; align-self: center; }
   .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
-  /* On a phone the status is the mark, not the words: the pill goes and the
-     mark takes its place at the end of the name line. The legend under the
-     list heading stays on the phone to say what the two shapes mean. */
-  .row-status { display: none; }
-  .row-avatar > .status-mark { grid-area: status; position: static; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; align-self: center; justify-self: end; background: none; box-shadow: none; color: var(--ink-3); }
-  .row-avatar > .status-mark.is-verified { color: var(--accent); }
-  .row-avatar > .status-mark svg { display: block; width: 16px; height: 16px; }
-  .row-status .status { display: inline-block; padding: 1px 6px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; color: var(--ink-3); }
+  /* On a phone the state is a word with the mark beside it, on the name line,
+     so the legend under the heading has nothing left to explain. */
+  .row-status .status { display: inline-block; padding: 1px 5px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--ink-3); }
   .row-status .status-verified { color: var(--accent); border-color: currentColor; }
   .row .branch { display: none; }
   .row .branch-short { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; background: var(--raised); color: var(--ink-3); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; vertical-align: 1px; }
@@ -701,15 +696,14 @@ html.card-open, html.card-open body { overflow: hidden; }
   #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
 }
 
-/* The two marks are the only statement of a row's status on a phone, so the line
-   that explains them stays there too. It wraps to two lines at 360 and costs the
-   list about 30px once, under the heading. */
+/* The state on a phone is the word with the mark beside it, so the legend under
+   the heading is dropped there rather than saying the same thing twice. These
+   rules come last so they hold across the whole phone width, where the row's own
+   container is already wide enough to switch the wide list on. */
 @media (max-width: 759px) {
-  /* One state per line, each mark beside its own words, and no separator: on a
-     phone the two sentences never share a line, so the dot has nothing to join. */
-  .list-legend { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; row-gap: 2px; align-items: baseline; margin: 0 0 12px; font-size: var(--fs-caption); color: var(--ink-3); }
-  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0; background: none; box-shadow: none; vertical-align: -2px; }
-  .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
-  .list-legend .legend-sep { display: none; }
-  .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
+  .row-status { grid-area: word; margin: 0; display: inline-flex; align-items: center; justify-self: end; }
+  .row-avatar > .status-mark { grid-area: mark; position: static; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; align-self: center; justify-self: end; background: none; box-shadow: none; color: var(--ink-3); }
+  .row-avatar > .status-mark.is-verified { color: var(--accent); }
+  .row-avatar > .status-mark svg { display: block; width: 16px; height: 16px; }
+  .list-legend { display: none; }
 }
