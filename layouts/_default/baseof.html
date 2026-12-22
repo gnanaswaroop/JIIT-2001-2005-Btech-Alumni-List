@@ -43,7 +43,7 @@
     {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
   {{- else if eq $.Layout "stats" }}
     {{- $pageTitle = printf "%s batch of %s: branches, companies and cities" $cam.campus.label $batch }}
-    {{- $pageDesc = printf "What the %s %s batch records show: how many are verified, how branches split, and which companies and cities come up most, with what counts as confirmed." $cam.campus.label $batch }}
+    {{- $pageDesc = printf "What the %s %s batch records show: how many are verified, how branches split, and which companies and cities come up most." $cam.campus.label $batch }}
   {{- else }}
     {{- $pageTitle = printf "%s alumni, %s %s: careers, cities, branches" (cond (eq $single "") "All courses" $single) $cam.campus.label $batch }}
     {{- $pageDesc = printf "%d alumni of %s, batch of %s: where they work, what they do and where they live, from public profiles." $count $college $batch }}
@@ -61,9 +61,10 @@
   {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText (partial "branch-label.html" .) }}{{ end }}
   {{- $shareImage = printf "preview/%s/%s/%s.png" $.Params.campus $.Params.batch $.Params.slug | absURL | replaceRE "^http://" "https://" }}
   {{- $shareAlt = printf "%s, %s" $.Params.name $b.meta.rule }}
-  {{- $who := $.Params.name }}
-  {{- with $.Params.company }}{{ if not (hasPrefix . "Not ") }}{{ $who = printf "%s, %s" $who . }}{{ end }}{{ end }}
-  {{- $pageTitle = printf "%s · %s %s alumni" $who $cam.campus.label $batch }}
+  {{- /* The name and the batch only: with the employer in it a title ran past 120
+         characters, and a search result cuts it long before that. The employer is
+         still in the description and on the page. */ -}}
+  {{- $pageTitle = printf "%s · %s %s alumni" $.Params.name $cam.campus.label $batch }}
   {{- $descBits := cond (eq $shareText "") (printf "%s alumnus profile." $batch) (strings.TrimSuffix "." $shareText) }}
   {{- $pageDesc = printf "%s, %s %s. %s" $.Params.name $cam.campus.label $batch $descBits }}
   {{- if gt (len $pageDesc) 160 }}
