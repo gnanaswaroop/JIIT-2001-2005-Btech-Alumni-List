@@ -590,8 +590,10 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* The Profile column is one stack, left-aligned on a single guide, with the
      same gap between every item, so View more, LinkedIn and Edit line up. */
   .row > .row-links { flex-direction: column; align-items: flex-start; row-gap: 6px; }
-  .row > .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
-  .row:has(.row-edit) > .row-links { padding-bottom: 30px; }
+  /* The directory list stacks Edit under the links; the review page keeps its own
+     place for it (#109), so these two stay on the list. */
+  #list .row > .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
+  #list .row:has(.row-edit) > .row-links { padding-bottom: 30px; }
   .row:has(.edit-form:not([hidden])) > .row-edit { grid-column: 1 / -1; align-self: stretch; }
   .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
   /* What the marks mean, once, at the top of the list. */
