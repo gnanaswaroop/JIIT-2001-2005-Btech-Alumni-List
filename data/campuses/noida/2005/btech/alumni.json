@@ -84,9 +84,9 @@
   "role": "Senior Software and Security Architect",
   "company": "Walmart Global Tech",
   "location": "Hyderabad, Telangana, India",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/abhishekasthana83",
   "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHVuCfdHNvCjg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1614746241814?e=2147483647&v=beta&t=yffs6JsKft2wnkLfhyYMSDTlvQCYueEs7X9gKnnxVQI",
   "photo_source": "licdn",
@@ -94,7 +94,7 @@
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "A public copy of their profile puts them at Walmart Global Tech from June 2021, in Hyderabad, with a Jaypee B.Tech from 2001 to 2005 filed under the Waknaghat campus. Their own profile, where the title here comes from, does not name an employer, so the company is taken from that copy and the title is left as their profile has it.",
+  "caveat": "A public copy of their profile puts them at Walmart Global Tech from June 2021, in Hyderabad, with a Jaypee B.Tech from 2001 to 2005 filed under the Waknaghat campus. Their own profile, where the title here comes from, does not name an employer, so the company is taken from that copy and the title is left as their profile has it. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology; their profile does not state a branch.",
   "sources": [
    {
     "label": "Public copy of their LinkedIn profile (RocketReach)",
@@ -103,14 +103,102 @@
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Abhishek Bhardwaj",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Abhishek Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Abhishek Kumar Singh",
+  "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Computer Science.",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Abhishek Santosh Gupta",
@@ -174,6 +262,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Abhishek Srivastava",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Adarsh Joshi",
@@ -267,15 +383,43 @@
   "last_source": ""
  },
  {
+  "name": "Aditya Jayesh Kothari",
+  "name_note": "JIIT's list of the 2001-2005 batch carries both this name and Aditya Kothari, under Information Technology and Electronics and Communication. The batch's one Aditya Kothari row takes the exact-name match, so this row may be the same person recorded twice.",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Aditya Kothari",
   "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
   "name_inferred": false,
   "role": "Software Engineer",
   "company": "Apple",
   "location": "Santa Clara, California, United States",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/aditya-kothari",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -283,14 +427,47 @@
   "lng": -121.9552,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts Aditya Kothari under Electronics and Communication. That list also carries an Aditya Jayesh Kothari under Information Technology, and the profile states no branch, so this row rests on the exact name.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Aditya Vikram Agarwal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Ajay Dhingra",
@@ -327,6 +504,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Ajay Mittal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Akhilesh Jaiswal",
@@ -506,6 +711,34 @@
   "last_source": "LinkedIn profile"
  },
  {
+  "name": "Amit Kumar Singh",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Amit Kumar Sinha",
   "name_note": "",
   "name_inferred": false,
@@ -532,6 +765,34 @@
   "last_source": ""
  },
  {
+  "name": "Amit Mishra",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Amit Sinha",
   "name_note": "",
   "name_inferred": false,
@@ -556,6 +817,62 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Anand Vibhuti",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Anjuri Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Ankit Batra",
@@ -613,6 +930,34 @@
   "last_source": ""
  },
  {
+  "name": "Ankita Agarwal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/ankita06-agarwal",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Ankur Goyal",
   "name_note": "",
   "name_inferred": false,
@@ -643,6 +988,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Ankur Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Ankur Jain",
@@ -753,6 +1126,34 @@
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
+ },
+ {
+  "name": "Anshul Sharma",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Anshuman Johari",
@@ -981,6 +1382,62 @@
   "last_source": ""
  },
  {
+  "name": "Aradhika Sinha",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Ashish Krishna",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Ashish Raina",
   "name_note": "",
   "name_inferred": false,
@@ -1017,6 +1474,34 @@
   "last_source": ""
  },
  {
+  "name": "Ashish Shukla",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Ashutosh Sharma",
   "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, but the entry's own location line says Noida. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
@@ -1041,6 +1526,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Ashutosh Sharma",
+  "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Electronics and Communication.",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Atul Gupta",
@@ -1332,7 +1845,9 @@
   "lat": 34.0522,
   "lng": -118.2437,
   "region_pin": false,
-  "also_known_as": ["Ravikiran Chittum"],
+  "also_known_as": [
+   "Ravikiran Chittum"
+  ],
   "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
@@ -1371,11 +1886,11 @@
   "role": "Associate Operation Manager",
   "company": "Cognizant",
   "location": "Bangalore, India",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -1383,17 +1898,49 @@
   "lng": 77.5775,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which carries them as Charuni Verma under Electronics and Communication; the surname on this row is the one their alumni card has.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Chhavi Agarwal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/chhavi-agarwal-3831667",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 and does not name a field. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Chirag Gupta",
@@ -1490,6 +2037,62 @@
   "last_source": ""
  },
  {
+  "name": "Deepti Sharma",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Devayani Singh",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Dhawal Jauhari",
   "name_note": "",
   "name_inferred": false,
@@ -1581,15 +2184,43 @@
   "last_source": ""
  },
  {
+  "name": "Dipika Mehta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Dipti Kalia",
   "name_note": "Their profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and gives the years as 2000-2005, which is what this row keeps rather than rewriting to 2001-2005. They began an MS at San Jose State in 2005.",
   "name_inferred": false,
   "role": "Influence Quality, per the profile headline",
   "company": "Apple Inc.",
   "location": "Cupertino, California, United States",
-  "branch": "",
+  "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/dipti-kalia-71081217",
   "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQHgkB5l_mP3Iw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516764737127?e=2147483647&v=beta&t=FmZ9K6SjZ1HVAz2BvoUBAtQNTZKEifji4Z9usYr75r4",
   "photo_source": "licdn",
@@ -1597,14 +2228,19 @@
   "lng": -122.0322,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science; their profile does not state a branch.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Divya Kaushik",
@@ -1688,9 +2324,9 @@
   "role": "PhD, computational neuroscience",
   "company": "University of Southern California",
   "location": "United States",
-  "branch": "",
+  "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -1698,7 +2334,7 @@
   "lng": -98.5795,
   "region_pin": true,
   "no_profile": true,
-  "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists them as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries them. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, but its public view shows no education or Jaypee line, so it is not recorded as their profile. They are counted here on that old copy alone, and this caveat stays on the row.",
+  "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists them as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries them. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, but its public view shows no education or Jaypee line, so it is not recorded as their profile. They are counted here on that old copy alone, and this caveat stays on the row. JIIT's own list of the 2001-2005 batch carries Rishabh Jain under Computer Science, which is the first record that dates the name to this batch.",
   "sources": [
    {
     "label": "JIIT alumni page (current, does not list them)",
@@ -1707,14 +2343,18 @@
    {
     "label": "CareerGuide, JIIT Noida page (notable alumni list)",
     "url": "https://institute.careerguide.com/study-in-india/jiit-jaypee-institute-of-information-technology/"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "Not stated on the record",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": "JIIT alumni page (current, does not list them)"
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Dushyant Maheshwari",
@@ -1805,6 +2445,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Gaurav Agrawal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Gaurav Gaur",
@@ -1995,6 +2663,62 @@
   "last_source": ""
  },
  {
+  "name": "Gunjan Mullick",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Harsh Kumar Shahi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Harshvardhan Saraogi",
   "name_note": "",
   "name_inferred": false,
@@ -2053,11 +2777,11 @@
   "role": "Engineer, per the alumni-network card",
   "company": "Telstra",
   "location": "Sydney, Australia",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -2065,17 +2789,49 @@
   "lng": 151.2093,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/himanshu-rawat-37"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Hiren Nagar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Isha Jain",
@@ -2110,11 +2866,11 @@
   "role": "Digital Quality Manager",
   "company": "flynas",
   "location": "Bangalore, India",
-  "branch": "",
+  "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -2122,17 +2878,21 @@
   "lng": 77.5775,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Jaya Jha",
@@ -2191,7 +2951,9 @@
   "lat": 32.7792,
   "lng": -96.8089,
   "region_pin": true,
-  "also_known_as": ["Juhi Sethi Sharma"],
+  "also_known_as": [
+   "Juhi Sethi Sharma"
+  ],
   "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
@@ -2264,7 +3026,7 @@
  },
  {
   "name": "Kalyan Chaitanya",
-  "name_note": "",
+  "name_note": "JIIT's list of the 2001-2005 batch carries them as K. Chaitanya Tadimeti; the profile this row links to shows the name Kalyan Chaitanya.",
   "name_inferred": false,
   "role": "Release Manager",
   "company": "Tata Consultancy Services",
@@ -2317,7 +3079,9 @@
  {
   "name": "Khushboo Goyal",
   "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists them under their former name, Ateeq Khushboo, placed with Infosys; the name change comes from their own correction mail of 21 December 2026.",
-  "also_known_as": ["Ateeq Khushboo"],
+  "also_known_as": [
+   "Ateeq Khushboo"
+  ],
   "name_inferred": false,
   "role": "Senior Consultant",
   "company": "Coforge",
@@ -2436,6 +3200,34 @@
   "last_source": ""
  },
  {
+  "name": "Kumar Rahul",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Kushagra Jindal",
   "name_note": "",
   "name_inferred": false,
@@ -2477,27 +3269,59 @@
   "role": "",
   "company": "Nucleus Software",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with Nucleus Software; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with Nucleus Software; the page does not state a branch. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology; the placement page does not state one.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Manish Batho",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Manish Yadav",
@@ -2578,6 +3402,62 @@
   "last_source": ""
  },
  {
+  "name": "Mayank Tripathi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Mitesh Kumar Bizoara",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Mohit Kalra",
   "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
   "name_inferred": false,
@@ -2604,6 +3484,34 @@
   "last_source": ""
  },
  {
+  "name": "Mohit Kumar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Mohit Sharma",
   "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. Their education entry gives 5.1 CGPA.",
   "name_inferred": false,
@@ -2628,6 +3536,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Mrunal Moghe",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/mrunalmoghe",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Computer Engineering. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Mudit Tiwari",
@@ -2683,6 +3619,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Namrata Bharti",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Naveen kr. Vemulapalli",
@@ -2748,11 +3712,11 @@
   "role": "Director, Technical Solutions",
   "company": "Google Cloud (Google)",
   "location": "Bengaluru, Karnataka, India",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "profile_url": "https://www.linkedin.com/in/jainneha05",
   "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHJU6ri4bRAhg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1604124010363?e=2147483647&v=beta&t=0Pe7oxlL-Sy1t1PAj9Xqthq7GyANM8HOwzR1zUmSrfg",
   "photo_source": "licdn",
@@ -2760,7 +3724,7 @@
   "lng": 77.5775,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Batch from the 2005 placement record; no education on the profile to corroborate it.",
+  "caveat": "Batch from the 2005 placement record; no education on the profile to corroborate it. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
     "label": "LinkedIn profile",
@@ -2769,12 +3733,16 @@
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Nelly Khare",
@@ -2861,33 +3829,121 @@
   "last_source": ""
  },
  {
-  "name": "Pallav Paliwal",
+  "name": "Oggu Prasheel Kiran",
   "name_note": "",
   "name_inferred": false,
   "role": "",
-  "company": "NIIT Smartserve",
+  "company": "Not stated on the record",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with NIIT Smartserve; the page does not state a branch. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Pallabi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Pallav Paliwal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "NIIT Smartserve",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student as placed with NIIT Smartserve; the page does not state a branch. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology; the placement page does not state one.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Parikh Jashan Shirish",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/jashanparikh",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Partha Pratim Nayak",
@@ -2948,14 +4004,14 @@
   "role": "Cluster Lead",
   "company": "MakeMyTrip",
   "location": "Gurugram, Haryana, India",
-  "branch": "Computer Engineering",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "profile",
+  "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213",
   "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQH4Qn6PKeKKFQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1623300845059?e=2147483647&v=beta&t=lx3RmAVsKptHQN1TN_i-bo2RE24N5_-yrnk7hIgN_0Y",
   "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology - BTech, Computer Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer.",
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology - BTech, Computer Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. Their own profile reads Computer Engineering, which is what this row said until the list was checked; the institute's own record of the branch is used here.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -2964,19 +4020,25 @@
    {
     "label": "LinkedIn profile",
     "url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "Computer Engineering",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "",
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
-  "also_known_as": ["Payal Gupta Kaushik"],
-  "updated_at": "2026-12-21T17:26:37+05:30",
+  "also_known_as": [
+   "Payal Gupta Kaushik"
+  ],
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Piyusha Sachdeva",
@@ -3034,6 +4096,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Pradeep Kumar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Pradeep Singh",
@@ -3217,9 +4307,9 @@
   "role": "Technology IP Lead (Memory | STD Cell | Char | Cad )",
   "company": "Qualcomm",
   "location": "Noida, Uttar Pradesh, India",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/praveen-verma-870b536",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -3227,14 +4317,19 @@
   "lng": 77.391,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which carries them as Praveen Kumar Verma under Electronics and Communication; their profile does not state a branch.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Pravesh Verma",
@@ -3320,6 +4415,34 @@
   "last_source": ""
  },
  {
+  "name": "Priyanka Kanwar",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Priyanshu Bahuguna",
   "name_note": "",
   "name_inferred": false,
@@ -3352,26 +4475,58 @@
   "role": "Project Lead",
   "company": "Tata Consultancy Services",
   "location": "Not stated on the record",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006: IT Consultant to June 2020, and Project Lead since. The copy gives no branch and no city, so neither is recorded here. They are not on the 2005 placement page.",
+  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006: IT Consultant to June 2020, and Project Lead since. The copy gives no branch and no city, so neither is recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology; the public copy of their profile gives no branch.",
   "sources": [
    {
     "label": "Public copy of the LinkedIn profile (RocketReach)",
     "url": null
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Punit Kumar Singh",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Rachana Chokkapu",
@@ -3432,27 +4587,31 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Raj Mohanty",
@@ -3520,11 +4679,11 @@
   "role": "Product Owner and Architect",
   "company": "SAP Labs India",
   "location": "Bangalore, India",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -3532,17 +4691,21 @@
   "lng": 77.5775,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/rajeev-ranjan-310"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Raju Singh",
@@ -3617,6 +4780,34 @@
   "last_source": ""
  },
  {
+  "name": "Ravesh Rahul",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/ravesh-r-b7876212",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Their public LinkedIn profile, under the name Ravesh R., puts them at Capgemini in Virginia in QA and automation work, with the career starting in September 2005; a freelancer.com profile under the same name gives Jaypee University of Information Technology, 2001 - 2005, B.Tech. JIIT's own list of the 2001-2005 batch gives this name and this branch. No city and no photo are recorded.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Ravi Solanki",
   "name_note": "",
   "name_inferred": false,
@@ -3655,27 +4846,59 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "out_of_date_note": "2005 record, not current",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Robin Singh",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/robin-singh-2b0bb04",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Computer Science. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Rohit Rawat",
@@ -3684,9 +4907,9 @@
   "role": "Staff Software Development Engineer in Test",
   "company": "Ancestry",
   "location": "Lehi, Utah, United States",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -3694,7 +4917,7 @@
   "lng": -111.8508,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "The profile link on record was a different man: it shows a DIT University degree from 2001 to 2005 and a University of Texas at Dallas master's, not Jaypee. That link has been cleared. What is left is the 2005 batch record and a public copy of a profile under this name, which gives a Jaypee B.Tech from 2001 to 2005, Staff Software Development Engineer in Test at Ancestry from March 2018, and Lehi, Utah. No profile URL is published here, so the row rests on the name, the batch and that copy.",
+  "caveat": "The profile link on record was a different man: it shows a DIT University degree from 2001 to 2005 and a University of Texas at Dallas master's, not Jaypee. That link has been cleared. What is left is the 2005 batch record and a public copy of a profile under this name, which gives a Jaypee B.Tech from 2001 to 2005, Staff Software Development Engineer in Test at Ancestry from March 2018, and Lehi, Utah. No profile URL is published here, so the row rests on the name, the batch and that copy. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
     "label": "Batch record",
@@ -3703,14 +4926,18 @@
    {
     "label": "Public copy of their LinkedIn profile (RocketReach)",
     "url": null
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T15:54:38+05:30",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Roopali Gupta",
@@ -3831,11 +5058,11 @@
   "role": "Specialist III, Engineer",
   "company": "IAG",
   "location": "Sydney, New South Wales, Australia",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -3843,17 +5070,21 @@
   "lng": 151.21,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/sandeep-pant-9"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Santoshree Ray",
@@ -3886,6 +5117,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Sathi Konda Reddy",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Saurabh Chaturvedi",
@@ -3950,6 +5209,34 @@
   "last_source": ""
  },
  {
+  "name": "Saurabh Sharma",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Saurabh Upadhyay",
   "name_note": "",
   "name_inferred": false,
@@ -4003,6 +5290,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Shachi Shukla",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/shachi-shukla",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Shashank Gupta",
@@ -4096,6 +5411,34 @@
   "last_source": ""
  },
  {
+  "name": "Shruti Agarwal",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Shruti Raman",
   "name_note": "",
   "name_inferred": false,
@@ -4156,6 +5499,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Shubhav Sharma",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Siddharth Garg",
@@ -4255,9 +5626,9 @@
   "role": "Senior System Architect",
   "company": "Worldpay",
   "location": "Ghaziabad, Uttar Pradesh, India",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/sidharth-kaushik-687b904",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -4265,19 +5636,79 @@
   "lng": 77.4538,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Their profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch, so the branch stays blank. No photo shows on the public view of the profile; whether one exists behind a login is not established. The header now follows their own timeline, which puts them at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
+  "caveat": "Their profile confirms the InterraIT start and the Jaypee degree: it reads Member of technical staff at InterraIT, Ghaziabad, and Jaypee Institute of Information Technology, 2001 to 2005. The profile does not state a branch; the branch on this row is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. No photo shows on the public view of the profile; whether one exists behind a login is not established. The header now follows their own timeline, which puts them at Worldpay since September 2022; the InterraIT role was the 2005 placement record.",
   "sources": [
    {
     "label": "LinkedIn profile",
     "url": "https://www.linkedin.com/in/sidharth-kaushik-687b904"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Sidharth Thakur",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Srikanth Showri C.R.",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Sudhakar Muyida",
@@ -4382,9 +5813,9 @@
   "role": "Vice President",
   "company": "Tech Mahindra",
   "location": "New York City Metropolitan Area",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/sushmitbiswas",
   "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHoc8u7V0bnzg/profile-displayphoto-scale_200_200/B56aDtUnSuGoAg-/0/1790688000721?e=2147483647&v=beta&t=BbVd6XFPYdCtVk3lz-JhKV93XfzL93NkE-1ym4Y0Qa4",
   "photo_source": "licdn",
@@ -4392,14 +5823,19 @@
   "lng": -74.006,
   "region_pin": true,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication; their profile does not state a branch.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Swaroop T.G.",
@@ -4452,6 +5888,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Taru Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Tauseef Khan",
@@ -4517,27 +5981,31 @@
   "role": "",
   "company": "vCustomer",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with vCustomer. The same page also lists Appnetix. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Ujjwal Wadhwa",
@@ -4572,11 +6040,11 @@
   "role": "Senior Director, Software Engineering",
   "company": "Salesforce",
   "location": "Hyderabad, Telangana, India",
-  "branch": "Computer Science",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "profile",
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_source": "institution",
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
   "profile_url": "https://www.linkedin.com/in/umeshtiwari3",
   "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEC0qWdhsDDPA/profile-displayphoto-scale_200_200/B56aIYewtrGgAc-/0/1795707051500?e=2147483647&v=beta&t=0S5LCQlTKAivBF5kWOqa0M7HvETJVPb6VLEqd_rx49A",
   "photo_source": "licdn",
@@ -4584,17 +6052,21 @@
   "lng": 78.4772,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication. A public copy of their profile gives Computer Science with no years against it, which is what this row said until the list was checked.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/umesh-tiwari-30"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Vaibhav Kumar Choudhary",
@@ -4632,9 +6104,9 @@
   "role": "Principal Engineer",
   "company": "Synopsys",
   "location": "Cupertino, California, United States",
-  "branch": "",
+  "branch": "Electronics and Communication",
   "branch_manual": "",
-  "branch_source": "",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/jainvaibhavkumar",
   "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEhJhiB7qupXw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517656594876?e=2147483647&v=beta&t=N-qBtiQYpWaSip2_asFGk7RE1HAC7GtesH1mYeaPEPw",
   "photo_source": "licdn",
@@ -4642,14 +6114,19 @@
   "lng": -122.0322,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "",
-  "sources": [],
-  "branch_label": "",
-  "branch_group": "",
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication; their profile does not state a branch.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Vaibhav Sharma",
@@ -4678,6 +6155,118 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Vaibhav Srivastava",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/vaibhav-srivastava-ab675818",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Valy Kumar Dwivdei",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Information Technology",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/valy-dwivedi",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Vani",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Varun Akurathi",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/varunakurathi",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Varun Mahajan",
@@ -4712,14 +6301,14 @@
   "role": "Technology Architect",
   "company": "Infosys",
   "location": "Dubai, United Arab Emirates",
-  "branch": "",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/varun-shinde-cx",
   "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQHI_s0NZqXZdA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516350105969?e=2147483647&v=beta&t=1avSmM0H7dSZBX90dnQmYBxZqc8Hlp6pqyqKmFpPKzY",
   "photo_source": "licdn",
   "no_profile": false,
-  "caveat": "Their LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 but does not name a branch, so the branch stays as the placement page has it. The 2005 placement page lists them as placed with HCL Technologies, Noida.",
+  "caveat": "Their LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 but does not name a branch, so the branch on this row is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page lists them as placed with HCL Technologies, Noida.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -4728,18 +6317,22 @@
    {
     "label": "LinkedIn profile",
     "url": "https://linkedin.com/in/varun-shinde-cx"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "",
-  "branch_group": "",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "",
   "lat": 25.2048,
   "lng": 55.2708,
   "region_pin": false,
-  "updated_at": "2026-12-21T11:20:24+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Varun Singh",
@@ -4768,33 +6361,65 @@
   "last_source": ""
  },
  {
+  "name": "Ved Praveen Arya",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://linkedin.com/in/parecejiit",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
   "name": "Vibhas Kumar",
   "name_note": "",
   "name_inferred": false,
   "role": "Associate Director",
   "company": "HCLTech",
   "location": "Not stated on the record",
-  "branch": "Computer Science",
+  "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
   "no_profile": true,
-  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
+  "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page files them under Computer Science, which is what this row said until the list was checked.",
   "sources": [
    {
     "label": "JIIT campus placement page, 2005 batch (archived)",
     "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "branch_label": "Computer Science",
-  "branch_group": "Computer Science",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
   "out_of_date_note": "",
-  "updated_at": "2026-12-21T19:59:26+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Vijayanand Chokkapu",
@@ -4899,11 +6524,11 @@
   "role": "Associate Business Consultant",
   "company": "Mastek",
   "location": "New Delhi, India",
-  "branch": "",
+  "branch": "Computer Science",
   "branch_manual": "",
-  "branch_source": "",
-  "branch_label": "",
-  "branch_group": "",
+  "branch_source": "institution",
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
   "profile_url": "",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -4911,17 +6536,49 @@
   "lng": 77.209,
   "region_pin": false,
   "no_profile": true,
-  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile.",
+  "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
   "sources": [
    {
     "label": "JIIT alumni network card",
     "url": "https://jiit.almaconnect.com/profiles/vineet-bhardwaj-18"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
-  "updated_at": "2026-12-21T19:53:34+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
+ {
+  "name": "Vineet Kumar Pathak",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Vishant Tyagi",
@@ -4952,7 +6609,9 @@
  {
   "name": "Vishnu Paturi",
   "name_note": "",
-  "also_known_as": ["P. Vishnu Chaitanya"],
+  "also_known_as": [
+   "P. Vishnu Chaitanya"
+  ],
   "name_inferred": false,
   "role": "Product Security Engineering Leader",
   "company": "Amazon Web Services (AWS)",
@@ -5027,6 +6686,34 @@
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
+ },
+ {
+  "name": "Yashwant Singh",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "",
+  "company": "Not stated on the record",
+  "location": "Not stated on the record",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": true,
+  "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+  "sources": [
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
+   }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "updated_at": "2026-12-22T13:18:58+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Yogendrasinh Rajput",

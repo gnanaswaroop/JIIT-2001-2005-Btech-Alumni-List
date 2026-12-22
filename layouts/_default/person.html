@@ -6,9 +6,11 @@
 {{ $people := slice }}
 {{ range $cid, $cc := $b }}{{ if ne $cid "meta" }}{{ range $cc.alumni }}{{ $people = $people | append . }}{{ end }}{{ end }}{{ end }}
 {{ $career := dict }}
-{{ range $c.careers.people }}
+{{/* A row's own career entry is the one carrying its slug. The profile URL and then the name are fallbacks for entries written before slugs, and for a name two people share. */}}
+{{ range $c.careers.people }}{{ if and $p.slug .slug (eq .slug $p.slug) }}{{ $career = . }}{{ end }}{{ end }}
+{{ if not $career }}{{ range $c.careers.people }}
   {{ if and $p.profile_url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $p.profile_url))) }}{{ $career = . }}{{ end }}
-{{ end }}
+{{ end }}{{ end }}
 {{ if not $career }}{{ range $c.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}{{ end }}
 {{/* The stale note belongs to the row's headline. When the headline already names the company of the job running now, it is current and the note would contradict it. */}}
 {{ $nowCo := "" }}
@@ -37,7 +39,7 @@
       <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
       <h1>{{ $p.name }}{{ with $p.also_known_as }} <span class="aka">({{ delimit . ", " }})</span>{{ end }}</h1>
       <p class="branch"><span class="branch-label">Branch</span>
-        <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
+        <span class="branch-value">{{ with $p.course_label }}{{ . }} · {{ end }}{{ with $p.branch_group }}{{ partial "branch-label.html" . }}{{ else }}<span class="muted">not recorded</span>{{ end }}</span>
         
       </p>
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{ if or $role $company }}<p class="detail">{{ if and $role $company }}{{ $role }} · {{ $company }}{{ else }}{{ $role }}{{ $company }}{{ end }}{{ with $tenure }} · {{ . }}{{ end }}</p>{{ end }}

@@ -218,6 +218,15 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         return keys;
     }
 
+    // How many places a set of map dots covers to a reader: the locations
+    // people name, so two spellings of one city count as two, the same way the
+    // card counts them.
+    function placeCount(list) {
+        var n = 0;
+        (list || []).forEach(function (place) { n += (place.labels || []).length || 1; });
+        return n;
+    }
+
     var staticPins = svg.querySelector('.pins');
     if (staticPins) staticPins.style.display = 'none';
 
@@ -539,12 +548,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 });
                 if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
                     named = bestMetro;
-                    otherPlaces = cluster.places.length - byMetro[bestMetro].length;
+                    otherPlaces = placeCount(cluster.places) - placeCount(byMetro[bestMetro]);
                 }
             }
+            var named_places = placeCount(cluster.places);
             var label = named
                 ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
-                : total + ' people in ' + cluster.places.length + ' places';
+                : total + ' people in ' + named_places + (named_places === 1 ? ' place' : ' places');
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
@@ -573,9 +583,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 // pin, card and list agree. Closed, it goes back to the whole
                 // pixel cluster.
                 if (pickKeys.length !== total) {
+                    var picked_places = placeCount(pickPlaces);
                     var pickedLabel = named
                         ? named + ', ' + pickKeys.length + (pickKeys.length === 1 ? ' person' : ' people')
-                        : pickKeys.length + ' people in ' + pickPlaces.length + ' places';
+                        : pickKeys.length + ' people in ' + picked_places + (picked_places === 1 ? ' place' : ' places');
                     if (!single) button.innerHTML = '<span class="map-pin-count">' + pickKeys.length + '</span>';
                     button.setAttribute('aria-label', pickedLabel);
                     button.title = pickedLabel;
@@ -1031,6 +1042,12 @@ initLightbox(document);
     var rows = Array.prototype.slice.call(list.querySelectorAll('.row'));
     var batch = list.getAttribute('data-batch');
     var branches = (list.getAttribute('data-branches') || '').split('|').filter(Boolean);
+    // The words a branch is called, when they differ from the group value it is stored as.
+    var branchLabels = {};
+    (list.getAttribute('data-branch-labels') || '').split('|').forEach(function (pair) {
+        var cut = pair.indexOf('=');
+        if (cut > 0) branchLabels[pair.slice(0, cut)] = pair.slice(cut + 1);
+    });
     // Some mail apps cut or refuse a long mailto link, so past this the message
     // is copied for the sender to paste instead.
     var MAX_LINK = 1900;
@@ -1099,7 +1116,7 @@ initLightbox(document);
         }
         var pick = element('select', 'select');
         [''].concat(branches).forEach(function (name) {
-            var option = element('option', '', name || 'Not recorded');
+            var option = element('option', '', name ? (branchLabels[name] || name) : 'Not recorded');
             option.value = name;
             pick.appendChild(option);
         });
@@ -1357,3 +1374,35 @@ initLightbox(document);
     });
 })();
 
+// On the review page a tap on the row body opens the person's page: the row has no
+// person card there, so the row leads to the same page its name link and its View
+// more link do. The name link stays the control that takes focus; the row adds no
+// tab stop of its own, and a drag, a control, or a link to somewhere else is left
+// to do its own thing.
+(function () {
+    var review = document.getElementById('review');
+    if (!review) return;
+    var DRAG = 12;
+    var down = null;
+    review.addEventListener('pointerdown', function (event) {
+        down = event.button ? null : { x: event.clientX, y: event.clientY };
+    });
+    review.addEventListener('pointercancel', function () { down = null; });
+    review.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        if (down && (Math.abs(event.clientX - down.x) > DRAG || Math.abs(event.clientY - down.y) > DRAG)) return;
+        down = null;
+        var target = event.target;
+        // The pencil, an opened form and every other control keep their own click.
+        if (target.closest('button, [data-lightbox], .row-edit')) return;
+        var link = target.closest('a');
+        if (link) return;
+        var row = target.closest('.row');
+        if (!row) return;
+        var personLink = row.querySelector('a.person-link');
+        if (!personLink) return;
+        var href = personLink.getAttribute('href') || '';
+        if (href.indexOf('persons/') === -1) return;
+        window.location.assign(href);
+    });
+})();

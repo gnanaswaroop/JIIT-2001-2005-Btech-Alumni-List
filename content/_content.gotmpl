@@ -28,7 +28,7 @@
             {{ end }}
           {{ end }}
           {{ range $bslug, $blabel := $bseen }}
-            {{ $.AddPage (dict "path" (printf "%s/%s/%s/%s" $cid $year $cc $bslug) "title" (printf "%s · %s · %s" $blabel $c.course.label $b.meta.title) "params" (dict "campus" $cid "batch" $year "course" $cc "course_label" $c.course.label "branch" $bslug "branch_label" $blabel) "layout" "batch") }}
+            {{ $.AddPage (dict "path" (printf "%s/%s/%s/%s" $cid $year $cc $bslug) "title" (printf "%s · %s · %s" (partial "branch-label.html" $blabel) $c.course.label $b.meta.title) "params" (dict "campus" $cid "batch" $year "course" $cc "course_label" $c.course.label "branch" $bslug "branch_label" (partial "branch-label.html" $blabel)) "layout" "batch") }}
           {{ end }}
           {{ range $c.alumni }}
             {{ $slug := .name | anchorize }}
