@@ -37,6 +37,7 @@
 
 <div class="review-list list" id="review" data-batch="{{ $b.meta.title }}" data-branches="{{ delimit $branches "|" }}">
   <div class="list-head" aria-hidden="true"><span>Alum</span><span>Career</span><span>Location</span><span>Profile</span></div>
+  {{ partial "status-legend.html" . }}
   {{ range $people }}{{ partial "row.html" (dict "person" . "campus" $p.campus "batch" $p.batch "newTab" true) }}{{ end }}
 </div>
 

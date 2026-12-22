@@ -36,6 +36,7 @@
       <h2 class="section-title">Alumni directory</h2>
       <p class="list-total"><span id="shown">{{ len $people }}</span> profiles</p>
     </div>
+    {{ partial "status-legend.html" . }}
     {{ partial "controls.html" (dict "people" $people) }}
 
     <section class="list" id="list" aria-label="The list" data-batch="{{ $meta.title }}" data-branches="{{ delimit (partial "branch-names.html" $people) "|" }}">

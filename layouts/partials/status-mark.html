@@ -1,0 +1,11 @@
+{{- /* The state of a person's record, as a mark that sits on the name line.
+       Two shapes, a tick in a ring and a question mark in a ring, so the two
+       states are told apart without colour. The words ride along as the hover
+       text and as the accessible name, and the legend under the list heading
+       spells them out for anyone who does not hover.
+       Pass "verified" for a record read from the person's own profile; anything
+       else, including an empty status, is the unverified mark. */ -}}
+{{- $ok := eq . "verified" -}}
+<span class="status-mark {{ if $ok }}is-verified{{ else }}is-unverified{{ end }}" role="img"
+  aria-label="{{ if $ok }}Verified{{ else }}Not verified{{ end }}"
+  title="{{ if $ok }}Verified: read from their own profile{{ else }}Not verified: the institute's record only{{ end }}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">{{ if $ok }}<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.9 8.3 7 10.4l4.1-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>{{ else }}<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.4 6.2a1.7 1.7 0 1 1 2.1 2.1c-.35.12-.55.45-.55.8v.45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".9" fill="currentColor"/>{{ end }}</svg></span>

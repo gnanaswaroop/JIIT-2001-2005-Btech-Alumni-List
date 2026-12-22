@@ -308,7 +308,6 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
   .row { align-items: start; }
   .row .row-status { margin: 3px 0 0; }
   .row .branch { margin: 2px 0 0; }
-  .row-alum { min-height: 75px; }
   .row .row-alum > div { align-self: flex-start; }
   .row-links { grid-column: 4; grid-row: 1; align-self: start; }
   .row .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
@@ -517,8 +516,8 @@ html.card-open, html.card-open body { overflow: hidden; }
   }
   /* The wrapper and its text column stop being boxes, so the name, the status,
      the career and the place can take their own places in the row grid. */
-  .row-alum, .row-alum > div { display: contents; }
-  .row-alum > .photo-button, .row-alum > .avatar { grid-area: av; width: 30px; height: 30px; align-self: center; }
+  .row-alum, .row-alum > div, .row-alum > .row-avatar { display: contents; }
+  .row-avatar > .photo-button, .row-avatar > .avatar { grid-area: av; width: 30px; height: 30px; align-self: center; }
   .name { grid-area: name; font-size: var(--fs-body); line-height: 1.25; }
   .row-status { grid-area: status; margin: 0; align-self: center; }
   .row-status .status { display: inline-block; padding: 1px 6px; border: 1px solid var(--hairline); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; color: var(--ink-3); }
@@ -571,3 +570,33 @@ html.card-open, html.card-open body { overflow: hidden; }
    it takes its own line, where there is no room beside the branch select. */
 .controls .list-total { margin-left: auto; align-self: center; }
 @media (max-width: 759px) { .controls .list-total { flex-basis: 100%; margin-left: 0; } }
+/* The state of a record as a mark on the name line. On the wide list the mark
+   takes the place of the status line, which is what makes the row shorter; on a
+   phone the pill still carries the words, so the mark stays out of the way there.
+   The two states differ in shape (a tick, a question mark) as well as in colour. */
+.status-mark { display: none; }
+.list-legend { display: none; }
+@container (min-width: 660px) {
+  .row-avatar { position: relative; display: inline-flex; flex: none; }
+  .status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--ink-3); }
+  .status-mark svg { display: block; }
+  .status-mark.is-verified { color: var(--accent); }
+  /* The words are gone on this width, so the line that held them goes too. */
+  .row-status { display: none; }
+  .row-alum > div { min-height: 0; }
+  /* Edit sits under the links in the Profile column. The links cell keeps room
+     for it, so the button never crowds the last link and never changes a height. */
+  /* The Profile column is one stack, left-aligned on a single guide, with the
+     same gap between every item, so View more, LinkedIn and Edit line up. */
+  .row > .row-links { flex-direction: column; align-items: flex-start; row-gap: 6px; }
+  .row > .row-edit { grid-column: 4; grid-row: 1; align-self: end; justify-self: start; }
+  .row:has(.row-edit) > .row-links { padding-bottom: 30px; }
+  .row:has(.edit-form) > .row-edit { grid-column: 1 / -1; align-self: stretch; }
+  .row:has(.edit-form) > .row-links { padding-bottom: 0; }
+  /* What the marks mean, once, at the top of the list. */
+  .list-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 0 14px; font-size: var(--fs-caption); color: var(--ink-3); }
+  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0 2px 0 0; background: none; box-shadow: none; vertical-align: -2px; }
+  .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
+  .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
+  .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
+}
