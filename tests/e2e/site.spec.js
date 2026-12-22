@@ -144,4 +144,38 @@ test.describe('events', () => {
     await page.getByRole('button', { name: 'Next month' }).click();
     await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
   });
+
+  // Nobody touches the tab here: only the midnight timer can move the event.
+  test('a page left open in the foreground catches up when midnight passes', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-19T18:28:00Z') }); // 23:58 in India, on the event's day
+    await page.goto('/events');
+    const upcoming = page.locator('[data-events-list="upcoming"]');
+    const past = page.locator('[data-events-list="past"]');
+    await expect(upcoming.locator('li')).toHaveCount(1);
+    await expect(past).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('19');
+
+    await page.clock.fastForward('03:00'); // 00:01 on 20 December in India
+
+    await expect(past.locator('li')).toHaveCount(1);
+    await expect(upcoming).toBeHidden();
+    await expect(page.locator('[data-events-list="all"]')).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
+  });
+
+  test('a tab that comes back after midnight catches up too', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-19T18:28:00Z') });
+    await page.goto('/events');
+    const upcoming = page.locator('[data-events-list="upcoming"]');
+    const past = page.locator('[data-events-list="past"]');
+    await expect(upcoming.locator('li')).toHaveCount(1);
+
+    // A background tab has its timers slowed, so the clock moves without them firing.
+    await page.clock.setSystemTime(new Date('2026-12-20T04:00:00Z'));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+    await expect(past.locator('li')).toHaveCount(1);
+    await expect(upcoming).toBeHidden();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
+  });
 });
