@@ -13,13 +13,13 @@
 
 <section class="hero">
   <div>
-    <p class="kicker">Independent alumni directory</p>
+    <p class="kicker">Independent directory</p>
     <h1 class="display">{{ $home.title }}</h1>
     <p class="lede">{{ $home.intro }}</p>
     <p><a class="btn" href="{{ $latestURL }}">Open the {{ $latest.year }} batch <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <figure class="atlas">
-    <figcaption class="atlas-head"><span>Alumni atlas</span><span>{{ $latest.label }} / {{ $latest.year }}</span></figcaption>
+    <figcaption class="atlas-head"><span>Where people are</span><span>{{ $latest.label }} / {{ $latest.year }}</span></figcaption>
     {{ partial "atlas.html" $pins }}
     <p class="atlas-foot"><span>Locations listed in public profiles</span><a href="{{ $latestURL }}">View batch <span aria-hidden="true">&#8599;</span></a></p>
   </figure>
@@ -36,7 +36,7 @@
       <p class="year" aria-hidden="true">{{ $y }}</p>
       <div class="tile-body">
         <h3><a href="{{ printf "%s/" $cid | relURL }}">{{ $cam.campus.label }}</a></h3>
-        <p>Batch of {{ $y }} · {{ $n }} alumni</p>
+        <p>{{ $n }} alumni</p>
       </div>
       <a class="arrow-link" href="{{ printf "%s/%s/" $cid $y | relURL }}">Browse {{ $y }} <span aria-hidden="true">&rarr;</span></a>
     </article>
