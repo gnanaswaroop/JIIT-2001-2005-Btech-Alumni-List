@@ -218,6 +218,15 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         return keys;
     }
 
+    // How many places a set of map dots covers to a reader: the locations
+    // people name, so two spellings of one city count as two, the same way the
+    // card counts them.
+    function placeCount(list) {
+        var n = 0;
+        (list || []).forEach(function (place) { n += (place.labels || []).length || 1; });
+        return n;
+    }
+
     var staticPins = svg.querySelector('.pins');
     if (staticPins) staticPins.style.display = 'none';
 
@@ -539,12 +548,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 });
                 if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
                     named = bestMetro;
-                    otherPlaces = cluster.places.length - byMetro[bestMetro].length;
+                    otherPlaces = placeCount(cluster.places) - placeCount(byMetro[bestMetro]);
                 }
             }
+            var named_places = placeCount(cluster.places);
             var label = named
                 ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') : '') + ', ' + total + (total === 1 ? ' person' : ' people')
-                : total + ' people in ' + cluster.places.length + ' places';
+                : total + ' people in ' + named_places + (named_places === 1 ? ' place' : ' places');
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
@@ -573,9 +583,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 // pin, card and list agree. Closed, it goes back to the whole
                 // pixel cluster.
                 if (pickKeys.length !== total) {
+                    var picked_places = placeCount(pickPlaces);
                     var pickedLabel = named
                         ? named + ', ' + pickKeys.length + (pickKeys.length === 1 ? ' person' : ' people')
-                        : pickKeys.length + ' people in ' + pickPlaces.length + ' places';
+                        : pickKeys.length + ' people in ' + picked_places + (picked_places === 1 ? ' place' : ' places');
                     if (!single) button.innerHTML = '<span class="map-pin-count">' + pickKeys.length + '</span>';
                     button.setAttribute('aria-label', pickedLabel);
                     button.title = pickedLabel;
