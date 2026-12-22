@@ -2,12 +2,13 @@
 
 ## LinkedIn mark
 
-The LinkedIn button on the person pages and in the list rows ships no icon file. It hotlinks the
-LinkedIn icon from Wikimedia Commons and shows it at 16px:
+The LinkedIn button on the person pages and in the list rows shows the icon at 16px. The icon is
+bundled in `static/linkedin.svg`, copied from the LinkedIn icon on Wikimedia Commons so the site no
+longer loads it from a third-party host:
 
 - File: LinkedIn icon.svg
 - Page: https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg
-- Direct URL: https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg
+- Original direct URL: https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg
 - Author: LinkedIn (extracted from LinkedIn logo initials.png)
 
 Licence, as that file page states it: public domain, under Commons' PD-textlogo tag, because the

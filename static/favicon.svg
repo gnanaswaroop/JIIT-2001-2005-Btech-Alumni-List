@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JIIT Alumni">
+  <defs>
+    <clipPath id="j-stem-clip">
+      <rect x="0" y="25.00" width="64" height="39.00"/>
+    </clipPath>
+  </defs>
+  <style>
+    .bg { fill: #24483a; }
+    .fg { fill: #faf9f5; }
+    .tassel-stroke { fill: none; stroke: #d46346; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .tassel-fill { fill: #d46346; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #a9cdb9; }
+      .fg { fill: #10180f; }
+      .tassel-stroke { stroke: #a2402a; }
+      .tassel-fill { fill: #a2402a; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="15" ry="15"/>
+  <g clip-path="url(#j-stem-clip)">
+    <g transform="translate(18.492 55.350) scale(0.05936 -0.05936)">
+      <path class="fg" d="M133 -16Q97 -16 67.0 -3.5Q37 9 18.5 31.0Q0 53 0 81Q0 110 15.5 132.5Q31 155 62 156Q97 158 111.5 139.0Q126 120 127 97Q128 90 125.5 81.0Q123 72 119 64Q124 54 135.5 50.5Q147 47 152 48Q176 48 188.0 68.5Q200 89 200 136V545Q200 571 201.0 595.5Q202 620 203 635Q185 634 160.5 633.5Q136 633 121 632V700H402V643Q377 642 361.0 635.0Q345 628 337.5 609.0Q330 590 330 553V251Q330 108 280.0 46.0Q230 -16 133 -16Z"/>
+    </g>
+  </g>
+  <polygon class="fg" points="23.20,21.40 33.00,25.20 42.80,21.40 41.60,26.80 33.00,29.50 24.40,26.80"/>
+  <polygon class="fg" points="33.00,8.20 52.00,15.60 33.00,22.80 14.00,15.60"/>
+  <polyline class="tassel-stroke" points="33.00,15.60 49.60,15.60 49.60,29.00"/>
+  <circle class="tassel-fill" cx="49.60" cy="31.40" r="2.7"/>
+</svg>
