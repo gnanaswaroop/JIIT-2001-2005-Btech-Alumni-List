@@ -31,11 +31,14 @@
         list.hidden = !entries.length;
         empty.hidden = !!entries.length;
     }
-    // The static lists work without scripts. Refresh their split on each visit
-    // so an older deploy does not keep a finished event in the upcoming list.
+    // Without scripts the page is one dated list. Here it is split by today, so
+    // an older deploy never shows a finished event as upcoming.
     events.sort(function (a, b) { return a.start.localeCompare(b.start); });
     updateList('upcoming', events.filter(function (event) { return event.end >= today; }));
     updateList('past', events.filter(function (event) { return event.end < today; }).reverse());
+    page.querySelectorAll('[data-events-section]').forEach(function (section) {
+        section.hidden = section.dataset.eventsSection === 'all';
+    });
 
     function eventsOn(key) {
         return events.filter(function (event) { return event.start <= key && event.end >= key; });

@@ -1,14 +1,4 @@
 {{ define "main" }}
-{{ $today := ((now.UTC).Add (time.ParseDuration "5h30m")).Format "2006-01-02" }}
-{{ $upcoming := slice }}
-{{ $past := slice }}
-{{ range sort site.Data.events "start" "asc" }}
-  {{ if lt (default .start .end) $today }}
-    {{ $past = $past | append . }}
-  {{ else }}
-    {{ $upcoming = $upcoming | append . }}
-  {{ end }}
-{{ end }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" "Events")) }}
 <div class="events-page" data-events>
   <header class="events-header">
@@ -34,8 +24,10 @@
       <div class="events-calendar-note" data-events-selection aria-live="polite"></div>
     </section>
     <div class="events-agenda">
-      {{ partial "events-list.html" (dict "heading" "Upcoming events" "id" "upcoming" "empty" "No upcoming events are listed yet." "items" $upcoming) }}
-      {{ partial "events-list.html" (dict "heading" "Past events" "id" "past" "empty" "No past events are listed yet." "items" (sort $past "start" "desc")) }}
+      {{/* The build may be days old, so only the script, which knows today, says what is upcoming. */}}
+      {{ partial "events-list.html" (dict "heading" "All events" "id" "all" "empty" "No events are listed yet." "items" (sort site.Data.events "start" "desc")) }}
+      {{ partial "events-list.html" (dict "heading" "Upcoming events" "id" "upcoming" "empty" "No upcoming events are listed yet." "items" slice "hidden" true) }}
+      {{ partial "events-list.html" (dict "heading" "Past events" "id" "past" "empty" "No past events are listed yet." "items" slice "hidden" true) }}
     </div>
   </div>
 </div>

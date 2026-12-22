@@ -1,4 +1,4 @@
-<section class="events-list" aria-labelledby="{{ .id }}-heading">
+<section class="events-list" data-events-section="{{ .id }}" aria-labelledby="{{ .id }}-heading"{{ if .hidden }} hidden{{ end }}>
   <h2 class="section-title" id="{{ .id }}-heading">{{ .heading }}</h2>
   <p class="events-empty" data-events-empty="{{ .id }}"{{ if len .items }} hidden{{ end }}>{{ .empty }}</p>
   <ol class="events-items" data-events-list="{{ .id }}"{{ if not (len .items) }} hidden{{ end }}>
