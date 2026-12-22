@@ -145,7 +145,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-inner { max-width: 1072px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .site-footer .site-inner { padding: 28px 16px; }
 .site-footer p { margin: 0; font-size: var(--fs-caption); color: var(--ink-3); }
-.site-footer .brand-foot { font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
+.site-footer .brand-foot { font-weight: 600; }
 .site-footer a, .site-nav a { text-decoration: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--fs-body); color: var(--ink); text-decoration: none; }
 .brand-mark { width: 25px; height: 25px; display: block; flex: none; }
