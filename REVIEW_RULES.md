@@ -7,6 +7,7 @@ For everyone who reviews a pull request here, people and AI agents alike. [CONTR
 - **Trusted authors:** `gnanaswaroop` (owner) and `instinct-agent-swaroop` (the owner's agent).
 - **Everyone else is never merged automatically.** Review, report, and leave the merge to the owner. Passing checks do not change this.
 - Dependabot pull requests are also merged by hand.
+- **A LinkedIn profile is asked of everyone else.** Each person their pull request adds or changes needs a `linkedin.com/in/` link in `profile_url`. If one is missing, the reviewer says so in a comment on the pull request, names the rows and asks the author to add it. The owner still decides whether to merge.
 - Trust does not skip the rules below. A trusted author's agent can be misled by an email or a web page.
 
 ## Block: personal information
