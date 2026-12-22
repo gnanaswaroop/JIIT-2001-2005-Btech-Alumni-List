@@ -291,7 +291,7 @@ html.map-full-open, html.map-full-open body { overflow: hidden; }
 .row:hover { background: var(--page); }
 .row-alum { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .row-alum > div, .row-career, .row-place { min-width: 0; overflow-wrap: anywhere; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--raised); flex: none; }
+.avatar { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--raised); flex: none; }
 .avatar-initials { display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-3); }
 .name { margin: 0; font-size: var(--fs-body); font-weight: 600; }
 .branch-short { display: none; }
@@ -662,10 +662,16 @@ html.card-open, html.card-open body { overflow: hidden; }
 .status-mark svg { display: block; }
 
 .row-avatar, .person-photo-wrap { position: relative; }
+/* The verified mark is a filled dot on the tile's bottom-right corner, ringed in
+   the row's own colour so it separates from a photo or from a pale initials tile,
+   and set out far enough that it covers only the corner of the image. */
+.row-avatar.is-verified::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); z-index: 2; }
 .list-legend { display: none; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); margin: 0 4px 0 0; vertical-align: 0; }
 @media (min-width: 760px) {
 @container (min-width: 660px) {
   .row-avatar { display: inline-flex; flex: none; align-self: start; }
+  .row-avatar.is-verified::after { width: 11px; height: 11px; }
   .row-avatar > .photo-button, .row-avatar > .avatar { border-radius: 8px; }
   .row-avatar .photo-button > img.avatar { border-radius: inherit; }
   /* The words are gone on this width, so the line that held them goes too. */
@@ -744,5 +750,4 @@ html.card-open, html.card-open body { overflow: hidden; }
      as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
   .row-avatar > .status-mark { display: none; }
-  .row-avatar.is-verified .photo-button, .row-avatar.is-verified > .avatar { box-shadow: 0 0 0 2px var(--accent); }
 }
