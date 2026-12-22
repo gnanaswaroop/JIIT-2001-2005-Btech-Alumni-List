@@ -1511,3 +1511,30 @@ initLightbox(document);
         show(current);
     });
 })();
+
+
+// The header menu is a details element, so it opens and closes without this. The
+// script only adds what a details element does not do by itself: Escape closes it
+// and hands focus back to the control, a click outside closes it, and the control
+// carries the expanded state for anything that does not read details natively.
+(function () {
+    var menu = document.querySelector('.site-menu');
+    if (!menu) return;
+    var toggle = menu.querySelector('summary');
+    if (!toggle) return;
+    function sync() { toggle.setAttribute('aria-expanded', menu.open ? 'true' : 'false'); }
+    menu.addEventListener('toggle', sync);
+    // The toggle event lands a tick after the default action, so the state is
+    // also written straight after a click, which is when a reader needs it.
+    toggle.addEventListener('click', function () { setTimeout(sync, 0); });
+    sync();
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        sync();
+        toggle.focus();
+    });
+    document.addEventListener('click', function (event) {
+        if (menu.open && !menu.contains(event.target)) { menu.open = false; sync(); }
+    });
+})();

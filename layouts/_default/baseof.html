@@ -114,12 +114,21 @@
 <header class="site-header">
   <div class="site-inner">
     <a class="brand" href="{{ site.BaseURL }}"><img class="brand-mark" src="{{ "favicon.svg" | relURL }}" alt="" width="25" height="25">JIIT Alumni</a>
-    <nav class="site-nav" aria-label="Site">
-      <a class="nav-wide" href="{{ site.BaseURL }}">Directory</a>
-      <a class="nav-wide" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">Data notes <span aria-hidden="true">&#8599;</span></a>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden>Theme: System</button>
-      <a class="btn btn-ghost" href="https://github.com/gnanaswaroop/JIIT-Alumni">Contribute <span aria-hidden="true">&#8599;</span></a>
-    </nav>
+    {{- /* The header's own menu. A native details element, so with scripts off it
+           still opens and every link in it is reachable; the script only adds
+           Escape and a click outside. On a wide screen the panel is laid out
+           inline and the control is hidden. */ -}}
+    <details class="site-menu">
+      <summary class="menu-toggle"><span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-toggle-word">Menu</span></summary>
+      <div class="menu-panel">
+        <nav class="menu-nav" aria-label="Site">
+          <a class="menu-item{{ if eq .RelPermalink "/" }} is-current{{ end }}" href="{{ site.BaseURL }}"{{ if eq .RelPermalink "/" }} aria-current="page"{{ end }}>Directory</a>
+          <a class="menu-item{{ if eq .RelPermalink "/data-notes/" }} is-current{{ end }}" href="{{ "data-notes/" | relURL }}"{{ if eq .RelPermalink "/data-notes/" }} aria-current="page"{{ end }}>Data notes</a>
+        </nav>
+        <button type="button" class="theme-toggle menu-theme" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden>Theme: System</button>
+        <a class="menu-contribute" href="https://github.com/gnanaswaroop/JIIT-Alumni">Contribute <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </details>
   </div>
 </header>
 <main class="wrap" id="main">
