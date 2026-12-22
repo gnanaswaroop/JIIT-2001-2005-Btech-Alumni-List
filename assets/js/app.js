@@ -354,6 +354,10 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         if (profile) {
             var link = profile.cloneNode(true);
             link.textContent = 'Profile';
+            // Several rows in one card each carry a Profile link, so the name
+            // says whose it is rather than leaving a list of links all called
+            // Profile.
+            link.setAttribute('aria-label', 'Profile of ' + (row.getAttribute('data-name') || ''));
             who.appendChild(link);
         }
         li.appendChild(who);
