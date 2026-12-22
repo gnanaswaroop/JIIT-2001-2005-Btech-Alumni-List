@@ -19,6 +19,33 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     return true;
 };
 
+// Some touch browsers apply :active only as the tap is released. Show the
+// same feedback while the finger is down; a scroll cancels it as usual.
+(function () {
+    var pressed = null;
+    var pointer = null;
+    function release() {
+        if (pressed) pressed.classList.remove('is-touch-pressed');
+        pressed = null;
+        pointer = null;
+    }
+    document.addEventListener('pointerdown', function (event) {
+        if (event.pointerType !== 'touch' || !event.isPrimary) return;
+        release();
+        var target = event.target.closest('a, button, summary, input, select, textarea, #list .row');
+        if (!target || target.matches(':disabled, input, select, textarea')) return;
+        pressed = target;
+        pointer = event.pointerId;
+        pressed.classList.add('is-touch-pressed');
+    }, { capture: true, passive: true });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+        document.addEventListener(type, function (event) {
+            if (event.pointerId === pointer) release();
+        }, { capture: true, passive: true });
+    });
+    window.addEventListener('blur', release);
+})();
+
 (function () {
     var rows = Array.prototype.slice.call(document.querySelectorAll('#list .row'));
     var search = document.getElementById('search');

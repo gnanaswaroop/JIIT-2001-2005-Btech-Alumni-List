@@ -91,3 +91,23 @@ test('a profile opened from the full screen map can be used and closed', async (
   await expect(card).toBeHidden();
   expect(problems).toEqual([]);
 });
+
+test('control transitions respect reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/noida/2005/');
+  const menu = page.locator('.menu-toggle');
+  await expect(menu).toHaveCSS('transition-duration', '0.12s, 0.12s, 0.12s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(menu).toHaveCSS('transition-duration', '0s');
+});
+
+test('the narrow profile card has a 44px close button', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 810 });
+  await page.goto('/noida/2005/');
+  await page.locator('#list .person-link').first().click();
+  const close = page.locator('#person-card [data-card-close]');
+  await expect(close).toHaveCSS('width', '44px');
+  await expect(close).toHaveCSS('height', '44px');
+  await close.click();
+  await expect(page.locator('#person-card')).toBeHidden();
+});
