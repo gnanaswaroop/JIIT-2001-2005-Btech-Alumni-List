@@ -698,8 +698,6 @@ html.card-open, html.card-open body { overflow: hidden; }
    the state of a row reads the same on a phone as on a wide screen. Only verified
    records carry it: an unmarked row is simply one nobody has verified, which is
    the default state and needs no mark of its own. */
-.status-mark { position: absolute; right: -4px; bottom: -4px; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--accent); }
-.status-mark svg { display: block; }
 
 .row-avatar, .person-photo-wrap { position: relative; }
 /* The verified mark is a filled dot on the tile's bottom-right corner, ringed in
@@ -730,7 +728,6 @@ html.card-open, html.card-open body { overflow: hidden; }
   .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
   /* What the marks mean, once, at the top of the list. */
   .list-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 0 0 14px; font-size: var(--fs-caption); color: var(--ink-3); }
-  .list-legend .status-mark { position: static; display: inline-flex; width: 14px; height: 14px; margin: 0 2px 0 0; background: none; box-shadow: none; vertical-align: -2px; }
   .list-legend .legend-word { font-weight: 600; color: var(--ink-2); }
   .list-legend .legend-sep { margin: 0 8px; color: var(--ink-3); }
   .review-list .list-legend { margin: 0; padding: 12px 18px 0; }
@@ -779,7 +776,11 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* Every control a thumb has to find gets a 44px box: the letter keys, the map's
      zoom and full-screen controls, the card's close, and the pencil, whose target
      grows to 44 square without the icon changing size. */
-  .az { gap: 2px; }
+  /* One line that scrolls sideways instead of four wrapped rows: the keys keep
+     their 44px target and the row costs about 50px instead of about 136. */
+  .az { flex-wrap: nowrap; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .az::-webkit-scrollbar { display: none; }
+  .az-label, .az-key { flex: none; }
   .az-key { width: 44px; height: 44px; }
   .map-zoom button, .map-block.is-full .map-zoom button { min-width: 44px; height: 44px; }
   .map-full-toggle { width: 44px; height: 44px; }
@@ -789,5 +790,4 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* On a phone the state is a green ring around the photo itself, the same green
      as the tick and drawn outside the disc, so it never covers the face or the
      initial and it takes no room in the row. */
-  .row-avatar > .status-mark { display: none; }
 }
