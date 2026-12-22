@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
 {{- $batch := "" }}{{ with .Params.batch }}{{ $batch = . }}{{ end }}
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
 {{- $pageTitle := site.Title }}
 {{- $pageDesc := site.Params.description }}
+{{- if and .IsPage (not .Params.batch) }}
+  {{- with .Title }}{{ $pageTitle = printf "%s · %s" . site.Title }}{{ end }}
+  {{- with .Description }}{{ $pageDesc = . }}{{ end }}
+{{- end }}
 {{- $shareTitle := site.Title }}
 {{- $shareText := site.Params.description }}
 {{- $shareImage := "og.png" | absURL | replaceRE "^http://" "https://" }}
@@ -15,10 +20,10 @@
 {{- $canonical := replaceRE "^http://" "https://" .Permalink }}
 {{- $college := "" }}{{ with $cam.campus }}{{ $college = .name }}{{ end }}
 {{- if .IsHome }}
-  {{- $pageTitle = "JIIT Noida alumni directory · Jaypee Institute of Information Technology" }}
+  {{- $pageTitle = "JIIT Noida alumni directory: batches, branches and cities" }}
   {{- $pageDesc = "Alumni of JIIT Noida (Jaypee Institute of Information Technology) by batch and branch: where they work, what they do and where they live, from public profiles." }}
 {{- else if and .Params.campus (not .Params.batch) }}
-  {{- $pageTitle = printf "%s alumni by batch · Jaypee Institute of Information Technology" $cam.campus.label }}
+  {{- $pageTitle = printf "%s alumni by batch: every branch and every year" $cam.campus.label }}
   {{- $pageDesc = printf "Alumni directory of %s (%s), by graduating batch, from public profiles." $college $cam.campus.label }}
 {{- end }}
 {{- with $batch }}
@@ -31,13 +36,16 @@
   {{- $what := "B.Tech and all courses" }}
   {{- with $.Params.course_label }}{{ $what = . }}{{ end }}
   {{- with $.Params.branch_label }}{{ $what = . }}{{ end }}
+  {{- $single := "" }}
+  {{- range $cid2, $c2 := $b }}{{ if ne $cid2 "meta" }}{{ with $c2.course }}{{ $single = .label }}{{ end }}{{ end }}{{ end }}
   {{- if or $.Params.course $.Params.branch }}
-    {{- $pageTitle = printf "%s alumni, %s batch of %s · Jaypee Institute of Information Technology" $what $cam.campus.label $batch }}
+    {{- $pageTitle = printf "%s alumni, %s %s" $what $cam.campus.label $batch }}
     {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
   {{- else if eq $.Layout "stats" }}
     {{- $pageTitle = printf "%s batch of %s: branches, companies and cities" $cam.campus.label $batch }}
+    {{- $pageDesc = printf "What the %s %s batch records show: how many are verified, how branches split, and which companies and cities come up most, with what counts as confirmed." $cam.campus.label $batch }}
   {{- else }}
-    {{- $pageTitle = printf "%s alumni, batch of %s · Jaypee Institute of Information Technology" $cam.campus.label $batch }}
+    {{- $pageTitle = printf "%s alumni, %s %s: careers, cities, branches" (cond (eq $single "") "All courses" $single) $cam.campus.label $batch }}
     {{- $pageDesc = printf "%d alumni of %s, batch of %s: where they work, what they do and where they live, from public profiles." $count $college $batch }}
   {{- end }}
   {{- $shareAlt = printf "%s: %d alumni plotted on a world map" $shareTitle $count }}
@@ -56,7 +64,16 @@
   {{- $who := $.Params.name }}
   {{- with $.Params.company }}{{ if not (hasPrefix . "Not ") }}{{ $who = printf "%s, %s" $who . }}{{ end }}{{ end }}
   {{- $pageTitle = printf "%s · %s %s alumni" $who $cam.campus.label $batch }}
-  {{- $pageDesc = printf "%s. %s, batch of %s, %s." (cond (eq $shareText "") $.Params.name (printf "%s: %s" $.Params.name (delimit $bits ", "))) $cam.campus.label $batch $college }}
+  {{- $descBits := cond (eq $shareText "") (printf "%s alumnus profile." $batch) (strings.TrimSuffix "." $shareText) }}
+  {{- $pageDesc = printf "%s, %s %s. %s" $.Params.name $cam.campus.label $batch $descBits }}
+  {{- if gt (len $pageDesc) 160 }}
+    {{- $acc := printf "%s, %s %s." $.Params.name $cam.campus.label $batch }}
+    {{- range (split (strings.TrimSuffix "." $shareText) " · ") }}
+      {{- $try := printf "%s %s ·" $acc . }}
+      {{- if le (len $try) 159 }}{{ $acc = $try }}{{ end }}
+    {{- end }}
+    {{- $pageDesc = strings.TrimSuffix " ·" $acc }}
+  {{- end }}
 {{- end }}
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
@@ -86,6 +103,7 @@
 {{- range slice "inter" "lora" }}
 <link rel="preload" href="{{ printf "fonts/%s-latin-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
+<link rel="icon" href="{{ "icon.svg" | relURL }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
@@ -95,14 +113,14 @@
     <a class="brand" href="{{ site.BaseURL }}"><span class="brand-mark" aria-hidden="true">J</span>JIIT Alumni</a>
     <nav class="site-nav" aria-label="Site">
       <a class="nav-wide" href="{{ site.BaseURL }}">Directory</a>
-      <a class="nav-wide" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">Data notes</a>
+      <a class="nav-wide" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/DATA-NOTES.md">Data notes <span aria-hidden="true">&#8599;</span></a>
       <a class="btn btn-ghost" href="https://github.com/gnanaswaroop/JIIT-Alumni">Contribute <span aria-hidden="true">&#8599;</span></a>
     </nav>
   </div>
 </header>
 <main class="wrap" id="main">
 {{ block "main" . }}{{ end }}
-<noscript><p class="note">The "Fix this info" links need JavaScript to open a correction mail. Without it, use Contribute at the top of the page to send us the correction.</p></noscript>
+<p class="note no-js-note">The correction controls and the map need JavaScript. Without it every profile still reads; to send a correction, use Contribute at the top of the page.</p>
 </main>
 <footer class="site-footer">
   <div class="site-inner">

@@ -129,6 +129,8 @@ h1.display { font-size: var(--fs-hero); line-height: 1.12; }
 .head-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
 .head-actions { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
 .counts { margin: 0; font-size: var(--fs-body); color: var(--ink-3); }
+.no-js-note { display: none; }
+html:not(.js) .no-js-note { display: block; }
 .note { margin: 6px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
 .crumbs { margin: 0 0 18px; font-size: var(--fs-caption); }
 .crumbs a { text-decoration: none; }
