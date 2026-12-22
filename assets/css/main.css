@@ -140,24 +140,48 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 /* Shell: header, footer and the shared width. */
 .site-header { border-bottom: 1px solid var(--hairline); }
+.site-header .site-inner { padding-top: 8px; padding-bottom: 8px; }
 .site-footer { border-top: 1px solid var(--hairline); margin-top: 56px; }
 .site-inner { max-width: 1072px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .site-footer .site-inner { padding: 28px 16px; }
 .site-footer p { margin: 0; font-size: var(--fs-caption); color: var(--ink-3); }
-.site-footer .brand-foot { font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
-.site-footer nav { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: var(--fs-caption); }
-.site-footer a, .site-nav a { text-decoration: none; }
+.site-footer .brand-foot { font-weight: 600; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--fs-body); color: var(--ink); text-decoration: none; }
 .brand-mark { width: 25px; height: 25px; display: block; flex: none; }
-.site-nav { display: flex; align-items: center; gap: 24px; font-size: var(--fs-body); }
-.site-nav .nav-wide { color: var(--ink-2); }
+/* The header's controls, in one menu at every width. */
+.site-menu { position: relative; }
+.menu-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--control-line); border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-body); font-weight: 600; cursor: pointer; list-style: none; }
+.menu-toggle::-webkit-details-marker { display: none; }
+.menu-toggle-icon { display: inline-flex; flex-direction: column; gap: 3px; }
+.menu-toggle-icon > span { display: block; width: 16px; height: 2px; border-radius: 1px; background: currentColor; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: flex; flex-direction: column; gap: 2px; width: min(272px, calc(100vw - 32px)); padding: 8px; background: var(--surface); border: 1px solid var(--control-line); border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18); }
+.menu-nav { display: flex; flex-direction: column; gap: 2px; }
+/* One row rhythm for all four: same height, same padding, same type, no borders.
+   The theme keeps a value on its right, which is what makes it read as something
+   you can press, and Contribute carries the accent rather than a box of its own. */
+.menu-item, .menu-theme, .menu-contribute { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.2; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.menu-item:hover, .menu-theme:hover, .menu-contribute:hover, .menu-item:focus-visible, .menu-theme:focus-visible, .menu-contribute:focus-visible { background: var(--raised); }
+.menu-item:focus-visible, .menu-theme:focus-visible, .menu-contribute:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.menu-item.is-current { color: var(--accent); }
+.menu-item.is-current::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* The theme button also carries .theme-toggle, whose pill styling is for the old
+   header; inside the menu it takes the row treatment like the rest. */
+.menu-theme.theme-toggle { border: 0; border-radius: 8px; padding: 0 12px; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: none; }
+.menu-word { font-weight: 600; }
+.menu-value { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-3); }
+.menu-contribute { color: var(--accent); }
+.menu-contribute span[aria-hidden] { color: currentColor; }
+.site-menu:not([open]) > .menu-panel { display: none; }
 .theme-toggle { font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--control-line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .theme-toggle:hover { background: var(--surface-hover); color: var(--ink); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Inside the menu the theme row hovers and focuses like the rows beside it. */
+.menu-theme.theme-toggle:hover, .menu-theme.theme-toggle:focus-visible { background: var(--raised); }
+.menu-theme.theme-toggle:focus-visible { outline-offset: -2px; }
 .wrap { position: relative; max-width: 1072px; margin: 0 auto; padding: 30px 16px 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 17px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn-ghost, .site-nav .btn-ghost { background: transparent; border-color: var(--control-line); color: var(--accent); }
+.btn-ghost { background: transparent; border-color: var(--control-line); color: var(--accent); }
 .btn-ghost:hover { background: var(--raised); }
 .arrow-link { font-weight: 600; font-size: var(--fs-body); text-decoration: none; white-space: nowrap; }
 
@@ -571,11 +595,6 @@ html.card-open, html.card-open body { overflow: hidden; }
 
 /* Narrow screens. */
 @media (max-width: 759px) {
-  /* Directory and Data notes are the only way around the site, so they stay on a
-     phone: the navigation takes a line of its own under the brand rather than
-     dropping them. */
-  .site-nav { width: 100%; justify-content: space-between; gap: 12px; font-size: var(--fs-caption); }
-  .site-nav .nav-wide { display: inline; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .summary { grid-template-columns: minmax(0, 1fr); }

@@ -1515,7 +1515,9 @@ initLightbox(document);
     function show(choice) {
         if (choice === 'auto') document.documentElement.removeAttribute('data-theme');
         else document.documentElement.setAttribute('data-theme', choice);
-        button.textContent = 'Theme: ' + names[choice];
+        var value = button.querySelector('[data-theme-value]');
+        if (value) value.textContent = names[choice];
+        else button.textContent = 'Theme: ' + names[choice];
         button.setAttribute('aria-label', 'Colour theme: ' + names[choice] + '. Click to change.');
         try { localStorage.setItem('jiit-theme', choice); } catch (error) {}
     }
@@ -1524,5 +1526,40 @@ initLightbox(document);
     button.addEventListener('click', function () {
         current = order[(order.indexOf(current) + 1) % order.length];
         show(current);
+    });
+})();
+
+
+// The header menu is a details element, so it opens and closes without this. The
+// script only adds what a details element does not do by itself: Escape closes it
+// and hands focus back to the control, a click outside closes it, and the control
+// carries the expanded state for anything that does not read details natively.
+(function () {
+    var menu = document.querySelector('.site-menu');
+    if (!menu) return;
+    var toggle = menu.querySelector('summary');
+    if (!toggle) return;
+    function sync() { toggle.setAttribute('aria-expanded', menu.open ? 'true' : 'false'); }
+    menu.addEventListener('toggle', sync);
+    // The toggle event lands a tick after the default action, so the state is
+    // also written straight after a click, which is when a reader needs it.
+    toggle.addEventListener('click', function () { setTimeout(sync, 0); });
+    sync();
+    function close() { menu.open = false; sync(); }
+    // Heard on the way down, so one Escape closes the menu and does not also
+    // undo something on the map behind it.
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || !menu.open) return;
+        event.stopPropagation();
+        close();
+        toggle.focus();
+    }, true);
+    // pointerdown, because iOS Safari sends no click to the document for a tap
+    // on plain page text.
+    document.addEventListener('pointerdown', function (event) {
+        if (menu.open && !menu.contains(event.target)) close();
+    });
+    menu.addEventListener('focusout', function (event) {
+        if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) close();
     });
 })();

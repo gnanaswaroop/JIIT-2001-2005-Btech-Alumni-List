@@ -34,4 +34,4 @@ You can ask for a correction, for a photo to be taken down, or for a row to be r
 
 ## How it is built
 
-The site is a public repository, built with Hugo. Contribute, at the top of the page, opens it. The [data notes]({{< relref "data-notes.md" >}}) page says where each field comes from in plain language, and DATA-NOTES.md in the repository is the technical version behind it.
+The site is a public repository, built with Hugo. Contribute, in the Menu at the top of the page, opens it. The [data notes]({{< relref "data-notes.md" >}}) page says where each field comes from in plain language, and DATA-NOTES.md in the repository is the technical version behind it.
