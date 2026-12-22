@@ -125,18 +125,23 @@ test('the profile header keeps the identity together and changes photo size at 6
   await expect(photo).toHaveCSS('width', '76px');
 });
 
-test('the Events menu link opens the calendar and a month can be browsed', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-31T20:00:00Z'));
-  await page.goto('/');
-  await page.locator('.menu-toggle').click();
-  await page.getByRole('link', { name: 'Events', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Alumni events' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Past events' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
-  await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('1');
-  await page.getByRole('button', { name: 'Previous month' }).click();
-  await expect(page.getByRole('heading', { name: 'December 2026' })).toBeVisible();
-  await page.getByRole('button', { name: 'Next month' }).click();
-  await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+// A browser behind India, so a date taken from the visitor's clock would fail.
+test.describe('events', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  test('the Events menu link opens the calendar and a month can be browsed', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-31T20:00:00Z'));
+    await page.goto('/');
+    await page.locator('.menu-toggle').click();
+    await page.getByRole('link', { name: 'Events', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Alumni events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Past events' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('1');
+    await page.getByRole('button', { name: 'Previous month' }).click();
+    await expect(page.getByRole('heading', { name: 'December 2026' })).toBeVisible();
+    await page.getByRole('button', { name: 'Next month' }).click();
+    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+  });
 });

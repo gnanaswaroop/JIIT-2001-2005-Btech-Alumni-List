@@ -16,12 +16,14 @@
     function dateKey(date) { return date.toISOString().slice(0, 10); }
     // Calendar entries are date-only. India time decides when today changes;
     // UTC is only used for calendar arithmetic so visitor timezone can't shift a day.
-    var parts = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata' })
-        .formatToParts(new Date());
-    var fields = {};
-    parts.forEach(function (part) { fields[part.type] = part.value; });
-    var today = fields.year + '-' + fields.month + '-' + fields.day;
-    var current = new Date(Date.UTC(Number(fields.year), Number(fields.month) - 1, 1));
+    var indiaDate = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata' });
+    function indiaToday() {
+        var fields = {};
+        indiaDate.formatToParts(new Date()).forEach(function (part) { fields[part.type] = part.value; });
+        return fields.year + '-' + fields.month + '-' + fields.day;
+    }
+    var today = indiaToday();
+    var current = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1, 1));
     var selected = '';
 
     function updateList(label, entries) {
@@ -34,8 +36,18 @@
     // Without scripts the page is one dated list. Here it is split by today, so
     // an older deploy never shows a finished event as upcoming.
     events.sort(function (a, b) { return a.start.localeCompare(b.start); });
-    updateList('upcoming', events.filter(function (event) { return event.end >= today; }));
-    updateList('past', events.filter(function (event) { return event.end < today; }).reverse());
+    function splitLists() {
+        updateList('upcoming', events.filter(function (event) { return event.end >= today; }));
+        updateList('past', events.filter(function (event) { return event.end < today; }).reverse());
+    }
+    splitLists();
+    // A tab left open overnight catches up when it is looked at again.
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden || indiaToday() === today) return;
+        today = indiaToday();
+        splitLists();
+        render();
+    });
     page.querySelectorAll('[data-events-section]').forEach(function (section) {
         section.hidden = section.dataset.eventsSection === 'all';
     });
