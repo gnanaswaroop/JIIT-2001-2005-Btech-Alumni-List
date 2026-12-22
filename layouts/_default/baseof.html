@@ -102,10 +102,23 @@
 <meta name="twitter:description" content="{{ $shareText }}">
 <meta name="twitter:image" content="{{ $shareImage }}">
 <meta name="twitter:image:alt" content="{{ $shareAlt }}">
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{ $assets := partialCached "asset-urls.html" . }}
+{{ $css := partial "css.html" . }}
 
-{{- range slice "inter" "lora" }}
-<link rel="preload" href="{{ printf "fonts/%s-latin-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* The map's land is a file of its own now, so the page says which one it
+       needs before the stylesheet asks for it: the map is the largest thing on
+       these pages and the last to paint without this. The colour follows the
+       device setting, which is what the stylesheet does before any choice of
+       theme; a reader who has picked a theme of their own loads the other file
+       from the stylesheet instead. */ -}}
+{{- if eq .Layout "batch" }}
+<link rel="preload" as="image" href="{{ $assets.light }}" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="{{ $assets.dark }}" media="(prefers-color-scheme: dark)">
+{{- else if .IsHome }}
+<link rel="preload" as="image" href="{{ $assets.atlas }}">
+{{- end }}
+{{- range slice $assets.inter $assets.lora }}
+<link rel="preload" href="{{ . }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
@@ -138,6 +151,8 @@
     <p class="brand-foot">JIIT Alumni <span aria-hidden="true">&middot;</span> An unofficial, independent directory.</p>
   </div>
 </footer>
+{{- /* The icons the rows repeat: only the two layouts that draw rows ask for them. */ -}}
+{{- if or (eq .Layout "batch") (eq .Layout "review") }}{{ partial "icon-sprite.html" . }}{{ end }}
 {{ $js := resources.Get "js/app.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

@@ -1,0 +1,27 @@
+# Response headers for Cloudflare Pages.
+#
+# GitHub Pages ignores this file: it serves its own Cache-Control on every file
+# and cannot be told otherwise. These rules take effect only if this site is
+# served by Cloudflare Pages, which reads this file from the build output. If the
+# site stays on GitHub Pages with Cloudflare in front of it, set the same values
+# as Cache Rules in the Cloudflare dashboard instead; PERFORMANCE.md has the
+# expressions and the reason for each one.
+
+# Everything under these four paths is content-hashed by Hugo, so a changed file
+# arrives at a new address and a cached copy can never be stale.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/map/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The pages themselves are not hashed, so they are revalidated on every visit.
+# They are the only thing a deploy has to invalidate.
+/*
+  Cache-Control: public, max-age=0, must-revalidate

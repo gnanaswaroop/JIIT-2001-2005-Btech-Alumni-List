@@ -1,0 +1,43 @@
+{{/* The addresses of the files the page head and the stylesheet point at: the
+     four font files and the world map's land, one file per colour scheme.
+
+     Each is content-hashed by Hugo, so its address changes when the file does.
+     That is what makes a one-year immutable cache on these safe: a new font or
+     a changed map arrives at a new address instead of behind a stale one.
+
+     Called once per build through partialCached, so each resource is made once
+     however many pages ask for it. */}}
+{{- /* The fonts live in static/, which Hugo publishes as it finds it and does
+       not fingerprint, so each address carries a hash of the file's own bytes
+       instead. A new font is a new address, which is what lets the host cache
+       these for a year. */ -}}
+{{- $font := dict -}}
+{{- range slice "inter-latin-wght-normal" "inter-latin-ext-wght-normal" "lora-latin-wght-normal" "lora-latin-ext-wght-normal" -}}
+  {{- $file := printf "static/fonts/%s.woff2" . -}}
+  {{- $hash := substr (sha256 (os.ReadFile $file)) 0 12 -}}
+  {{- $font = merge $font (dict . (printf "fonts/%s.woff2?v=%s" . $hash | relURL)) -}}
+{{- end -}}
+{{- $inter := index $font "inter-latin-wght-normal" -}}
+{{- $interExt := index $font "inter-latin-ext-wght-normal" -}}
+{{- $lora := index $font "lora-latin-wght-normal" -}}
+{{- $loraExt := index $font "lora-latin-ext-wght-normal" -}}
+
+{{- /* The land outlines, the same 288 paths for every map, drawn as a file of
+       its own instead of inside each page. The three colours are the ones the
+       stylesheet used to set on the inline paths: the light theme, the dark
+       theme, and the home page's atlas, which is dark whatever the theme. */ -}}
+{{- $world := site.Data.shared.world -}}
+{{- $paths := slice -}}
+{{- range $world.paths }}{{ $paths = $paths | append (printf `<path d="%s"/>` .) }}{{ end -}}
+{{- $body := delimit $paths "" -}}
+{{- $schemes := dict
+      "light" (dict "fill" "#d3e0d3" "stroke" "#bccbbc")
+      "dark" (dict "fill" "#22302a" "stroke" "#3f5147")
+      "atlas" (dict "fill" "#2b4c40" "stroke" "#3b5e50") -}}
+{{- $land := dict -}}
+{{- range $name, $c := $schemes -}}
+  {{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %v %v"><g fill="%s" stroke="%s" stroke-width="0.5">%s</g></svg>` $world.width $world.height $c.fill $c.stroke $body -}}
+  {{- $land = merge $land (dict $name (resources.FromString (printf "map/land-%s.svg" $name) $svg | fingerprint).RelPermalink) -}}
+{{- end -}}
+
+{{- return merge (dict "inter" $inter "interExt" $interExt "lora" $lora "loraExt" $loraExt) $land -}}

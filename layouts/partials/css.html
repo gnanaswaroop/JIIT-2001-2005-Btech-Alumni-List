@@ -1,0 +1,5 @@
+{{/* main.css with the font and map addresses filled in, then minified and
+     content-hashed. Made once per build: it is the same file for every page. */}}
+{{- $a := partialCached "asset-urls.html" . -}}
+{{- $css := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.css" $a | minify | fingerprint -}}
+{{- return $css -}}
