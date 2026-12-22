@@ -4478,15 +4478,15 @@
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "",
+  "profile_url": "https://www.linkedin.com/in/punit-kainthola",
   "photo_url": "",
   "photo_source": "profile-link",
-  "no_profile": true,
-  "caveat": "No LinkedIn URL is published here. A public copy of their profile gives a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006: IT Consultant to June 2020, and Project Lead since. The copy gives no branch and no city, so neither is recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology; the public copy of their profile gives no branch.",
+  "no_profile": false,
+  "caveat": "Their public LinkedIn profile is linked here, and the details on this row rest on it: a Jaypee B.Tech from 2001 to 2005, and Tata Consultancy Services from February 2006, IT Consultant to June 2020 and Project Lead since. No branch and no city are recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
-    "label": "Public copy of the LinkedIn profile (RocketReach)",
-    "url": null
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/punit-kainthola"
    },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
