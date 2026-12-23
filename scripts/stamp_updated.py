@@ -15,7 +15,6 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime
 from pathlib import Path
 
 ALUMNI = "data/campuses/noida/2005/btech/alumni.json"
@@ -32,28 +31,42 @@ def git(*args):
     return subprocess.check_output(["git", *args], encoding="utf-8", stderr=subprocess.DEVNULL)
 
 
-def rows_by_name(rows):
-    return {r.get("name"): r for r in rows if isinstance(r, dict) and r.get("name")}
+def row_key(name, url, shared):
+    """What identifies a row from one revision to the next: its name, and for a
+    name two people share, the profile URL too."""
+    if name not in shared:
+        return name
+    return (name, (url or "").lower().replace("www.", "").rstrip("/"))
 
 
-def old_careers(revision, path):
-    """name -> career fields from the separate file a past revision had; {} once it is gone."""
+def shared_names(rows):
+    names = [r.get("name") for r in rows]
+    return {n for n in names if names.count(n) > 1}
+
+
+def rows_by_key(rows, shared):
+    return {row_key(r.get("name"), r.get("profile_url"), shared): r
+            for r in rows if isinstance(r, dict) and r.get("name")}
+
+
+def old_careers(revision, path, shared):
+    """row key -> career fields from the separate file a past revision had; {} once it is gone."""
     beside = path.rsplit("/", 1)[0] + "/" + OLD_CAREERS
     try:
         people = json.loads(git("show", f"{revision}:{beside}"))["people"]
     except subprocess.CalledProcessError:
         return {}
-    return {p.get("name"): {"career_status": p.get("status"), "current": p.get("current"),
+    return {row_key(p.get("name"), p.get("url"), shared): {"career_status": p.get("status"), "current": p.get("current"),
                             "timeline": p.get("timeline")} for p in people}
 
 
-def rows_at(revision, path):
+def rows_at(revision, path, shared):
     """The rows at a revision, without the fields this script writes; {} if the file is not there."""
     try:
-        rows = rows_by_name(json.loads(git("show", f"{revision}:{path}")))
+        rows = rows_by_key(json.loads(git("show", f"{revision}:{path}")), shared)
     except subprocess.CalledProcessError:
         return {}
-    careers = old_careers(revision, path)
+    careers = old_careers(revision, path, shared)
     return {n: {k: v for k, v in {**careers.get(n, {}), **r}.items() if k not in STAMPS + RETIRED}
             for n, r in rows.items()}
 
@@ -78,14 +91,16 @@ def all_history(path):
     commits = {c[0]: c for c in history(path)}
     for sha, when, old, new in history(beside(path, OLD_CAREERS)):
         commits.setdefault(sha, (sha, when, beside(old, name), beside(new, name)))
-    return sorted(commits.values(), key=lambda c: datetime.fromisoformat(c[1].replace("Z", "+00:00")))
+    # in Git's ancestor-first order: a commit's clock can be earlier than its parent's
+    order = {sha: i for i, sha in enumerate(git("rev-list", "--topo-order", "--reverse", "HEAD").split())}
+    return sorted(commits.values(), key=lambda c: order[c[0]])
 
 
-def last_change_per_row(path):
-    """name -> (ISO timestamp, label of the source that commit added, if exactly one)."""
+def last_change_per_row(path, shared):
+    """row key -> (ISO timestamp, label of the source that commit added, if exactly one)."""
     changed = {}
     for sha, when, old, new in all_history(path):
-        now, before = rows_at(sha, new), rows_at(f"{sha}^", old)
+        now, before = rows_at(sha, new, shared), rows_at(f"{sha}^", old, shared)
         for name, row in now.items():
             if before.get(name) != row:
                 added = sources_added(before.get(name) or {}, row)
@@ -186,12 +201,13 @@ def main():
     alumni_path = root / ALUMNI
     alumni = json.loads(alumni_path.read_text(encoding="utf-8"))
 
-    alumni_when = last_change_per_row(ALUMNI)
+    shared = shared_names(alumni)
+    alumni_when = last_change_per_row(ALUMNI, shared)
 
     counts = {}
     for row in alumni:
         name = row.get("name")
-        here = alumni_when.get(name)
+        here = alumni_when.get(row_key(name, row.get("profile_url"), shared))
         if here:
             row["updated_at"] = here[0]
         # the source behind that change, when the commit that made it added exactly one
