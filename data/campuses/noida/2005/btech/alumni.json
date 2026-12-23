@@ -3313,8 +3313,8 @@
  },
   {
     "id": "w31axy4u4c",
-    "name": "Anshuman Johari",
-    "name_note": "",
+    "name": "Anshuman Johri",
+    "name_note": "JIIT's 2005 placement page spells the surname Johari; the name here follows the profile, Johri. The old address, /noida/2005/persons/anshuman-johari/, redirects to this page.",
     "name_inferred": false,
     "role": "",
     "company": "Infogain",
@@ -3322,15 +3322,19 @@
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/anshumanjohri/",
     "photo_url": "",
     "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. No profile or photo is on record; there is no address on the record.",
+    "no_profile": false,
+    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role or work history yet, and no photo, so those stay blank rather than guessed.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/anshumanjohri/"
       }
     ],
     "branch_label": "Computer Science",
@@ -5818,7 +5822,7 @@
   {
     "id": "h4d16z9m2v",
     "name": "Deepshika Goel",
-    "name_note": "",
+    "name_note": "Their LinkedIn profile spells the name Deepshikha Goel; this row keeps the placement page's spelling, Deepshika, so its address does not change.",
     "name_inferred": false,
     "role": "",
     "company": "Satyam",
@@ -5826,15 +5830,19 @@
     "branch": "Electronics and Communication",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
     "photo_url": "",
     "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Satyam. No profile or photo is on record; there is no address on the record.",
+    "no_profile": false,
+    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Satyam. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role or work history yet, and no photo, so those stay blank rather than guessed.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/"
       }
     ],
     "branch_label": "Electronics and Communication",
@@ -9118,7 +9126,7 @@
   {
     "id": "gssi1j9ta4",
     "name": "Kingshuk Dutta",
-    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No LinkedIn profile or photo is on record, and the network card does not carry a branch.",
+    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. The network card does not carry a branch; the branch comes from their LinkedIn profile.",
     "name_inferred": false,
     "role": "Director (Identity and Access Management - Cyber Security)",
     "company": "HCA Healthcare - India",
@@ -9128,21 +9136,25 @@
     "branch_source": "profile",
     "branch_label": "Electronics and communication",
     "branch_group": "Electronics and Electrical",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "profile_url": "https://www.linkedin.com/in/kingshukdutta/",
+    "photo_url": "/photos/gssi1j9ta4.jpg",
+    "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies.",
+    "no_profile": false,
+    "caveat": "The batch comes from JIIT's alumni network card. Branch, current role and work history come from their LinkedIn profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies. The coordinates are the city of their current role, Hyderabad, not a home address.",
     "sources": [
       {
         "label": "JIIT alumni network card",
         "url": "https://jiit.almaconnect.com/profiles/kingshuk-dutta-2"
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/kingshukdutta/"
       }
     ],
-    "career_status": "record",
+    "career_status": "confirmed",
     "current": {
       "co": "HCA Healthcare - India",
       "from": "2025-01"
@@ -9200,10 +9212,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
+  "updated_at": "2026-12-23T16:49:58+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "9yw3joe70n",
@@ -19218,19 +19230,19 @@
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/vijayanand-chokkapu-5695413/",
     "photo_url": "",
     "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. A public copy of a profile under this name gives a Jaypee B.Tech, Software Development Engineer III at Amazon from October 2015 and Seattle, after Bloomberg from 2008. The copy renders its education dates wrongly (December 2026), so the row rests on the work history and the placement record, and no profile URL is published here.",
+    "no_profile": false,
+    "caveat": "The 2005 placement page lists this student under Computer Science as placed with Accenture. Their LinkedIn profile is now on record here and is the primary source for their career from here on; the role, employer and city the row carries come from a public copy of that profile whose education dates render wrongly, so the row rests on the work history and the placement record rather than on those dates. No work history entries are on file yet.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
       },
       {
-        "label": "Public copy of their LinkedIn profile (ContactOut)",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/vijayanand-chokkapu-5695413/"
       }
     ],
     "branch_label": "Computer Science",
@@ -19238,7 +19250,7 @@
     "lat": 47.6062,
     "lng": -122.3321,
     "region_pin": false,
-    "career_status": "record",
+    "career_status": "confirmed",
     "current": null,
     "timeline": [
       {
@@ -19260,10 +19272,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T15:54:38+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:08:33+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "322zbdjqwu",
