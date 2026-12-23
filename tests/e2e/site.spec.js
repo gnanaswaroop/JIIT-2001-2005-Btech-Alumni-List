@@ -400,3 +400,31 @@ test('a long correction is shown to copy, and a bad profile never is', async ({ 
   await expect(form.locator('.fix-fallback')).toHaveCount(0);
   await expect(form.locator('.edit-status')).toContainText('linkedin.com/in');
 });
+
+test('a malformed LinkedIn address is refused on the person page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+  await page.goto(href);
+  const form = page.locator('#person-edit .edit-form');
+  await expect(form).toBeVisible();
+  // A percent sign that is not an escape is not an address.
+  await form.locator('[data-key="Profile"]').fill('linkedin.com/in/50%off');
+  await form.getByRole('button', { name: 'Open email' }).click();
+  await expect(form.locator('.edit-status')).toContainText('linkedin.com/in address');
+  await expect(form.locator('.fix-fallback')).toHaveCount(0);
+});
+
+test('leaving a half-typed correction on a person page asks first', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+  await page.goto(href);
+  const form = page.locator('#person-edit .edit-form');
+  await expect(form).toBeVisible();
+  await form.locator('[data-key="Role"]').fill('Unsaved check');
+  let asked = false;
+  page.on('dialog', async (dialog) => { asked = true; await dialog.dismiss(); });
+  await page.goto('/noida/2005/').catch(() => {});
+  expect(asked, 'the browser was asked before leaving').toBe(true);
+});

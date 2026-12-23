@@ -1285,7 +1285,7 @@ initShare(document);
 // A profile has to be a linkedin.com/in address; anything else is refused rather
 // than sent as a link that cannot be used. Links copied from LinkedIn carry
 // tracking parameters, so only the address is kept.
-var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
+var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/(?:[A-Za-z0-9\-_.]|%[0-9A-Fa-f]{2})+\/?$/i;
 
 function tidyProfile(value) {
     var v = value.trim().replace(/\s+/g, '').replace(/[?#].*$/, '');
@@ -1618,8 +1618,19 @@ function initPersonEdit() {
         Array.prototype.forEach.call(form.querySelectorAll('.fix-fallback'), function (box) { box.remove(); });
     });
     close.addEventListener('click', function () {
-        if (window.history.length > 1 && document.referrer.indexOf(location.host) !== -1) window.history.back();
+        // Same site only: "notjiitalumni.com" contains the host as a substring.
+        var from = null;
+        try { from = document.referrer ? new URL(document.referrer).host : null; } catch (e) { from = null; }
+        if (window.history.length > 1 && from === location.host) window.history.back();
         else window.location.href = back;
+    });
+
+    // A correction half typed here is as easy to lose as one half typed in the
+    // list, so the same warning covers it. Opening a mail link is not leaving.
+    window.addEventListener('beforeunload', function (event) {
+        if (sending || !changes().length) return;
+        event.preventDefault();
+        event.returnValue = '';
     });
 }
 initPersonEdit();
