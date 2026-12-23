@@ -266,58 +266,6 @@ test('the map card gives the role and the company a line each', async ({ page })
 // The directory's edit panel and the correction mail. Both were reported from a
 // window around 800px wide on a machine with no mail app, so the panel has to
 // hold its own space in the list and the message has to be reachable without one.
-const EDIT_ROW = '#list .row:has(.edit-open)';
-
-for (const width of [1440, 800, 360]) {
-  test(`the edit panel takes its own space and never covers the row at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/noida/2005/');
-    const row = page.locator(EDIT_ROW).first();
-    await row.scrollIntoViewIfNeeded();
-    const nextBefore = await row.evaluate((el) => {
-      const next = el.nextElementSibling;
-      return next && next.classList.contains('row') ? next.getBoundingClientRect().top + window.scrollY : null;
-    });
-    await row.locator('.edit-open').click();
-    const form = row.locator('.edit-form');
-    await expect(form).toBeVisible();
-    const measured = await row.evaluate((el) => {
-      const box = (node) => node.getBoundingClientRect();
-      const formBox = box(el.querySelector('.edit-form'));
-      const rowBox = box(el);
-      const head = document.querySelector('.list-head');
-      const others = [...el.querySelectorAll('.name, .branch, .row-career .detail, .row-place .detail, .row-links a, .row-avatar')]
-        .filter((node) => node.offsetParent !== null)
-        .map(box);
-      const hits = others.filter((b) => b.width > 0 && !(formBox.bottom <= b.top + 1 || formBox.top >= b.bottom - 1 ||
-        formBox.right <= b.left + 1 || formBox.left >= b.right - 1));
-      return {
-        rowWidth: rowBox.width,
-        formWidth: formBox.width,
-        formTop: formBox.top,
-        rowTop: rowBox.top,
-        rowBottom: rowBox.bottom,
-        formBottom: formBox.bottom,
-        hits: hits.length,
-        overHead: head ? formBox.top < box(head).bottom - 1 : false,
-      };
-    });
-    expect(measured.formWidth, 'the panel spans the row').toBeGreaterThan(measured.rowWidth * 0.85);
-    expect(measured.hits, 'the fields drawn over the row').toBe(0);
-    expect(measured.overHead, 'the panel drawn over the column headings').toBe(false);
-    expect(measured.formTop, 'the panel starts below the row line').toBeGreaterThan(measured.rowTop);
-    expect(measured.rowBottom, 'the row grows to hold the panel').toBeGreaterThanOrEqual(measured.formBottom - 1);
-    if (nextBefore !== null) {
-      const nextAfter = await row.evaluate((el) => el.nextElementSibling.getBoundingClientRect().top + window.scrollY);
-      expect(nextAfter, 'the list moves down for the panel').toBeGreaterThan(nextBefore);
-    }
-    // The fields are usable, not just painted.
-    const role = form.locator('[data-key="Role"]');
-    await role.fill('Panel check');
-    await expect(role).toHaveValue('Panel check');
-  });
-}
-
 test('Fix this offers the message to copy when no mail app answers', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/noida/2005/');
@@ -377,13 +325,56 @@ test('nothing about a failed mail app shows before anyone asks to correct', asyn
   }
 });
 
-test('Open email in the row form falls back to a copy field', async ({ page }) => {
+// The directory's Edit control is a link now: the correction is made on the
+// person's own page, with the fields already open.
+test('Edit on a row opens that person page with the fields ready', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/noida/2005/');
-  const row = page.locator(EDIT_ROW).first();
+  const row = page.locator('#list .row:has(.edit-open)').first();
   await row.scrollIntoViewIfNeeded();
+  const name = (await row.locator('.name').innerText()).split('\n')[0].trim();
+  // Nothing is edited inside the list any more.
+  await expect(page.locator('#list .edit-form')).toHaveCount(0);
   await row.locator('.edit-open').click();
-  const form = row.locator('.edit-form');
+  await expect(page).toHaveURL(/\?edit=1$/);
+  await expect(page.locator('#person-edit .edit-form')).toBeVisible();
+  await expect(page.locator('h1')).toContainText(name.split(' ')[0]);
+  const focused = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-key'));
+  expect(focused, 'the first field has the focus').toBe('Role');
+});
+
+for (const width of [1440, 360]) {
+  test(`the person page edit fields overlap nothing at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/noida/2005/');
+    const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+    await page.goto(href);
+    const form = page.locator('#person-edit .edit-form');
+    await expect(form).toBeVisible();
+    const m = await form.evaluate((el) => {
+      const box = (n) => n.getBoundingClientRect();
+      const f = box(el);
+      const others = [...document.querySelectorAll('.person-head, .person-actions, .career, h1, .crumbs')]
+        .filter((n) => n.offsetParent !== null).map(box);
+      const hits = others.filter((b) => b.width > 0 && !(f.bottom <= b.top + 1 || f.top >= b.bottom - 1 ||
+        f.right <= b.left + 1 || f.left >= b.right - 1));
+      return { hits: hits.length, left: Math.round(f.left), width: Math.round(f.width),
+               pageLeft: Math.round(box(document.querySelector('article.person')).left) };
+    });
+    expect(m.hits, 'the fields overlap the page').toBe(0);
+    expect(m.left, 'the fields sit inside the page gutters').toBeGreaterThanOrEqual(m.pageLeft);
+    const role = form.locator('[data-key="Role"]');
+    await role.fill('Edit check');
+    await expect(role).toHaveValue('Edit check');
+  });
+}
+
+test('Open email on a person page falls back to a copy field', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+  await page.goto(href);
+  const form = page.locator('#person-edit .edit-form');
   await expect(form).toBeVisible();
   await form.locator('[data-key="Role"]').fill('Fallback check');
   await form.getByRole('button', { name: 'Open email' }).click();
@@ -394,4 +385,46 @@ test('Open email in the row form falls back to a copy field', async ({ page }) =
   const to = text.split('\n')[0];
   expect(to).toMatch(/^To: \S+@\S+\.\S+$/);
   await expect(fallback).toContainText(to.slice(4));
+});
+
+test('a long correction is shown to copy, and a bad profile never is', async ({ page }) => {
+  await page.goto('/noida/2005/');
+  await page.goto((await page.locator('#list .row-edit a.edit-open').first().getAttribute('href')));
+  const form = page.locator('#person-edit form');
+  await form.locator('[data-key="Note"]').fill('é'.repeat(500));
+  await form.getByRole('button', { name: 'Open email' }).click();
+  await expect(form.locator('.fix-fallback')).toBeVisible();
+  await expect(form.locator('.edit-status')).toContainText('too long');
+  await form.locator('[data-key="Profile"]').fill('my profile');
+  await form.locator('.fix-help').click();
+  await expect(form.locator('.fix-fallback')).toHaveCount(0);
+  await expect(form.locator('.edit-status')).toContainText('linkedin.com/in');
+});
+
+test('a malformed LinkedIn address is refused on the person page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+  await page.goto(href);
+  const form = page.locator('#person-edit .edit-form');
+  await expect(form).toBeVisible();
+  // A percent sign that is not an escape is not an address.
+  await form.locator('[data-key="Profile"]').fill('linkedin.com/in/50%off');
+  await form.getByRole('button', { name: 'Open email' }).click();
+  await expect(form.locator('.edit-status')).toContainText('linkedin.com/in address');
+  await expect(form.locator('.fix-fallback')).toHaveCount(0);
+});
+
+test('leaving a half-typed correction on a person page asks first', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const href = await page.locator('#list .row:has(.edit-open)').first().locator('.edit-open').getAttribute('href');
+  await page.goto(href);
+  const form = page.locator('#person-edit .edit-form');
+  await expect(form).toBeVisible();
+  await form.locator('[data-key="Role"]').fill('Unsaved check');
+  let asked = false;
+  page.on('dialog', async (dialog) => { asked = true; await dialog.dismiss(); });
+  await page.goto('/noida/2005/').catch(() => {});
+  expect(asked, 'the browser was asked before leaving').toBe(true);
 });

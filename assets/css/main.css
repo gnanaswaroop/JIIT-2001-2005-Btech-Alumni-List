@@ -640,7 +640,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   #list .row-edit { display: flex; flex-wrap: wrap; justify-content: flex-end; }
   #list .row-edit .edit-form { width: 100%; }
 }
-.edit-open { min-height: 32px; padding: 0 14px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
+.edit-open { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 32px; padding: 0 14px; font: inherit; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
 .edit-open[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .edit-form { display: grid; gap: 10px; margin-top: 10px; }
 .edit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
@@ -649,6 +649,10 @@ html.card-open, html.card-open body { overflow: hidden; }
 .edit-field .select, .edit-field .search { width: 100%; min-width: 0; min-height: 38px; font-size: var(--fs-body); }
 .edit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .edit-status { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+/* The correction form on a person's page, where the directory's Edit link lands. */
+.person-edit { margin: 18px 0 4px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md); }
+.person-edit[hidden] { display: none; }
+.person-edit .edit-form { margin-top: 0; }
 
 /* When no mail app answers a mail link, the composed message is put on the page
    instead: the whole thing, ready to copy, with the address it goes to beside it. */
