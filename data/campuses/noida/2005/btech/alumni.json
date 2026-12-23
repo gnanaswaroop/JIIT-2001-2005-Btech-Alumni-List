@@ -9720,57 +9720,117 @@
   "last_source": ""
  },
   {
-    "id": "ht8en7140s",
-    "name": "Krishnaveni Chitrapu",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "Infosys",
-    "location": "Not stated on the record",
-    "branch": "Computer Science",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infosys. No profile or photo is on record; there is no address on the record.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      }
-    ],
-    "branch_label": "Computer Science",
-    "branch_group": "Computer Science",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "Infosys",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Computer Science",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "ht8en7140s",
+  "name": "Krishnaveni Chitrapu",
+  "name_note": "Their LinkedIn profile displays the name as Krishnaveni C; the row keeps the full name, Krishnaveni Chitrapu, so its address does not change.",
+  "name_inferred": false,
+  "role": "Staff Software Engineer",
+  "company": "SEB",
+  "location": "Sweden",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/krishnaveni-chitrapu/",
+  "photo_url": "/photos/ht8en7140s.jpg",
+  "photo_source": "licdn",
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science; the profile states no branch. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/krishnaveni-chitrapu/"
+    }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "out_of_date_note": "2005 record, not current",
+  "career_status": "confirmed",
+  "current": {
+    "co": "SEB",
+    "from": "2026-08"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "SEB",
+      "qual": "Staff Software Engineer",
+      "field": "",
+      "from": "2026-08",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Verisure",
+      "qual": "Staff Software Engineer",
+      "field": "",
+      "from": "2024-09",
+      "to": "2026-05"
+    },
+    {
+      "kind": "work",
+      "co": "NAISS – National Academic Infrastructure for Supercomputing in Sweden",
+      "qual": "Systems Expert - Software Development",
+      "field": "",
+      "from": "2012-05",
+      "to": "2024-09"
+    },
+    {
+      "kind": "work",
+      "co": "Hewlett Packard",
+      "qual": "Engineering Team Lead and Technical Architect",
+      "field": "",
+      "from": "2010-10",
+      "to": "2011-08"
+    },
+    {
+      "kind": "work",
+      "co": "Citi",
+      "qual": "Engineering Team Lead",
+      "field": "",
+      "from": "2008-08",
+      "to": "2010-09"
+    },
+    {
+      "kind": "education",
+      "co": "IHM Business School",
+      "qual": "Agile Project Manager",
+      "field": "",
+      "from": "2026",
+      "to": "now",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "IT-Högskolan",
+      "qual": "Agile Scrum Master",
+      "field": "",
+      "from": "2026",
+      "to": "2026",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Computer Science",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T18:00:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/krishnaveni-chitrapu/",
+  "lat": 60.1282,
+  "lng": 18.6435,
+  "region_pin": true
+},
   {
     "id": "jwuwq4kjto",
     "name": "Kumar Rahul",
