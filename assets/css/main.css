@@ -991,9 +991,6 @@ button.events-day:is(:active, .is-touch-pressed):not([aria-pressed="true"]) { bo
   .events-calendar, .events-list { padding: 20px; }
 }
 
-/* A duration in brackets stays on one line: "1 yr 11 mo" split across two lines
-   reads as two separate facts. */
-.tenure { white-space: nowrap; }
 /* The map card's role and company lines wrap instead of being cut off, so the
    company name survives on a phone. */
 .map-card-line.map-card-career { white-space: normal; text-overflow: clip; }

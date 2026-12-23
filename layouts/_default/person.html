@@ -15,20 +15,6 @@
 {{ with $career.current }}{{ with .co }}{{ $nowCo = . }}{{ end }}{{ end }}
 {{ if not $nowCo }}{{ range $career.timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}{{ end }}
 {{ $headerCurrent := and $nowCo $p.company (eq $nowCo $p.company) }}
-{{ $tenure := "" }}
-{{ with $career.current }}{{ with .from }}
-  {{ $months := 0 }}
-  {{ if findRE `^[0-9]{4}-[0-9]{2}$` . }}
-    {{ $f := time.AsTime (printf "%s-01" .) }}
-    {{ $months = add (mul (sub now.Year $f.Year) 12) (sub (int now.Month) (int $f.Month)) }}
-  {{ end }}
-  {{ if gt $months 0 }}
-    {{ $years := div $months 12 }}
-    {{ $rest := mod $months 12 }}
-    {{ if $years }}{{ $tenure = printf "%d yr%s" $years (cond (eq $years 1) "" "s") }}{{ end }}
-    {{ if $rest }}{{ $tenure = printf "%s%s%d mo" $tenure (cond (eq $tenure "") "" " ") $rest }}{{ end }}
-  {{ end }}
-{{ end }}{{ end }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Profile")) }}
 <article class="person">
   <a class="card-close" href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}" data-card-close aria-label="Close and return to the list"><svg class="card-close-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 2L10 10M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
@@ -45,10 +31,9 @@
       </p>
       {{ $role := $p.role }}{{ $company := $p.company }}{{ if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}{{ if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}{{ $location := $p.location }}{{ if or (hasPrefix $location "Not stated") (hasPrefix $location "Not shown") (hasPrefix $location "Not named") }}{{ $location = "" }}{{ end }}{{/* Role and company sit on their own lines. A dot between them was fine on a
          wide screen, but on a phone it landed at the end of a line and read as a
-         full stop, so the company looked like a new sentence. The tenure keeps
-         its brackets and never splits. */}}
+         full stop, so the company looked like a new sentence. */}}
       {{ if and $role $company }}<p class="detail">{{ $role }}</p>
-      <p class="detail">{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ else if or $role $company }}<p class="detail">{{ $role }}{{ $company }}{{ with $tenure }} <span class="tenure">({{ . }})</span>{{ end }}</p>{{ end }}
+      <p class="detail">{{ $company }}</p>{{ else if or $role $company }}<p class="detail">{{ $role }}{{ $company }}</p>{{ end }}
       {{ with $location }}<p class="detail muted">{{ . }}</p>{{ end }}
       {{ if not $headerCurrent }}{{ with $p.out_of_date_note }}<p class="detail muted stale">{{ . }}</p>{{ end }}{{ end }}
       {{ with $p.updated_at }}<p class="detail muted updated"><span class="status {{ if eq $p.status "verified" }}status-verified{{ else }}status-unverified{{ end }}">{{ if eq $p.status "verified" }}Verified{{ else }}Not verified{{ end }}</span> · updated {{ dateFormat "2 January 2006, 3:04 PM" . }}</p>{{ end }}
