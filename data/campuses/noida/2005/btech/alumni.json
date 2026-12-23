@@ -4137,17 +4137,20 @@
     "name": "Aradhika Sinha",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
+    "role": "Solutions Architect",
+    "company": "Daimler Truck Innovation Center India",
+    "location": "Bengaluru, Karnataka, India",
     "branch": "Information Technology",
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/aradhika-sinha-81985416/",
     "photo_url": "/photos/hzf39ktz17.jpg",
     "photo_source": "licdn",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "region_pin": false,
     "no_profile": false,
-    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role, employer or city yet, so those stay blank rather than guessed.",
+    "caveat": "Career from their LinkedIn profile, which gives Daimler Truck Innovation Center India from October 2025 with the earlier roles before it. The profile files the degree under LinkedIn's Jaypee University of Information Technology page; it is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. The profile does not give the education years. The coordinates are the city of their current role, Bengaluru, not a home address.",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
@@ -4160,23 +4163,66 @@
     ],
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Daimler Truck Innovation Center India",
+      "from": "2025-10"
+    },
     "timeline": [
+      {
+        "kind": "work",
+        "co": "Daimler Truck Innovation Center India",
+        "qual": "Solutions Architect",
+        "field": "",
+        "from": "2025-10",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Commonwealth Bank",
+        "qual": "",
+        "field": "",
+        "from": "2020-12",
+        "to": "2025-10"
+      },
+      {
+        "kind": "work",
+        "co": "Accenture",
+        "qual": "",
+        "field": "",
+        "from": "2019-09",
+        "to": "2020-11"
+      },
+      {
+        "kind": "work",
+        "co": "Genpact Headstrong",
+        "qual": "",
+        "field": "",
+        "from": "2011",
+        "to": "2019-09"
+      },
+      {
+        "kind": "work",
+        "co": "Birlasoft",
+        "qual": "",
+        "field": "",
+        "from": "2011-01",
+        "to": "2011-09"
+      },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
         "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
+        "from": "",
+        "to": "",
+        "source": "profile",
         "closing": true
       }
     ],
   "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
   {
