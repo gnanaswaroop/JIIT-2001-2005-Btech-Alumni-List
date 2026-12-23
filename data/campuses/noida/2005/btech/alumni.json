@@ -5990,9 +5990,9 @@
     "profile_url": "https://www.linkedin.com/in/devyani-singh-thakur/",
     "photo_url": "/photos/6s3reozven.jpg",
     "photo_source": "licdn",
-    "lat": 0,
-    "lng": 0,
-    "region_pin": false,
+    "lat": 56.1304,
+    "lng": -106.3468,
+    "region_pin": true,
     "no_profile": false,
     "caveat": "",
     "sources": [
