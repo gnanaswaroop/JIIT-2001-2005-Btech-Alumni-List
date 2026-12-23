@@ -8379,48 +8379,107 @@
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
   {
-    "id": "e61avyhfy3",
-    "name": "Hiren Nagar",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
-    "branch": "Information Technology",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Information Technology",
-    "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+  "id": "e61avyhfy3",
+  "name": "Hiren Nagar",
+  "name_note": "Their LinkedIn profile displays the name as Hiren 'Neil' Nagar; the row keeps Hiren Nagar so its address does not change.",
+  "name_inferred": false,
+  "role": "Member",
+  "company": "Untap Your Sales Potential",
+  "location": "Brooklyn, New York, United States",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "https://www.linkedin.com/in/neil-nagar-007/",
+  "photo_url": "/photos/e61avyhfy3.jpg",
+  "photo_source": "licdn",
+  "no_profile": false,
+  "caveat": "",
+  "sources": [
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/neil-nagar-007/"
+    }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Untap Your Sales Potential",
+    "from": "2026-06"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Untap Your Sales Potential",
+      "qual": "Member",
+      "field": "",
+      "from": "2026-06",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Mphasis Silverline",
+      "qual": "GTM (JPMC, Morgan Stanley)",
+      "field": "",
+      "from": "2024-03",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Slalom",
+      "qual": "Practice Leader (Senior Principal)",
+      "field": "",
+      "from": "2022-06",
+      "to": "2024-03"
+    },
+    {
+      "kind": "work",
+      "co": "Salesforce",
+      "qual": "Enterprise Account Executive",
+      "field": "",
+      "from": "2016-02",
+      "to": "2022-06"
+    },
+    {
+      "kind": "work",
+      "co": "Deloitte Consulting",
+      "qual": "Corporate Strategy, Financial Services",
+      "field": "",
+      "from": "2011-05",
+      "to": "2016-02"
+    },
+    {
+      "kind": "education",
+      "co": "Illinois State University",
+      "qual": "Masters of Science",
+      "field": "Management Information Systems, General",
+      "from": "",
+      "to": "",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Computer Science",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:54:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/neil-nagar-007/",
+  "lat": 40.6782,
+  "lng": -73.9442,
+  "region_pin": false
+},
   {
     "id": "3wkrfokub8",
     "name": "Isha Jain",
