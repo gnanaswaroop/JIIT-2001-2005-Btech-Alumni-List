@@ -133,6 +133,162 @@ def is_binary(old, new, path):
     return counts.startswith("-\t-") and not TEXT_FILE.search(path)
 
 
+# A row photo is the one binary a pull request may carry, because the site serves
+# photos from its own files. It has to be named after the row that points at it.
+PHOTO_PATH = re.compile(r"^static/photos/([^/]+)\.(?:jpe?g|png|webp|gif)$", re.I)
+PHOTO_URL = re.compile(r"^/photos/[^/]+$")
+PHOTO_MAX = 512 * 1024
+PHOTO_MIN = 64
+PHOTO_MAX_SIDE = 2048
+
+
+def git_bytes(ref, path):
+    """The file's bytes, for looking at an image's first bytes."""
+    return subprocess.run(["git", "--literal-pathspecs", "-c", "core.quotepath=off", "show", f"{ref}:{path}"],
+                          check=True, capture_output=True).stdout
+
+
+def image_shape(data):
+    """The picture's kind and size, read from its own structure.
+
+    This parses the container: a JPEG's segment chain and its end marker, a PNG's
+    signature, IHDR and IEND, a GIF's screen descriptor and trailer, a WebP's RIFF
+    header and canvas. It does not decode the pixels, so it proves the file is
+    structurally a complete image of a stated size, not that every pixel is valid.
+    """
+    if data.startswith(b"\xff\xd8\xff"):
+        if not data.rstrip(b"\x00").endswith(b"\xff\xd9"):
+            return None
+        i = 2
+        while i < len(data) - 3:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            if marker in (0xD9, 0xDA):
+                break
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if length < 2 or i + 2 + length > len(data):
+                return None
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                height = int.from_bytes(data[i + 5:i + 7], "big")
+                width = int.from_bytes(data[i + 7:i + 9], "big")
+                return ("jpeg", width, height)
+            i += 2 + length
+        return None
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        if len(data) < 33 or data[12:16] != b"IHDR" or not data.rstrip(b"\x00").endswith(b"IEND\xaeB`\x82"):
+            return None
+        width = int.from_bytes(data[16:20], "big")
+        height = int.from_bytes(data[20:24], "big")
+        return ("png", width, height)
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        if not data.rstrip(b"\x00").endswith(b"\x3b"):
+            return None
+        width = int.from_bytes(data[6:8], "little")
+        height = int.from_bytes(data[8:10], "little")
+        return ("gif", width, height)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        if int.from_bytes(data[4:8], "little") + 8 > len(data) + 1:
+            return None
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            width = 1 + int.from_bytes(data[24:27], "little")
+            height = 1 + int.from_bytes(data[27:30], "little")
+            return ("webp", width, height)
+        if chunk == b"VP8L" and len(data) >= 25 and data[20] == 0x2F:
+            bits = int.from_bytes(data[21:25], "little")
+            return ("webp", (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
+
+
+def has_metadata(data):
+    """Camera, location or text metadata, which a published photo must not carry."""
+    if data.startswith(b"\xff\xd8\xff"):
+        return b"Exif\x00\x00" in data or b"http://ns.adobe.com/x" in data
+    if data.startswith(b"\x89PNG"):
+        return any(chunk in data for chunk in (b"eXIf", b"tEXt", b"iTXt", b"zTXt"))
+    if data[:4] == b"RIFF":
+        return b"EXIF" in data[12:] or b"XMP " in data[12:]
+    return False
+
+
+def sound_photo(data):
+    """A complete image of a sane size, under the limit and free of metadata."""
+    shape = image_shape(data) if len(data) < PHOTO_MAX else None
+    return bool(shape) and not has_metadata(data) and all(PHOTO_MIN <= side <= PHOTO_MAX_SIDE for side in shape[1:])
+
+
+def photo_link_findings(base, head, path):
+    """A changed row whose photo is not one of the site's own files."""
+    def load(ref):
+        try:
+            rows = json.loads(git("show", f"{ref}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            return []
+        return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+    before = load(base)
+    files = set(git("ls-tree", "-r", "--name-only", head, "static/photos").splitlines())
+    for row in load(head):
+        url = str(row.get("photo_url") or "")
+        # A row with no photo may repeat its profile address here.
+        if row in before or not url or url == str(row.get("profile_url") or ""):
+            continue
+        if not url.startswith("/photos/"):
+            yield "photo still points to an outside address, not a file in static/photos/"
+        elif "static" + url not in files:
+            yield "photo_url points to a photo that is not in the repository"
+
+
+def row_photos(head):
+    """Row id to photo_url across every people file at HEAD."""
+    photos = {}
+    for path in git("ls-tree", "-r", "--name-only", head, "data").splitlines():
+        if not path.endswith("alumni.json"):
+            continue
+        try:
+            rows = json.loads(git("show", f"{head}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            if isinstance(row, dict) and row.get("id"):
+                photos[str(row["id"])] = str(row.get("photo_url") or "")
+    return photos
+
+
+def photo_exception(head, binaries, added):
+    """The one row photo this pull request may carry, or nothing.
+
+    The owner's rule, set on 23 December 2026: a photo is committed to the site,
+    as static/photos/<row id>.<ext>, with that row's photo_url pointing at exactly
+    /photos/<same file name>. It must be a complete image of a sane size and under
+    512 KB, and a pull request carries one new photo: a second binary, or a file
+    that replaces a photo already on the site, is refused as before.
+    """
+    if len(binaries) != 1:
+        return set()
+    path = binaries[0]
+    if path not in added:
+        return set()
+    match = PHOTO_PATH.match(path)
+    if not match:
+        return set()
+    name = match.group(0).rsplit("/", 1)[-1]
+    try:
+        data = git_bytes(head, path)
+    except subprocess.CalledProcessError:
+        return set()
+    if not sound_photo(data):
+        return set()
+    if row_photos(head).get(name.rsplit(".", 1)[0]) != f"/photos/{name}":
+        return set()
+    return {path}
+
+
 def history_findings(base, head):
     """Something added and removed again inside the branch is still in its history."""
     for commit in git("rev-list", f"{base}..{head}").split():
@@ -239,6 +395,9 @@ def main():
     soft = warned if author in (OWNER, "dependabot[bot]") else blocked
     # NUL-separated, so a quote or tab in a file name cannot hide the file.
     status = git("diff", "--name-status", "--no-renames", "-z", base, head).split("\0")
+    changed = [path for kind, path in zip(status[::2], status[1::2]) if kind != "D"]
+    added = {path for kind, path in zip(status[::2], status[1::2]) if kind == "A"}
+    photos = photo_exception(head, [path for path in changed if is_binary(base, head, path)], added)
     for kind, path in zip(status[::2], status[1::2]):
         if PROTECTED.search(path):
             soft.append((path, 0, "change to workflows, scripts or review rules"))
@@ -246,9 +405,20 @@ def main():
             continue
         if DEPENDENCY.search(path):
             soft.append((path, 0, "new dependency or third-party code"))
+        if PHOTO_PATH.match(path) and has_metadata(git_bytes(head, path)):
+            blocked.append((path, 0, "photo carries camera, location or text metadata"))
         if is_binary(base, head, path):
-            soft.append((path, 0, "binary file"))
+            if path not in photos:
+                soft.append((path, 0, "binary file"))
             continue
+        if PHOTO_PATH.match(path) and path not in photos:
+            # Git reads a text file as text whatever it is called, so a file that is
+            # served as a photo is checked for its bytes too.
+            try:
+                if not image_shape(git_bytes(head, path)):
+                    blocked.append((path, 0, "photo is not a complete image"))
+            except subprocess.CalledProcessError:
+                pass
         blocked += [(path, 0, rule) for rule in text_findings(path)]
         lines = list(added_lines(base, head, path))
         # An instruction can be wrapped over several lines to slip past a line match.
@@ -265,6 +435,7 @@ def main():
         if path.endswith(".json"):
             blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
         if re.match(r"data/.*/alumni\.json$", path):
+            warned += [(path, 0, rule) for rule in photo_link_findings(base, head, path)]
             for number, rule in data_findings(base, head, path):
                 # A moved pin is for the owner to look at, not a fault in itself. Two rows that share
                 # a name and a profile are a warning too: that is one person copied twice, not two
@@ -276,6 +447,9 @@ def main():
     for path, number, rule, commit in history_findings(base, head):
         if rule in ("binary file", "new dependency or third-party code") and author == OWNER:
             warned.append((path, number, f"{rule} in commit {commit}"))
+        elif rule == "binary file" and path in photos and sound_photo(git_bytes(commit, path)):
+            # Every earlier version stays in history, so each one has to pass too.
+            continue
         elif (path, rule) not in current:
             blocked.append((path, number, f"{rule} in the history, commit {commit}"))
 
