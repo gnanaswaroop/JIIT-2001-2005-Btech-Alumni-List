@@ -1355,21 +1355,24 @@ function mailFallback(home) {
 function showMailFallback(subject, body, said, home) {
     var box = mailFallback(home);
     box.querySelector('.fix-fallback-note').textContent =
-        'Your mail app did not open. Copy the message and send it from your own mail to:';
+        'If your mail app did not open, copy the message and send it from your own mail to:';
     box.querySelector('.fix-fallback-text').value = mailText(subject, body);
     box.querySelector('.fix-copy').textContent = 'Copy message';
     box.hidden = false;
-    if (said) said.textContent = 'Your mail app did not open. The message is below, ready to copy, and it goes to ' + correctionAddress() + '.';
+    if (said) said.textContent = 'If your mail app did not open: the message is below, ready to copy, and it goes to ' + correctionAddress() + '.';
     if (box.getBoundingClientRect().bottom > window.innerHeight) box.scrollIntoView({ block: 'nearest' });
     return box;
 }
 
 // The mail link is still tried first: where a mail app answers, it opens and the
 // page loses its focus. If the page is still here a moment later, nothing took it.
+var mailTimer = 0;
+
 function tryMail(href, subject, body, said, home) {
     mailHandedOff = false;
+    window.clearTimeout(mailTimer);
     openMail(href);
-    window.setTimeout(function () {
+    mailTimer = window.setTimeout(function () {
         if (mailHandedOff || document.hidden) return;
         if (document.hasFocus && !document.hasFocus()) return;
         showMailFallback(subject, body, said, home);
@@ -1435,7 +1438,9 @@ function initFixInfo(root) {
         help.addEventListener('click', function () {
             showMailFallback(subject, body, said, home);
         });
-        link.addEventListener('click', function () {
+        link.addEventListener('click', function (event) {
+            // tryMail opens the link itself; following it too would ask for two drafts.
+            event.preventDefault();
             tryMail(link.getAttribute('href'), subject, body, said, home);
         });
     });
@@ -1688,6 +1693,7 @@ initLightbox(document);
     }
 
     function dropCopies() {
+        window.clearTimeout(mailTimer);
         Array.prototype.forEach.call(document.querySelectorAll('.by-hand, .fix-fallback'), function (box) { box.remove(); });
         var fallback = document.getElementById('review-fallback');
         if (fallback) fallback.hidden = true;

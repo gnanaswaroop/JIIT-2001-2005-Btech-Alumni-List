@@ -268,7 +268,7 @@ test('the map card gives the role and the company a line each', async ({ page })
 // hold its own space in the list and the message has to be reachable without one.
 const EDIT_ROW = '#list .row:has(.edit-open)';
 
-for (const width of [1440, 360]) {
+for (const width of [1440, 800, 360]) {
   test(`the edit panel takes its own space and never covers the row at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/noida/2005/');
