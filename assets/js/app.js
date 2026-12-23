@@ -1330,7 +1330,7 @@ function mailText(subject, body) {
 }
 
 function mailFallback(home) {
-    var box = home.querySelector('.fix-fallback');
+    var box = home.querySelector(':scope > .fix-fallback');
     if (box) return box;
     box = document.createElement('div');
     box.className = 'fix-fallback';
@@ -1365,7 +1365,7 @@ function mailFallback(home) {
     box.appendChild(text);
     box.appendChild(actions);
     // Right under the control that asked for it, not at the end of a long card.
-    var anchor = home.querySelector('.fix-help');
+    var anchor = home.querySelector(':scope > .fix-help');
     if (anchor) anchor.parentNode.insertBefore(box, anchor.nextSibling);
     else home.appendChild(box);
     return box;
@@ -1592,10 +1592,21 @@ function initPersonEdit() {
         var body = message();
         said.textContent = 'Opening your mail app. Send the email from there.';
         help.hidden = false;
-        tryMail('mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), subject, body, said, form);
+        var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=';
+        var link = head + encodeURIComponent(body);
+        // Some mail apps cut off or refuse a long link: show the message to copy instead.
+        if (link.length > 1900) {
+            window.clearTimeout(mailTimer);
+            showMailFallback(subject, body, said, form);
+            said.textContent = 'This is too long to fill in for you. Copy the message below and paste it into the email that opens.';
+            openMail(head + encodeURIComponent('(Paste the copied message here.)'));
+            return;
+        }
+        tryMail(link, subject, body, said, form);
     });
     help.addEventListener('click', function () {
         said.hidden = false;
+        if (badProfile()) { said.textContent = 'A profile has to be a linkedin.com/in address. Fix it or clear it.'; return; }
         if (!changes().length) { said.textContent = 'Nothing has changed yet.'; return; }
         showMailFallback('Correction: ' + name + ', ' + batch, message(), said, form);
     });
@@ -1603,6 +1614,7 @@ function initPersonEdit() {
         if (event.target.classList.contains('fix-fallback-text')) return;
         said.hidden = false;
         said.textContent = hint;
+        window.clearTimeout(mailTimer);
         Array.prototype.forEach.call(form.querySelectorAll('.fix-fallback'), function (box) { box.remove(); });
     });
     close.addEventListener('click', function () {

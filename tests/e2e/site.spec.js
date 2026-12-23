@@ -386,3 +386,17 @@ test('Open email on a person page falls back to a copy field', async ({ page }) 
   expect(to).toMatch(/^To: \S+@\S+\.\S+$/);
   await expect(fallback).toContainText(to.slice(4));
 });
+
+test('a long correction is shown to copy, and a bad profile never is', async ({ page }) => {
+  await page.goto('/noida/2005/');
+  await page.goto((await page.locator('#list .row-edit a.edit-open').first().getAttribute('href')));
+  const form = page.locator('#person-edit form');
+  await form.locator('[data-key="Note"]').fill('é'.repeat(500));
+  await form.getByRole('button', { name: 'Open email' }).click();
+  await expect(form.locator('.fix-fallback')).toBeVisible();
+  await expect(form.locator('.edit-status')).toContainText('too long');
+  await form.locator('[data-key="Profile"]').fill('my profile');
+  await form.locator('.fix-help').click();
+  await expect(form.locator('.fix-fallback')).toHaveCount(0);
+  await expect(form.locator('.edit-status')).toContainText('linkedin.com/in');
+});

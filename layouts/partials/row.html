@@ -46,7 +46,7 @@
   </div>
   {{ else }}
   {{/* In the directory the correction is made on the person's own page, so this is a
-       link, not a form: it works without JavaScript and the address can be shared. */}}
+       link, not a form: the address can be shared (the fields there need JavaScript). */}}
   <div class="row-edit">
     <a class="edit-open" href="{{ $url }}?edit=1" aria-label="Edit details for {{ .name }}" title="Edit details for {{ .name }}"><svg class="edit-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-edit"/></svg><span class="edit-word">Edit</span></a>
   </div>
