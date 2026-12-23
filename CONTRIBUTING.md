@@ -48,7 +48,7 @@ This also applies to the pull request title, description, comments and commit me
 
 ## Row photos
 
-A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Whoever prepares the row may commit it, and a contributor without write access still sends the link for a maintainer to commit. This is not a general licence to commit binaries.
+A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Anyone may include it in their pull request, or send the link instead. Remove camera and location metadata first; a photo that carries any is refused. A row whose photo points to an outside address, or to a file that is not in the repository, gets a warning. This is not a general licence to commit binaries.
 
 What the check proves about the file, and no more: that it is a complete image by its own structure — a JPEG's segment chain and end marker, a PNG's header and end marker, a GIF's screen descriptor and trailer, or a WebP's canvas — between 64 and 2048 pixels on each side, and under 512 KB. The pixels are not decoded, so a file that passes can still be a poor photograph.
 

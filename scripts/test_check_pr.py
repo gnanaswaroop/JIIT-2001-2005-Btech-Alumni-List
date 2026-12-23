@@ -190,6 +190,28 @@ def main():
 
     results.append(case("a row photo plus another binary", [row("abc123")], photo_and_other, True))
 
+    def with_gps(changed, repo):
+        changed[0]["photo_url"] = "/photos/abc123.jpg"
+        return {"static/photos/abc123.jpg": JPEG[:2] + b"\xff\xe1\x00\x08Exif\x00\x00" + JPEG[2:]}
+
+    results.append(case("photo carrying EXIF", [row("abc123")], with_gps, True))
+
+    def warns(name, url, wanted):
+        def change(changed, repo):
+            changed[0]["photo_url"] = url
+            return {}
+        repo, base, head = build([row("abc123")], change)
+        try:
+            out = check(repo, base, head)[1]
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+        ok = any(line.startswith("::warning") and wanted in line for line in out.splitlines()) and not blocking(out)
+        print("%-34s %s" % (name, "PASS" if ok else "FAIL"))
+        return ok
+
+    results.append(warns("warns on an outside photo", "https://media.licdn.com/dms/image/x.jpg", "outside address"))
+    results.append(warns("warns on a missing photo", "/photos/abc123.jpg", "not in the repository"))
+
     print("\n%d of %d passed" % (sum(results), len(results)))
     return 0 if all(results) else 1
 

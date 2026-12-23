@@ -205,6 +205,45 @@ def image_shape(data):
     return None
 
 
+def has_metadata(data):
+    """Camera, location or text metadata, which a published photo must not carry."""
+    if data.startswith(b"\xff\xd8\xff"):
+        return b"Exif\x00\x00" in data or b"http://ns.adobe.com/x" in data
+    if data.startswith(b"\x89PNG"):
+        return any(chunk in data for chunk in (b"eXIf", b"tEXt", b"iTXt", b"zTXt"))
+    if data[:4] == b"RIFF":
+        return b"EXIF" in data[12:] or b"XMP " in data[12:]
+    return False
+
+
+def sound_photo(data):
+    """A complete image of a sane size, under the limit and free of metadata."""
+    shape = image_shape(data) if len(data) < PHOTO_MAX else None
+    return bool(shape) and not has_metadata(data) and all(PHOTO_MIN <= side <= PHOTO_MAX_SIDE for side in shape[1:])
+
+
+def photo_link_findings(base, head, path):
+    """A changed row whose photo is not one of the site's own files."""
+    def load(ref):
+        try:
+            rows = json.loads(git("show", f"{ref}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            return []
+        return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+    before = load(base)
+    files = set(git("ls-tree", "-r", "--name-only", head, "static/photos").splitlines())
+    for row in load(head):
+        url = str(row.get("photo_url") or "")
+        # A row with no photo may repeat its profile address here.
+        if row in before or not url or url == str(row.get("profile_url") or ""):
+            continue
+        if not url.startswith("/photos/"):
+            yield "photo still points to an outside address, not a file in static/photos/"
+        elif "static" + url not in files:
+            yield "photo_url points to a photo that is not in the repository"
+
+
 def row_photos(head):
     """Row id to photo_url across every people file at HEAD."""
     photos = {}
@@ -243,10 +282,7 @@ def photo_exception(head, binaries, added):
         data = git_bytes(head, path)
     except subprocess.CalledProcessError:
         return set()
-    if len(data) >= PHOTO_MAX:
-        return set()
-    shape = image_shape(data)
-    if not shape or not (PHOTO_MIN <= shape[1] <= PHOTO_MAX_SIDE and PHOTO_MIN <= shape[2] <= PHOTO_MAX_SIDE):
+    if not sound_photo(data):
         return set()
     if row_photos(head).get(name.rsplit(".", 1)[0]) != f"/photos/{name}":
         return set()
@@ -369,6 +405,8 @@ def main():
             continue
         if DEPENDENCY.search(path):
             soft.append((path, 0, "new dependency or third-party code"))
+        if PHOTO_PATH.match(path) and has_metadata(git_bytes(head, path)):
+            blocked.append((path, 0, "photo carries camera, location or text metadata"))
         if is_binary(base, head, path):
             if path not in photos:
                 soft.append((path, 0, "binary file"))
@@ -397,6 +435,7 @@ def main():
         if path.endswith(".json"):
             blocked += [(path, 0, rule) for rule in decoded_findings(base, head, path)]
         if re.match(r"data/.*/alumni\.json$", path):
+            warned += [(path, 0, rule) for rule in photo_link_findings(base, head, path)]
             for number, rule in data_findings(base, head, path):
                 # A moved pin is for the owner to look at, not a fault in itself. Two rows that share
                 # a name and a profile are a warning too: that is one person copied twice, not two
@@ -408,7 +447,8 @@ def main():
     for path, number, rule, commit in history_findings(base, head):
         if rule in ("binary file", "new dependency or third-party code") and author == OWNER:
             warned.append((path, number, f"{rule} in commit {commit}"))
-        elif rule == "binary file" and path in photos:
+        elif rule == "binary file" and path in photos and sound_photo(git_bytes(commit, path)):
+            # Every earlier version stays in history, so each one has to pass too.
             continue
         elif (path, rule) not in current:
             blocked.append((path, number, f"{rule} in the history, commit {commit}"))
