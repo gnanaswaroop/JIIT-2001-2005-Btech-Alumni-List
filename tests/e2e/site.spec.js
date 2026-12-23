@@ -351,11 +351,30 @@ test('the copy fallback can be asked for without waiting on the detection', asyn
   await page.goto(href);
   const fix = page.locator('[data-fix-info]').first();
   const address = (await fix.getAttribute('href')).match(/^mailto:([^?]+)/)[1];
+  // The control is only there once the correction link has been used.
+  await fix.click();
+  await expect(page.locator('.fix-help').first()).toBeVisible();
   await page.locator('.fix-help').first().click();
   const fallback = page.locator('.fix-fallback').first();
   await expect(fallback).toBeVisible();
   await expect(fallback.locator('.fix-fallback-address')).toHaveText(address);
   expect(await fallback.locator('.fix-fallback-text').inputValue()).toContain('Should say:');
+});
+
+test('nothing about a failed mail app shows before anyone asks to correct', async ({ page }) => {
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    const href = await page.goto('/noida/2005/').then(() => page.locator('.row-more').first().getAttribute('href'));
+    await page.goto(href);
+    // On a profile nobody has clicked: no line, no control, no block.
+    await expect(page.locator('.fix-help')).toBeHidden();
+    await expect(page.locator('.fix-fallback')).toHaveCount(0);
+    await expect(page.getByText("Didn't open your mail app?")).toBeHidden();
+    // The review page builds its form on demand, so it must be quiet too.
+    await page.goto('/noida/2005/review/');
+    await expect(page.locator('.fix-help')).toBeHidden();
+    await expect(page.getByText("Didn't open your mail app?")).toBeHidden();
+  }
 });
 
 test('Open email in the row form falls back to a copy field', async ({ page }) => {

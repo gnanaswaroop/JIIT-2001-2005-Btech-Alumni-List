@@ -1433,6 +1433,10 @@ function initFixInfo(root) {
             help.type = 'button';
             help.className = 'fix-help';
             help.textContent = "Didn't open your mail app?";
+            // Nothing about a failed mail app belongs on a page nobody has asked to
+            // correct yet: the line and the control appear once the link is clicked.
+            help.hidden = true;
+            said.hidden = true;
             home.insertBefore(help, said.nextSibling);
         }
         help.addEventListener('click', function () {
@@ -1441,6 +1445,8 @@ function initFixInfo(root) {
         link.addEventListener('click', function (event) {
             // tryMail opens the link itself; following it too would ask for two drafts.
             event.preventDefault();
+            said.hidden = false;
+            help.hidden = false;
             tryMail(link.getAttribute('href'), subject, body, said, home);
         });
     });
