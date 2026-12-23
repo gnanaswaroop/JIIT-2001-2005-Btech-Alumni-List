@@ -7,9 +7,10 @@ commit and its parent, and keep the timestamp of the last commit that changed
 that row. Nothing is typed by hand and the field stays right as the data moves.
 
 status is derived from the row itself:
-  verified     a branch, a LinkedIn profile URL and a current role, all three
+  verified     a branch, a LinkedIn profile URL, and a current role or a job
+               history whose last job has ended
   unverified   a current role, but no LinkedIn profile or no branch
-  out_of_date  no current role
+  out_of_date  no current role, and no ended job history with a profile
 """
 import json
 import re
@@ -81,18 +82,37 @@ def sources_added(before, after):
     return added[0] if len(added) == 1 else ""
 
 
-def status_for(row):
+def profile_key(url):
+    return (url or "").lower().replace("www.", "").rstrip("/")
+
+
+def career_for(row, rows, people):
+    """The row's career entry: by profile URL, else by a name only one row has."""
+    url = profile_key(row.get("profile_url"))
+    for person in people:
+        if url and profile_key(person.get("url")) == url:
+            return person
+    name = row.get("name")
+    if sum(1 for other in rows if other.get("name") == name) == 1:
+        return next((person for person in people if person.get("name") == name), None)
+    return None
+
+
+def status_for(row, person):
     """The owner's rule, set on 23 December 2026.
 
-    A row is verified only when it has all three: a branch, a LinkedIn profile
-    URL and a current role. A link on its own is not enough. Of the rest, a row
-    with a current role is unverified, and a row without one is out of date.
+    A row is verified when it has a branch, a LinkedIn profile URL and up to date
+    career details: a current role, or a job history whose last job has ended.
+    A link on its own is not enough. Of the rest, a row with a current role is
+    unverified, and a row without one is out of date.
     """
     role = (row.get("role") or "").strip()
     if role.startswith(("Not stated", "Not shown", "Not named")):
         role = ""
+    work = [t for t in (person or {}).get("timeline") or [] if t.get("kind") == "work"]
+    ended = bool(work) and all(str(t.get("to", "")).lower() not in ("", "now") for t in work)
     linked = "linkedin.com/in/" in (row.get("profile_url") or "").lower()
-    if role and linked and (row.get("branch") or "").strip():
+    if linked and (row.get("branch") or "").strip() and (role or ended):
         return "verified", "Verified"
     if role:
         return "unverified", "Unverified"
@@ -150,6 +170,7 @@ def main():
     root = Path(git("rev-parse", "--show-toplevel").strip())
     alumni_path = root / ALUMNI
     alumni = json.loads(alumni_path.read_text(encoding="utf-8"))
+    careers = json.loads((root / CAREERS).read_text(encoding="utf-8"))
 
     alumni_when = last_change_per_row(ALUMNI)
     careers_when = last_change_per_row(CAREERS, key="people")
@@ -163,7 +184,7 @@ def main():
             row["updated_at"] = max(stamps)
         # the source behind that change, when the commit that made it added exactly one
         row["last_source"] = here[1] if here and here[0] == max(stamps) else ""
-        slug, label = status_for(row)
+        slug, label = status_for(row, career_for(row, alumni, careers.get("people") or []))
         row["status"] = slug
         row["status_label"] = label
         counts[slug] = counts.get(slug, 0) + 1
