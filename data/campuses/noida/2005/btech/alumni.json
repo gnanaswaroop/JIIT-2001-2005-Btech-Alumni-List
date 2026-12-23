@@ -120,18 +120,25 @@
   "name": "Abhishek Bhardwaj",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Chief Manager",
+  "company": "Samsung Electronics",
+  "location": "Gurugram, Haryana, India",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHJ2T9ckg9DwQ/profile-displayphoto-scale_400_400/B56aJZRE2yH0Ag-/0/1796793979204?e=1799884800&v=beta&t=6vdSPsxLSS9SGhAwUDAAaQJ5_8bKG7SYTf3OseLW8NI",
+  "photo_source": "licdn",
+  "lat": 28.4595,
+  "lng": 77.0266,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -139,10 +146,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Abhishek Gupta",
@@ -933,18 +940,25 @@
   "name": "Ankita Agarwal",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Partner Sales Director",
+  "company": "Kore.ai",
+  "location": "United Kingdom",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/ankita06-agarwal",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/ankita06-agarwal/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQFCthy0E4Ldsw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1613414768015?e=1799884800&v=beta&t=XjNA7T32rg-bWQQcCfXU6OnMAuBpN-Xgz2HmFS_dG74",
+  "photo_source": "licdn",
+  "lat": 55.3781,
+  "lng": -3.436,
+  "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/ankita06-agarwal/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -952,10 +966,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:55:36+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Ankur Goyal",
@@ -1910,26 +1924,33 @@
    }
   ],
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Chhavi Agarwal",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Verification Specialist",
+  "company": "Ericsson",
+  "location": "Gurgaon, Haryana, India",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/chhavi-agarwal-3831667",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 0.0,
+  "lng": 0.0,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 and does not name a field. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company and the city, and the positions and schools below. The profile states a Jaypee B.Tech for 2001 - 2005 without naming a field, so the branch and the degree line are JIIT's own record. No photo is on record.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/chhavi-agarwal-3831667"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -1937,10 +1958,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:51:58+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Chirag Gupta",
@@ -2352,8 +2373,8 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -3433,18 +3454,25 @@
   "name": "Mitesh Kumar Bizoara",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Lead - India Marketing",
+  "company": "Royal Enfield",
+  "location": "Gurugram, Haryana, India",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEyKEiss8ofkg/profile-displayphoto-scale_400_400/B56Z8yud3iGgAg-/0/1783262470370?e=1799884800&v=beta&t=hHFEEbrPLbNBiIdqG3oPDuoIMXVsP5gYWXHAhI-yuKQ",
+  "photo_source": "licdn",
+  "lat": 28.4595,
+  "lng": 77.0266,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -3452,10 +3480,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:11+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Mohit Kalra",
@@ -3543,16 +3571,23 @@
   "name_inferred": false,
   "role": "",
   "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "location": "Vienna, Austria",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/mrunalmoghe",
+  "profile_url": "https://www.linkedin.com/in/mrunalmoghe/",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 0.0,
+  "lng": 0.0,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Computer Engineering. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their own LinkedIn profile on 23 December 2026. The most recent role, MERKUR BETS Sports Betting, is listed as January 2025 to May 2026 and is not marked as present, so no current role is recorded. The positions below are from the same profile; the degree line is JIIT's own record.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/mrunalmoghe/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -3560,10 +3595,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T11:07:48+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
  },
  {
   "name": "Mudit Tiwari",
@@ -3921,18 +3956,25 @@
   "name": "Parikh Jashan Shirish",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Senior Software Development Engineer",
+  "company": "Amazon",
+  "location": "Kirkland, Washington, United States",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/jashanparikh",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/jashanparikh/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHByjlwc3YEBg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1517748186513?e=1799884800&v=beta&t=BVb2Pzht1NgI3Sa3O-9TN7Cb_dg2-QOeWm96-LVevxM",
+  "photo_source": "licdn",
+  "lat": 0.0,
+  "lng": 0.0,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/jashanparikh/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -3940,10 +3982,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:51:58+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
  },
  {
   "name": "Partha Pratim Nayak",
@@ -4703,8 +4745,8 @@
    }
   ],
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -4783,18 +4825,25 @@
   "name": "Ravesh Rahul",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Portfolio Manager (Associate Director)",
+  "company": "Capgemini",
+  "location": "Henrico, Virginia, United States",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://www.linkedin.com/in/ravesh-r-b7876212",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/ravesh-r-b7876212/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQFRmkdOswQEdg/profile-displayphoto-scale_400_400/B4EZ3MWHdOJUAg-/0/1777249845629?e=1799884800&v=beta&t=83BUuWhuCd5baFLYvvWF3W26aPCBaKMSQJwjCywXg8E",
+  "photo_source": "licdn",
+  "lat": 0.0,
+  "lng": 0.0,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Their public LinkedIn profile, under the name Ravesh R., puts them at Capgemini in Virginia in QA and automation work, with the career starting in September 2005; a freelancer.com profile under the same name gives Jaypee University of Information Technology, 2001 - 2005, B.Tech. JIIT's own list of the 2001-2005 batch gives this name and this branch. No city and no photo are recorded.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/ravesh-r-b7876212/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -4802,10 +4851,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Ravi Solanki",
@@ -4876,18 +4925,25 @@
   "name": "Robin Singh",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Embedded Software Engineer",
+  "company": "Siemens",
+  "location": "Erlangen, Bavaria, Germany",
   "branch": "Computer Science",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/robin-singh-2b0bb04",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 49.5892,
+  "lng": 10.9812,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Computer Science. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/robin-singh-2b0bb04"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -4895,10 +4951,10 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Rohit Rawat",
@@ -4935,8 +4991,8 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
@@ -5016,8 +5072,8 @@
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
   "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
+  "status": "out_of_date",
+  "status_label": "Out of date",
   "last_source": ""
  },
  {
@@ -5302,18 +5358,25 @@
   "name": "Shachi Shukla",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Founder",
+  "company": "TVAM by Titiksha",
+  "location": "Pune Division, Maharashtra, India",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/shachi-shukla",
+  "profile_url": "https://www.linkedin.com/in/shachi-shukla/",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 17.8079,
+  "lng": 74.5932,
+  "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/shachi-shukla/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -5321,10 +5384,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T11:00:50+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Shashank Gupta",
@@ -6138,16 +6201,23 @@
   "name_inferred": false,
   "role": "",
   "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "location": "Noida, Uttar Pradesh, India",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/vaibhav-srivastava-ab675818",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 28.5355,
+  "lng": 77.391,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the city, and the positions and schools below. No position is running now; the most recent ended in September 2009.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/vaibhav-srivastava-ab675818"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6155,27 +6225,34 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Valy Kumar Dwivdei",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "SAP Principal SDET",
+  "company": "REI",
+  "location": "Bellevue, Washington, United States",
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/valy-dwivedi",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/valy-dwivedi/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQEvx5tjQus5XQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1631481979543?e=1799884800&v=beta&t=SRPRMrihgu8-ffqunRGYEdTZukSQl8WcLbGYelDWNb4",
+  "photo_source": "licdn",
+  "lat": 47.6144,
+  "lng": -122.1923,
+  "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile shows the name as Valy Dwivedi; the row keeps the name JIIT's record gives.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/valy-dwivedi/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6183,10 +6260,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T11:00:50+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Vani",
@@ -6220,18 +6297,25 @@
   "name": "Varun Akurathi",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Senior Engineering Manager",
+  "company": "eClinicalWorks",
+  "location": "Worcester County, Massachusetts, United States",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://linkedin.com/in/varunakurathi",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 42.3706,
+  "lng": -71.8677,
+  "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/varunakurathi"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6239,10 +6323,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T10:52:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Varun Mahajan",
@@ -6340,18 +6424,25 @@
   "name": "Ved Praveen Arya",
   "name_note": "",
   "name_inferred": false,
-  "role": "",
-  "company": "Not stated on the record",
-  "location": "Not stated on the record",
+  "role": "Vice President",
+  "company": "Galaxy",
+  "location": "New York City Metropolitan Area",
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/parecejiit",
+  "profile_url": "https://www.linkedin.com/in/parecejiit/",
   "photo_url": "",
   "photo_source": "profile-link",
+  "lat": 40.7128,
+  "lng": -74.006,
+  "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. No current role or city is recorded here yet, and no photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile shows the name as Ved Parveen Arya; the row keeps the spelling JIIT's record gives.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/parecejiit/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6359,10 +6450,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T11:00:50+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Vibhas Kumar",
@@ -6428,8 +6519,8 @@
   "lng": -122.3321,
   "region_pin": false,
   "updated_at": "2026-12-21T15:54:38+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": ""
  },
  {
@@ -6524,8 +6615,8 @@
    }
   ],
   "updated_at": "2026-12-22T13:18:58+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
+  "status": "unverified",
+  "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
