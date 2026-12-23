@@ -13284,7 +13284,7 @@
   {
    "name": "Ravesh Rahul",
    "status": "confirmed",
-   "url": "https://www.linkedin.com/in/ravesh-r-b7876212",
+   "url": "https://www.linkedin.com/in/ravesh-r-b7876212/",
    "branch": "Electronics and Communication",
    "current": {
     "co": "Capgemini",
@@ -13354,6 +13354,47 @@
      "field": "",
      "from": "2014-08",
      "to": "2016-12"
+    },
+    {
+     "kind": "work",
+     "co": "SRS Teksoft Inc",
+     "qual": "Senior QA Engineer",
+     "field": "",
+     "from": "2013-10",
+     "to": "2014-08"
+    },
+    {
+     "kind": "work",
+     "co": "1E",
+     "qual": "Senior Quality Analyst Engineer",
+     "field": "",
+     "from": "2008-05",
+     "to": "2013-09"
+    },
+    {
+     "kind": "work",
+     "co": "SAIC",
+     "qual": "Software Test Engineer",
+     "field": "",
+     "from": "2006-08",
+     "to": "2008-05"
+    },
+    {
+     "kind": "work",
+     "co": "JIL-IT",
+     "qual": "Jr. Consultant Trainee",
+     "field": "",
+     "from": "2005-09",
+     "to": "2006-05"
+    },
+    {
+     "kind": "education",
+     "co": "College of Commerce",
+     "qual": "10+2",
+     "field": "Science",
+     "from": "1999",
+     "to": "2000",
+     "source": "profile"
     },
     {
      "kind": "education",
