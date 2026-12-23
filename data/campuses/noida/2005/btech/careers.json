@@ -12449,11 +12449,11 @@
   {
    "name": "Ankita Agarwal",
    "status": "confirmed",
-   "url": "https://linkedin.com/in/ankita06-agarwal",
+   "url": "https://www.linkedin.com/in/ankita06-agarwal/",
    "branch": "Information Technology",
    "current": {
     "co": "Kore.ai",
-    "from": "2025-01"
+    "from": "2025"
    },
    "timeline": [
     {
@@ -12461,7 +12461,7 @@
      "co": "Kore.ai",
      "qual": "Partner Sales Director",
      "field": "",
-     "from": "2025-01",
+     "from": "2025",
      "to": "now"
     },
     {
@@ -12469,15 +12469,15 @@
      "co": "Cognigy",
      "qual": "Director Technical Alliances",
      "field": "",
-     "from": "2022-01",
-     "to": "2025-12"
+     "from": "2022",
+     "to": "2025"
     },
     {
      "kind": "work",
      "co": "Talendeur Limited",
      "qual": "NED",
      "field": "",
-     "from": "2020-01",
+     "from": "2020",
      "to": "now"
     },
     {
@@ -12485,15 +12485,15 @@
      "co": "Introhive",
      "qual": "Director Strategic Alliances",
      "field": "",
-     "from": "2019-01",
-     "to": "2020-12"
+     "from": "2019",
+     "to": "2020"
     },
     {
      "kind": "work",
      "co": "Tata Consultancy Services",
      "qual": "Global Strategic Alliances Manager",
      "field": "",
-     "from": "2016-01",
+     "from": "2016",
      "to": "2018-08"
     },
     {
@@ -12501,24 +12501,24 @@
      "co": "Tata Consultancy Services",
      "qual": "Sales & Solutions Manager",
      "field": "",
-     "from": "2010-01",
-     "to": "2016-12"
+     "from": "2010",
+     "to": "2016"
     },
     {
      "kind": "work",
      "co": "Tata Consultancy Services",
      "qual": "Innovation Lead",
      "field": "",
-     "from": "2008-01",
-     "to": "2010-12"
+     "from": "2008",
+     "to": "2010"
     },
     {
      "kind": "work",
      "co": "TCS",
      "qual": "Application Developer",
      "field": "",
-     "from": "2006-01",
-     "to": "2008-12"
+     "from": "2006",
+     "to": "2008"
     },
     {
      "kind": "education",
@@ -12526,7 +12526,7 @@
      "qual": "Executive Leadership Programme",
      "field": "",
      "from": "2020",
-     "to": "2020",
+     "to": "",
      "source": "profile"
     },
     {
@@ -12536,6 +12536,15 @@
      "field": "",
      "from": "2012",
      "to": "2014",
+     "source": "profile"
+    },
+    {
+     "kind": "education",
+     "co": "Seth M. R. Jaipuria School",
+     "qual": "Secondary Education",
+     "field": "",
+     "from": "1992",
+     "to": "2001",
      "source": "profile"
     },
     {
