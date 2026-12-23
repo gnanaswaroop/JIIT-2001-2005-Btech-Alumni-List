@@ -16,6 +16,10 @@ You do not need a pull request. Use **Edit** or **Fix this info** on the site; i
 
 If you are not on the trusted list and your pull request adds or changes a person, fill in their LinkedIn profile link (`profile_url`, a `linkedin.com/in/` address). The review asks for it if it is missing.
 
+## Keeping details up to date
+
+Take a person's details from their LinkedIn profile as it reads now, not from a third-party profile viewer or an old copy. A current job is not required: if their last job has ended, or they are between jobs, record it that way, with the end date, and leave the current role and company empty.
+
 ## What never goes in
 
 - Phone numbers, of any kind
