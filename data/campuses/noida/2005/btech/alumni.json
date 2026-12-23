@@ -8901,57 +8901,107 @@
   "last_source": ""
  },
   {
-    "id": "3fgiy4z1k9",
-    "name": "Jyoti Gupta",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "HCL Comnet, Noida",
-    "location": "Not stated on the record",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "HCL Comnet Limited",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "3fgiy4z1k9",
+  "name": "Jyoti Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "Lead Software Engineer",
+  "company": "CareFirst BlueCross BlueShield",
+  "location": "Fairfax, Virginia, United States",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/jyoti-gupta-2841a016/",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. The career above comes from their LinkedIn profile, which begins at Thomson Reuters in 2006.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/jyoti-gupta-2841a016/"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "out_of_date_note": "2005 record, not current",
+  "career_status": "confirmed",
+  "current": {
+    "co": "CareFirst BlueCross BlueShield",
+    "from": "2023-09"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "CareFirst BlueCross BlueShield",
+      "qual": "Lead Software Engineer",
+      "field": "",
+      "from": "2023-09",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Leidos",
+      "qual": "Senior Software Developer",
+      "field": "",
+      "from": "2016-08",
+      "to": "2023-09"
+    },
+    {
+      "kind": "work",
+      "co": "Lockheed Martin",
+      "qual": "Business Appl Prgrmr Sr",
+      "field": "",
+      "from": "2010-10",
+      "to": "2016-08"
+    },
+    {
+      "kind": "work",
+      "co": "Vanguard",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2010-03",
+      "to": "2010-10"
+    },
+    {
+      "kind": "work",
+      "co": "Glaxo Smith Cline",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2009-01",
+      "to": "2010-03"
+    },
+    {
+      "kind": "work",
+      "co": "Thomson Reuters",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2006-03",
+      "to": "2009-01"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:55:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/jyoti-gupta-2841a016/",
+  "lat": 38.8462,
+  "lng": -77.3064,
+  "region_pin": false
+},
   {
     "id": "rfnq8mue68",
     "name": "Jyoti Saini",
