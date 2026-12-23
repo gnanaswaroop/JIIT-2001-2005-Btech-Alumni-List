@@ -8,8 +8,7 @@ that row. Nothing is typed by hand and the field stays right as the data moves.
 status is derived from the row itself:
   verified     a branch, a LinkedIn profile URL, and a current role or a job
                history whose last job has ended
-  unverified   a current role, but no LinkedIn profile or no branch
-  out_of_date  no current role, and no ended job history with a profile
+  unverified   everything else, shown as "Not verified"
 """
 import json
 import re
@@ -133,8 +132,7 @@ def status_for(row):
 
     A row is verified when it has a branch, a LinkedIn profile URL and up to date
     career details: a current role, or a job history whose last job has ended.
-    A link on its own is not enough. Of the rest, a row with a current role is
-    unverified, and a row without one is out of date.
+    A link on its own is not enough. Every other row is not verified.
     """
     role = (row.get("role") or "").strip()
     if role.startswith(("Not stated", "Not shown", "Not named")):
@@ -152,9 +150,7 @@ def status_for(row):
     linked = "linkedin.com/in/" in (row.get("profile_url") or "").lower()
     if linked and (row.get("branch") or "").strip() and (role or ended):
         return "verified", "Verified"
-    if role:
-        return "unverified", "Unverified"
-    return "out_of_date", "Out of date"
+    return "unverified", "Not verified"
 
 
 def row_spans(text):
