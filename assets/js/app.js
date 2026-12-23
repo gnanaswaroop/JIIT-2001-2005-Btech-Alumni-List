@@ -1282,6 +1282,25 @@ function initShare(root) {
 }
 initShare(document);
 
+// A profile has to be a linkedin.com/in address; anything else is refused rather
+// than sent as a link that cannot be used. Links copied from LinkedIn carry
+// tracking parameters, so only the address is kept.
+var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
+
+function tidyProfile(value) {
+    var v = value.trim().replace(/\s+/g, '').replace(/[?#].*$/, '');
+    if (!v) return '';
+    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    return v.replace(/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com/i, 'https://www.linkedin.com');
+}
+
+function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+}
+
 // The Instinct mailbox that takes corrections. It is put together here from
 // pieces, so the address is not written anywhere in the page.
 function correctionAddress() {
@@ -1452,6 +1471,146 @@ function initFixInfo(root) {
     });
 }
 initFixInfo(document);
+
+// The directory's Edit link lands on a person's page with ?edit=1. The fields
+// open there, on the record they change, and the message is composed and sent
+// from that page: nothing is edited inside the list any more.
+function initPersonEdit() {
+    var section = document.getElementById('person-edit');
+    if (!section) return;
+    if (new URLSearchParams(window.location.search).get('edit') !== '1') return;
+
+    var name = section.getAttribute('data-name') || '';
+    var batch = section.getAttribute('data-batch') || '';
+    var back = section.getAttribute('data-back') || '/';
+    var branches = (section.getAttribute('data-branches') || '').split('|').filter(Boolean);
+    var labels = {};
+    (section.getAttribute('data-branch-labels') || '').split('|').forEach(function (pair) {
+        var cut = pair.indexOf('=');
+        if (cut > 0) labels[pair.slice(0, cut)] = pair.slice(cut + 1);
+    });
+
+    var form = element('form', 'edit-form');
+    form.noValidate = true;
+    var fields = element('div', 'edit-fields');
+
+    function control(label, key, value, node) {
+        var wrap = element('div', 'edit-field');
+        var tag = element('label', '', label);
+        node.id = 'person-edit-' + key;
+        tag.htmlFor = node.id;
+        node.setAttribute('data-key', key);
+        node.setAttribute('data-was', value);
+        node.value = value;
+        wrap.appendChild(tag);
+        wrap.appendChild(node);
+        return wrap;
+    }
+    function text(placeholder) {
+        var input = element('input', 'search');
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.maxLength = 200;
+        if (placeholder) input.placeholder = placeholder;
+        return input;
+    }
+    var pick = element('select', 'select');
+    [''].concat(branches).forEach(function (value) {
+        var option = element('option', '', value ? (labels[value] || value) : 'Not recorded');
+        option.value = value;
+        pick.appendChild(option);
+    });
+
+    fields.appendChild(control('Role', 'Role', section.getAttribute('data-role') || '', text()));
+    fields.appendChild(control('Company', 'Company', section.getAttribute('data-company') || '', text()));
+    fields.appendChild(control('Location', 'Location', section.getAttribute('data-location') || '', text()));
+    fields.appendChild(control('Branch', 'Branch', section.getAttribute('data-branch') || '', pick));
+    fields.appendChild(control('LinkedIn profile', 'Profile', section.getAttribute('data-profile') || '', text('linkedin.com/in/…')));
+    form.appendChild(fields);
+
+    var note = element('textarea', 'review-note');
+    note.maxLength = 500;
+    form.appendChild(control('Anything else?', 'Note', '', note));
+
+    var actions = element('div', 'edit-actions');
+    var send = element('button', 'btn', 'Open email');
+    send.type = 'submit';
+    var close = element('button', 'btn btn-ghost', 'Close');
+    close.type = 'button';
+    actions.appendChild(send);
+    actions.appendChild(close);
+    form.appendChild(actions);
+
+    var hint = 'Open email writes your change into your own mail app, addressed to the list\u2019s maintainer. Nothing is saved on this site.';
+    var said = element('p', 'edit-status', hint);
+    said.setAttribute('aria-live', 'polite');
+    form.appendChild(said);
+    var help = element('button', 'fix-help', "Didn't open your mail app?");
+    help.type = 'button';
+    help.hidden = true;
+    form.appendChild(help);
+
+    function changes() {
+        var lines = [];
+        Array.prototype.forEach.call(form.querySelectorAll('[data-key]'), function (input) {
+            var key = input.getAttribute('data-key');
+            var value = input.value.trim();
+            if (value === input.getAttribute('data-was')) return;
+            if (key === 'Note') { lines.push('  Should say: ' + value); return; }
+            if (key === 'Profile' && value) value = tidyProfile(value);
+            lines.push('  ' + key + ': ' + (value || (key === 'Branch' ? '(not recorded)' : '(remove)')));
+        });
+        return lines;
+    }
+    function message() {
+        var now = [section.getAttribute('data-branch') || 'branch not recorded']
+            .concat([section.getAttribute('data-role'), section.getAttribute('data-company'), section.getAttribute('data-location')].filter(Boolean))
+            .join(' | ');
+        return ['Correction for ' + batch, '', 'Needs a change:', '- ' + name + ' (' + now + ')'].concat(changes()).join('\n');
+    }
+    function badProfile() {
+        var input = form.querySelector('[data-key="Profile"]');
+        var value = input.value.trim();
+        return value && value !== input.getAttribute('data-was') && !PROFILE.test(tidyProfile(value));
+    }
+
+    section.appendChild(form);
+    section.hidden = false;
+    var first = form.querySelector('input, select');
+    if (first) first.focus();
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        said.hidden = false;
+        if (badProfile()) {
+            said.textContent = 'A profile has to be a linkedin.com/in address. Fix it or clear it.';
+            form.querySelector('[data-key="Profile"]').focus();
+            return;
+        }
+        if (!changes().length) { said.textContent = 'Nothing has changed yet.'; return; }
+        var subject = 'Correction: ' + name + ', ' + batch;
+        var body = message();
+        said.textContent = 'Opening your mail app. Send the email from there.';
+        help.hidden = false;
+        tryMail('mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), subject, body, said, form);
+    });
+    help.addEventListener('click', function () {
+        said.hidden = false;
+        if (!changes().length) { said.textContent = 'Nothing has changed yet.'; return; }
+        showMailFallback('Correction: ' + name + ', ' + batch, message(), said, form);
+    });
+    form.addEventListener('input', function (event) {
+        if (event.target.classList.contains('fix-fallback-text')) return;
+        said.hidden = false;
+        said.textContent = hint;
+        Array.prototype.forEach.call(form.querySelectorAll('.fix-fallback'), function (box) { box.remove(); });
+    });
+    close.addEventListener('click', function () {
+        if (window.history.length > 1 && document.referrer.indexOf(location.host) !== -1) window.history.back();
+        else window.location.href = back;
+    });
+}
+initPersonEdit();
 
 // Photo lightbox: a thumbnail opens larger over the page, and the page stays
 // where it was. The thumbnail is a button, so a click never follows a link.
@@ -1668,25 +1827,6 @@ initLightbox(document);
     // Some mail apps cut or refuse a long mailto link, so past this the message
     // is copied for the sender to paste instead.
     var MAX_LINK = 1900;
-
-    // A profile has to be a linkedin.com/in address; anything else is refused
-    // here rather than sent as a link we cannot use.
-    var PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_.%]+\/?$/i;
-
-    function tidyProfile(value) {
-        // Links copied from LinkedIn carry tracking parameters; only the address matters.
-        var v = value.trim().replace(/\s+/g, '').replace(/[?#].*$/, '');
-        if (!v) return '';
-        if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-        return v.replace(/^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com/i, 'https://www.linkedin.com');
-    }
-
-    function element(tag, className, text) {
-        var node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text) node.textContent = text;
-        return node;
-    }
 
     // What the filters left, said beside them. One place, so a row that a
     // refused save brings back into view is counted too.
@@ -1941,7 +2081,9 @@ initLightbox(document);
         });
     }
 
-    list.addEventListener('click', function (event) {
+    // Only the review page edits in place. In the directory the Edit control is a
+    // link to the person's page, and the fields open there.
+    if (review) list.addEventListener('click', function (event) {
         var open = event.target.closest('.edit-open');
         if (!open) return;
         var row = open.closest('.row');
@@ -1953,7 +2095,7 @@ initLightbox(document);
         if (!form.hidden) form.querySelector('input').focus();
     });
 
-    Array.prototype.forEach.call(list.querySelectorAll('.edit-open'), function (button) { button.hidden = false; });
+    if (review) Array.prototype.forEach.call(list.querySelectorAll('.edit-open'), function (button) { button.hidden = false; });
 
     // The review page's own search and branch filter.
     if (review) {
