@@ -5978,46 +5978,92 @@
  },
   {
     "id": "6s3reozven",
-    "name": "Devayani Singh",
-    "name_note": "",
+    "name": "Devyani Singh",
+    "name_note": "Their LinkedIn address is devyani-singh-thakur, but the name is Devyani Singh; the row follows the name. Earlier recorded as Devayani Singh, and the old address redirects here.",
     "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
+    "role": "Manager",
+    "company": "EY",
+    "location": "Canada",
     "branch": "Information Technology",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+    "profile_url": "https://www.linkedin.com/in/devyani-singh-thakur/",
+    "photo_url": "/photos/6s3reozven.jpg",
+    "photo_source": "licdn",
+    "lat": 0,
+    "lng": 0,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "",
     "sources": [
       {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/devyani-singh-thakur/"
       }
     ],
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "EY",
+      "from": "2023-03"
+    },
     "timeline": [
+      {
+        "kind": "work",
+        "co": "EY",
+        "qual": "Manager",
+        "field": "",
+        "from": "2023-03",
+        "to": "2026-08"
+      },
+      {
+        "kind": "work",
+        "co": "Accenture",
+        "qual": "Associate Manager",
+        "field": "",
+        "from": "2022-06",
+        "to": "2022-10"
+      },
+      {
+        "kind": "work",
+        "co": "Deloitte",
+        "qual": "Senior Consultant",
+        "field": "",
+        "from": "2021-06",
+        "to": "2022-06"
+      },
+      {
+        "kind": "work",
+        "co": "EY",
+        "qual": "Senior Consultant",
+        "field": "",
+        "from": "2019-07",
+        "to": "2021-06"
+      },
+      {
+        "kind": "work",
+        "co": "Accenture",
+        "qual": "Application Development Team Lead",
+        "field": "",
+        "from": "2015-04",
+        "to": "2019-06"
+      },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
-        "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
+        "field": "",
+        "from": "",
+        "to": "",
         "source": "record",
         "closing": true
       }
     ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T17:45:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/devyani-singh-thakur/"
  },
   {
     "id": "5gwldy76nn",
