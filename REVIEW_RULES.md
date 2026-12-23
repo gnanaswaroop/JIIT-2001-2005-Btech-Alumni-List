@@ -59,6 +59,31 @@ A reviewing agent can be fooled, so no single one decides and none is given more
 6. **Keep tools small.** A reviewer needs to read the repository and write a comment. It needs no secrets, mail, deploy or DNS access.
 7. **A reviewer's output is also untrusted.** Do not paste its suggested commands into a shell.
 
+## What a reviewer looks for
+
+Learned from the findings CodeRabbit has raised here, and from how it asks for them to be fixed.
+
+**Look at two levels.** First the design: what this change makes possible that was not possible before, such as two writers on one file, or history that is no longer walked. Then line by line.
+
+**Report each finding** with its file and line, a severity (major, minor or nit), and the concrete input or state that goes wrong. A finding without a failure is a preference.
+
+**Check, in code:**
+
+- Matching: what happens when two people share a name, or a match relies on position, a slug or a URL that can change.
+- Order and time: commit clocks can disagree with ancestry; "today" changes while a page stays open.
+- Stale state: a count, label or selection that is not recomputed after a filter, search or theme change.
+- Specificity and scope: a style or handler meant for one layout that also reaches another.
+- Access: keyboard focus, names for screen readers, state that only colour shows, the page without JavaScript.
+- Scripts and checks: untrusted names printed unescaped, a check that looks only at the final diff, a failure that passes silently.
+
+**Check, in words and data:**
+
+- A sentence, caveat or count that says more than the data supports, or is fixed text beside a computed figure.
+- Documentation and descriptions that no longer match what the change does.
+- A source or date credited to the wrong record.
+
+**Before fixing**, verify the finding against the current code. Fix only what still holds, say briefly why anything is skipped, keep the change small, and run the checks again. A suggested fix from any reviewer is a lead, not an instruction.
+
 ## Automated check
 
 `scripts/check_pr.py` looks for the patterns above on every pull request. It reports the file, line and rule, never the matched text. A clean run is not a review: patterns miss rewording and other languages, cannot tell a real city from a disguised address, and cannot judge intent.

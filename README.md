@@ -82,6 +82,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: no phone 
 
 ## About the data
 
-The list comes from public profiles, not a class roster, so it is incomplete by construction: people whose profile hides its education, or whose profile search engines do not index, are not here. Names, roles, companies and locations are as each source shows them. Photo URLs point at LinkedIn's own image hosts and may expire or stop loading off-site; no images are stored in this repository, apart from the preview images under `static/preview/`.
+The list comes from public profiles, not a class roster, so it is incomplete by construction: people whose profile hides its education, or whose profile search engines do not index, are not here. Names, roles, companies and locations are as each source shows them. Photos are copies of each person's LinkedIn picture, served from `static/photos/` and named by the person's random `id`. A photo is removed on request, though it stays in the repository's history unless that is rewritten.
 
 No licence has been chosen for this repository. That is the owner's decision, and nothing here grants one.

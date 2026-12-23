@@ -42,7 +42,7 @@ Leave a date empty when it is not known. Never guess a month or a day.
 - Personal email addresses
 - Dates of birth, government ID numbers, family details or anything else not needed for an alumni directory
 - Links to people-finder or contact-scraping services
-- Images or other files about a person; photos are linked, not copied into the repository
+- Images or other files about a person in your pull request; give the photo link, and the maintainers copy it to `static/photos/`
 
 This also applies to the pull request title, description, comments and commit messages.
 
