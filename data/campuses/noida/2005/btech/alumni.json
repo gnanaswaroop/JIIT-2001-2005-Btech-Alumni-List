@@ -12045,62 +12045,75 @@
   {
     "id": "9yu9e5zip7",
     "name": "Prabhat Mishra",
-    "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
+    "name_note": "The profile displays the name as Prabhat M. Their education is filed under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one; it is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
-    "role": "Not stated on the record",
-    "company": "Not stated on the record",
-    "location": "Herndon, Virginia, United States",
+    "role": "Director, Software Engineering | Search | Agentic",
+    "company": "Lowe's Companies, Inc.",
+    "location": "Charlotte, North Carolina, United States",
     "branch": "Electronics and Communication",
     "branch_manual": "",
     "branch_source": "profile",
-    "profile_url": "https://www.linkedin.com/in/prabhat-mishra-6920a17",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "lat": 38.9696,
-    "lng": -77.3861,
+    "profile_url": "https://www.linkedin.com/in/prabhat-m-abb43b5/",
+    "photo_url": "/photos/9yu9e5zip7.jpg",
+    "photo_source": "licdn",
+    "lat": 35.2271,
+    "lng": -80.8431,
     "region_pin": false,
     "no_profile": false,
-    "caveat": "",
-    "sources": [],
+    "caveat": "Career from their LinkedIn profile, which gives Lowe's from July 2021 with the earlier roles before it. The profile lists Jaypee University of Information Technology for the degree and does not state a branch; the branch on this row comes from the placement record. The coordinates are the city of their current role, Charlotte, not a home address.",
+    "sources": [
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/prabhat-m-abb43b5/"
+      }
+    ],
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
     "career_status": "confirmed",
     "current": {
-      "co": "Publicis Sapient",
-      "from": "2006-03"
+      "co": "Lowe's Companies, Inc.",
+      "from": "2021-07"
     },
     "timeline": [
       {
         "kind": "work",
-        "co": "Publicis Sapient",
-        "qual": "",
+        "co": "Lowe's Companies, Inc.",
+        "qual": "Director, Software Engineering | Search | Agentic",
         "field": "",
-        "from": "2006-03",
+        "from": "2021-07",
         "to": "now"
       },
       {
         "kind": "work",
-        "co": "Tejas Networks",
-        "qual": "",
+        "co": "Publicis Sapient",
+        "qual": "Senior Manager, Software Engineering | Search | Retail | E-Commerce",
+        "field": "",
+        "from": "2018-01",
+        "to": "2021-07"
+      },
+      {
+        "kind": "work",
+        "co": "Publicis Sapient",
+        "qual": "Manager, Software Engineering | Search | Retail | E-Commerce",
+        "field": "",
+        "from": "2013-01",
+        "to": "2018-01"
+      },
+      {
+        "kind": "work",
+        "co": "Sapient",
+        "qual": "Senior Software Engineer | Search and Browse",
+        "field": "",
+        "from": "2009-01",
+        "to": "2013-01"
+      },
+      {
+        "kind": "work",
+        "co": "SapientNitro",
+        "qual": "Software Engineer",
         "field": "",
         "from": "2006-01",
-        "to": "2006-02"
-      },
-      {
-        "kind": "work",
-        "co": "Visuals Art",
-        "qual": "",
-        "field": "",
-        "from": "2005-06",
-        "to": "2006-01"
-      },
-      {
-        "kind": "work",
-        "co": "Tata Teleservices Ltd",
-        "qual": "",
-        "field": "",
-        "from": "2005-01",
-        "to": "2005-05"
+        "to": "2008-12"
       },
       {
         "kind": "education",
@@ -12113,10 +12126,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:29:07+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "6f6tjos71j",
