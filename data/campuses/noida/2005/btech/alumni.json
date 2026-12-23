@@ -6076,52 +6076,115 @@
     "name": "Dheeraj Gupta",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "vCustomer",
-    "location": "Not stated on the record",
+    "role": "Enterprise Architect",
+    "company": "SAP",
+    "location": "Dubai, United Arab Emirates",
     "branch": "Electronics and Communication",
     "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists HCL Technologies, Noida. No profile or photo is on record; there is no address on the record.",
+    "branch_source": "profile",
+    "profile_url": "https://www.linkedin.com/in/dheerajsap/",
+    "photo_url": "/photos/lubjvik68c.jpg",
+    "photo_source": "licdn",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "",
     "sources": [
       {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/dheerajsap/"
       }
     ],
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
     "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "SAP",
+      "from": "2023-08"
+    },
     "timeline": [
       {
-        "kind": "record",
-        "co": "vCustomer",
-        "qual": "",
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Enterprise Architect",
         "field": "",
-        "from": "",
-        "to": ""
+        "from": "2023-08",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Enterprise Architect",
+        "field": "",
+        "from": "2021-01",
+        "to": "2023-08"
+      },
+      {
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Platinum Principal",
+        "field": "",
+        "from": "2017",
+        "to": "2021-10"
+      },
+      {
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Principal",
+        "field": "",
+        "from": "2013-01",
+        "to": "2017"
+      },
+      {
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Senior Business Processes Consultant",
+        "field": "",
+        "from": "2010-10",
+        "to": "2012-12"
+      },
+      {
+        "kind": "work",
+        "co": "SAP",
+        "qual": "Business Consultant",
+        "field": "",
+        "from": "2007-06",
+        "to": "2010-09"
+      },
+      {
+        "kind": "work",
+        "co": "HCL Technologies",
+        "qual": "Business Consultant Trainee",
+        "field": "",
+        "from": "2005-06",
+        "to": "2007-05"
+      },
+      {
+        "kind": "education",
+        "co": "Northwestern University - Kellogg School of Management",
+        "qual": "Executive Education",
+        "field": "Finance, General",
+        "from": "2012",
+        "to": "2012",
+        "source": "profile"
       },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
-        "field": "Electronics and Communication",
+        "field": "ECE",
         "from": "2001",
         "to": "2005",
         "source": "record",
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:37:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/dheerajsap/"
  },
   {
     "id": "rc4idvf79d",
