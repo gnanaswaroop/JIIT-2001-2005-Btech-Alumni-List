@@ -20,7 +20,7 @@
       {{- /* A verified card is taken as correct, so it is offered no correction,
              with one exception: a verified row that is missing a branch or a
              profile link is incomplete, so it stays open to a correction too.
-             Everything else, whether the record is out of date or unverified,
+             Every record that is not verified
              is open to a correction and listed on the review page. */ -}}
       {{- $needsReview := or (ne .status "verified") (not .profile_url) (not .branch_group) -}}
       {{- $people = $people | append (merge . (dict "needsReview" $needsReview "slug" $slug "course" $cid "course_label" $c.course.label "headerCurrent" $headerCurrent)) -}}
