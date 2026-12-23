@@ -3452,15 +3452,19 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "profile_url": "https://www.linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEyKEiss8ofkg/profile-displayphoto-scale_400_400/B56Z8yud3iGgAg-/0/1783262470370?e=1799884800&v=beta&t=hHFEEbrPLbNBiIdqG3oPDuoIMXVsP5gYWXHAhI-yuKQ",
+  "photo_source": "licdn",
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Electronics and Communication. JIIT's own list of the 2001-2005 batch gives this name and this branch. Current role, company and city are read from the same public profile on 23 December 2026, and the positions and schools below come from the same read. No photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -3468,10 +3472,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-23T02:31:59+05:30",
+  "updated_at": "2026-12-23T09:53:47+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Mohit Kalra",
