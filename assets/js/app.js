@@ -1289,6 +1289,93 @@ function correctionAddress() {
     return parts[0] + '@' + parts.slice(1).join('.');
 }
 
+// A mail link only opens something when the machine has a mail app set up. When
+// none answers, the page keeps its focus; the message is then put on the page,
+// ready to copy, with the address it goes to written out beside it.
+var mailHandedOff = false;
+var sending = false;
+window.addEventListener('blur', function () { mailHandedOff = true; });
+document.addEventListener('visibilitychange', function () {
+    if (document.hidden) mailHandedOff = true;
+});
+
+// Opening a mail link can fire beforeunload; that is not leaving the page.
+function openMail(href) {
+    sending = true;
+    window.location.href = href;
+    window.setTimeout(function () { sending = false; }, 1000);
+}
+
+function mailText(subject, body) {
+    return 'To: ' + correctionAddress() + '\nSubject: ' + subject + '\n\n' + body;
+}
+
+function mailFallback(home) {
+    var box = home.querySelector('.fix-fallback');
+    if (box) return box;
+    box = document.createElement('div');
+    box.className = 'fix-fallback';
+    box.hidden = true;
+    var note = document.createElement('p');
+    note.className = 'fix-fallback-note';
+    var address = document.createElement('p');
+    address.className = 'fix-fallback-address';
+    address.textContent = correctionAddress();
+    var text = document.createElement('textarea');
+    text.className = 'fix-fallback-text';
+    text.rows = 10;
+    text.readOnly = true;
+    text.setAttribute('aria-label', 'The message, ready to copy');
+    var actions = document.createElement('div');
+    actions.className = 'fix-fallback-actions';
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn fix-copy';
+    copy.textContent = 'Copy message';
+    copy.addEventListener('click', function () {
+        var failed = function () { text.focus(); text.select(); copy.textContent = 'Select it and copy'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text.value).then(function () { copy.textContent = 'Copied'; }, failed);
+        } else {
+            failed();
+        }
+    });
+    actions.appendChild(copy);
+    box.appendChild(note);
+    box.appendChild(address);
+    box.appendChild(text);
+    box.appendChild(actions);
+    // Right under the control that asked for it, not at the end of a long card.
+    var anchor = home.querySelector('.fix-help');
+    if (anchor) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else home.appendChild(box);
+    return box;
+}
+
+function showMailFallback(subject, body, said, home) {
+    var box = mailFallback(home);
+    box.querySelector('.fix-fallback-note').textContent =
+        'Your mail app did not open. Copy the message and send it from your own mail to:';
+    box.querySelector('.fix-fallback-text').value = mailText(subject, body);
+    box.querySelector('.fix-copy').textContent = 'Copy message';
+    box.hidden = false;
+    if (said) said.textContent = 'Your mail app did not open. The message is below, ready to copy, and it goes to ' + correctionAddress() + '.';
+    if (box.getBoundingClientRect().bottom > window.innerHeight) box.scrollIntoView({ block: 'nearest' });
+    return box;
+}
+
+// The mail link is still tried first: where a mail app answers, it opens and the
+// page loses its focus. If the page is still here a moment later, nothing took it.
+function tryMail(href, subject, body, said, home) {
+    mailHandedOff = false;
+    openMail(href);
+    window.setTimeout(function () {
+        if (mailHandedOff || document.hidden) return;
+        if (document.hasFocus && !document.hasFocus()) return;
+        showMailFallback(subject, body, said, home);
+    }, 1200);
+}
+
 // "Fix this info": opens a correction mail to Instinct with the row's details
 // already filled in, so the sender only has to say what should change.
 function initFixInfo(root) {
@@ -1325,6 +1412,32 @@ function initFixInfo(root) {
             'Send as many corrections as you like in one message, and you can come back to this page any time for more.';
         var subject = 'Correction for ' + name;
         link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+        // The message is reachable even when no mail app takes the link: a line
+        // that says so, a control that asks for the copy, and the fallback itself.
+        var actions = link.parentNode;
+        var home = actions.parentNode;
+        var said = home.querySelector('.fix-status');
+        if (!said) {
+            said = document.createElement('p');
+            said.className = 'fix-status';
+            said.setAttribute('aria-live', 'polite');
+            home.insertBefore(said, actions.nextSibling);
+        }
+        var help = home.querySelector('.fix-help');
+        if (!help) {
+            help = document.createElement('button');
+            help.type = 'button';
+            help.className = 'fix-help';
+            help.textContent = "Didn't open your mail app?";
+            home.insertBefore(help, said.nextSibling);
+        }
+        help.addEventListener('click', function () {
+            showMailFallback(subject, body, said, home);
+        });
+        link.addEventListener('click', function () {
+            tryMail(link.getAttribute('href'), subject, body, said, home);
+        });
     });
 }
 initFixInfo(document);
@@ -1575,7 +1688,7 @@ initLightbox(document);
     }
 
     function dropCopies() {
-        Array.prototype.forEach.call(document.querySelectorAll('.by-hand'), function (box) { box.remove(); });
+        Array.prototype.forEach.call(document.querySelectorAll('.by-hand, .fix-fallback'), function (box) { box.remove(); });
         var fallback = document.getElementById('review-fallback');
         if (fallback) fallback.hidden = true;
     }
@@ -1637,6 +1750,17 @@ initLightbox(document);
         var said = element('p', 'edit-status', hint);
         said.setAttribute('aria-live', 'polite');
         form.appendChild(said);
+        var help = element('button', 'fix-help', "Didn't open your mail app?");
+        help.type = 'button';
+        form.appendChild(help);
+        help.addEventListener('click', function () {
+            if (refuseBadProfiles([row], said)) return;
+            if (!changes(row).length) {
+                said.textContent = 'Nothing has changed yet.';
+                return;
+            }
+            showMailFallback('Correction: ' + row.getAttribute('data-name') + ', ' + batch, message([row], 'Correction for ' + batch), said, form);
+        });
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
@@ -1732,7 +1856,7 @@ initLightbox(document);
     }
 
     function full(subject, body) {
-        return 'To: ' + correctionAddress() + '\nSubject: ' + subject + '\n\n' + body;
+        return mailText(subject, body);
     }
 
     // The clipboard is refused in some in-app browsers: show the whole message
@@ -1753,21 +1877,13 @@ initLightbox(document);
         said.textContent = 'Could not copy for you. The message is below, ready to select.';
     }
 
-    // Opening a mail link can fire beforeunload; that is not leaving the page.
-    var sending = false;
-    function openMail(href) {
-        sending = true;
-        window.location.href = href;
-        window.setTimeout(function () { sending = false; }, 1000);
-    }
-
     function send(subject, body, said, home) {
         dropCopies();
         var head = 'mailto:' + correctionAddress() + '?subject=' + encodeURIComponent(subject) + '&body=';
         var link = head + encodeURIComponent(body);
         if (link.length <= MAX_LINK) {
             said.textContent = 'Opening your mail app. Send the email from there.';
-            openMail(link);
+            tryMail(link, subject, body, said, home);
             return;
         }
         copyText(body, function () {

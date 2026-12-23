@@ -649,6 +649,19 @@ html.card-open, html.card-open body { overflow: hidden; }
 .edit-field .select, .edit-field .search { width: 100%; min-width: 0; min-height: 38px; font-size: var(--fs-body); }
 .edit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .edit-status { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+
+/* When no mail app answers a mail link, the composed message is put on the page
+   instead: the whole thing, ready to copy, with the address it goes to beside it. */
+.fix-status { margin: 8px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+.fix-help { margin-top: 6px; padding: 0; font: inherit; font-size: var(--fs-caption); color: var(--ink-3); background: none; border: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+.fix-help:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.fix-fallback { display: grid; gap: 8px; margin-top: 12px; padding: 12px 14px; background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--r-md); }
+.fix-fallback[hidden] { display: none; }
+.fix-fallback-note { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-2); }
+.fix-fallback-address { margin: 0; font-size: var(--fs-body); font-weight: 600; overflow-wrap: anywhere; }
+.fix-fallback-text { width: 100%; min-height: 150px; padding: 9px 12px; font: inherit; font-size: var(--fs-caption); line-height: 1.5; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); resize: vertical; }
+.fix-fallback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fix-fallback-actions .btn { min-height: 36px; }
 .review-note { width: 100%; min-height: 56px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); resize: vertical; }
 @media (max-width: 759px) {
   /* Under 16px, iOS zooms the page when a field is tapped, so every text field a
@@ -872,7 +885,12 @@ html.card-open, html.card-open body { overflow: hidden; }
   #list .row:has(.row-edit) > .row-links { padding-bottom: 26px; }
   /* With the form open the button goes back to the top of the row's own line,
      above the form, and the column stops keeping room for it. */
-  #list .row:has(.edit-form:not([hidden])) > .row-edit { display: block; margin-top: 0; align-self: stretch; }
+  /* An opened form is a band of its own across the row, under everything the row
+     says, so the list moves down by the form's height. The placement is repeated
+     here at #list's weight: the closed-state rule above carries an id and outranks
+     the plain .row rule further up, which is why the fields used to stay squeezed
+     into the Profile column and drawn over the row's own line. */
+  #list .row:has(.edit-form:not([hidden])) > .row-edit { display: block; margin-top: 0; align-self: stretch; grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
   #list .row:has(.edit-form:not([hidden])) > .row-links { padding-bottom: 0; }
 }
 
