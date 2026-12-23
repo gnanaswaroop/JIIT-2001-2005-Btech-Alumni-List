@@ -232,11 +232,29 @@ test('the role and the company never share a line through a dot on a phone', asy
   expect(await strandedDots(page), 'the profile header').toEqual([]);
 });
 
-test('the map card gives the role and the company a line each', async ({ page }) => {
+test('an inline pin click filters the directory and opens no card', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/noida/2005/');
   const pin = page.locator('circle.pin').first();
   await pin.scrollIntoViewIfNeeded();
+  await pin.click({ force: true });
+  // Inline the click narrows the list and leaves the map card alone; the card
+  // belongs to the full screen map, where there is no list behind it.
+  await expect(page.locator('.map-card')).toBeHidden();
+  const chip = (await page.locator('#place-chip-label').textContent()).trim();
+  const people = chip.match(/(\d+) (?:person|people)$/);
+  expect(people, chip).not.toBeNull();
+  const shown = (await page.locator('#shown').textContent()).trim();
+  expect(shown).not.toBe('227');
+  expect(Number(shown.split(' of ')[0]), shown).toBe(Number(people[1]));
+});
+
+test('the map card gives the role and the company a line each', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/noida/2005/');
+  await page.locator('[data-map-full]').click();
+  const pin = page.locator('.map-pin').first();
+  await pin.waitFor();
   await pin.click({ force: true });
   await page.locator('.map-card:not([hidden])').waitFor();
   const lines = await page.locator('.map-card:not([hidden]) .map-card-row').first().evaluate((row) =>
