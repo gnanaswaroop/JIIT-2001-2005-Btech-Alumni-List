@@ -7204,38 +7204,84 @@
   {
     "id": "9g8cqognyb",
     "name": "Gaurav Kumar Gupta",
-    "name_note": "",
+    "name_note": "Their LinkedIn profile displays the name as Gaurav Gupta; the row keeps Gaurav Kumar Gupta so its address does not change.",
     "name_inferred": false,
-    "role": "",
-    "company": "Infogain",
-    "location": "Not stated on the record",
+    "role": "Senior Engineer",
+    "company": "Westpac",
+    "location": "Greater Sydney Area",
     "branch": "Computer Science",
     "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. No profile or photo is on record; there is no address on the record.",
+    "branch_source": "profile",
+    "profile_url": "https://www.linkedin.com/in/gauravkgupta/",
+    "photo_url": "/photos/9g8cqognyb.jpg",
+    "photo_source": "licdn",
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "",
     "sources": [
       {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/gauravkgupta/"
       }
     ],
     "branch_label": "Computer Science",
     "branch_group": "Computer Science",
     "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Westpac",
+      "from": "2023-05"
+    },
     "timeline": [
       {
-        "kind": "record",
-        "co": "Infogain",
-        "qual": "",
+        "kind": "work",
+        "co": "Westpac",
+        "qual": "Senior Engineer",
         "field": "",
-        "from": "",
-        "to": ""
+        "from": "2023-05",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "NAB",
+        "qual": "Senior Java Engineer",
+        "field": "",
+        "from": "2021-10",
+        "to": "2023-05"
+      },
+      {
+        "kind": "work",
+        "co": "Macquarie Group",
+        "qual": "Manager",
+        "field": "",
+        "from": "2019-08",
+        "to": "2021-10"
+      },
+      {
+        "kind": "work",
+        "co": "Macquarie Group",
+        "qual": "Assistant Vice President",
+        "field": "",
+        "from": "2016-07",
+        "to": "2019-08"
+      },
+      {
+        "kind": "work",
+        "co": "Royal Bank of Scotland",
+        "qual": "Lead Software Designer",
+        "field": "",
+        "from": "2010-01",
+        "to": "2016-07"
+      },
+      {
+        "kind": "work",
+        "co": "Tata Consultancy Services",
+        "qual": "ASE",
+        "field": "",
+        "from": "2005-12",
+        "to": "2009-12"
       },
       {
         "kind": "education",
@@ -7248,10 +7294,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:43:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/gauravkgupta/"
  },
   {
     "id": "k7vbyaasdc",
