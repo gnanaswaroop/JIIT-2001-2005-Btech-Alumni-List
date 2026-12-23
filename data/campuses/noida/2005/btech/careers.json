@@ -12270,7 +12270,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -12514,7 +12514,7 @@
     },
     {
      "kind": "work",
-     "co": "TCS",
+     "co": "Tata Consultancy Services",
      "qual": "Application Developer",
      "field": "",
      "from": "2006",
@@ -12554,7 +12554,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -12692,8 +12692,8 @@
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
-     "qual": "",
-     "field": "",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -12973,7 +12973,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13089,7 +13089,7 @@
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Computer Engineering",
+     "field": "Information Technology",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -13228,7 +13228,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13409,7 +13409,7 @@
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
      "qual": "B.Tech",
-     "field": "Electronics and Communication Engineering",
+     "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
      "source": "record",
@@ -13475,7 +13475,7 @@
      "field": "Computer Science",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13593,7 +13593,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13732,7 +13732,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13826,7 +13826,7 @@
      "field": "Information Technology",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13884,7 +13884,7 @@
      "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]
@@ -13958,11 +13958,11 @@
     {
      "kind": "education",
      "co": "Jaypee Institute of Information Technology",
-     "qual": "Bachelor's degree",
-     "field": "Electronics and Communication Engineering",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
      "from": "2001",
      "to": "2005",
-     "source": "record",
+     "source": "profile",
      "closing": true
     }
    ]

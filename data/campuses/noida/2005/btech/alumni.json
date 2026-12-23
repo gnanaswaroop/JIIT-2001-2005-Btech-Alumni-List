@@ -20,7 +20,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T23:27:51+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -46,7 +46,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -72,7 +72,7 @@
   "sources": [],
   "branch_label": "Computer Science Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -111,7 +111,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -174,10 +174,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:56+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Abhishek Kumar Singh",
@@ -202,7 +202,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -239,7 +239,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -265,7 +265,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -293,7 +293,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -322,7 +322,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -348,7 +348,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -384,7 +384,7 @@
   "lat": 18.9582,
   "lng": 72.832,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -412,7 +412,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -443,7 +443,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -471,7 +471,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -507,7 +507,7 @@
   "lat": 12.9629,
   "lng": 77.5775,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -535,7 +535,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -561,7 +561,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -590,7 +590,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -616,7 +616,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T23:27:51+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -642,7 +642,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -673,7 +673,7 @@
     "url": "https://jiit.almaconnect.com/profiles/amit-kumar-2216"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -712,10 +712,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "LinkedIn profile"
  },
  {
   "name": "Amit Kumar Singh",
@@ -740,7 +740,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -766,7 +766,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -794,7 +794,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -820,7 +820,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -848,7 +848,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -876,7 +876,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -905,7 +905,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -931,7 +931,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -998,7 +998,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "",
-  "updated_at": "2026-12-22T22:28:14+05:30",
+  "updated_at": "2026-12-21T20:06:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1026,7 +1026,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1055,7 +1055,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1081,7 +1081,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1107,7 +1107,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1136,7 +1136,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1164,7 +1164,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1193,7 +1193,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1219,7 +1219,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1248,7 +1248,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1274,7 +1274,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1300,7 +1300,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1335,10 +1335,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
  },
  {
   "name": "Anurag Sethi",
@@ -1364,7 +1364,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -1390,7 +1390,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1418,7 +1418,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1446,7 +1446,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1482,7 +1482,7 @@
   "lat": 33.7489,
   "lng": -84.39,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1510,7 +1510,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1536,10 +1536,10 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "last_source": ""
  },
  {
   "name": "Ashutosh Sharma",
@@ -1564,7 +1564,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1590,7 +1590,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1616,7 +1616,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1659,10 +1659,10 @@
   "lat": 12.9716,
   "lng": 77.5946,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (Wiza)"
  },
  {
   "name": "Bandan Das",
@@ -1699,7 +1699,7 @@
   ],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -1725,7 +1725,7 @@
   "sources": [],
   "branch_label": "Electrical and Electronics Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1756,7 +1756,7 @@
     "url": "https://www.linkedin.com/in/bhawana-bajaj-7553001b"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1788,7 +1788,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1824,7 +1824,7 @@
   "lat": 1.3521,
   "lng": 103.8198,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1862,7 +1862,7 @@
   "also_known_as": [
    "Ravikiran Chittum"
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1888,7 +1888,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -1923,7 +1923,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -1984,7 +1984,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2023,7 +2023,7 @@
   "lat": 12.9716,
   "lng": 77.5946,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2052,7 +2052,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -2080,7 +2080,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2108,7 +2108,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2144,7 +2144,7 @@
   "lat": 17.8079,
   "lng": 74.5932,
   "region_pin": true,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-22T09:00:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2173,7 +2173,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -2199,7 +2199,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2227,7 +2227,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2258,10 +2258,10 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T22:47:43+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Divya Kaushik",
@@ -2294,7 +2294,7 @@
   "lat": 37.3541,
   "lng": -121.9552,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:54:38+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -2333,7 +2333,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -2372,7 +2372,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2398,7 +2398,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2434,7 +2434,7 @@
   "lat": 51.5072,
   "lng": -0.1276,
   "region_pin": true,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2462,7 +2462,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2490,7 +2490,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2516,7 +2516,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2545,7 +2545,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -2574,7 +2574,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -2600,7 +2600,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2626,7 +2626,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T23:27:51+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2652,7 +2652,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2678,7 +2678,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2706,7 +2706,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2734,7 +2734,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2760,7 +2760,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2786,7 +2786,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2821,7 +2821,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2849,7 +2849,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2875,7 +2875,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T22:47:43+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2910,7 +2910,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -2936,7 +2936,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -2975,7 +2975,7 @@
   "also_known_as": [
    "Juhi Sethi Sharma"
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3004,7 +3004,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -3040,7 +3040,7 @@
   "lat": 28.4595,
   "lng": 77.0266,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3066,7 +3066,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3092,7 +3092,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3124,7 +3124,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-22T09:00:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3155,7 +3155,7 @@
     "url": "https://jiit.almaconnect.com/profiles/kingshuk-dutta-2"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -3186,10 +3186,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (RocketReach)"
  },
  {
   "name": "Krishnaveni Chitrapu",
@@ -3215,7 +3215,7 @@
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -3243,7 +3243,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3278,10 +3278,10 @@
   "lat": 40.7128,
   "lng": -74.006,
   "region_pin": true,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (ContactOut)"
  },
  {
   "name": "Manish Agarwal",
@@ -3311,7 +3311,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3339,7 +3339,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3365,7 +3365,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3391,7 +3391,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3417,7 +3417,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3445,7 +3445,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3506,7 +3506,7 @@
   "sources": [],
   "branch_label": "Electronics and Telecommunication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3534,7 +3534,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3560,7 +3560,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3587,6 +3587,10 @@
    {
     "label": "Their public LinkedIn profile",
     "url": "https://www.linkedin.com/in/mrunalmoghe/"
+   },
+   {
+    "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+    "url": null
    }
   ],
   "branch_label": "Information Technology",
@@ -3620,7 +3624,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:59:26+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -3646,7 +3650,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3674,7 +3678,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3703,7 +3707,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3731,7 +3735,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:37:17+05:30",
+  "updated_at": "2026-12-22T09:36:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3770,7 +3774,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3799,7 +3803,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -3828,7 +3832,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -3854,7 +3858,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -3882,10 +3886,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T16:05:41+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Pallabi",
@@ -3910,7 +3914,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -3943,7 +3947,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4004,7 +4008,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4030,7 +4034,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4073,7 +4077,7 @@
   "also_known_as": [
    "Payal Gupta Kaushik"
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4104,7 +4108,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4130,7 +4134,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -4158,7 +4162,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4184,7 +4188,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T23:27:51+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4219,7 +4223,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4245,7 +4249,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4281,7 +4285,7 @@
   "lat": 37.3387,
   "lng": -121.8853,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4307,7 +4311,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T22:47:43+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4333,7 +4337,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4364,7 +4368,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4395,7 +4399,7 @@
     "url": "https://jiit.almaconnect.com/profiles/pravesh-verma-3"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4421,7 +4425,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4447,7 +4451,7 @@
   "sources": [],
   "branch_label": "Computer Software Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4475,7 +4479,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4501,7 +4505,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4561,7 +4565,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4587,7 +4591,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4613,7 +4617,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4646,7 +4650,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4679,7 +4683,7 @@
   "branch_label": "Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -4705,7 +4709,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4740,7 +4744,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4776,7 +4780,7 @@
   "lat": 26.85,
   "lng": 80.95,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4812,7 +4816,7 @@
   "lat": 40.7128,
   "lng": -74.006,
   "region_pin": true,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -4879,7 +4883,7 @@
   "lat": 30.2649,
   "lng": -97.7474,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -4912,7 +4916,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -4986,7 +4990,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5012,7 +5016,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5038,7 +5042,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5067,7 +5071,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -5098,7 +5102,7 @@
     "url": "https://jiit.almaconnect.com/profiles/salil-mittal-2"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5133,7 +5137,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5165,7 +5169,7 @@
   "lat": 22.5675,
   "lng": 88.37,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:20:47+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5193,7 +5197,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5219,7 +5223,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T23:27:51+05:30",
+  "updated_at": "2026-12-21T15:09:16+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5255,7 +5259,7 @@
   "lat": 47.6039,
   "lng": -122.33,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5283,7 +5287,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5319,7 +5323,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "",
-  "updated_at": "2026-12-22T23:55:53+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "Correction email from the person, 22 December 2026"
@@ -5345,7 +5349,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5406,7 +5410,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5435,7 +5439,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -5471,7 +5475,7 @@
   "lat": 39.0061,
   "lng": -77.4286,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:59:26+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5499,7 +5503,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5535,7 +5539,7 @@
   "lat": 40.7128,
   "lng": -74.006,
   "region_pin": true,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5561,7 +5565,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5589,7 +5593,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5618,7 +5622,7 @@
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -5654,7 +5658,7 @@
   "lat": 18.5211,
   "lng": 73.8553,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5680,7 +5684,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5715,7 +5719,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5743,7 +5747,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5771,7 +5775,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5797,7 +5801,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5836,7 +5840,7 @@
   ],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5867,7 +5871,7 @@
     "url": "https://www.linkedin.com/in/sunny-darediya-34b5384"
    }
   ],
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5898,7 +5902,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -5924,7 +5928,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5950,7 +5954,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5978,7 +5982,7 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6004,7 +6008,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6037,10 +6041,10 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T22:48:05+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
-  "last_source": ""
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
  {
   "name": "Ujjwal Wadhwa",
@@ -6063,7 +6067,7 @@
   "sources": [],
   "branch_label": "Electrical, Electronics and Communications Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6098,7 +6102,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6127,7 +6131,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "2005 record, not current",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T00:58:32+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": ""
@@ -6158,7 +6162,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6186,7 +6190,7 @@
   ],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6284,7 +6288,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6345,7 +6349,7 @@
   "sources": [],
   "branch_label": "Electronics and Communications",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6385,7 +6389,7 @@
   "lat": 25.2048,
   "lng": 55.2708,
   "region_pin": false,
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6411,7 +6415,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6479,7 +6483,7 @@
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
   "out_of_date_note": "",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6514,7 +6518,7 @@
   "lat": 47.6062,
   "lng": -122.3321,
   "region_pin": false,
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:54:38+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": ""
@@ -6540,7 +6544,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T15:57:41+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6575,10 +6579,10 @@
   "lat": 49.2827,
   "lng": -123.1207,
   "region_pin": false,
-  "updated_at": "2026-12-22T10:06:42+05:30",
+  "updated_at": "2026-12-21T19:53:34+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Public copy of the LinkedIn profile (ContactOut)"
  },
  {
   "name": "Vineet Bhardwaj",
@@ -6610,7 +6614,7 @@
     "url": null
    }
   ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "unverified",
   "status_label": "Unverified",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6638,7 +6642,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6664,7 +6668,7 @@
   "sources": [],
   "branch_label": "Electronics and Communication Engineering",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T11:20:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6693,7 +6697,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:38:19+05:30",
+  "updated_at": "2026-12-22T09:31:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6719,7 +6723,7 @@
   "sources": [],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6745,7 +6749,7 @@
   "sources": [],
   "branch_label": "Computer Science",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T23:13:24+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -6773,7 +6777,7 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-22T13:18:58+05:30",
   "status": "out_of_date",
   "status_label": "Out of date",
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
@@ -6799,7 +6803,7 @@
   "sources": [],
   "branch_label": "Computer Science and Engineering",
   "branch_group": "Computer Science",
-  "updated_at": "2026-12-22T09:25:33+05:30",
+  "updated_at": "2026-12-21T12:51:06+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
