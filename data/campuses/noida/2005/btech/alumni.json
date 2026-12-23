@@ -5878,61 +5878,91 @@
   "last_source": ""
  },
   {
-    "id": "h4d16z9m2v",
-    "name": "Deepshika Goel",
-    "name_note": "Their LinkedIn profile spells the name Deepshikha Goel; this row keeps the placement page's spelling, Deepshika, so its address does not change.",
-    "name_inferred": false,
-    "role": "",
-    "company": "Satyam",
-    "location": "Not stated on the record",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": false,
-    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Satyam. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role or work history yet, and no photo, so those stay blank rather than guessed.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      },
-      {
-        "label": "LinkedIn profile",
-        "url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/"
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "Satyam",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "h4d16z9m2v",
+  "name": "Deepshikha Goel",
+  "name_note": "Their LinkedIn profile spells the name Deepshikha Goel; the row takes the profile's spelling, and /noida/2005/persons/deepshika-goel/ redirects here.",
+  "name_inferred": false,
+  "role": "Lead Principal Application Software Engineer",
+  "company": "Oracle",
+  "location": "Melbourne, Victoria, Australia",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own campus placement page for the 2005 batch, which lists this student under Electronics and Communication as placed with Satyam. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "out_of_date_note": "2005 record, not current",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Oracle",
+    "from": "2021-01"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Sr Principal Application Engineer",
+      "field": "",
+      "from": "2021-01",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Principal Application Engineer",
+      "field": "General ledger",
+      "from": "2019-04",
+      "to": "2021-01"
+    },
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Project leader",
+      "field": "General Ledger EBS (FSG, MassAllocation)",
+      "from": "2017-06",
+      "to": "2019-04"
+    },
+    {
+      "kind": "work",
+      "co": "Satyam Computer Services Ltd",
+      "qual": "Software Engineer",
+      "field": "",
+      "from": "2005-08",
+      "to": "2008-06"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:57:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
+  "lat": -37.8136,
+  "lng": 144.9631,
+  "region_pin": false
+},
   {
     "id": "yxx19l4mjw",
     "name": "Deepti Sharma",
