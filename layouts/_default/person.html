@@ -14,7 +14,11 @@
 {{ if not $career }}{{ range $c.careers.people }}{{ if eq .name $p.name }}{{ $career = . }}{{ end }}{{ end }}{{ end }}
 {{/* The stale note belongs to the row's headline. When the headline already names the company of the job running now, it is current and the note would contradict it. */}}
 {{ $nowCo := "" }}
-{{ range $career.timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}
+{{/* The job running now is the one the header names, so take the company from the same
+     place the bracket does. Scanning the timeline picked the last entry marked now, which
+     is the wrong company when someone holds two positions at once. */}}
+{{ with $career.current }}{{ with .co }}{{ $nowCo = . }}{{ end }}{{ end }}
+{{ if not $nowCo }}{{ range $career.timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}{{ end }}
 {{ $headerCurrent := and $nowCo $p.company (eq $nowCo $p.company) }}
 {{ $tenure := "" }}
 {{ with $career.current }}{{ with .from }}
@@ -115,7 +119,16 @@
       {{/* The stop ends when its last role does. "now" wins; with the newest role's end
            unknown, no end is claimed. */}}
       {{ $end := .to }}
-      {{ range $titles }}{{ if eq .to "now" }}{{ $end = "now" }}{{ else if and $end (ne $end "now") (gt .to $end) }}{{ $end = .to }}{{ end }}{{ end }}
+      {{/* Compare ends on a sortable key rather than the raw string: a year-month end
+           beside year-only values used to lose the comparison and print an earlier range.
+           A stop whose first role has no end still claims none. */}}
+      {{ $endKey := "" }}
+      {{ if $end }}{{ $endKey = replaceRE "-" "" $end }}{{ if findRE `^[0-9]{4}$` $end }}{{ $endKey = printf "%s00" $end }}{{ end }}{{ end }}
+      {{ range $titles }}
+        {{ $t := .to }}
+        {{ if eq $t "now" }}{{ $end = "now" }}{{ $endKey = "999999" }}
+        {{ else if and $t $endKey (ne $end "now") }}{{ $k := replaceRE "-" "" $t }}{{ if findRE `^[0-9]{4}$` $t }}{{ $k = printf "%s00" $t }}{{ end }}{{ if gt $k $endKey }}{{ $endKey = $k }}{{ $end = $t }}{{ end }}{{ end }}
+      {{ end }}
       {{ if eq (len $titles) 1 }}
       <li class="career-stop career-work">
         <span class="career-when">{{ if .from }}{{ partial "when.html" .from }}{{ with .to }} &ndash; {{ partial "when.html" . }}{{ end }}{{ else }}No dates{{ end }}</span>
