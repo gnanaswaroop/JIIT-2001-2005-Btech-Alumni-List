@@ -1,5 +1,6 @@
 [
   {
+    "id": "dcjztq5smf",
     "name": "Aakanksha Gagrani",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there, and they began an MS at IIT Madras in July 2005 straight after this degree.",
     "name_inferred": false,
@@ -10,7 +11,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/aakanksha-gagrani-1b196a15",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQE5PqhYZ2rNww/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1516572599577?e=1799280000&v=beta&t=oSQLfpbSbkhJtulXh7ZvM2I1t02dp7vOlGc_DI0OxZs",
+    "photo_url": "/photos/dcjztq5smf.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -94,12 +95,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T23:27:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "xdm4qtdsw8",
     "name": "Aarti Panwar",
     "name_note": "",
     "name_inferred": false,
@@ -110,7 +112,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/aarti-panwar-51a0b2154",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFI1Q4fRdgjCA/profile-displayphoto-scale_200_200/B56Z7perQXKoAg-/0/1782033594038?e=2147483647&v=beta&t=rDwlfTqRR7ZsszPk6ScphO3X2Qd2o63CFEdJYk6oBh0",
+    "photo_url": "/photos/xdm4qtdsw8.jpg",
     "photo_source": "licdn",
     "lat": 1.3521,
     "lng": 103.8198,
@@ -185,12 +187,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "prhryl5sm1",
     "name": "Abhishek Anand",
     "name_note": "",
     "name_inferred": false,
@@ -201,7 +204,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/abhishek-anand-04a52b8",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQFJm3MH6Ekbag/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1635429358456?e=1799280000&v=beta&t=GI9MNcsvksCFOSS11NkFTgsPlPJRxkpJib86xNUCCkY",
+    "photo_url": "/photos/prhryl5sm1.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -301,12 +304,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ba9ceve8sb",
     "name": "Abhishek Asthana",
     "name_note": "Their education entry names Uttar Pradesh Technical University (UPTU) rather than Jaypee: JIIT Noida was affiliated to UPTU until it became a deemed university in November 2004, so their profile records the affiliating university. They are counted in this batch on JIIT's own 2005 placement record, which lists an Abhishek Asthana, rather than on their profile, which cannot confirm it.",
     "name_inferred": false,
@@ -317,7 +321,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/abhishekasthana83",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHVuCfdHNvCjg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1614746241814?e=2147483647&v=beta&t=yffs6JsKft2wnkLfhyYMSDTlvQCYueEs7X9gKnnxVQI",
+    "photo_url": "/photos/ba9ceve8sb.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -354,12 +358,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "7vh0tkghfi",
     "name": "Abhishek Bhardwaj",
     "name_note": "",
     "name_inferred": false,
@@ -370,7 +375,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/abhishek-bhardwaj-89152a14",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHJ2T9ckg9DwQ/profile-displayphoto-scale_400_400/B56aJZRE2yH0Ag-/0/1796793979204?e=1799884800&v=beta&t=6vdSPsxLSS9SGhAwUDAAaQJ5_8bKG7SYTf3OseLW8NI",
+    "photo_url": "/photos/7vh0tkghfi.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -480,12 +485,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:13:19+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "wxd43uokbo",
     "name": "Abhishek Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -522,12 +528,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:56+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "2z2jm30ujg",
     "name": "Abhishek Kumar Singh",
     "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Computer Science.",
     "name_inferred": false,
@@ -564,12 +571,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "j4ybfuj27m",
     "name": "Abhishek Santosh Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -623,12 +631,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "ecusdsj5fx",
     "name": "Abhishek Singh",
     "name_note": "",
     "name_inferred": false,
@@ -639,7 +648,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/abhishek-singh-84b09b19",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQGM7JbP7glmDQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516801245408?e=2147483647&v=beta&t=MiWdMA5U2E0RGdWMVI1ySC6U8v3ZoSatBSxNnpv7J_s",
+    "photo_url": "/photos/ecusdsj5fx.jpg",
     "photo_source": "licdn",
     "lat": 18.9582,
     "lng": 72.832,
@@ -707,12 +716,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ngda0zwqn1",
     "name": "Abhishek Srivastava",
     "name_note": "",
     "name_inferred": false,
@@ -749,12 +759,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "z0vu5dovft",
     "name": "Adarsh Joshi",
     "name_note": "",
     "name_inferred": false,
@@ -800,12 +811,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "3ifcowr0gu",
     "name": "Aditya Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -816,7 +828,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/aditya-agarwal-215a19141",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHGefjRqAKXiw/profile-displayphoto-shrink_200_200/B56ZSR19GHHsAc-/0/1737613628579?e=2147483647&v=beta&t=NGoKAOMb0bKDhr_zpkutTLWJ01ukPdG1UV1J76idfKg",
+    "photo_url": "/photos/3ifcowr0gu.jpg",
     "photo_source": "licdn",
     "lat": 28.9845,
     "lng": 77.7064,
@@ -931,12 +943,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "4m8xd24pmn",
     "name": "Aditya Chauhan",
     "name_note": "",
     "name_inferred": false,
@@ -947,7 +960,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/aditya-chauhan-2155a9a",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQGUtNT2uQQK3A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1664787772688?e=2147483647&v=beta&t=bryf_lCHnbZP0cZbUlIz7tT2uHgLi_nhp8p3thUN1Y0",
+    "photo_url": "/photos/4m8xd24pmn.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Electronics & Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Bharti.",
@@ -1056,12 +1069,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "u0t1189u18",
     "name": "Aditya Jayesh Kothari",
     "name_note": "JIIT's list of the 2001-2005 batch carries both this name and Aditya Kothari, under Information Technology and Electronics and Communication. The batch's one Aditya Kothari row takes the exact-name match, so this row may be the same person recorded twice.",
     "name_inferred": false,
@@ -1098,12 +1112,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ophvv47tgx",
     "name": "Aditya Kothari",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
     "name_inferred": false,
@@ -1203,12 +1218,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "jn9iz68f46",
     "name": "Aditya Vikram Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -1245,12 +1261,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "pwti757vm0",
     "name": "Ajay Dhingra",
     "name_note": "",
     "name_inferred": false,
@@ -1261,7 +1278,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/ajaydhingra",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHf31FBLg_ukA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1710092807896?e=2147483647&v=beta&t=G7t80UjGlXJoY3yYcc6DQ1snOgpl6Aos7iRm7xYepj8",
+    "photo_url": "/photos/pwti757vm0.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"B Tech, ECE at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Quark.",
@@ -1395,12 +1412,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "zddg68gxwb",
     "name": "Ajay Mittal",
     "name_note": "",
     "name_inferred": false,
@@ -1437,12 +1455,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "s7xv2i9g2l",
     "name": "Akhilesh Jaiswal",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. A second profile, linkedin.com/in/akhilesh-jaiswal-a8763415, shows the same degree and years from Bhopal. The profile recorded here is the one the placement list and the batch record support, so the second is not listed.",
     "name_inferred": false,
@@ -1477,12 +1496,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "dpirsucipi",
     "name": "Akshay Jitendra Deuskar",
     "name_note": "",
     "name_inferred": false,
@@ -1528,12 +1548,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "0so88l5lex",
     "name": "Alekh Singh",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -1544,7 +1565,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/alekhsingh",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQESkGNR1hNDyw/profile-displayphoto-scale_200_200/B56aKCBc_yJsAc-/0/1797477749311?e=2147483647&v=beta&t=z9toibGYvbPGLbxFfCPVI882Rtfbb0oHwju_-IFHE7w",
+    "photo_url": "/photos/0so88l5lex.jpg",
     "photo_source": "licdn",
     "lat": 43.6525,
     "lng": -79.3817,
@@ -1652,12 +1673,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T23:27:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "hzfb18y3ei",
     "name": "Ami Bhushan",
     "name_note": "",
     "name_inferred": false,
@@ -1668,7 +1690,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/ami-bhushan",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHx9xVL1p_XDQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1571506229490?e=2147483647&v=beta&t=5-rLbIon3bC34FxZdIb2NTNDTNw5dRmFp9Kk7hhksXY",
+    "photo_url": "/photos/hzfb18y3ei.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -1736,12 +1758,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "kr4l8mknik",
     "name": "Amit Kumar",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. They are a different person from Amit Kumar Sinha, who is on this list from their own profile.",
     "name_inferred": false,
@@ -1816,12 +1839,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "dwgwe61ldw",
     "name": "Amit Kumar Pandey",
     "name_note": "",
     "name_inferred": false,
@@ -1832,7 +1856,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/amitkrpandey",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQH-FOoqYUAuRA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1601731168052?e=2147483647&v=beta&t=xLJ8bKPQNT6VeIHi8p0wRNQZxMfDokmVYSVzojSIv0M",
+    "photo_url": "/photos/dwgwe61ldw.jpg",
     "photo_source": "licdn",
     "lat": 46.2276,
     "lng": 2.2137,
@@ -2002,12 +2026,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "LinkedIn profile"
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "npxmlww3e9",
     "name": "Amit Kumar Singh",
     "name_note": "",
     "name_inferred": false,
@@ -2044,12 +2069,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "yukzgh42tc",
     "name": "Amit Kumar Sinha",
     "name_note": "",
     "name_inferred": false,
@@ -2060,7 +2086,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/amit-kumar-sinha-b6060819",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEMsga4cSdYCA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1675286189646?e=2147483647&v=beta&t=EKxD8jfTTrtxuVnkt-icu5E4zuApb2rItgZ38uzZPH0",
+    "photo_url": "/photos/yukzgh42tc.jpg",
     "photo_source": "licdn",
     "lat": 51.223,
     "lng": 6.7825,
@@ -2161,12 +2187,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "4gyfy0bwec",
     "name": "Amit Mishra",
     "name_note": "",
     "name_inferred": false,
@@ -2203,12 +2230,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "7dio1qyqvh",
     "name": "Amit Sinha",
     "name_note": "",
     "name_inferred": false,
@@ -2219,7 +2247,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/amit-sinha-193a1512a",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQGihU_AfEXewA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1660791054660?e=2147483647&v=beta&t=XyhcMYwabdt8OJ_794Bh96VinYakj54Uk-YWgJ7ciNU",
+    "photo_url": "/photos/7dio1qyqvh.jpg",
     "photo_source": "licdn",
     "lat": 22.7196,
     "lng": 75.8577,
@@ -2286,12 +2314,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ejv69yvmkj",
     "name": "Anand Vibhuti",
     "name_note": "",
     "name_inferred": false,
@@ -2328,12 +2357,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "b6y4ympju5",
     "name": "Anjuri Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -2370,12 +2400,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "opb03h7pd4",
     "name": "Ankit Batra",
     "name_note": "",
     "name_inferred": false,
@@ -2421,12 +2452,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "hfy2k574jg",
     "name": "Ankit Garg",
     "name_note": "",
     "name_inferred": false,
@@ -2437,7 +2469,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/ankitgarg00",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQGWXuDqZPl-uA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1715866145018?e=2147483647&v=beta&t=KlXdZBYgHF8Vv1MWKDu4G-fgIB8-0OfmKBGCohqAcqo",
+    "photo_url": "/photos/hfy2k574jg.jpg",
     "photo_source": "licdn",
     "lat": 28.4929,
     "lng": 77.1848,
@@ -2553,12 +2585,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "6bmnlii7ym",
     "name": "Ankita Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -2569,7 +2602,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/ankita06-agarwal/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQFCthy0E4Ldsw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1613414768015?e=1799884800&v=beta&t=XjNA7T32rg-bWQQcCfXU6OnMAuBpN-Xgz2HmFS_dG74",
+    "photo_url": "/photos/6bmnlii7ym.jpg",
     "photo_source": "licdn",
     "lat": 55.3781,
     "lng": -3.436,
@@ -2696,12 +2729,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:55:36+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "02k7nyvm64",
     "name": "Ankur Goyal",
     "name_note": "",
     "name_inferred": false,
@@ -2712,7 +2746,7 @@
     "branch_manual": "",
     "branch_source": "owner",
     "profile_url": "https://www.linkedin.com/in/ankurgoyal-ai",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQG0Nz0V6pXzUw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1714598086499?e=1799280000&v=beta&t=I1ohYPEF1Kz1nIcbk_SvjUlnZl7Xwcm2DFaaeFSCidU",
+    "photo_url": "/photos/02k7nyvm64.jpg",
     "photo_source": "licdn",
     "lat": 47.6039,
     "lng": -122.33,
@@ -2802,12 +2836,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T20:06:00+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T22:28:14+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "humhn0kzog",
     "name": "Ankur Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -2844,12 +2879,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "kyezqcjgkd",
     "name": "Ankur Jain",
     "name_note": "",
     "name_inferred": false,
@@ -2895,12 +2931,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "84q1e2x302",
     "name": "Ankur Mehrotra",
     "name_note": "",
     "name_inferred": false,
@@ -3020,12 +3057,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "tk1sw4gl2e",
     "name": "Ankur Shrotri",
     "name_note": "",
     "name_inferred": false,
@@ -3036,7 +3074,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/ankur-shrotri-36731110",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQG1DckzfIJlWQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517718842304?e=2147483647&v=beta&t=fwFxhZ630cpFpCnjgVTXBIKefAkYpCjP7nyk3fWziFs",
+    "photo_url": "/photos/tk1sw4gl2e.jpg",
     "photo_source": "licdn",
     "lat": 20.5937,
     "lng": 78.9629,
@@ -3087,12 +3125,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "kuv3e5tx7n",
     "name": "Anshul Bhardwaj",
     "name_note": "JIIT's placement page spells this name two ways, 'Anshul BhardwaJ' and 'Anshul Bhradwaj'.",
     "name_inferred": false,
@@ -3138,12 +3177,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "9yq4or4phw",
     "name": "Anshul Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -3180,12 +3220,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "w31axy4u4c",
     "name": "Anshuman Johari",
     "name_note": "",
     "name_inferred": false,
@@ -3231,12 +3272,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "gt9g3ltlxs",
     "name": "Anubha Gupta",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they began an MS at UT Dallas in 2008 and their first job was at TCS from December 2005.",
     "name_inferred": false,
@@ -3247,7 +3289,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/anubha-gupta-3b521815",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQGZo-Ou1a56-A/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1655221906802?e=1799280000&v=beta&t=wmHdS_AvwYFE1f-Yyy7rzcjCsZqZcRTDKTn6_Jx7nbA",
+    "photo_url": "/photos/gt9g3ltlxs.jpg",
     "photo_source": "licdn",
     "lat": 37.5485,
     "lng": -121.9886,
@@ -3363,12 +3405,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "po7032uncr",
     "name": "Anuj Agnihotri",
     "name_note": "",
     "name_inferred": false,
@@ -3414,12 +3457,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "wntpedmhdr",
     "name": "Anupam Rastogi",
     "name_note": "Their education entry shows a Jaypee B.Tech in Electronics and Communication with no years visible in the public record, plus a PGDMIT from IMT Ghaziabad in 2014-15. No public source shows those years, so the batch cannot be confirmed from the profile; they are on JIIT's 2005 placement list for this batch, which is why they are counted here. The surname is completed from that same placement page, which lists Anupam Rastogi in Electronics and Communication, shortlisted with Quark, and from their own profile address, which reads rastogianupam.",
     "name_inferred": true,
@@ -3538,12 +3582,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "cd0as5c21l",
     "name": "Anurag Banerjee",
     "name_note": "",
     "name_inferred": false,
@@ -3554,7 +3599,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/anuragbanerjee",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQFk2GH38YgaVw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1712753562667?e=2147483647&v=beta&t=OUVgSfGNTc0gGxuIFWZaQBKDpQEk0MgXmst9jRtT6P8",
+    "photo_url": "/photos/cd0as5c21l.jpg",
     "photo_source": "licdn",
     "lat": 55.3781,
     "lng": -3.436,
@@ -3725,12 +3770,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "qu7ypl2out",
     "name": "Anurag Kumar",
     "name_note": "Their profile files the B.Tech under Jaypee University of Information Technology rather than JIIT Noida. It is counted here because the university at Waknaghat opened in 2002, so a 2001-2005 batch could not have sat there. The 2005 placement page lists an Anurag Kumar in Electronics and Communication, shortlisted with Hughes Escorts and with Essel Shyam.",
     "name_inferred": false,
@@ -3741,7 +3787,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/anurag-kumar-9560019",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQGtbRFxeNz05Q/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517750279033?e=2147483647&v=beta&t=QQwpm0L08MmAK_NtMMfkMGCy5EhJNUufiz7zinI1PfM",
+    "photo_url": "/photos/qu7ypl2out.jpg",
     "photo_source": "licdn",
     "lat": 12.9716,
     "lng": 77.5946,
@@ -3801,12 +3847,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of the LinkedIn profile (RocketReach)"
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ef3wbb5gvn",
     "name": "Anurag Sethi",
     "name_note": "",
     "name_inferred": false,
@@ -3852,12 +3899,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "8uc3rlyfy2",
     "name": "Apoorva Srivastava",
     "name_note": "The profile shows Apoorva S. The surname comes from a PlayStation staff record for Apoorva Srivastava that carries this profile's own LinkedIn ID (832651152) under a full-name URL with the same security, risk and compliance title, and from an alumni directory listing Apoorva Srivastava with JIIT 2001-2005 electronics and communications and the same UMass MBA.",
     "name_inferred": true,
@@ -3868,7 +3916,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/apoorva-s-832651152",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEI7beWtQxDdQ/profile-displayphoto-crop_800_800/B56Zl4GKP6JkAI-/0/1758656505221?e=1799280000&v=beta&t=wP6ASXq12xv1IjDl13TToFX9M2d86k7_un_tmJWB-qM",
+    "photo_url": "/photos/8uc3rlyfy2.jpg",
     "photo_source": "licdn",
     "lat": 37.8272,
     "lng": -122.2913,
@@ -3985,12 +4033,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "hzf39ktz17",
     "name": "Aradhika Sinha",
     "name_note": "",
     "name_inferred": false,
@@ -4027,12 +4076,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "uj0lbz1skv",
     "name": "Ashish Krishna",
     "name_note": "",
     "name_inferred": false,
@@ -4069,12 +4119,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "kree2enc9a",
     "name": "Ashish Raina",
     "name_note": "",
     "name_inferred": false,
@@ -4171,12 +4222,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "pxe4bv5y4b",
     "name": "Ashish Shukla",
     "name_note": "",
     "name_inferred": false,
@@ -4213,12 +4265,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ehq9ok1i8j",
     "name": "Ashutosh Sharma",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, but the entry's own location line says Noida. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -4229,7 +4282,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/ashutosh-sharma-568a81b",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQH7F3yVoyR2RQ/profile-displayphoto-scale_200_200/B4DaGsZxGeI4Ac-/0/1793893799009?e=2147483647&v=beta&t=TKLCza1mQ-LGneaZ_xCvfzSwHZnbQwoASR98lAl6dIU",
+    "photo_url": "/photos/ehq9ok1i8j.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -4394,12 +4447,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ntnt2hv992",
     "name": "Ashutosh Sharma",
     "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Electronics and Communication.",
     "name_inferred": false,
@@ -4436,12 +4490,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "el56v4znei",
     "name": "Atul Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -4568,12 +4623,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "zfncjv176t",
     "name": "Atul Singh",
     "name_note": "",
     "name_inferred": false,
@@ -4608,12 +4664,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "nge8wbzedo",
     "name": "Avijit Nanda",
     "name_note": "",
     "name_inferred": false,
@@ -4624,7 +4681,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/avijit-nanda",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFxD-lERBZv5A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1676069156483?e=2147483647&v=beta&t=MhvABAyRmuC-PJhaWFNLN2kR5-47kTNJcZBEJJNod84",
+    "photo_url": "/photos/nge8wbzedo.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "A directory copy of their profile lists Jaypee Institute of Information Technology, B.Tech, with no years, and their first job was Senior Software Engineer at Nucleus Software from January 2005. The case for this row is that job date plus the name match, not a dated degree line. The 2005 placement page lists them as placed with Nucleus Software. A public copy of their profile puts them at Hiver as VP of Products from February 2024, in Bengaluru, after MoEngage from July 2021.",
@@ -4713,12 +4770,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of the LinkedIn profile (Wiza)"
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Public copy of the LinkedIn profile (Wiza)"
+ },
   {
+    "id": "74a9znbigq",
     "name": "Bandan Das",
     "name_note": "",
     "name_inferred": false,
@@ -4811,12 +4869,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "c6sqkgqrsg",
     "name": "Bhavana Tripathi",
     "name_note": "",
     "name_inferred": false,
@@ -4827,7 +4886,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/bhavana-tripathi-531721359",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQH3YgP3ZTgHcA/profile-displayphoto-shrink_200_200/B4EZX0ZEeEHYAY-/0/1743561967839?e=2147483647&v=beta&t=p6LJbY7yviURqbfP_t_Nb-ysDIIqvADtTJkdiYw6-qc",
+    "photo_url": "/photos/c6sqkgqrsg.jpg",
     "photo_source": "licdn",
     "lat": 40.0456,
     "lng": -86.0122,
@@ -4879,12 +4938,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "waifxk0rt5",
     "name": "Bhawana Bajaj",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -4897,7 +4957,7 @@
     "branch_label": "Electronics and Communication Engineering",
     "branch_group": "Electronics and Electrical",
     "profile_url": "https://www.linkedin.com/in/bhawana-bajaj-7553001b",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQGsrGA7WbSduw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1516865654834?e=1799280000&v=beta&t=cMksZq2iCe2nfxupywUNyQnyB_oLRIBj4krZzGsePVY",
+    "photo_url": "/photos/waifxk0rt5.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -4952,12 +5012,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "qserlcs3hs",
     "name": "Bipin Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -5041,12 +5102,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "jvbewpcb3a",
     "name": "Bobby Rajput",
     "name_note": "",
     "name_inferred": false,
@@ -5126,12 +5188,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "3kjazi21y9",
     "name": "C. Ravi Kiran",
     "name_note": "Their profile displays the name Ravikiran Chittum; the batch record carries them as C. Ravi Kiran. The two rows were the same man and are now one.",
     "name_inferred": false,
@@ -5229,12 +5292,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gyi0q2yklc",
     "name": "Chaitanya Ravi",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they began an MS at Stony Brook in 2007.",
     "name_inferred": false,
@@ -5337,12 +5401,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "mft7t867c3",
     "name": "Charuni Srivastava",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -5394,12 +5459,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "hm16ncw83e",
     "name": "Chhavi Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -5410,7 +5476,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/chhavi-agarwal-3831667",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQFHH7XmjSnnEw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1520843734327?e=2147483647&v=beta&t=xTbfnyf5nWkSrYeGsTGvkSG-WBpnkjRZMfi8On0WaYc",
+    "photo_url": "/photos/hm16ncw83e.jpg",
     "photo_source": "licdn",
     "lat": 0.0,
     "lng": 0.0,
@@ -5471,12 +5537,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:51:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:21:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "qt0jp9rihb",
     "name": "Chirag Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -5487,7 +5554,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/echirag",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQH0lxSOq-yx9g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1552248278303?e=2147483647&v=beta&t=XtQlquiMIk-aDMRVWzWxK0OwyjaHswBLUB6DzOXfVLo",
+    "photo_url": "/photos/qt0jp9rihb.jpg",
     "photo_source": "licdn",
     "lat": 51.5072,
     "lng": -0.1276,
@@ -5587,12 +5654,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "b427cq97fm",
     "name": "Deepika Jain",
     "name_note": "",
     "name_inferred": false,
@@ -5656,12 +5724,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "h4d16z9m2v",
     "name": "Deepshika Goel",
     "name_note": "",
     "name_inferred": false,
@@ -5707,12 +5776,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "yxx19l4mjw",
     "name": "Deepti Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -5749,12 +5819,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "6s3reozven",
     "name": "Devayani Singh",
     "name_note": "",
     "name_inferred": false,
@@ -5791,12 +5862,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "5gwldy76nn",
     "name": "Dhawal Jauhari",
     "name_note": "",
     "name_inferred": false,
@@ -5807,7 +5879,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/dhawal-jauhari-37aab61b",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQHZqbd1DY275Q/profile-displayphoto-scale_200_200/B4DaKR_1.qIgAc-/0/1797745763539?e=2147483647&v=beta&t=8euFylBcZl_m4-ejpP4j5j7MUIIuQPhPfkeBu8vVqYA",
+    "photo_url": "/photos/5gwldy76nn.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"B-Tech, Electrical, Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
@@ -5892,12 +5964,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T09:00:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "lubjvik68c",
     "name": "Dheeraj Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -5943,12 +6016,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "rc4idvf79d",
     "name": "Dhruv Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -5959,7 +6033,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/dhruvchd",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHJiufZhVu1Nw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517713578136?e=1799280000&v=beta&t=H8bed_boZnQEfPiQBXpsS4iEe3iqEmFiMyC-YRnaeik",
+    "photo_url": "/photos/rc4idvf79d.jpg",
     "photo_source": "licdn",
     "lat": 30.7333,
     "lng": 76.7794,
@@ -5991,12 +6065,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "kul5pi792h",
     "name": "Dipika Mehta",
     "name_note": "",
     "name_inferred": false,
@@ -6033,12 +6108,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "g9eoohcr1m",
     "name": "Dipti Kalia",
     "name_note": "Their profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and gives the years as 2000-2005, which is what this row keeps rather than rewriting to 2001-2005. They began an MS at San Jose State in 2005.",
     "name_inferred": false,
@@ -6049,7 +6125,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/dipti-kalia-71081217",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQHgkB5l_mP3Iw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516764737127?e=2147483647&v=beta&t=FmZ9K6SjZ1HVAz2BvoUBAtQNTZKEifji4Z9usYr75r4",
+    "photo_url": "/photos/g9eoohcr1m.jpg",
     "photo_source": "licdn",
     "lat": 37.323,
     "lng": -122.0322,
@@ -6130,12 +6206,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T22:47:43+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "c2b2qrmjgt",
     "name": "Divya Kaushik",
     "name_note": "",
     "name_inferred": false,
@@ -6188,12 +6265,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:54:38+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "r70kht7i3c",
     "name": "Dr. Pratika Dayal",
     "name_note": "",
     "name_inferred": false,
@@ -6302,12 +6380,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "ubozkhepps",
     "name": "Dr. Rishabh Jain",
     "name_note": "",
     "name_inferred": false,
@@ -6363,12 +6442,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "sx3p47wsja",
     "name": "Dushyant Maheshwari",
     "name_note": "Their profile displays only \"Dush M\"; the surname comes from the 2005 batch record, and their career matches it stop for stop. Their profile also files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and is counted here because Waknaghat opened in 2002 and could not have a 2001-2005 batch. Their education entry notes they were among the top 20 students of the batch.",
     "name_inferred": false,
@@ -6478,12 +6558,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "798ooiyrkm",
     "name": "Ehsan Ali",
     "name_note": "",
     "name_inferred": false,
@@ -6494,7 +6575,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/ehsan25ali",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQFCukukcezkAA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1567676438962?e=2147483647&v=beta&t=sZghodd95nSeqfvnTu0RmnWuH34HVfGwbFZeFUiRmsQ",
+    "photo_url": "/photos/798ooiyrkm.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (BTech), Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Birlasoft.",
@@ -6595,12 +6676,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "6vgqodox7r",
     "name": "Gargi Datta Choudhury",
     "name_note": "",
     "name_inferred": false,
@@ -6611,7 +6693,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/gargi-datta-choudhury-516b7520",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQGgPfdrKAB5Bg/profile-displayphoto-shrink_400_400/B56ZYpntLaGcAg-/0/1744454997995?e=1799280000&v=beta&t=OondLIrXx8ZGx64CgCea8DdwDSM4PaqLymZNRl63-Uo",
+    "photo_url": "/photos/6vgqodox7r.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Their LinkedIn profile states the degree itself: Jaypee University of Information Technology, B Tech in Computer Science, 2001-2005, read through Social Fetch on 21 December 2026, so the link now rests on the profile's own education line rather than on a hand check against the batch record alone. The profile lists three concurrent Ericsson roles, Solution Architect from November 2014, Technical Lead from October 2019 and Lead - Technical and Sales Support from July 2024, and says they hold four earlier roles that the public view does not date. The 2005 placement page lists them with Infosys. The photo is the one LinkedIn returns for this exact profile; that image link carries an expiry date, so it will need refreshing when it lapses and the row falls back to initials until then.",
@@ -6664,12 +6746,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "uo0166htzp",
     "name": "Gaurav Agrawal",
     "name_note": "",
     "name_inferred": false,
@@ -6706,12 +6789,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "wvepscirpz",
     "name": "Gaurav Gaur",
     "name_note": "",
     "name_inferred": false,
@@ -6722,7 +6806,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/gaurav-gaur-1a97756",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQGnDDoNYg_UlQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1601724820163?e=2147483647&v=beta&t=46WHq2MV02mubXdfgDHkY0vBeXDe8WhwZ8EzMm8Ga_s",
+    "photo_url": "/photos/wvepscirpz.jpg",
     "photo_source": "licdn",
     "lat": 28.7041,
     "lng": 77.1025,
@@ -6813,12 +6897,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "4xemqkksqc",
     "name": "Gaurav Jain",
     "name_note": "",
     "name_inferred": false,
@@ -6864,12 +6949,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "9g8cqognyb",
     "name": "Gaurav Kumar Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -6915,12 +7001,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "k7vbyaasdc",
     "name": "Gaurav Mittal",
     "name_note": "The profile shows Gaurav M. The surname comes from Irdeto's own site, which publishes them as Gaurav Mittal, VP, Product & Solutions, the same title and company as this profile.",
     "name_inferred": true,
@@ -6931,7 +7018,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/gauravmittal84",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQGxQNstLbMhjQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1704104883025?e=2147483647&v=beta&t=t6WqBEmTAcTs8kWEn2A_yUj98CeC2pbgpC7Zn5333Pc",
+    "photo_url": "/photos/k7vbyaasdc.jpg",
     "photo_source": "licdn",
     "lat": 52.2411,
     "lng": 4.4462,
@@ -7082,12 +7169,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "11dzvnv3e3",
     "name": "Gaurav Rathore",
     "name_note": "",
     "name_inferred": false,
@@ -7098,7 +7186,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/gaurav-rathore-0a417321",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFR5acpryXXYg/profile-displayphoto-scale_200_200/B56aFVWq9tJYAc-/0/1792433370407?e=2147483647&v=beta&t=GAHKZcGaNi3ERzpHmeb-C9HG5TUdV_La0cnUIKozSVE",
+    "photo_url": "/photos/11dzvnv3e3.jpg",
     "photo_source": "licdn",
     "lat": 43.589,
     "lng": -79.6441,
@@ -7173,12 +7261,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T23:27:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "d1zb6p7r47",
     "name": "Gautam Gulati",
     "name_note": "",
     "name_inferred": false,
@@ -7189,7 +7278,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/gulatigautam",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQEFoEZkwPWO-A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1715977940831?e=2147483647&v=beta&t=hGtgYdR34boepyX0xKG5IHW9HKsCSm-9rHB-KuvdmL4",
+    "photo_url": "/photos/d1zb6p7r47.jpg",
     "photo_source": "licdn",
     "lat": 40.7128,
     "lng": -74.006,
@@ -7280,12 +7369,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "krzc4subup",
     "name": "Gourav Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -7412,12 +7502,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "nje79vz2ab",
     "name": "Gunjan Mullick",
     "name_note": "",
     "name_inferred": false,
@@ -7454,12 +7545,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "af7hp5zfbu",
     "name": "Harsh Kumar Shahi",
     "name_note": "",
     "name_inferred": false,
@@ -7496,12 +7588,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "f0r4ykln4e",
     "name": "Harshvardhan Saraogi",
     "name_note": "",
     "name_inferred": false,
@@ -7512,7 +7605,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/harshsaraogi",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFQ4C-8BY7IyA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1710321656965?e=2147483647&v=beta&t=jnwYyfxKmK8MoS2b8ZPj3YEwCaMiUGGj92ivpN8o2v0",
+    "photo_url": "/photos/f0r4ykln4e.jpg",
     "photo_source": "licdn",
     "lat": 18.9582,
     "lng": 72.832,
@@ -7580,12 +7673,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "1uglrviem5",
     "name": "Himanshu Mehndiratta",
     "name_note": "",
     "name_inferred": false,
@@ -7596,7 +7690,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/himanshu-mehndiratta-3ba47014",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQGxe7pVu9AQlg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1669979176843?e=2147483647&v=beta&t=w1jrkTxjypBgZ1zJ4lQ_qkA8kKZnBEeamP0WhlFazAk",
+    "photo_url": "/photos/1uglrviem5.jpg",
     "photo_source": "licdn",
     "lat": 55.6761,
     "lng": 12.5683,
@@ -7695,12 +7789,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "rzamo2srju",
     "name": "Himanshu Rawat",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No usable LinkedIn profile was found: the link on their network card resolves to an unrelated person.",
     "name_inferred": false,
@@ -7803,12 +7898,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "e61avyhfy3",
     "name": "Hiren Nagar",
     "name_note": "",
     "name_inferred": false,
@@ -7845,12 +7941,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "3wkrfokub8",
     "name": "Isha Jain",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -7976,12 +8073,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T22:47:43+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "xzjhisxe0e",
     "name": "Jatin Bindra",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -8076,12 +8174,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "a8jqgbfm4q",
     "name": "Jaya Jha",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they went on to an MBA at IIM Bangalore in 2013-14.",
     "name_inferred": false,
@@ -8092,7 +8191,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/jaya-jha-b828399",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHegqgyjRii9g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1652104560923?e=2147483647&v=beta&t=vW0PUknFqv6Wg_f8pNOEx8A_198CDDmzLCSh8ESlMGI",
+    "photo_url": "/photos/a8jqgbfm4q.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -8192,12 +8291,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "6mjr423k2s",
     "name": "Juhi Sethi",
     "name_note": "",
     "name_inferred": false,
@@ -8320,12 +8420,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "3fgiy4z1k9",
     "name": "Jyoti Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -8371,12 +8472,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "rfnq8mue68",
     "name": "Jyoti Saini",
     "name_note": "",
     "name_inferred": false,
@@ -8387,7 +8489,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/jyoti-saini-6b60b829",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFVJCjQaQGZRw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1707900993558?e=2147483647&v=beta&t=EfKH7vXn9Zm8NtMqpV6FTTXzgA0aP8CtB-PUW6SoyPI",
+    "photo_url": "/photos/rfnq8mue68.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.), Information Technology at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with HCL Comnet.",
@@ -8464,12 +8566,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "a8hxnrqu6m",
     "name": "Kalyan Chaitanya",
     "name_note": "JIIT's list of the 2001-2005 batch carries them as K. Chaitanya Tadimeti; the profile this row links to shows the name Kalyan Chaitanya.",
     "name_inferred": false,
@@ -8480,7 +8583,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/kalyan-chaitanya-6aa8298",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEtlgaGf4-w2g/profile-displayphoto-crop_800_800/B4DaDUE11JKgAI-/0/1790264436505?e=1799280000&v=beta&t=X-W1O-3Rv__33MdQjJxiVCC3pOGJLOXO_kQJPqe9IBg",
+    "photo_url": "/photos/a8hxnrqu6m.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -8603,12 +8706,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "jetal6m80b",
     "name": "Karan Bhatia",
     "name_note": "The profile shows Karan B. The surname comes from Emeritus's own careers site, which names Karan Bhatia in its India online-certifications team, and from a business listing showing Karan Bhatia as VP of Marketing at Emeritus, Mumbai, the same role, company and city as this profile.",
     "name_inferred": true,
@@ -8727,12 +8831,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "p3h7kwj9fm",
     "name": "Khushboo Goyal",
     "name_note": "Goes by Khushboo Goyal now. The 2005 placement page lists them under their former name, Ateeq Khushboo, placed with Infosys; the name change comes from their own correction mail of 21 December 2026.",
     "also_known_as": [
@@ -8746,7 +8851,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/khushboo-goyal01",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFhwxl8U0qVTg/profile-displayphoto-scale_200_200/B4DZ0vZXvsJ4AY-/0/1774616676992?e=2147483647&v=beta&t=l_D1C8KacZEBp9Y6BJnAyqWENobi1ldnS8af8gFGGb8",
+    "photo_url": "/photos/p3h7kwj9fm.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Their profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Information Technology, 2001-2005, and puts their first role at Infosys from September 2005, which matches the 2005 placement record that put them there. Six dated roles were read through SocialTap on 21 December 2026, from Infosys through Trigyn Technologies to Coforge, where they are Senior Consultant in Mumbai. The name change is theirs: they wrote to the site on 21 December 2026 saying they now go by Khushboo Goyal. No photo shows on the public view of the profile, so the row keeps its initials. The photo is the image LinkedIn serves for this profile: read through SocialTap on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link carries an expiry in early January 2027, so it will need refreshing when it lapses and the row falls back to initials until then.",
@@ -8824,12 +8929,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T09:00:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gssi1j9ta4",
     "name": "Kingshuk Dutta",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No LinkedIn profile or photo is on record, and the network card does not carry a branch.",
     "name_inferred": false,
@@ -8913,12 +9019,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "9yw3joe70n",
     "name": "Kirti Das",
     "name_note": "Their profile files the B.Tech under Jaypee University of Information Technology rather than JIIT Noida. It is counted here because the university at Waknaghat opened in 2002, so a 2001-2005 batch could not have sat there.",
     "name_inferred": false,
@@ -8929,7 +9036,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/kirtidas",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQETp4JjrT1onQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516432690468?e=2147483647&v=beta&t=17oZn1SZK3R40fsCPsJsyllfYWAdF6bmBeVL9YXlx5c",
+    "photo_url": "/photos/9yw3joe70n.jpg",
     "photo_source": "licdn",
     "lat": 12.9716,
     "lng": 77.5946,
@@ -8985,12 +9092,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of the LinkedIn profile (RocketReach)"
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ht8en7140s",
     "name": "Krishnaveni Chitrapu",
     "name_note": "",
     "name_inferred": false,
@@ -9036,12 +9144,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "jwuwq4kjto",
     "name": "Kumar Rahul",
     "name_note": "",
     "name_inferred": false,
@@ -9078,12 +9187,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "qrhfbrc58h",
     "name": "Kushagra Jindal",
     "name_note": "",
     "name_inferred": false,
@@ -9094,7 +9204,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/kushagra-jindal-b1a50015",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHYJXHqhoCrtw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1574034555912?e=1799280000&v=beta&t=ZqEGboEgm1s76oHntVDCk2eHgQR2XfqPoNm-rsLOCO0",
+    "photo_url": "/photos/qrhfbrc58h.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Career and degree from their public profile, which reads Jaypee University of Information Technology, BTech ECE, 2001 to 2005, matching the batch and branch on the placement record, and Director of Engineering at Mastercard since November 2021. Two other Kushagra Jindals are public (a CTO in Dehradun and a McKinsey analyst in Gurugram); neither is this one. The photo is the one LinkedIn returns for this exact profile, read on 21 December 2026; that image link carries an expiry date, so it will need refreshing when it lapses.",
@@ -9202,12 +9312,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of the LinkedIn profile (ContactOut)"
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Public copy of the LinkedIn profile (ContactOut)"
+ },
   {
+    "id": "javtc533eo",
     "name": "Manish Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -9257,12 +9368,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "lc3roaiz6w",
     "name": "Manish Batho",
     "name_note": "",
     "name_inferred": false,
@@ -9299,12 +9411,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "5zsg2q8acf",
     "name": "Manish Yadav",
     "name_note": "",
     "name_inferred": false,
@@ -9390,12 +9503,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "irx5jus2hd",
     "name": "Mansij Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -9465,12 +9579,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "j2yozu0x9y",
     "name": "Manu Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -9481,7 +9596,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/manu-gupta-it",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQGH8TrB7Df50w/profile-displayphoto-scale_200_200/B4EZ7P9sUoHMAg-/0/1781605518125?e=2147483647&v=beta&t=nI9Cpe1CgoQMavJSiCditVordMhM9wb7gco8xv3AYFY",
+    "photo_url": "/photos/j2yozu0x9y.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -9561,12 +9676,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "zbhammmozk",
     "name": "Mayank Tripathi",
     "name_note": "",
     "name_inferred": false,
@@ -9603,12 +9719,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ukjr3fqs99",
     "name": "Mitesh Kumar Bizoara",
     "name_note": "",
     "name_inferred": false,
@@ -9619,7 +9736,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/mitesh-kumar-bizoara-1aa26a1b/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEyKEiss8ofkg/profile-displayphoto-scale_400_400/B56Z8yud3iGgAg-/0/1783262470370?e=1799884800&v=beta&t=hHFEEbrPLbNBiIdqG3oPDuoIMXVsP5gYWXHAhI-yuKQ",
+    "photo_url": "/photos/ukjr3fqs99.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -9720,12 +9837,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:11+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "3nop82q9t6",
     "name": "Mohit Kalra",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -9736,7 +9854,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/mkyl",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQE4KTZVu0PQCQ/profile-displayphoto-scale_200_200/B56ZgZBtMzHQAg-/0/1752766536367?e=2147483647&v=beta&t=BwXuVhZY65zUskxQ5ZIfgkt9jrOqDwi8NVoErF6z5sw",
+    "photo_url": "/photos/3nop82q9t6.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -9852,12 +9970,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "m92ch3zmld",
     "name": "Mohit Kumar",
     "name_note": "",
     "name_inferred": false,
@@ -9894,12 +10013,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "qccx24spsg",
     "name": "Mohit Sharma",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. Their education entry gives 5.1 CGPA.",
     "name_inferred": false,
@@ -9961,12 +10081,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "fqo6c2xv69",
     "name": "Mrunal Moghe",
     "name_note": "",
     "name_inferred": false,
@@ -9977,7 +10098,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/mrunalmoghe/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQHNWJ_vlQLx_Q/profile-displayphoto-scale_200_200/B4DaHMfyT.K4Ac-/0/1794432249772?e=2147483647&v=beta&t=ZU1xuha4FvJN6qYxUkGJ8tIcCFOK6DgfZaScTPVoQME",
+    "photo_url": "/photos/fqo6c2xv69.jpg",
     "photo_source": "licdn",
     "lat": 0.0,
     "lng": 0.0,
@@ -10091,12 +10212,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T11:07:48+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-23T11:21:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "vytdr0nj5l",
     "name": "Mudit Tiwari",
     "name_note": "",
     "name_inferred": false,
@@ -10193,12 +10315,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:59:26+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T20:00:33+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "dfay69aw1x",
     "name": "Nakul Saxena",
     "name_note": "",
     "name_inferred": false,
@@ -10209,7 +10332,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/nakulsaxena",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFiHtNmfaMNpA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1721158039561?e=2147483647&v=beta&t=6aCwAF7kODNS8jVPHwn9IVzwDB7xP1CccPs8uuFNveo",
+    "photo_url": "/photos/dfay69aw1x.jpg",
     "photo_source": "licdn",
     "lat": 59.9201,
     "lng": 10.6508,
@@ -10326,12 +10449,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "bhes4ygo29",
     "name": "Namrata Bharti",
     "name_note": "",
     "name_inferred": false,
@@ -10368,12 +10492,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "zqpc8vwcsl",
     "name": "Naveen kr. Vemulapalli",
     "name_note": "Their profile shows the shorter name, Naveen Vemulapalli. The row keeps the spelling the 2005 placement page prints.",
     "name_inferred": false,
@@ -10384,7 +10509,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/naveen-vemulapalli-394769a",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQH2cqe0pAc-gw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516333432111?e=2147483647&v=beta&t=cy5HtlAaBYOPn2YWn99WZ8RLg2Ck0RJIwAzUtBjYvoE",
+    "photo_url": "/photos/zqpc8vwcsl.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Their profile states the degree itself: Jaypee Institute of Information Technology, B.Tech in Electronics and Communications Engineering, 2001 to 2005, which matches the placement record's branch and batch. It lists eight roles from 2005, of which six carry dates in the public view: Accenture from 2007 to 2010, a second Accenture role to 2011, Capgemini from 2011 to 2017 including a Toronto posting, a Capgemini management role in 2017 and 2018, and IBM as IT Architect since 2018. The two earliest roles are hidden from the public view, so the vCustomer placement is not confirmed from the profile and stays in the timeline as the record. No photo shows on the public view of the profile.",
@@ -10470,12 +10595,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "a8advhsmfq",
     "name": "Neelima B",
     "name_note": "",
     "name_inferred": false,
@@ -10579,12 +10705,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T09:36:00+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T09:37:17+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "pc8u1nizcx",
     "name": "Neha Jain",
     "name_note": "They are counted in this batch on JIIT's own 2005 placement record, which lists a Neha Jain. Their profile carries no education section, so nothing on the web corroborates the degree and the branch is not recorded.",
     "name_inferred": false,
@@ -10597,7 +10724,7 @@
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
     "profile_url": "https://www.linkedin.com/in/jainneha05",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHJU6ri4bRAhg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1604124010363?e=2147483647&v=beta&t=0Pe7oxlL-Sy1t1PAj9Xqthq7GyANM8HOwzR1zUmSrfg",
+    "photo_url": "/photos/pc8u1nizcx.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -10731,12 +10858,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "u1chiil3wa",
     "name": "Nelly Khare",
     "name_note": "",
     "name_inferred": false,
@@ -10782,12 +10910,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "xkn6psrusr",
     "name": "Nidhi Shrivastav",
     "name_note": "",
     "name_inferred": false,
@@ -10833,12 +10962,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "8bfk10pac1",
     "name": "Nitin Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -10849,7 +10979,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/nitin-sharma-b0a3496b",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQFpXJ878W7Mhg/profile-displayphoto-crop_800_800/B4DZ_HDhJDIwAM-/0/1785751016727?e=1799280000&v=beta&t=dg1ITg8uARmkd9XeYk4SEqAP5QoZ6QRPbEx25bu_5t0",
+    "photo_url": "/photos/8bfk10pac1.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -10981,12 +11111,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "22gd3avcd2",
     "name": "Oggu Prasheel Kiran",
     "name_note": "",
     "name_inferred": false,
@@ -11023,12 +11154,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T16:05:41+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "x2elyd8vok",
     "name": "Pallabi",
     "name_note": "",
     "name_inferred": false,
@@ -11065,12 +11197,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ldq1llokhi",
     "name": "Pallav Paliwal",
     "name_note": "",
     "name_inferred": false,
@@ -11120,12 +11253,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "7aox9exqn2",
     "name": "Parikh Jashan Shirish",
     "name_note": "",
     "name_inferred": false,
@@ -11136,7 +11270,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/jashanparikh/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHByjlwc3YEBg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1517748186513?e=1799884800&v=beta&t=BVb2Pzht1NgI3Sa3O-9TN7Cb_dg2-QOeWm96-LVevxM",
+    "photo_url": "/photos/7aox9exqn2.jpg",
     "photo_source": "licdn",
     "lat": 0.0,
     "lng": 0.0,
@@ -11229,12 +11363,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:51:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "4qjqw3cx91",
     "name": "Partha Pratim Nayak",
     "name_note": "",
     "name_inferred": false,
@@ -11245,7 +11380,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/partha-pratim-nayak-244430230",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQGhYDpTktN6Zg/profile-displayphoto-scale_200_200/B4EZ_O20ssJYAg-/0/1785881909092?e=2147483647&v=beta&t=KqfXJXrjHHU-RAggjeTPlekk0kvzXtfbWaztkwWy5Ac",
+    "photo_url": "/photos/4qjqw3cx91.jpg",
     "photo_source": "licdn",
     "lat": 37.3387,
     "lng": -121.8853,
@@ -11320,12 +11455,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "53ovt2uahl",
     "name": "Pavani Regulagedda",
     "name_note": "",
     "name_inferred": false,
@@ -11336,7 +11472,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/pavani-regulagedda-45535034",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQGzjW5dp0KcNg/profile-displayphoto-shrink_800_800/B4DZXeE5UhG8Ac-/0/1743187589606?e=1799280000&v=beta&t=1IsoXDZSj1AZDsCHGb_YT8_FqMT0OQv1IqEd5yUN-0c",
+    "photo_url": "/photos/53ovt2uahl.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -11468,12 +11604,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "r3xny1cx1d",
     "name": "Payal Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -11484,7 +11621,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/payal-gupta-kaushik-2a77b5213",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQH4Qn6PKeKKFQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1623300845059?e=2147483647&v=beta&t=lx3RmAVsKptHQN1TN_i-bo2RE24N5_-yrnk7hIgN_0Y",
+    "photo_url": "/photos/r3xny1cx1d.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology - BTech, Computer Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. Their own profile reads Computer Engineering, which is what this row said until the list was checked; the institute's own record of the branch is used here.",
@@ -11544,12 +11681,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "91q33urpuh",
     "name": "Piyusha Sachdeva",
     "name_note": "",
     "name_inferred": false,
@@ -11648,12 +11786,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "9yu9e5zip7",
     "name": "Prabhat Mishra",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -11723,12 +11862,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "6f6tjos71j",
     "name": "Pradeep Kumar",
     "name_note": "",
     "name_inferred": false,
@@ -11765,12 +11905,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "hu3hdy3tdk",
     "name": "Pradeep Singh",
     "name_note": "",
     "name_inferred": false,
@@ -11781,7 +11922,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/pradeep-singh-0789b54a",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQGGlp5pa_oM1A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1527496191969?e=2147483647&v=beta&t=i08t150KO7OI_h2NjyS8J3VJ9LiGKg_Ik6HPl-NGWMY",
+    "photo_url": "/photos/hu3hdy3tdk.jpg",
     "photo_source": "licdn",
     "lat": 51.5074,
     "lng": -0.1278,
@@ -11864,12 +12005,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T23:27:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "7l6t1q555h",
     "name": "Prakash Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -11997,12 +12139,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "hpptyetaoa",
     "name": "Pratap Narayan Pandey",
     "name_note": "Their profile files this degree under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one, and the entry's own location line reads Himachal Pradesh, which points at Waknaghat. The years are 2001-2005, which Waknaghat cannot have had, and they are counted here with that conflict left visible.",
     "name_inferred": false,
@@ -12013,7 +12156,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/pnpandey",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEjPdpAj4Fzbw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1669816450538?e=2147483647&v=beta&t=GgusQlh0RbO18jjhCxTO_ISD_SThni760hKTybBu1Hc",
+    "photo_url": "/photos/hpptyetaoa.jpg",
     "photo_source": "licdn",
     "lat": 28.5355,
     "lng": 77.391,
@@ -12104,12 +12247,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "028z0hgtny",
     "name": "Prateek Tandon",
     "name_note": "",
     "name_inferred": false,
@@ -12246,12 +12390,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "9h5rdrcdv0",
     "name": "Praveen Rathee",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -12262,7 +12407,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/praveenrathee",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQE2_ODyn8xv0w/profile-displayphoto-scale_200_200/B4EZgdgXG4GUAY-/0/1752841679842?e=2147483647&v=beta&t=BvhC5qb-wGoJcR_oPSwojPUJhAF3jfuEX4imIw-lzNU",
+    "photo_url": "/photos/9h5rdrcdv0.jpg",
     "photo_source": "licdn",
     "lat": 40.7128,
     "lng": -74.006,
@@ -12385,12 +12530,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T22:47:43+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "jjdw63xpp0",
     "name": "Praveen Samudrala",
     "name_note": "",
     "name_inferred": false,
@@ -12521,12 +12667,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "9rbbyti1bc",
     "name": "Praveen Verma",
     "name_note": "",
     "name_inferred": false,
@@ -12625,12 +12772,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "smb65rbk34",
     "name": "Pravesh Verma",
     "name_note": "JIIT's own alumni network records this person as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -12722,12 +12870,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "9f0hfpcf25",
     "name": "Prerna Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -12738,7 +12887,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/prerna-gupta-00281422",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQGFRpCXTnhCVg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1606552488810?e=2147483647&v=beta&t=EDMMMx9BG5J0Izp5XBgFOoj6kig_ahg8semKETnR-rg",
+    "photo_url": "/photos/9f0hfpcf25.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -12805,12 +12954,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "50z4wrru3d",
     "name": "Priyanka Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -12821,7 +12971,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/priyankagupta3",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQG-XM-VcXPKNw/profile-displayphoto-scale_200_200/B56Zh51yzjHkAc-/0/1754390802147?e=2147483647&v=beta&t=FZkVkeGxsZj2vUAUAfdtRFPIoGjaUSYJ-bWrFZ51DNE",
+    "photo_url": "/photos/50z4wrru3d.jpg",
     "photo_source": "licdn",
     "lat": 37.7049,
     "lng": -121.9096,
@@ -12921,12 +13071,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "kupljql398",
     "name": "Priyanka Kanwar",
     "name_note": "",
     "name_inferred": false,
@@ -12963,12 +13114,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "hbw1q5krtm",
     "name": "Priyanshu Bahuguna",
     "name_note": "",
     "name_inferred": false,
@@ -12979,7 +13131,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/priyanshubahuguna",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHue9RqBtVlUg/profile-displayphoto-crop_800_800/B56Z3dKIm4IIAI-/0/1777531919881?e=1799280000&v=beta&t=l0-lhXo173eO-l0Ce6AiTJTjLvM-lwyy07SikdLD8T0",
+    "photo_url": "/photos/hbw1q5krtm.jpg",
     "photo_source": "licdn",
     "lat": 28.5355,
     "lng": 77.391,
@@ -13054,12 +13206,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "rkpg0h1cuc",
     "name": "Punit Kainthola",
     "name_note": "Their profile files the B.Tech under Jaypee University of Information Technology rather than JIIT Noida. It is counted here because the university at Waknaghat opened in 2002, so a 2001-2005 batch could not have sat there.",
     "name_inferred": false,
@@ -13119,12 +13272,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T05:31:40+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of their LinkedIn profile, link now recorded"
-  },
+  "updated_at": "2026-12-23T05:31:40+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "Public copy of their LinkedIn profile, link now recorded"
+ },
   {
+    "id": "clz548nkwk",
     "name": "Punit Kumar Singh",
     "name_note": "",
     "name_inferred": false,
@@ -13161,12 +13315,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "tqgeklneia",
     "name": "Rachana Chokkapu",
     "name_note": "",
     "name_inferred": false,
@@ -13177,7 +13332,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/rachana-chokkapu-37a8273",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQHnP3uBCunDjA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516321740228?e=1799280000&v=beta&t=6t-1uhgrSWHoMiydtlc47LzM8grdHecW4x54wW-eFoE",
+    "photo_url": "/photos/tqgeklneia.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -13269,12 +13424,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ksl96mutag",
     "name": "Rachna Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -13285,7 +13441,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/rachna-agarwal-she-her-974172158",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQHTa5_4IIGsvA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1687881243717?e=2147483647&v=beta&t=4JbeWfGhnvj0VPwY9Bw6NA6RbHuv7LgKquoSRcUGv_w",
+    "photo_url": "/photos/ksl96mutag.jpg",
     "photo_source": "licdn",
     "lat": 28.6692,
     "lng": 77.4538,
@@ -13370,12 +13526,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "7jc3bjgm8t",
     "name": "Ragini Tiwari",
     "name_note": "",
     "name_inferred": false,
@@ -13425,12 +13582,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "qt7xi7mvag",
     "name": "Raj Mohanty",
     "name_note": "",
     "name_inferred": false,
@@ -13480,12 +13638,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "qp5obrvzz4",
     "name": "Rajeev Kumar",
     "name_note": "",
     "name_inferred": false,
@@ -13496,7 +13655,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/rajeev-kumar-itilv3-%C2%AE-agmp-iim-a-csm-aws-certified-9a742015",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQFbysxjRQByWQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1615291582990?e=2147483647&v=beta&t=JMImUsUhNhLiDe8dlQMSPICHJBZ1EFYbspL9lUjSz0w",
+    "photo_url": "/photos/qp5obrvzz4.jpg",
     "photo_source": "licdn",
     "lat": 12.9612,
     "lng": 77.4702,
@@ -13596,12 +13755,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "a0wdl2d50x",
     "name": "Rajeev Ranjan",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -13653,12 +13813,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "9omjyx7qef",
     "name": "Raju Singh",
     "name_note": "",
     "name_inferred": false,
@@ -13669,7 +13830,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/imraju",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEAduJkNwMGbw/profile-displayphoto-scale_200_200/B4DZsiWgNVHQAY-/0/1765807888041?e=2147483647&v=beta&t=EAYCl5LEJUoXmvL-hQA6AgQBqE2HR25VeSwCePMN8cI",
+    "photo_url": "/photos/9omjyx7qef.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"BTECH Electronics and Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
@@ -13775,12 +13936,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "bxjgytg60m",
     "name": "Rakshit Yagnik",
     "name_note": "",
     "name_inferred": false,
@@ -13791,7 +13953,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/iraks",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQGis3ihEiiDHQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1677964850362?e=2147483647&v=beta&t=xqzANlXbnX4xk2dY9Lp7oDr46tGf-rRFdxIDzKVoe-4",
+    "photo_url": "/photos/bxjgytg60m.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology Computer Science & Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Infosys.",
@@ -13949,12 +14111,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "re4hgu0zbz",
     "name": "Ravesh Rahul",
     "name_note": "",
     "name_inferred": false,
@@ -13965,7 +14128,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/ravesh-r-b7876212/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQFRmkdOswQEdg/profile-displayphoto-scale_400_400/B4EZ3MWHdOJUAg-/0/1777249845629?e=1799884800&v=beta&t=83BUuWhuCd5baFLYvvWF3W26aPCBaKMSQJwjCywXg8E",
+    "photo_url": "/photos/re4hgu0zbz.jpg",
     "photo_source": "licdn",
     "lat": 0.0,
     "lng": 0.0,
@@ -14106,12 +14269,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "1sbs2gdxca",
     "name": "Ravi Solanki",
     "name_note": "",
     "name_inferred": false,
@@ -14236,12 +14400,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "2jz7tavk2i",
     "name": "Richa Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -14291,12 +14456,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "4fb83pzw1g",
     "name": "Robin Singh",
     "name_note": "",
     "name_inferred": false,
@@ -14307,7 +14473,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/robin-singh-2b0bb04",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQH9Q-zBzdGA0A/profile-displayphoto-scale_200_200/B4DZ6wgPRsJ0Ac-/0/1781077704565?e=2147483647&v=beta&t=XIE8380_qPxbGE_JwMCRj8U-L1vx2P4LCv1KJ6__o3Y",
+    "photo_url": "/photos/4fb83pzw1g.jpg",
     "photo_source": "licdn",
     "lat": 49.5892,
     "lng": 10.9812,
@@ -14384,12 +14550,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:21:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "5kcpmsnnzu",
     "name": "Rohit Rawat",
     "name_note": "",
     "name_inferred": false,
@@ -14437,12 +14604,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "vq94evlf3o",
     "name": "Roopali Gupta",
     "name_note": "Their profile names no campus: the education entry reads Jaypee institute of information Technology, 2001-2005, with no Noida or Waknaghat stated. The profile is thin and stale, and they are a different person from the Roopali Malhotra already on this list; they are counted here with that difference visible.",
     "name_inferred": false,
@@ -14453,7 +14621,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/roopali-gupta-84759295",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEFVVfoIUyYAA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516792634978?e=2147483647&v=beta&t=de356MSmVsERLPgtnpXBEV_IR73jEihZREmDlGURbZs",
+    "photo_url": "/photos/vq94evlf3o.jpg",
     "photo_source": "licdn",
     "lat": 30.0668,
     "lng": 79.0193,
@@ -14505,12 +14673,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "wcv8vmrf99",
     "name": "Roopali Malhotra",
     "name_note": "",
     "name_inferred": false,
@@ -14521,7 +14690,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/roopali-malhotra22",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQElMAXIaUSs1g/profile-displayphoto-crop_800_800/B56Zlw24w.KIAI-/0/1758535062595?e=1799280000&v=beta&t=dpLSSNCXJqJtzzyzCFVTkPf_6IC1Iy7dFZifFcMk7HU",
+    "photo_url": "/photos/wcv8vmrf99.jpg",
     "photo_source": "licdn",
     "lat": -33.8818,
     "lng": 150.8609,
@@ -14596,12 +14765,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "fw391f0h82",
     "name": "Sai Deepak K.",
     "name_note": "",
     "name_inferred": false,
@@ -14647,12 +14817,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "k6z8lg9urt",
     "name": "Salil Mittal",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005, with Reliance Jio in Gurgaon. Their LinkedIn profile carries the same employer and city but does not display the Jaypee degree.",
     "name_inferred": false,
@@ -14665,7 +14836,7 @@
     "branch_label": "Electronics & Communication Engineering",
     "branch_group": "Electronics and Electrical",
     "profile_url": "https://www.linkedin.com/in/salilmittal",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQHqlsmEIJaPZw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1550423233422?e=2147483647&v=beta&t=TSeFvE_XHCDM72Z22fCX9_O6XgJCNonqRNcbHPDoDWM",
+    "photo_url": "/photos/k6z8lg9urt.jpg",
     "photo_source": "licdn",
     "lat": 28.4595,
     "lng": 77.0266,
@@ -14784,12 +14955,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "4x953ua8dd",
     "name": "Sandeep Pant",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -14884,12 +15056,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "okp2fumnpl",
     "name": "Santoshree Ray",
     "name_note": "",
     "name_inferred": false,
@@ -14900,7 +15073,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/santoshreeray",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQH7x9Ry7JVr_A/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1626185412503?e=2147483647&v=beta&t=eKHWJUwi_P9hWaktnI0iH8ud-_kiHkEf6Sp3snnUXVM",
+    "photo_url": "/photos/okp2fumnpl.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Branch from their own LinkedIn profile: the education section reads \"B.Tech, Electronics & Communication at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with vCustomer.",
@@ -14990,12 +15163,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:20:47+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:20:47+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gnjnopxzop",
     "name": "Sathi Konda Reddy",
     "name_note": "",
     "name_inferred": false,
@@ -15032,12 +15206,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "aa4fe1dtyl",
     "name": "Saurabh Chaturvedi",
     "name_note": "",
     "name_inferred": false,
@@ -15048,7 +15223,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/saurabh-chaturvedi-phd-8217816",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEK8ShMsokh7g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517697829987?e=2147483647&v=beta&t=G1XKQJUU2W7xHJcS_PiCP9S_cLs3ArbiVNU6_vR7-3o",
+    "photo_url": "/photos/aa4fe1dtyl.jpg",
     "photo_source": "licdn",
     "lat": 28.5355,
     "lng": 77.391,
@@ -15157,12 +15332,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:09:16+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T23:27:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "1ohzxd8dln",
     "name": "Saurabh Gangwal",
     "name_note": "",
     "name_inferred": false,
@@ -15173,7 +15349,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://linkedin.com/in/saurabhgangwal",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQG9jHVwRrAvcw/profile-displayphoto-crop_800_800/B56Z6ezD7TJsAI-/0/1780780646818?e=1799280000&v=beta&t=N0qp4sUboKMZYXMeFmkB_3F8N2Brm3s5ghqjmQaNWtk",
+    "photo_url": "/photos/1ohzxd8dln.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "The photo is the image LinkedIn serves for this profile: read through bridgly.app on 21 December 2026, opened to confirm it is a person, and matched to the profile by comparing the image asset in the link with the one the profile returns. The link is signed and lapses; DATA-NOTES says when.",
@@ -15291,12 +15467,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "7r5irxiy3s",
     "name": "Saurabh Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -15333,12 +15510,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "89pu3jvt7h",
     "name": "Saurabh Upadhyay",
     "name_note": "",
     "name_inferred": false,
@@ -15391,12 +15569,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "Correction email from the person, 22 December 2026"
-  },
+  "updated_at": "2026-12-22T23:55:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "Correction email from the person, 22 December 2026"
+ },
   {
+    "id": "1a7hk6icem",
     "name": "Setu Garg",
     "name_note": "",
     "name_inferred": false,
@@ -15407,7 +15586,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/setugarg",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQH_FyC6KwsWag/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1699769075964?e=1799280000&v=beta&t=To0LDkETAGqIGUZholv4WnAnDuU7T-d2LSBipOJ8ySY",
+    "photo_url": "/photos/1a7hk6icem.jpg",
     "photo_source": "licdn",
     "lat": 37.6604,
     "lng": -121.8758,
@@ -15538,12 +15717,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "i4cjkpcli3",
     "name": "Shachi Shukla",
     "name_note": "",
     "name_inferred": false,
@@ -15648,12 +15828,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T11:00:50+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "1pcfl3lph4",
     "name": "Shashank Gupta",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -15715,12 +15896,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "zg48gmyiry",
     "name": "Shewta Ahlawat",
     "name_note": "JIIT's placement page spells the first name 'Shewta'.",
     "name_inferred": false,
@@ -15766,12 +15948,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "719ctww1cx",
     "name": "Shikha Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -15875,12 +16058,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:59:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T20:00:33+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "1o81sbrnpx",
     "name": "Shruti Agarwal",
     "name_note": "",
     "name_inferred": false,
@@ -15917,12 +16101,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "qcjj2cpcqi",
     "name": "Shruti Raman",
     "name_note": "",
     "name_inferred": false,
@@ -16019,12 +16204,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gpgth29gso",
     "name": "Shruti Singh",
     "name_note": "",
     "name_inferred": false,
@@ -16035,7 +16221,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/shruti-singh-6363797",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQFuMIc5tncQxg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1622329184478?e=2147483647&v=beta&t=3W6MEB_qCoo0Ak-9xP8FQPxcDMFKx4gsRx4KQUYYxtw",
+    "photo_url": "/photos/gpgth29gso.jpg",
     "photo_source": "licdn",
     "lat": 47.674,
     "lng": -122.1215,
@@ -16111,12 +16297,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "d01qlc3uyd",
     "name": "Shubhav Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -16153,12 +16340,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ln41v8yolh",
     "name": "Siddharth Garg",
     "name_note": "",
     "name_inferred": false,
@@ -16204,12 +16392,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "lrrcr95f90",
     "name": "Siddhartha Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -16329,12 +16518,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "r1cb21rt5x",
     "name": "Siddheshwar Kumar",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
@@ -16460,12 +16650,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "hchwqv28a9",
     "name": "Sidharth Kaushik",
     "name_note": "",
     "name_inferred": false,
@@ -16592,12 +16783,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "qglko2elkt",
     "name": "Sidharth Thakur",
     "name_note": "",
     "name_inferred": false,
@@ -16634,12 +16826,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "j5t54jce98",
     "name": "Srikanth Showri C.R.",
     "name_note": "",
     "name_inferred": false,
@@ -16676,12 +16869,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "kukljfpv5u",
     "name": "Sudhakar Muyida",
     "name_note": "",
     "name_inferred": false,
@@ -16692,7 +16886,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/sudhakar-muyida-3a3b771b1",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQFl_u8RZlnA9g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1595868950031?e=2147483647&v=beta&t=eBKQGTGjYBWf7-NdFQ-WrFrMpeLq8f8rBx_Wjn7ABjQ",
+    "photo_url": "/photos/kukljfpv5u.jpg",
     "photo_source": "licdn",
     "lat": 17.8079,
     "lng": 74.5932,
@@ -16759,12 +16953,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "5qa2xbbfxd",
     "name": "Sujata Singh",
     "name_note": "LinkedIn lists the 2001-2005 B.Tech under Jaypee University of Information Technology (Waknaghat). JUIT’s official alumni directory has no 2001-2005 class, so this is counted as JIIT Noida and the school tag is retained as a caveat.",
     "name_inferred": false,
@@ -16775,7 +16970,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/sujata-singh-7019b410",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQG9WPKzmXfR5A/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1673354119190?e=1799280000&v=beta&t=4gJLItnIwmvNta4q144Wp_YesUkzLNKuf654OBd5hD4",
+    "photo_url": "/photos/5qa2xbbfxd.jpg",
     "photo_source": "licdn",
     "lat": 18.9582,
     "lng": 72.832,
@@ -16855,12 +17050,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "fhnfttufmo",
     "name": "Sunny Darediya",
     "name_note": "Their profile carries the degree under both school names. The Jaypee Institute of Information Technology entry now reads in the public record with their branch, Electrical, Electronics and Communications Engineering, and 2001 - 2005 is visible on the profile; a signed-out view still masks that entry's text, so the 2005 placement record, which lists them in this batch, is what places them.",
     "name_inferred": false,
@@ -16873,7 +17069,7 @@
     "branch_label": "Electrical, Electronics and Communications Engineering",
     "branch_group": "Electronics and Electrical",
     "profile_url": "https://www.linkedin.com/in/sunny-darediya-34b5384",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQGMnQimKPkKHQ/profile-displayphoto-scale_200_200/B56Z_xyZxnH4Ac-/0/1786467950785?e=2147483647&v=beta&t=QMdIAMXvxsYJLs_Txq58NhpIzG2E_5MbRJFBXC6N46s",
+    "photo_url": "/photos/fhnfttufmo.jpg",
     "photo_source": "licdn",
     "lat": 29.7604,
     "lng": -95.3698,
@@ -16967,12 +17163,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "14lrksqref",
     "name": "Sushmit Biswas",
     "name_note": "",
     "name_inferred": false,
@@ -16983,7 +17180,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/sushmitbiswas",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHoc8u7V0bnzg/profile-displayphoto-scale_200_200/B56aDtUnSuGoAg-/0/1790688000721?e=2147483647&v=beta&t=BbVd6XFPYdCtVk3lz-JhKV93XfzL93NkE-1ym4Y0Qa4",
+    "photo_url": "/photos/14lrksqref.jpg",
     "photo_source": "licdn",
     "lat": 40.7128,
     "lng": -74.006,
@@ -17072,12 +17269,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "3o1jxkdsdy",
     "name": "Swaroop T.G.",
     "name_note": "",
     "name_inferred": false,
@@ -17088,7 +17286,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/gnanaswaroop",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQEyDG2QuLxq7g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1553574160810?e=2147483647&v=beta&t=vgNsNPGlMhH5-fT5Lt8QLbUZrSk_typUpHtJ8T5m8nE",
+    "photo_url": "/photos/3o1jxkdsdy.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -17203,12 +17401,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "9w0jbxyc3v",
     "name": "Tarang Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -17286,12 +17485,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "wqijinb0e3",
     "name": "Taru Gupta",
     "name_note": "",
     "name_inferred": false,
@@ -17328,12 +17528,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "ivka8c9cli",
     "name": "Tauseef Khan",
     "name_note": "",
     "name_inferred": false,
@@ -17344,7 +17545,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/tauseef-khan-ai",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHplYK0JnE_wQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1643438272327?e=2147483647&v=beta&t=nalO_BU2imOkFmSl0ZG4kGxTJsl2z4PARIUZFiI8zBw",
+    "photo_url": "/photos/ivka8c9cli.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -17427,12 +17628,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "e55wgw7tbf",
     "name": "Tulika Girdhar",
     "name_note": "",
     "name_inferred": false,
@@ -17474,12 +17676,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T22:48:05+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "p3qfnhnbr6",
     "name": "Ujjwal Wadhwa",
     "name_note": "",
     "name_inferred": false,
@@ -17490,7 +17693,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/ujjwal-wadhwa",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFRlQtY75zFMA/profile-displayphoto-scale_200_200/B56Z5xudyaLEAc-/0/1780024467279?e=2147483647&v=beta&t=Q44hLJyjkak6kOd8tGqk7tKCWg020OsoQV8C2XlNIpc",
+    "photo_url": "/photos/p3qfnhnbr6.jpg",
     "photo_source": "licdn",
     "lat": 28.5355,
     "lng": 77.391,
@@ -17589,12 +17792,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "r7q1keleya",
     "name": "Umesh Tiwari",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. Their LinkedIn profile shows the same employer and city, but its public education section shows an M.Tech at BITS Pilani and does not display the Jaypee degree.",
     "name_inferred": false,
@@ -17607,7 +17811,7 @@
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
     "profile_url": "https://www.linkedin.com/in/umeshtiwari3",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQEC0qWdhsDDPA/profile-displayphoto-scale_200_200/B56aIYewtrGgAc-/0/1795707051500?e=2147483647&v=beta&t=0S5LCQlTKAivBF5kWOqa0M7HvETJVPb6VLEqd_rx49A",
+    "photo_url": "/photos/r7q1keleya.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -17730,12 +17934,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "2tjs3pqlvy",
     "name": "Vaibhav Kumar Choudhary",
     "name_note": "",
     "name_inferred": false,
@@ -17781,12 +17986,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T00:58:32+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T00:58:32+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": ""
+ },
   {
+    "id": "plo1m6hw8x",
     "name": "Vaibhav Kumar Jain",
     "name_note": "",
     "name_inferred": false,
@@ -17797,7 +18003,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/jainvaibhavkumar",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEhJhiB7qupXw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517656594876?e=2147483647&v=beta&t=N-qBtiQYpWaSip2_asFGk7RE1HAC7GtesH1mYeaPEPw",
+    "photo_url": "/photos/plo1m6hw8x.jpg",
     "photo_source": "licdn",
     "lat": 37.323,
     "lng": -122.0322,
@@ -17901,12 +18107,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "np1f9tw2h4",
     "name": "Vaibhav Sharma",
     "name_note": "",
     "name_inferred": false,
@@ -17970,12 +18177,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T19:54:04+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gf17lb37c5",
     "name": "Vaibhav Srivastava",
     "name_note": "",
     "name_inferred": false,
@@ -18044,12 +18252,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "6p2iez5dts",
     "name": "Valy Kumar Dwivdei",
     "name_note": "",
     "name_inferred": false,
@@ -18060,7 +18269,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/valy-dwivedi/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQEvx5tjQus5XQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1631481979543?e=1799884800&v=beta&t=SRPRMrihgu8-ffqunRGYEdTZukSQl8WcLbGYelDWNb4",
+    "photo_url": "/photos/6p2iez5dts.jpg",
     "photo_source": "licdn",
     "lat": 47.6144,
     "lng": -122.1923,
@@ -18168,12 +18377,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T11:00:50+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:13:19+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "oo5bxmpblz",
     "name": "Vani",
     "name_note": "",
     "name_inferred": false,
@@ -18210,12 +18420,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "8vubzqxvr8",
     "name": "Varun Akurathi",
     "name_note": "",
     "name_inferred": false,
@@ -18279,12 +18490,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T10:52:26+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "89npec3bg3",
     "name": "Varun Mahajan",
     "name_note": "",
     "name_inferred": false,
@@ -18295,7 +18507,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/varun-mahajan007",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEl7YvBDQi47w/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1671627750818?e=2147483647&v=beta&t=aMdCaxD3RWt2WqbVX9LNsaFNYBYOaa0GcZN-Io8vByg",
+    "photo_url": "/photos/89npec3bg3.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -18379,12 +18591,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "gsb1l6ltbj",
     "name": "Varun Shinde",
     "name_note": "",
     "name_inferred": false,
@@ -18395,7 +18608,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://linkedin.com/in/varun-shinde-cx",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQHI_s0NZqXZdA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516350105969?e=2147483647&v=beta&t=1avSmM0H7dSZBX90dnQmYBxZqc8Hlp6pqyqKmFpPKzY",
+    "photo_url": "/photos/gsb1l6ltbj.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Their LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 but does not name a branch, so the branch on this row is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The 2005 placement page lists them as placed with HCL Technologies, Noida.",
@@ -18476,12 +18689,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "0mpzw6lzmh",
     "name": "Varun Singh",
     "name_note": "",
     "name_inferred": false,
@@ -18560,12 +18774,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "ic2o7v1r2j",
     "name": "Ved Praveen Arya",
     "name_note": "",
     "name_inferred": false,
@@ -18668,12 +18883,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-23T11:00:50+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Their public LinkedIn profile"
-  },
+  "updated_at": "2026-12-23T11:10:01+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "x0zmvhnh0d",
     "name": "Vibhas Kumar",
     "name_note": "",
     "name_inferred": false,
@@ -18798,12 +19014,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "uu286i5l0t",
     "name": "Vijayanand Chokkapu",
     "name_note": "",
     "name_inferred": false,
@@ -18855,12 +19072,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:54:38+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:54:38+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": ""
+ },
   {
+    "id": "322zbdjqwu",
     "name": "Vikas Chauhan",
     "name_note": "",
     "name_inferred": false,
@@ -18922,12 +19140,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T15:57:41+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T15:57:41+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "vomepqoojg",
     "name": "Vikrant Upneja",
     "name_note": "",
     "name_inferred": false,
@@ -18938,7 +19157,7 @@
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/vikrant-u-24428218",
-    "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHgTU0Zn1ekvQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1696612432972?e=1799280000&v=beta&t=5Dm8XFygWiGa2Q7_RW_0QYqNYFHUIsZ3z6J37HyLwpc",
+    "photo_url": "/photos/vomepqoojg.jpg",
     "photo_source": "licdn",
     "no_profile": false,
     "caveat": "Career and degree from two public copies of their own record: a profile copy that lists Jaypee Institute of Information Technology, Noida for the B.Tech, and their own Salesforce profile document, which gives Interra IT from January 2005 and a B.Tech in Computer Science and Engineering. The January 2005 start matches the placement page that put them at Interra IT. No photo shows on the public view of their profile: the viewer sites return LinkedIn's default silhouette, which does not prove that none exists behind a login. The location, the profile link and the photo come from the person's own correction by email on 22 December 2026 and the free name search it prompted. That search on 22 December 2026 returns one match for the name, listed as Vikrant U., whose public profile links to linkedin.com/in/vikrant-u-24428218, with the headline Salesforce and Integrations, Salesforce Certified Architect, Consultant and Developer, and the location Vancouver, BC, which fits the row's Salesforce career and Appirio role. The photo is the 100px image LinkedIn returns for that profile in the same search; the larger variants refuse to load, and the link carries an expiry date, so the row falls back to initials when it lapses. The profile itself still could not be opened: LinkedIn serves a sign-in wall and the free viewer says the profile may be private or may not exist.",
@@ -19023,12 +19242,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T19:53:34+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": "Public copy of the LinkedIn profile (ContactOut)"
-  },
+  "updated_at": "2026-12-22T10:06:42+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "kh1qnesg7l",
     "name": "Vineet Bhardwaj",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
@@ -19080,12 +19300,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "unverified",
-    "status_label": "Unverified",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "unverified",
+  "status_label": "Unverified",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "u2803d2sqx",
     "name": "Vineet Kumar Pathak",
     "name_note": "",
     "name_inferred": false,
@@ -19122,12 +19343,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "bguzvh4j2b",
     "name": "Vishant Tyagi",
     "name_note": "",
     "name_inferred": false,
@@ -19138,7 +19360,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/vishant-tyagi-b50b2022",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHNExz783BcHw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1545457567223?e=2147483647&v=beta&t=yRuZdRE5qLEbIqkXDawCPZ-VpiHCM5o9cYHd9XcR7fY",
+    "photo_url": "/photos/bguzvh4j2b.jpg",
     "photo_source": "licdn",
     "lat": 37.323,
     "lng": -122.0322,
@@ -19238,12 +19460,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T11:20:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T11:20:24+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "oo5okpuba3",
     "name": "Vishnu Paturi",
     "name_note": "",
     "also_known_as": [
@@ -19257,7 +19480,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/vpaturi/",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQEq_-XphEudGQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1516330992856?e=1799280000&v=beta&t=qpt9U1l6CMbzwXgVNLs9zgzKjQe2SgIypNynq2yiMFo",
+    "photo_url": "/photos/oo5okpuba3.jpg",
     "photo_source": "licdn",
     "lat": 38.8816,
     "lng": -77.091,
@@ -19349,12 +19572,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T09:31:00+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-22T13:31:36+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "0sdsh0eedo",
     "name": "Vivek Mishra",
     "name_note": "",
     "name_inferred": false,
@@ -19365,7 +19589,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/mr-vivek-mishra",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQEYfunsup6Tjg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516675534928?e=2147483647&v=beta&t=McE3S61HIb4WRM_KDbx8F4d-eiP3JmGomKkk-nBx56s",
+    "photo_url": "/photos/0sdsh0eedo.jpg",
     "photo_source": "licdn",
     "lat": 38.9339,
     "lng": -77.1773,
@@ -19480,12 +19704,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "bdxe7vpwcl",
     "name": "Vivek Sheel Singh",
     "name_note": "",
     "name_inferred": false,
@@ -19496,7 +19721,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/vivek-sheel-singh-202690b",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEXUb1obXk2eA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1516371336145?e=1799280000&v=beta&t=EKxqE1b3o0e0sNzV3mCqWVwUjBkEm_gQf2lnecFJDT8",
+    "photo_url": "/photos/bdxe7vpwcl.jpg",
     "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
@@ -19564,12 +19789,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T23:13:24+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  },
+  "updated_at": "2026-12-21T23:14:26+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ },
   {
+    "id": "jgdqhd5xb2",
     "name": "Yashwant Singh",
     "name_note": "",
     "name_inferred": false,
@@ -19606,12 +19832,13 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-22T13:18:58+05:30",
-    "status": "out_of_date",
-    "status_label": "Out of date",
-    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
-  },
+  "updated_at": "2026-12-22T15:00:53+05:30",
+  "status": "out_of_date",
+  "status_label": "Out of date",
+  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+ },
   {
+    "id": "v98vye2k08",
     "name": "Yogendrasinh Rajput",
     "name_note": "",
     "name_inferred": false,
@@ -19622,7 +19849,7 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/yogendrasinh",
-    "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQFWs0iker6-eA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1521799792291?e=2147483647&v=beta&t=Cg3u-ljSSfy6Djyqs3PBME1FbUEhDgRRts0K9L5c4EI",
+    "photo_url": "/photos/v98vye2k08.jpg",
     "photo_source": "licdn",
     "lat": 12.9629,
     "lng": 77.5775,
@@ -19705,9 +19932,9 @@
         "closing": true
       }
     ],
-    "updated_at": "2026-12-21T12:51:06+05:30",
-    "status": "verified",
-    "status_label": "Verified",
-    "last_source": ""
-  }
+  "updated_at": "2026-12-21T12:51:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": ""
+ }
 ]
