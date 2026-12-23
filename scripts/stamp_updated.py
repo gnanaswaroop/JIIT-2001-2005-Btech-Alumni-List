@@ -15,6 +15,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ALUMNI = "data/campuses/noida/2005/btech/alumni.json"
@@ -70,10 +71,20 @@ def history(path):
     return reversed(commits)
 
 
+def all_history(path):
+    """history() of alumni.json, plus the commits that changed only the old career file."""
+    beside = lambda p, name: p.rsplit("/", 1)[0] + "/" + name
+    name = path.rsplit("/", 1)[-1]
+    commits = {c[0]: c for c in history(path)}
+    for sha, when, old, new in history(beside(path, OLD_CAREERS)):
+        commits.setdefault(sha, (sha, when, beside(old, name), beside(new, name)))
+    return sorted(commits.values(), key=lambda c: datetime.fromisoformat(c[1].replace("Z", "+00:00")))
+
+
 def last_change_per_row(path):
     """name -> (ISO timestamp, label of the source that commit added, if exactly one)."""
     changed = {}
-    for sha, when, old, new in history(path):
+    for sha, when, old, new in all_history(path):
         now, before = rows_at(sha, new), rows_at(f"{sha}^", old)
         for name, row in now.items():
             if before.get(name) != row:
