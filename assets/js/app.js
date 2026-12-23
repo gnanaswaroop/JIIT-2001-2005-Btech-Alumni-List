@@ -575,8 +575,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         card.style.top = Math.round(top) + 'px';
     }
 
+    // The card belongs to the full screen map, where the directory list is not
+    // on screen. Inline the click already filters the list, so a second list of
+    // the same people inside the map would only repeat it.
     function buildCard() {
-        if (dismissed || !picked || !picked.length) {
+        if (!fullOpen || dismissed || !picked || !picked.length) {
             card.hidden = true;
             return;
         }
@@ -611,7 +614,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedPlaces = placeCount(list);
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
-        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + pickedPlaces + (pickedPlaces === 1 ? ' location' : ' locations');
+        // The chip counts people, like the pin and the list, so one click never
+        // gives a reader two different numbers for the same thing.
+        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + picked.length + (picked.length === 1 ? ' person' : ' people');
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -619,6 +624,19 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // picked state, and so pickedPin points at the button on the page.
         render();
         buildCard();
+        if (!fullOpen) revealList();
+    }
+
+    // On a phone the list sits under the map, so a click that filters it can
+    // land below the fold. Bring it into view when it is out of sight, and leave
+    // the page alone when it is already there.
+    function revealList() {
+        var list = document.querySelector('.split-list');
+        if (!list) return;
+        var box = list.getBoundingClientRect();
+        if (box.top >= 0 && box.top < window.innerHeight - 120) return;
+        var head = list.querySelector('.section-head') || list;
+        head.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function clearPick() {
@@ -859,14 +877,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         overlay.innerHTML = '';
         clusters.forEach(function (cluster) {
             var total = cluster.places.reduce(function (n, p) { return n + visiblePeople(p).length; }, 0);
-            // A pin counts the places people name, not the people: eighteen
-            // alumni in eleven cities reads 11. The list's own counts stay
-            // people, because the list is people.
-            var clusterPlaces = placeCount(cluster.places);
+            // A pin counts people, the same as the card and the list: a city ten
+            // alumni name the same way reads 10, not 1. The card's subtitle still
+            // says how many location strings those people used.
             var spot = cluster.places[0];
             var single = cluster.places.length === 1 && visiblePeople(spot).length === 1;
             var named = nameForPlaces(cluster.places);
-            var otherPlaces = 0;
+            var otherPeople = 0;
             if (!named) {
                 // A cluster that is mostly one metro still gets named for it,
                 // with the odd place outside it said out loud.
@@ -883,13 +900,12 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 });
                 if (bestMetro && bestPeople >= 3 && total > 0 && bestPeople / total >= 0.7) {
                     named = bestMetro;
-                    otherPlaces = placeCount(cluster.places) - placeCount(byMetro[bestMetro]);
+                    otherPeople = total - bestPeople;
                 }
             }
-            var named_places = clusterPlaces;
             var label = (named
-                ? named + (otherPlaces ? ' and ' + otherPlaces + (otherPlaces === 1 ? ' other place' : ' other places') + ', ' : ', ')
-                : '') + clusterPlaces + (clusterPlaces === 1 ? ' location' : ' locations');
+                ? named + (otherPeople ? ' and ' + otherPeople + (otherPeople === 1 ? ' other' : ' others') + ', ' : ', ')
+                : '') + total + (total === 1 ? ' person' : ' people');
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'map-pin' + (single ? (spot.region ? ' region' : '') : ' cluster');
@@ -900,7 +916,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
             button.title = label;
             button.innerHTML = single
                 ? '<span class="map-pin-dot"></span>'
-                : '<span class="map-pin-count">' + clusterPlaces + '</span>';
+                : '<span class="map-pin-count">' + total + '</span>';
             // A cluster named for a metro opens that metro, not the stray
             // places that happen to sit close to it on the map.
             var pickPlaces = cluster.places;
@@ -918,11 +934,11 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                 // While its card is open the pin counts what the card shows, so
                 // pin, card and list agree. Closed, it goes back to the whole
                 // pixel cluster.
-                var picked_places = placeCount(pickPlaces);
-                if (picked_places !== clusterPlaces) {
-                    var pickedLabel = (named ? named + ', ' : '') + picked_places + (picked_places === 1 ? ' location' : ' locations');
+                var picked_people = pickKeys.length;
+                if (picked_people !== total) {
+                    var pickedLabel = (named ? named + ', ' : '') + picked_people + (picked_people === 1 ? ' person' : ' people');
                     var count = button.querySelector('.map-pin-count');
-                    if (count) count.textContent = picked_places;
+                    if (count) count.textContent = picked_people;
                     button.setAttribute('aria-label', pickedLabel);
                     button.title = pickedLabel;
                 }
@@ -1103,8 +1119,12 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // The frame is a different size now, so the pins and any open card are
         // drawn again against it.
         applyView();
+        if (picked) {
+            if (on) buildCard();
+            else card.hidden = true;
+        }
         placeCard();
-        if (picked) positionCard();
+        if (picked && on) positionCard();
         if (on) {
             fullReturn = document.activeElement;
             fullButton.focus();
