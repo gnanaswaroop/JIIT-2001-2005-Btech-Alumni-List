@@ -3556,9 +3556,9 @@
   "role": "Product Owner - Online",
   "company": "MERKUR BETS Sports Betting",
   "location": "Vienna, Austria",
-  "branch": "Computer Engineering",
+  "branch": "Information Technology",
   "branch_manual": "",
-  "branch_source": "profile",
+  "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/mrunalmoghe/",
   "photo_url": "",
   "photo_source": "profile-link",
@@ -3573,9 +3573,9 @@
     "url": "https://www.linkedin.com/in/mrunalmoghe/"
    }
   ],
-  "branch_label": "Computer Engineering",
-  "branch_group": "Computer Science",
-  "updated_at": "2026-12-23T09:27:49+05:30",
+  "branch_label": "Information Technology",
+  "branch_group": "Information Technology",
+  "updated_at": "2026-12-23T09:38:30+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "Their public LinkedIn profile"
