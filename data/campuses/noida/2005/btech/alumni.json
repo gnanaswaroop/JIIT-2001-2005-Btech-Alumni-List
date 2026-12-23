@@ -15723,6 +15723,7 @@
   {
     "name": "Shweta Ahlawat",
     "name_note": "JIIT's placement page spells the first name 'Shewta'; the batch list spells it 'Shweta', which is the name on the row.",
+    "also_known_as": ["Shewta Ahlawat"],
     "name_inferred": false,
     "role": "",
     "company": "Infosys",
@@ -15736,6 +15737,10 @@
     "no_profile": true,
     "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Infosys. No profile or photo is on record; there is no address on the record.",
     "sources": [
+      {
+        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+        "url": null
+      },
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
@@ -15769,7 +15774,7 @@
     "updated_at": "2026-12-23T12:33:00+05:30",
     "status": "out_of_date",
     "status_label": "Out of date",
-    "last_source": ""
+    "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
   },
   {
     "name": "Shikha Gupta",
