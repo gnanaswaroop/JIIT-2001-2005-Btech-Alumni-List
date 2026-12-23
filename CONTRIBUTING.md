@@ -18,7 +18,7 @@ If you are not on the trusted list and your pull request adds or changes a perso
 
 ## Keeping details up to date
 
-Take a person's details from their LinkedIn profile as it reads now, not from a third-party profile viewer or an old copy. A current job is not required: if their last job has ended, or they are between jobs, record it that way and leave the current role and company empty. The end date goes in the job's `to` field in the person's `timeline` in `careers.json`.
+Take a person's details from their LinkedIn profile as it reads now, not from a third-party profile viewer or an old copy. A current job is not required: if their last job has ended, or they are between jobs, record it that way and leave the current role and company empty. The end date goes in the job's `to` field in the `timeline` of the person's row in `alumni.json`.
 
 ## Date and time formats
 
@@ -42,7 +42,7 @@ Leave a date empty when it is not known. Never guess a month or a day.
 - Personal email addresses
 - Dates of birth, government ID numbers, family details or anything else not needed for an alumni directory
 - Links to people-finder or contact-scraping services
-- Images or other files about a person; photos are linked, not copied into the repository
+- Images or other files about a person in your pull request; give the photo link, and the maintainers copy it to `static/photos/`
 
 This also applies to the pull request title, description, comments and commit messages.
 

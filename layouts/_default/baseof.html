@@ -47,8 +47,8 @@
     {{- $pageTitle = printf "%s alumni, %s %s" $what $cam.campus.label $batch }}
     {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
   {{- else if eq $.Layout "stats" }}
-    {{- $pageTitle = printf "%s batch of %s: branches, companies and cities" $cam.campus.label $batch }}
-    {{- $pageDesc = printf "What the %s %s batch records show: how many are verified, how branches split, and which companies and cities come up most." $cam.campus.label $batch }}
+    {{- $pageTitle = printf "%s batch of %s: how complete the records are" $cam.campus.label $batch }}
+    {{- $pageDesc = printf "What the %s %s batch records show: how many carry a career, and where the branches come from." $cam.campus.label $batch }}
   {{- else }}
     {{- $pageTitle = printf "%s alumni, %s %s: careers, cities, branches" (cond (eq $single "") "All courses" $single) $cam.campus.label $batch }}
     {{- $pageDesc = printf "%d alumni of %s, batch of %s: where they work, what they do and where they live, from public profiles." $count $college $batch }}
@@ -143,7 +143,7 @@
           <a class="menu-item{{ if eq .RelPermalink "/data-notes/" }} is-current{{ end }}" href="{{ "data-notes/" | relURL }}"{{ if eq .RelPermalink "/data-notes/" }} aria-current="page"{{ end }}>Data notes</a>
         </nav>
         <button type="button" class="theme-toggle menu-theme" data-theme-toggle aria-label="Colour theme: System. Click to change." hidden><span class="menu-word">Theme</span><span class="menu-value" data-theme-value>System</span></button>
-        <a class="menu-contribute" href="https://github.com/gnanaswaroop/JIIT-Alumni">Contribute <span aria-hidden="true">&#8599;</span></a>
+        <a class="menu-contribute" href="https://github.com/gnanaswaroop/JIIT-Alumni/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">&#8599;</span></a>
       </div>
     </details>
   </div>

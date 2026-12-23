@@ -44,7 +44,6 @@ hugo.toml                          site config, including baseURL
 data/campuses/<campus>/<year>/meta.json              the batch's title, intro, "how this was collected" text
 data/campuses/<campus>/<year>/<course>/course.json   the course's label, e.g. "B.Tech"
 data/campuses/<campus>/<year>/<course>/alumni.json   the people in that course - the file to edit to change their list
-data/campuses/<campus>/<year>/<course>/careers.json  career timelines for those people
 data/shared/world.json                     world land outlines for the map (Natural Earth 1:110m, public domain)
 data/shared/metro.json                     maps place names to a metro area for the map
 content/_content.gotmpl                    builds a page for each batch and each person in every course of it
@@ -64,7 +63,7 @@ DATA-NOTES.md                      what every field means, and how to add a pers
 ## Adding a batch
 
 1. A new graduation year: create `data/campuses/<campus>/<year>/meta.json`, copying `data/campuses/noida/2005/meta.json`.
-2. A new course in a year: create `data/campuses/<campus>/<year>/<course>/` with `course.json` (the label), `alumni.json` and `careers.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
+2. A new course in a year: create `data/campuses/<campus>/<year>/<course>/` with `course.json` (the label) and `alumni.json`. Use a short folder name such as `btech`, `mtech`, `mba` or `bba`.
 3. Preview images under `static/preview/<campus>/<year>/`, one per person and named by the person's slug, are added by the owner. Contributors do not add them.
 
 The home page, the batch page and every person page are built from the folders, so there is nothing else to register. Years are listed in folder-name order.
@@ -83,6 +82,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: no phone 
 
 ## About the data
 
-The list comes from public profiles, not a class roster, so it is incomplete by construction: people whose profile hides its education, or whose profile search engines do not index, are not here. Names, roles, companies and locations are as each source shows them. Photo URLs point at LinkedIn's own image hosts and may expire or stop loading off-site; no images are stored in this repository, apart from the preview images under `static/preview/`.
+The list comes from public profiles, not a class roster, so it is incomplete by construction: people whose profile hides its education, or whose profile search engines do not index, are not here. Names, roles, companies and locations are as each source shows them. Photos are copies of each person's LinkedIn picture, served from `static/photos/` and named by the person's random `id`. A photo is removed on request, though it stays in the repository's history unless that is rewritten.
 
 No licence has been chosen for this repository. That is the owner's decision, and nothing here grants one.

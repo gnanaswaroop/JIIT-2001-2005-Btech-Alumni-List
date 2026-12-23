@@ -178,9 +178,19 @@ def data_findings(base, head, path):
     except ValueError:
         yield 0, "broken JSON"
         return
-    names = [row.get("name") for row in after]
-    if len(set(map(str, names))) != len(names):
-        yield 0, "two rows with one name"
+    # Two people may share a name: this batch holds two Ashutosh Sharmas, they are
+    # separate rows and they have separate pages. A repeated name only matters when
+    # the two rows also point at the same profile, which means one row was copied.
+    seen = set()
+    for row in after:
+        profile = str(row.get("profile_url") or "").strip().rstrip("/").lower()
+        if not profile:
+            continue
+        key = (str(row.get("name")), profile)
+        if key in seen:
+            yield 0, "two rows with one name and one profile"
+            break
+        seen.add(key)
     # A new row is compared with every earlier row of the same name. A repeated name
     # does not say which earlier row a new one belongs to, so a value that matches any
     # of them is not a change, and no position or counter is trusted.
@@ -257,8 +267,9 @@ def main():
         if re.match(r"data/.*/alumni\.json$", path):
             for number, rule in data_findings(base, head, path):
                 # A moved pin is for the owner to look at, not a fault in itself. Two rows that share
-                # a name are a warning too: the batch has people who do.
-                (warned if rule in ("map pin changed", "two rows with one name") else blocked).append((path, number, rule))
+                # a name and a profile are a warning too: that is one person copied twice, not two
+                # people who happen to be called the same thing.
+                (warned if rule in ("map pin changed", "two rows with one name and one profile") else blocked).append((path, number, rule))
 
     # What the final diff no longer shows but an earlier commit still holds.
     current = {(path, rule) for path, _, rule in blocked}
