@@ -11760,48 +11760,115 @@
   "last_source": ""
  },
   {
-    "id": "22gd3avcd2",
-    "name": "Oggu Prasheel Kiran",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T16:05:41+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "22gd3avcd2",
+  "name": "Prasheel Oggu",
+  "name_note": "Their LinkedIn profile carries the name Prasheel Oggu. The row held the name JIIT's own list gives, Oggu Prasheel Kiran, until it took the profile's name on 23 December 2026; /noida/2005/persons/oggu-prasheel-kiran/ redirects here.",
+  "name_inferred": false,
+  "role": "Manager - Health Care Analytics BI",
+  "company": "Definitive Healthcare",
+  "location": "North Grafton, Massachusetts, United States",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/prasheel-oggu-82817416/",
+  "photo_url": "/photos/22gd3avcd2.jpg",
+  "photo_source": "licdn",
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication; the profile states no branch. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/prasheel-oggu-82817416/"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Definitive Healthcare",
+    "from": "2025-03"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Definitive Healthcare",
+      "qual": "Manager - Health Care Analytics BI",
+      "field": "",
+      "from": "2025-03",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Belong Health",
+      "qual": "Manager - VBC Health Analytics",
+      "field": "",
+      "from": "2024-07",
+      "to": "2025-01"
+    },
+    {
+      "kind": "work",
+      "co": "Vytalize Health",
+      "qual": "Technical Lead - ACO & VBC Analytics",
+      "field": "",
+      "from": "2023-07",
+      "to": "2024-06"
+    },
+    {
+      "kind": "work",
+      "co": "eClinicalWorks",
+      "qual": "Sr. Analyst - Population Healthcare Analytics",
+      "field": "",
+      "from": "2014-08",
+      "to": "2023-06"
+    },
+    {
+      "kind": "work",
+      "co": "eClinicalWorks",
+      "qual": "Technical Support Manager",
+      "field": "",
+      "from": "2011-03",
+      "to": "2014-08"
+    },
+    {
+      "kind": "work",
+      "co": "eClinicalWorks",
+      "qual": "Software Engineer",
+      "field": "",
+      "from": "2009-04",
+      "to": "2011-03"
+    },
+    {
+      "kind": "education",
+      "co": "Harvard Business School",
+      "qual": "",
+      "field": "",
+      "from": "",
+      "to": "",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T18:02:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/prasheel-oggu-82817416/",
+  "lat": 42.2065,
+  "lng": -71.7159,
+  "region_pin": false
+},
   {
     "id": "x2elyd8vok",
     "name": "Pallabi",
