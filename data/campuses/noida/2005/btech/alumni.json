@@ -4876,19 +4876,19 @@
     "branch": "Electronics and Communications",
     "branch_manual": "",
     "branch_source": "profile",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "profile_url": "https://www.linkedin.com/in/bandandas/",
+    "photo_url": "/photos/74a9znbigq.jpg",
+    "photo_source": "licdn",
     "no_profile": false,
-    "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"BTech, Electronics and Communications, Jaypee University of Information Technology (2001-2005)\". The 2005 placement page lists them as placed with Bharti. Role and employer from Red Hat's own research site and from the Linux Foundation's Open Source Summit 2025 program committee, which lists them as Principal Software Engineer at Red Hat. Neither page gives a city and their profile does not publish one, so the row records none.",
+    "caveat": "Their LinkedIn profile is now on record and is the primary source for their career: it gives the branch, Electronics and Communications at Jaypee University of Information Technology (2001-2005), and their employer, Red Hat, from April 2013. The role, Principal Software Engineer, is corroborated by Red Hat's own research site and by the Linux Foundation's Open Source Summit 2025 program committee. The 2005 placement page lists them as placed with Bharti. No page gives a city, so the row records none.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
       },
       {
-        "label": "Public copy of their LinkedIn profile",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/bandandas/"
       },
       {
         "label": "Red Hat Research, project member page",
@@ -4901,7 +4901,7 @@
     ],
     "branch_label": "Electronics and Communications",
     "branch_group": "Electronics and Electrical",
-    "career_status": "record",
+    "career_status": "confirmed",
     "current": {
       "co": "Red Hat",
       "from": "2013-04"
@@ -4959,10 +4959,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
-  "status": "unverified",
-  "status_label": "Unverified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:19:06+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "c6sqkgqrsg",
