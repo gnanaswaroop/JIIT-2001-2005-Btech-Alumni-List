@@ -12,7 +12,7 @@
     <p class="counts">{{ len $people }} {{ if eq (len $people) 1 }}alumnus{{ else }}alumni{{ end }}{{ if gt $noBranch 0 }}, {{ $noBranch }} without a branch recorded{{ end }}, updated {{ (time.AsTime $meta.updated_iso).Format "2 January 2006" }}</p>
     <p class="head-actions">
       {{ with .review }}<a class="arrow-link" href="{{ . }}">Confirm details in bulk <span aria-hidden="true">&rarr;</span></a>{{ end }}
-      {{ with .stats }}<a class="arrow-link" href="{{ . }}">How much is verified? <span aria-hidden="true">&rarr;</span></a>{{ end }}
+      {{ with .stats }}<a class="arrow-link" href="{{ . }}">How complete is the list? <span aria-hidden="true">&rarr;</span></a>{{ end }}
     </p>
   </div>
 </header>
