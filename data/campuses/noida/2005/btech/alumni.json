@@ -6501,59 +6501,54 @@
     "name": "Divya Kaushik",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Infosys",
-    "location": "Santa Clara, California, United States",
+    "role": "CRM",
+    "company": "Uber",
+    "location": "Fremont, California, United States",
     "branch": "Information Technology",
     "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record. A public copy of their profile gives a Jaypee B.Tech in Information Technology from 2001 to 2005, a George Washington University MBA from 2009 to 2011, and Santa Clara, with CRM Technology Manager at Shutterfly to June 2018 as the last role it lists. Nothing after 2018 is recorded, so the employer on the row stays the 2005 placement.",
+    "branch_source": "profile",
+    "profile_url": "https://www.linkedin.com/in/divyakmktg/",
+    "photo_url": "/photos/c2b2qrmjgt.jpg",
+    "photo_source": "licdn",
+    "lat": 37.5485,
+    "lng": -121.9886,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
       },
       {
-        "label": "Public copy of their LinkedIn profile (RocketReach)",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/divyakmktg/"
       }
     ],
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
     "out_of_date_note": "2005 record, not current",
-    "lat": 37.3541,
-    "lng": -121.9552,
-    "region_pin": false,
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Uber",
+      "from": ""
+    },
     "timeline": [
-      {
-        "kind": "record",
-        "co": "Infosys",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
-        "field": "Information Technology",
+        "field": "IT",
         "from": "2001",
         "to": "2005",
         "source": "record",
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T15:54:38+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "updated_at": "2026-12-23T17:40:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/divyakmktg/"
  },
   {
     "id": "r70kht7i3c",
