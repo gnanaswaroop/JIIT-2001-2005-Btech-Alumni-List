@@ -42,9 +42,17 @@ Leave a date empty when it is not known. Never guess a month or a day.
 - Personal email addresses
 - Dates of birth, government ID numbers, family details or anything else not needed for an alumni directory
 - Links to people-finder or contact-scraping services
-- Images or other files about a person in your pull request; give the photo link, and the maintainers copy it to `static/photos/`
+- Images or other files about a person in your pull request, other than a single row photo as described below; otherwise give the photo link, and the maintainers copy it to `static/photos/`
 
 This also applies to the pull request title, description, comments and commit messages.
+
+## Row photos
+
+A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Anyone may include it in their pull request, or send the link instead. Remove camera and location metadata first; a photo that carries any is refused. A row whose photo points to an outside address, or to a file that is not in the repository, gets a warning. This is not a general licence to commit binaries.
+
+What the check proves about the file, and no more: that it is a complete image by its own structure — a JPEG's segment chain and end marker, a PNG's header and end marker, a GIF's screen descriptor and trailer, or a WebP's canvas — between 64 and 2048 pixels on each side, and under 512 KB. The pixels are not decoded, so a file that passes can still be a poor photograph.
+
+What the exception does not allow, and the check refuses: a second binary in the same pull request; a photo no row points at; a file named after no row; a row pointing somewhere else; a file over the size limit or outside those dimensions; replacing a photo already on the site, which is a change to an existing photo rather than a new row photo; or any other binary, in the pull request or in its commit history.
 
 ## Dependencies and code
 
