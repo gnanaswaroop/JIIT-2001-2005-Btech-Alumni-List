@@ -547,8 +547,8 @@
     "profile_url": "https://www.linkedin.com/in/abhi8080/",
     "photo_url": "",
     "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record.",
+    "no_profile": false,
+    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. A LinkedIn profile is on the record; nothing else about the career is.",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
