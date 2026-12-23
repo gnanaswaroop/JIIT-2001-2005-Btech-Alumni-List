@@ -18,7 +18,7 @@ If you are not on the trusted list and your pull request adds or changes a perso
 
 ## Keeping details up to date
 
-Take a person's details from their LinkedIn profile as it reads now, not from a third-party profile viewer or an old copy. A current job is not required: if their last job has ended, or they are between jobs, record it that way, with the end date, and leave the current role and company empty.
+Take a person's details from their LinkedIn profile as it reads now, not from a third-party profile viewer or an old copy. A current job is not required: if their last job has ended, or they are between jobs, record it that way and leave the current role and company empty. The end date goes in the job's `to` field, as `yyyy-mm`, in the person's `timeline` in `careers.json`.
 
 ## What never goes in
 
