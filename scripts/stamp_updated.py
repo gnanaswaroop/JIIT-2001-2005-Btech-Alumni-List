@@ -110,7 +110,15 @@ def status_for(row, person):
     if role.startswith(("Not stated", "Not shown", "Not named")):
         role = ""
     work = [t for t in (person or {}).get("timeline") or [] if t.get("kind") == "work"]
-    ended = bool(work) and all(str(t.get("to", "")).lower() not in ("", "now") for t in work)
+    # Only a history read from their own profile counts, and only when nothing
+    # is still running and the latest job has a real end date.
+    latest = max(work, key=lambda t: str(t.get("from") or ""), default=None)
+    ended = (
+        (person or {}).get("status") == "confirmed"
+        and latest is not None
+        and not any(str(t.get("to") or "").lower() == "now" for t in work)
+        and re.fullmatch(r"\d{4}(-\d{2})?", str(latest.get("to") or "")) is not None
+    )
     linked = "linkedin.com/in/" in (row.get("profile_url") or "").lower()
     if linked and (row.get("branch") or "").strip() and (role or ended):
         return "verified", "Verified"
