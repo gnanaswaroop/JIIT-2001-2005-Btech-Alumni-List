@@ -6294,43 +6294,109 @@
     "name": "Dipika Mehta",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
+    "role": "Sr Vice President",
+    "company": "BlackRock",
+    "location": "Gurgaon, Haryana, India",
     "branch": "Information Technology",
     "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+    "branch_source": "profile",
+    "profile_url": "https://www.linkedin.com/in/dipikamehta09/",
+    "photo_url": "/photos/kul5pi792h.jpg",
+    "photo_source": "licdn",
+    "lat": 28.4595,
+    "lng": 77.0266,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/dipikamehta09/"
       }
     ],
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "BlackRock",
+      "from": "2022-08"
+    },
     "timeline": [
+      {
+        "kind": "work",
+        "co": "BlackRock",
+        "qual": "Sr Vice President",
+        "field": "",
+        "from": "2022-08",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "NatWest Group",
+        "qual": "Vice President",
+        "field": "",
+        "from": "2020-01",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "RBS Global Banking & Markets",
+        "qual": "Software Designer",
+        "field": "",
+        "from": "2007-11",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "RBS Global Banking & Markets",
+        "qual": "application developer",
+        "field": "",
+        "from": "2006",
+        "to": "2008"
+      },
+      {
+        "kind": "work",
+        "co": "Nucleus Software",
+        "qual": "Sr. Software Engineer",
+        "field": "",
+        "from": "2005-01",
+        "to": "2007-11"
+      },
+      {
+        "kind": "work",
+        "co": "Nucleus Software",
+        "qual": "Software Engineer",
+        "field": "",
+        "from": "2005-01",
+        "to": "2007-11"
+      },
+      {
+        "kind": "work",
+        "co": "Nucleus Software Exports Ltd",
+        "qual": "Sr softwar Eng",
+        "field": "",
+        "from": "2005",
+        "to": "2007"
+      },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
-        "field": "Information Technology",
+        "field": "IT",
         "from": "2001",
         "to": "2005",
         "source": "record",
         "closing": true
       }
     ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "updated_at": "2026-12-23T17:38:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/dipikamehta09/"
  },
   {
     "id": "g9eoohcr1m",
