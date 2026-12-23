@@ -10,7 +10,7 @@
   {{ $b := index $cam $y }}
   {{ $n := 0 }}
   {{ range $cid2, $c := $b }}{{ if ne $cid2 "meta" }}{{ $n = add $n (len $c.alumni) }}{{ end }}{{ end }}
-  <article class="tile">
+  <article class="tile tile-batch">
     <p class="year" aria-hidden="true">{{ $y }}</p>
     <div class="tile-body">
       <h3><a href="{{ printf "%s/%s/" $cid $y | relURL }}">Batch of {{ $y }}</a></h3>

@@ -678,13 +678,11 @@ html.card-open, html.card-open body { overflow: hidden; }
 /* Narrow screens. */
 @media (max-width: 759px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  /* The tile wraps on a phone: the year keeps its own box, the text takes the
-     rest of the row, and the button drops to a row of its own. Without a basis
-     on the text the body shrinks to a sliver beside the year and the button
-     lands on top of it. */
+  /* The batch tile wraps on a phone: the text stays beside the year and the
+     button drops to a row of its own, instead of landing on the text. */
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
-  .tile-body { flex: 1 1 190px; }
-  .tile .btn { flex: 1 1 100%; }
+  .tile-batch .tile-body { flex: 1 1 0; }
+  .tile-batch .btn { flex: 1 1 100%; }
   .summary { grid-template-columns: minmax(0, 1fr); }
   .edit-open { min-height: 44px; }
   .edit-fields { grid-template-columns: minmax(0, 1fr); }
