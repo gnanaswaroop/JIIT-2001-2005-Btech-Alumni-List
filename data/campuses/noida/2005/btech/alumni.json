@@ -8554,106 +8554,110 @@
   "last_source": ""
  },
   {
-    "id": "xzjhisxe0e",
-    "name": "Jatin Bindra",
-    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
-    "name_inferred": false,
-    "role": "Digital Quality Manager",
-    "company": "flynas",
-    "location": "Bangalore, India",
-    "branch": "Computer Science",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "branch_label": "Computer Science",
-    "branch_group": "Computer Science",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "lat": 12.9629,
-    "lng": 77.5775,
-    "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
-    "sources": [
-      {
-        "label": "JIIT alumni network card",
-        "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
-      },
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "career_status": "record",
-    "current": {
-      "co": "flynas",
-      "from": "2023-01"
+  "id": "xzjhisxe0e",
+  "name": "Jatin Bindra",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_inferred": false,
+  "role": "Digital Quality Manager",
+  "company": "flynas",
+  "location": "Bengaluru, Karnataka, India",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "profile_url": "https://www.linkedin.com/in/jatin-bindra/",
+  "photo_url": "/photos/xzjhisxe0e.jpg",
+  "photo_source": "licdn",
+  "lat": 12.9629,
+  "lng": 77.5775,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science; the profile states no branch. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT alumni network card",
+      "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
     },
-    "timeline": [
-      {
-        "kind": "work",
-        "co": "flynas",
-        "qual": "Digital Quality Manager",
-        "field": "",
-        "from": "2023-01",
-        "to": "now"
-      },
-      {
-        "kind": "work",
-        "co": "Broadcom",
-        "qual": "QA and Performance Test Manager",
-        "field": "",
-        "from": "2018-11",
-        "to": "2023-01"
-      },
-      {
-        "kind": "work",
-        "co": "CA Technologies",
-        "qual": "Manager Software Quality Assurance",
-        "field": "",
-        "from": "2015-07",
-        "to": "2018-10"
-      },
-      {
-        "kind": "work",
-        "co": "CA Technologies",
-        "qual": "Principal Software Engineer",
-        "field": "",
-        "from": "2011-10",
-        "to": "2015-06"
-      },
-      {
-        "kind": "work",
-        "co": "Arcot Systems",
-        "qual": "Senior Software Test Engineer",
-        "field": "",
-        "from": "2008-04",
-        "to": "2011-09"
-      },
-      {
-        "kind": "work",
-        "co": "Aztecsoft",
-        "qual": "Software Test Engineer",
-        "field": "",
-        "from": "2005-11",
-        "to": "2008-03"
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/jatin-bindra/"
+    }
+  ],
+  "career_status": "confirmed",
+  "current": {
+    "co": "flynas",
+    "from": "2023-01"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "flynas",
+      "qual": "Digital Quality Manager",
+      "field": "",
+      "from": "2023-01",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Broadcom Inc.",
+      "qual": "QA and Performance Test Manager",
+      "field": "",
+      "from": "2018-11",
+      "to": "2023-01"
+    },
+    {
+      "kind": "work",
+      "co": "CA Technologies",
+      "qual": "Manager Software Quality Assurance",
+      "field": "",
+      "from": "2015-07",
+      "to": "2018-10"
+    },
+    {
+      "kind": "work",
+      "co": "CA Technologies",
+      "qual": "Principal Software Engineer",
+      "field": "",
+      "from": "2011-10",
+      "to": "2015-06"
+    },
+    {
+      "kind": "work",
+      "co": "Arcot Systems",
+      "qual": "Senior Software Test Engineer",
+      "field": "",
+      "from": "2008-04",
+      "to": "2011-09"
+    },
+    {
+      "kind": "work",
+      "co": "Aztecsoft",
+      "qual": "Software Test Engineer",
+      "field": "",
+      "from": "2005-11",
+      "to": "2008-03"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Computer Science",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:58:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/jatin-bindra/"
+},
   {
     "id": "a8jqgbfm4q",
     "name": "Jaya Jha",
