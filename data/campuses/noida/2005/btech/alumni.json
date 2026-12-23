@@ -4485,7 +4485,7 @@
   "caveat": "Their LinkedIn profile is now linked here. The role, company and dates on this row come from a public copy of that profile, read before the link was recorded; the profile itself has not been re-read for them. The Jaypee B.Tech from 2001 to 2005 on this row comes from JIIT's own batch record. No branch and no city are recorded here. They are not on the 2005 placement page. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
   "sources": [
    {
-    "label": "Their public LinkedIn profile",
+    "label": "Public copy of their LinkedIn profile, link now recorded",
     "url": "https://www.linkedin.com/in/punit-kainthola"
    },
    {
@@ -4495,10 +4495,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-23T05:29:30+05:30",
+  "updated_at": "2026-12-23T05:31:40+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": "Their public LinkedIn profile"
+  "last_source": "Public copy of their LinkedIn profile, link now recorded"
  },
  {
   "name": "Punit Kumar Singh",
