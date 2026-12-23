@@ -552,7 +552,12 @@
     "region_pin": false,
     "no_profile": false,
     "caveat": "",
-    "sources": [],
+    "sources": [
+      {
+        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+        "url": null
+      }
+    ],
     "branch_label": "Computer Science & Engineering",
     "branch_group": "Computer Science",
     "career_status": "confirmed",
