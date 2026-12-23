@@ -3038,8 +3038,8 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/itsankur",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "photo_url": "/photos/84q1e2x302.jpg",
+    "photo_source": "licdn",
     "lat": 50.9375,
     "lng": 6.9603,
     "region_pin": false,
@@ -3147,7 +3147,7 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-23T18:03:30+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
