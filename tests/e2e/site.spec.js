@@ -262,3 +262,117 @@ test('the map card gives the role and the company a line each', async ({ page })
   expect(lines.join(' ')).not.toContain('\u00b7');
   expect(await strandedDots(page), 'the map card').toEqual([]);
 });
+
+// The directory's edit panel and the correction mail. Both were reported from a
+// window around 800px wide on a machine with no mail app, so the panel has to
+// hold its own space in the list and the message has to be reachable without one.
+const EDIT_ROW = '#list .row:has(.edit-open)';
+
+for (const width of [1440, 800, 360]) {
+  test(`the edit panel takes its own space and never covers the row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/noida/2005/');
+    const row = page.locator(EDIT_ROW).first();
+    await row.scrollIntoViewIfNeeded();
+    const nextBefore = await row.evaluate((el) => {
+      const next = el.nextElementSibling;
+      return next && next.classList.contains('row') ? next.getBoundingClientRect().top + window.scrollY : null;
+    });
+    await row.locator('.edit-open').click();
+    const form = row.locator('.edit-form');
+    await expect(form).toBeVisible();
+    const measured = await row.evaluate((el) => {
+      const box = (node) => node.getBoundingClientRect();
+      const formBox = box(el.querySelector('.edit-form'));
+      const rowBox = box(el);
+      const head = document.querySelector('.list-head');
+      const others = [...el.querySelectorAll('.name, .branch, .row-career .detail, .row-place .detail, .row-links a, .row-avatar')]
+        .filter((node) => node.offsetParent !== null)
+        .map(box);
+      const hits = others.filter((b) => b.width > 0 && !(formBox.bottom <= b.top + 1 || formBox.top >= b.bottom - 1 ||
+        formBox.right <= b.left + 1 || formBox.left >= b.right - 1));
+      return {
+        rowWidth: rowBox.width,
+        formWidth: formBox.width,
+        formTop: formBox.top,
+        rowTop: rowBox.top,
+        rowBottom: rowBox.bottom,
+        formBottom: formBox.bottom,
+        hits: hits.length,
+        overHead: head ? formBox.top < box(head).bottom - 1 : false,
+      };
+    });
+    expect(measured.formWidth, 'the panel spans the row').toBeGreaterThan(measured.rowWidth * 0.85);
+    expect(measured.hits, 'the fields drawn over the row').toBe(0);
+    expect(measured.overHead, 'the panel drawn over the column headings').toBe(false);
+    expect(measured.formTop, 'the panel starts below the row line').toBeGreaterThan(measured.rowTop);
+    expect(measured.rowBottom, 'the row grows to hold the panel').toBeGreaterThanOrEqual(measured.formBottom - 1);
+    if (nextBefore !== null) {
+      const nextAfter = await row.evaluate((el) => el.nextElementSibling.getBoundingClientRect().top + window.scrollY);
+      expect(nextAfter, 'the list moves down for the panel').toBeGreaterThan(nextBefore);
+    }
+    // The fields are usable, not just painted.
+    const role = form.locator('[data-key="Role"]');
+    await role.fill('Panel check');
+    await expect(role).toHaveValue('Panel check');
+  });
+}
+
+test('Fix this offers the message to copy when no mail app answers', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const row = page.locator('#list .row:visible').first();
+  await row.scrollIntoViewIfNeeded();
+  const spot = row.locator('.row-career .detail, .row-place .detail').first();
+  if (await spot.isVisible().catch(() => false)) await spot.click();
+  else await row.locator('.branch, .branch-short').first().click();
+  const card = page.locator('#person-card:not([hidden])');
+  await expect(card).toBeVisible();
+  const fix = card.locator('[data-fix-info]').first();
+  await expect(fix).toBeVisible();
+  const href = await fix.getAttribute('href');
+  const address = href.match(/^mailto:([^?]+)/)[1];
+  const name = (await fix.getAttribute('data-fix-name')).trim();
+  // Nothing takes a mailto: in this browser, so the page has to show the message.
+  await fix.click();
+  const fallback = card.locator('.fix-fallback');
+  await expect(fallback).toBeVisible({ timeout: 8000 });
+  await expect(fallback).toContainText(address);
+  const composed = await fallback.locator('.fix-fallback-text').inputValue();
+  expect(composed).toContain('Row: ' + name);
+  expect(composed).toContain('Should say:');
+  expect(composed).toContain(address);
+  await expect(fallback.locator('.fix-copy')).toBeVisible();
+});
+
+test('the copy fallback can be asked for without waiting on the detection', async ({ page }) => {
+  await page.goto('/noida/2005/');
+  const href = await page.locator('.row-more').first().getAttribute('href');
+  await page.goto(href);
+  const fix = page.locator('[data-fix-info]').first();
+  const address = (await fix.getAttribute('href')).match(/^mailto:([^?]+)/)[1];
+  await page.locator('.fix-help').first().click();
+  const fallback = page.locator('.fix-fallback').first();
+  await expect(fallback).toBeVisible();
+  await expect(fallback.locator('.fix-fallback-address')).toHaveText(address);
+  expect(await fallback.locator('.fix-fallback-text').inputValue()).toContain('Should say:');
+});
+
+test('Open email in the row form falls back to a copy field', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/noida/2005/');
+  const row = page.locator(EDIT_ROW).first();
+  await row.scrollIntoViewIfNeeded();
+  await row.locator('.edit-open').click();
+  const form = row.locator('.edit-form');
+  await expect(form).toBeVisible();
+  await form.locator('[data-key="Role"]').fill('Fallback check');
+  await form.getByRole('button', { name: 'Open email' }).click();
+  const fallback = form.locator('.fix-fallback');
+  await expect(fallback).toBeVisible({ timeout: 8000 });
+  const text = await fallback.locator('.fix-fallback-text').inputValue();
+  expect(text).toContain('Role: Fallback check');
+  const to = text.split('\n')[0];
+  expect(to).toMatch(/^To: \S+@\S+\.\S+$/);
+  await expect(fallback).toContainText(to.slice(4));
+});
