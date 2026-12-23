@@ -1172,8 +1172,8 @@
   "branch_manual": "",
   "branch_source": "institution",
   "profile_url": "https://www.linkedin.com/in/aditya-kothari",
-  "photo_url": "",
-  "photo_source": "profile-link",
+  "photo_url": "/photos/ophvv47tgx.jpg",
+  "photo_source": "licdn",
   "lat": 37.3541,
   "lng": -121.9552,
   "region_pin": false,
@@ -1265,7 +1265,7 @@
       "closing": true
     }
   ],
-  "updated_at": "2026-12-23T18:05:00+05:30",
+  "updated_at": "2026-12-23T18:20:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "https://www.linkedin.com/in/aditya-kothari"
