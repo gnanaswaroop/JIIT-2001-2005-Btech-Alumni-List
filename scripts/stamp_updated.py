@@ -60,6 +60,15 @@ def old_careers(revision, path, shared):
                             "timeline": p.get("timeline")} for p in people}
 
 
+def known(row):
+    """What a row says about a person. An id, or where a photo is served from,
+    is bookkeeping: only having a photo or not is a change to the person."""
+    out = {k: v for k, v in row.items() if k not in STAMPS + RETIRED + ("id",)}
+    if "photo_url" in out:
+        out["photo_url"] = bool(out["photo_url"])
+    return out
+
+
 def rows_at(revision, path, shared):
     """The rows at a revision, without the fields this script writes; {} if the file is not there."""
     try:
@@ -67,8 +76,7 @@ def rows_at(revision, path, shared):
     except subprocess.CalledProcessError:
         return {}
     careers = old_careers(revision, path, shared)
-    return {n: {k: v for k, v in {**careers.get(n, {}), **r}.items() if k not in STAMPS + RETIRED}
-            for n, r in rows.items()}
+    return {n: known({**careers.get(n, {}), **r}) for n, r in rows.items()}
 
 
 def history(path):
