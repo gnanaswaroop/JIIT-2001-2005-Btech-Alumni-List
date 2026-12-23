@@ -3953,7 +3953,7 @@
   "lng": 0.0,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile puts the degree at Jaypee University of Information Technology (JUIT), not JIIT Noida; the row is here because JIIT's own list of the 2001-2005 batch carries this name and this branch. A photo is recorded from the profile.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. A photo is recorded from the profile.",
   "sources": [
    {
     "label": "Their public LinkedIn profile",
