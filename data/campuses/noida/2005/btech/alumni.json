@@ -1160,155 +1160,116 @@
   "status_label": "Verified",
   "last_source": ""
  },
-  {
-    "id": "u0t1189u18",
-    "name": "Aditya Jayesh Kothari",
-    "name_note": "JIIT's list of the 2001-2005 batch carries both this name and Aditya Kothari, under Information Technology and Electronics and Communication. The batch's one Aditya Kothari row takes the exact-name match, so this row may be the same person recorded twice.",
-    "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
-    "branch": "Information Technology",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Information Technology",
-    "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
-  {
-    "id": "ophvv47tgx",
-    "name": "Aditya Kothari",
-    "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007.",
-    "name_inferred": false,
-    "role": "Software Engineer",
-    "company": "Apple",
-    "location": "Santa Clara, California, United States",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "https://www.linkedin.com/in/aditya-kothari",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "lat": 37.3541,
-    "lng": -121.9552,
-    "region_pin": false,
-    "no_profile": false,
-    "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts Aditya Kothari under Electronics and Communication. That list also carries an Aditya Jayesh Kothari under Information Technology, and the profile states no branch, so this row rests on the exact name.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "career_status": "confirmed",
-    "current": {
-      "co": "Apple",
-      "from": "2020-02"
+    {
+  "id": "ophvv47tgx",
+  "name": "Aditya Kothari",
+  "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there; they started at VirtualWire in May 2005, straight after the degree, and began an MS at USC in 2007. JIIT's list of the 2001-2005 batch carries the name in two forms, Aditya Kothari and Aditya Jayesh Kothari, and this row is the one entry for both.",
+  "name_inferred": false,
+  "role": "Software Engineer",
+  "company": "Apple",
+  "location": "Santa Clara, California, United States",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/aditya-kothari",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "lat": 37.3541,
+  "lng": -121.9552,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts Aditya Kothari under Electronics and Communication; the profile states no branch. That list also carries the name as Aditya Jayesh Kothari, under Information Technology, and the two lines are one person, so they are merged into this row.",
+  "sources": [
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
     },
-    "timeline": [
-      {
-        "kind": "work",
-        "co": "Apple",
-        "qual": "Software Engineer",
-        "field": "",
-        "from": "2020-02",
-        "to": "now"
-      },
-      {
-        "kind": "work",
-        "co": "Qualcomm",
-        "qual": "Staff Engineer, Modem Firmware",
-        "field": "",
-        "from": "2019-09",
-        "to": "2020-02"
-      },
-      {
-        "kind": "work",
-        "co": "Intel Corporation",
-        "qual": "Senior Software Development Engineer",
-        "field": "",
-        "from": "2017-04",
-        "to": "2019-08"
-      },
-      {
-        "kind": "work",
-        "co": "UtopiaCompression Corporation",
-        "qual": "Software Development Engineer",
-        "field": "",
-        "from": "2009-02",
-        "to": "2010-09"
-      },
-      {
-        "kind": "work",
-        "co": "UtopiaCompression Corporation",
-        "qual": "Intern, DSP Software",
-        "field": "",
-        "from": "2008-05",
-        "to": "2008-12"
-      },
-      {
-        "kind": "work",
-        "co": "VirtualWire Technologies",
-        "qual": "DSP Systems Engineer",
-        "field": "",
-        "from": "2005-05",
-        "to": "2007-06"
-      },
-      {
-        "kind": "education",
-        "co": "University of Southern California",
-        "qual": "MS",
-        "field": "",
-        "from": "2007",
-        "to": "2008",
-        "source": "profile"
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication Engg.",
-        "from": "2001",
-        "to": "2005",
-        "source": "profile",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/aditya-kothari"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Apple",
+    "from": "2020-02"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Apple",
+      "qual": "Software Engineer",
+      "field": "",
+      "from": "2020-02",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Qualcomm",
+      "qual": "Staff Engineer, Modem Firmware",
+      "field": "",
+      "from": "2019-09",
+      "to": "2020-02"
+    },
+    {
+      "kind": "work",
+      "co": "Intel Corporation",
+      "qual": "Senior Software Development Engineer",
+      "field": "",
+      "from": "2017-04",
+      "to": "2019-08"
+    },
+    {
+      "kind": "work",
+      "co": "UtopiaCompression Corporation",
+      "qual": "Software Development Engineer",
+      "field": "",
+      "from": "2009-02",
+      "to": "2010-09"
+    },
+    {
+      "kind": "work",
+      "co": "UtopiaCompression Corporation",
+      "qual": "Intern, DSP Software",
+      "field": "",
+      "from": "2008-05",
+      "to": "2008-12"
+    },
+    {
+      "kind": "work",
+      "co": "VirtualWire Technologies",
+      "qual": "DSP Systems Engineer",
+      "field": "",
+      "from": "2005-05",
+      "to": "2007-06"
+    },
+    {
+      "kind": "education",
+      "co": "University of Southern California",
+      "qual": "MS",
+      "field": "",
+      "from": "2007",
+      "to": "2008",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication Engg.",
+      "from": "2001",
+      "to": "2005",
+      "source": "profile",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T18:05:00+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+  "last_source": "https://www.linkedin.com/in/aditya-kothari"
+},
   {
     "id": "jn9iz68f46",
     "name": "Aditya Vikram Agarwal",
