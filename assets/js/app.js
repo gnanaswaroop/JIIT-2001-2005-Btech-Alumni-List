@@ -105,8 +105,13 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     function updateFilterUI() {
         if (clearBtn) clearBtn.hidden = !(query || branch || stale || JIIT.filter.keys);
         if (chip) {
-            var show = !!(JIIT.filter.keys && JIIT.placeLabel);
-            if (show) chipLabel.textContent = JIIT.placeLabel;
+            var show = !!(JIIT.filter.keys && JIIT.placeName !== null);
+            // Counted from the rows on show, so a search or a branch filter
+            // after the click never leaves the chip contradicting the list.
+            if (show) {
+                var n = rows.filter(function (row) { return !row.hidden; }).length;
+                chipLabel.textContent = (JIIT.placeName ? JIIT.placeName + ' \u00b7 ' : '') + n + (n === 1 ? ' person' : ' people');
+            }
             chip.hidden = !show;
         }
         // A letter with nobody behind it cannot be a jump, so it says so.
@@ -124,7 +129,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
     }
 
     JIIT.updateFilterUI = updateFilterUI;
-    JIIT.placeLabel = '';
+    JIIT.placeName = null;
 
     if (clearBtn) {
         clearBtn.addEventListener('click', function () {
@@ -144,7 +149,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         chip.addEventListener('click', function () {
             if (JIIT.clearPlace) JIIT.clearPlace();
             JIIT.filter.keys = null;
-            JIIT.placeLabel = '';
+            JIIT.placeName = null;
             apply();
         });
     }
@@ -604,7 +609,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         positionCard();
     }
 
-    function pick(keys, list, pin, name) {
+    function pick(keys, list, pin, name, zoomed) {
         dismissed = false;
         picked = keys.slice();
         pickedName = name || (list ? nameForPlaces(list) : '');
@@ -614,9 +619,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedPlaces = placeCount(list);
         pickedPin = pin || null;
         JIIT.filter.keys = picked;
-        // The chip counts people, like the pin and the list, so one click never
-        // gives a reader two different numbers for the same thing.
-        JIIT.placeLabel = (pickedName ? pickedName + ' \u00b7 ' : '') + picked.length + (picked.length === 1 ? ' person' : ' people');
+        JIIT.placeName = pickedName;
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -624,7 +627,8 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         // picked state, and so pickedPin points at the button on the page.
         render();
         buildCard();
-        if (!fullOpen) revealList();
+        // A click that also zoomed is a step down into the map: stay on it.
+        if (!fullOpen && !zoomed) revealList();
     }
 
     // On a phone the list sits under the map, so a click that filters it can
@@ -634,7 +638,9 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         var list = document.querySelector('.split-list');
         if (!list) return;
         var box = list.getBoundingClientRect();
-        if (box.top >= 0 && box.top < window.innerHeight - 120) return;
+        // In sight already, including a long list the reader is part-way down
+        // beside a map that stays put.
+        if (box.top < window.innerHeight - 120 && box.bottom > 120) return;
         var head = list.querySelector('.section-head') || list;
         head.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -647,7 +653,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
         pickedList = null;
         pickedPin = null;
         JIIT.filter.keys = null;
-        JIIT.placeLabel = '';
+        JIIT.placeName = null;
         JIIT.fromMap = true;
         JIIT.apply();
         JIIT.fromMap = false;
@@ -953,7 +959,7 @@ JIIT.matches = function (text, branchValue, key, staleValue) {
                     return;
                 }
                 fitPlaces(cluster.places);
-                pick(pickKeys, pickPlaces, button, pickName);
+                pick(pickKeys, pickPlaces, button, pickName, true);
             });
             overlay.appendChild(button);
             // Every dot keeps its own room, so a name never covers a neighbour.
