@@ -47,8 +47,8 @@
     {{- $pageTitle = printf "%s alumni, %s %s" $what $cam.campus.label $batch }}
     {{- $pageDesc = printf "%s alumni of %s, batch of %s: where they work and where they live, from public profiles." $what $college $batch }}
   {{- else if eq $.Layout "stats" }}
-    {{- $pageTitle = printf "%s batch of %s: branches, companies and cities" $cam.campus.label $batch }}
-    {{- $pageDesc = printf "What the %s %s batch records show: how many are verified, how branches split, and which companies and cities come up most." $cam.campus.label $batch }}
+    {{- $pageTitle = printf "%s batch of %s: how complete the records are" $cam.campus.label $batch }}
+    {{- $pageDesc = printf "What the %s %s batch records show: how many carry a career, and where the branches come from." $cam.campus.label $batch }}
   {{- else }}
     {{- $pageTitle = printf "%s alumni, %s %s: careers, cities, branches" (cond (eq $single "") "All courses" $single) $cam.campus.label $batch }}
     {{- $pageDesc = printf "%d alumni of %s, batch of %s: where they work, what they do and where they live, from public profiles." $count $college $batch }}

@@ -6,28 +6,36 @@
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Stats")) }}
 <header class="head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
-  <h1>How much is verified?</h1>
-  <p class="lede">Verified careers and confirmed branches for the batch, course by course.</p>
+  <h1>How complete is the list?</h1>
+  <p class="lede">How many records carry a career, and where the branches come from, course by course.</p>
 </header>
 
 {{/* How many courses the batch has: with one course the total row repeats it. */}}
 {{ $courses := 0 }}{{ range $cid0, $c0 := $b }}{{ if ne $cid0 "meta" }}{{ $courses = add $courses 1 }}{{ end }}{{ end }}
 {{/* Totals first: the tiles and the last table row both use them. */}}
-    {{ $tp := 0 }}{{ $tcc := 0 }}{{ $tcn := 0 }}{{ $tbc := 0 }}{{ $tbn := 0 }}
+    {{ $tp := 0 }}{{ $tcd := 0 }}{{ $tbr := 0 }}
     {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
-      {{ $n := 0 }}{{ $cc := 0 }}{{ $cn := 0 }}{{ $bc := 0 }}{{ $bn := 0 }}
+      {{ $n := 0 }}{{ $cd := 0 }}{{ $br := 0 }}
       {{ range $c.alumni }}
+        {{/* The career history sits on the row itself: one position with dates is enough. */}}
+        {{ $dated := false }}
+        {{ range (.timeline | default slice) }}{{ if and (eq .kind "work") .from .to }}{{ $dated = true }}{{ end }}{{ end }}
+
+        {{ $role := trim (.role | default "") " " }}
+        {{ $co := trim (.company | default "") " " }}
+        {{ $hasCo := and (ne $co "") (ne (lower $co) "not stated on the record") }}
+
         {{ $n = add $n 1 }}
-        {{ if eq .career_status "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
-        {{ if or (eq .branch_source "profile") (eq .branch_source "owner") }}{{ $bc = add $bc 1 }}{{ else }}{{ $bn = add $bn 1 }}{{ end }}
+        {{ if and (ne $role "") $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
+        {{ if ne (trim (.branch | default "") " ") "" }}{{ $br = add $br 1 }}{{ end }}
       {{ end }}
-      {{ $tp = add $tp $n }}{{ $tcc = add $tcc $cc }}{{ $tcn = add $tcn $cn }}{{ $tbc = add $tbc $bc }}{{ $tbn = add $tbn $bn }}
+      {{ $tp = add $tp $n }}{{ $tcd = add $tcd $cd }}{{ $tbr = add $tbr $br }}
     {{ end }}{{ end }}
 
 <div class="summary">
   <p class="summary-tile"><span class="summary-n">{{ $tp }}</span><strong>Profiles</strong><span class="muted">All courses</span></p>
-  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tcc) $tp }}%{{ else }}–{{ end }}</span><strong>Verified</strong><span class="muted">{{ $tcc }} of {{ $tp }} profiles</span></p>
-  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tbc) $tp }}%{{ else }}–{{ end }}</span><strong>Branch confirmed</strong><span class="muted">{{ $tbc }} of {{ $tp }} profiles</span></p>
+  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tcd) $tp }}%{{ else }}–{{ end }}</span><strong>Career details</strong><span class="muted">{{ $tcd }} of {{ $tp }} profiles</span></p>
+  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tbr) $tp }}%{{ else }}–{{ end }}</span><strong>Branch on record</strong><span class="muted">{{ $tbr }} of {{ $tp }} profiles, from JIIT's own batch list</span></p>
 </div>
 
 <div class="table-scroll">
@@ -36,37 +44,42 @@
     <tr>
       <th scope="col">Course</th>
       <th scope="col">People</th>
-      <th scope="col">Verified</th>
-      <th scope="col">Not verified</th>
-      <th scope="col">Branch confirmed</th>
-      <th scope="col">Branch not confirmed</th>
+      <th scope="col">Career details</th>
+      <th scope="col">Not yet complete</th>
+      <th scope="col">Branch on record</th>
     </tr>
   </thead>
   <tbody>
     {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
-      {{ $n := 0 }}{{ $cc := 0 }}{{ $cn := 0 }}{{ $bc := 0 }}{{ $bn := 0 }}
+      {{ $n := 0 }}{{ $cd := 0 }}{{ $br := 0 }}
       {{ range $c.alumni }}
+        {{/* The career history sits on the row itself: one position with dates is enough. */}}
+        {{ $dated := false }}
+        {{ range (.timeline | default slice) }}{{ if and (eq .kind "work") .from .to }}{{ $dated = true }}{{ end }}{{ end }}
+
+        {{ $role := trim (.role | default "") " " }}
+        {{ $co := trim (.company | default "") " " }}
+        {{ $hasCo := and (ne $co "") (ne (lower $co) "not stated on the record") }}
+
         {{ $n = add $n 1 }}
-        {{ if eq .career_status "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
-        {{ if or (eq .branch_source "profile") (eq .branch_source "owner") }}{{ $bc = add $bc 1 }}{{ else }}{{ $bn = add $bn 1 }}{{ end }}
+        {{ if and (ne $role "") $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
+        {{ if ne (trim (.branch | default "") " ") "" }}{{ $br = add $br 1 }}{{ end }}
       {{ end }}
       <tr>
         <th scope="row">{{ $c.course.label }}</th>
         <td>{{ $n }}</td>
-        <td>{{ $cc }} <span class="muted">({{ if $n }}{{ div (mul 100 $cc) $n }}%{{ else }}–{{ end }})</span></td>
-        <td>{{ $cn }}</td>
-        <td>{{ $bc }} <span class="muted">({{ if $n }}{{ div (mul 100 $bc) $n }}%{{ else }}–{{ end }})</span></td>
-        <td>{{ $bn }}</td>
+        <td>{{ $cd }} <span class="muted">({{ if $n }}{{ div (mul 100 $cd) $n }}%{{ else }}–{{ end }})</span></td>
+        <td>{{ sub $n $cd }}</td>
+        <td>{{ $br }} <span class="muted">({{ if $n }}{{ div (mul 100 $br) $n }}%{{ else }}–{{ end }})</span></td>
       </tr>
     {{ end }}{{ end }}
     {{ if gt $courses 1 }}
     <tr class="stats-total">
       <th scope="row">All courses</th>
       <td>{{ $tp }}</td>
-      <td>{{ $tcc }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tcc) $tp }}%{{ else }}–{{ end }})</span></td>
-      <td>{{ $tcn }}</td>
-      <td>{{ $tbc }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tbc) $tp }}%{{ else }}–{{ end }})</span></td>
-      <td>{{ $tbn }}</td>
+      <td>{{ $tcd }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tcd) $tp }}%{{ else }}–{{ end }})</span></td>
+      <td>{{ sub $tp $tcd }}</td>
+      <td>{{ $tbr }} <span class="muted">({{ if $tp }}{{ div (mul 100 $tbr) $tp }}%{{ else }}–{{ end }})</span></td>
     </tr>
     {{ end }}
   </tbody>
@@ -74,9 +87,9 @@
 </div>
 
 <section class="stats-notes">
-  <h2 class="section-title">What counts as confirmed</h2>
-  <p><strong>Verified:</strong> the career entry was read from the person's own profile. Anything else - a directory record, or a role nobody has checked - counts as not verified, and an unmarked row in the directory is one of those.</p>
-  <p><strong>Branch confirmed:</strong> the branch came from the person's profile or from the owner. A branch taken from an institution page, or tagged by hand, counts as unconfirmed even when the name matches.</p>
-  <p>Every number here counts records, not careers. The <a href="{{ "data-notes/" | relURL }}">data notes</a> say where each field comes from and how to fix one.</p>
+  <h2 class="section-title">What counts as complete</h2>
+  <p><strong>Career details:</strong> a record counts when it carries a current role, an employer and at least one position with dates. A record missing any of the three is counted as not yet complete.</p>
+  <p><strong>Branch on record:</strong> every record in the batch carries a branch. Where a person's own entry does not give one, it comes from JIIT's own list of the batch, so this reads 100%.</p>
+  <p>Every number here counts records, not positions, and every figure is counted from the records each time the page is built. The <a href="{{ "data-notes/" | relURL }}">data notes</a> explain how to fix a record.</p>
 </section>
 {{ end }}

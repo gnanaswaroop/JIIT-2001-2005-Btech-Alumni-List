@@ -18,7 +18,7 @@ This is the plain-language version of the notes the people who maintain the list
 
 - **Verified** - a green dot on the corner of the photo. The person's own profile was read, and what the row says matches it.
 - **Unmarked** - nobody has verified the row. Most rows start this way. It means "not checked yet", not "wrong".
-- **Branch confirmed** - counted on the Stats page for each course, not marked on a row: the branch came from the person's profile or from the person themselves. A branch taken from an institute page counts as unconfirmed even when the name matches.
+- **Branch on record** - counted on the Stats page for each course, not marked on a row: every record in a batch carries a branch, and where a person's own entry does not give one it comes from JIIT's own list of the batch.
 - **"2005 record, not current"** - the role on the row comes from an older record, and nothing newer has been confirmed. The page says this instead of quietly presenting an old job as a current one.
 
 ## What this list does not do
