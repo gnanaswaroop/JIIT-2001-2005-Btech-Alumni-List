@@ -7,7 +7,7 @@
 <header class="head">
   <p class="kicker">{{ $cam.campus.label }} / Batch of {{ $p.batch }}</p>
   <h1>How complete is the list?</h1>
-  <p class="lede">How many records carry a career, and where the branches come from, course by course.</p>
+  <p class="lede">How many records carry career details and a branch, course by course.</p>
 </header>
 
 {{/* How many courses the batch has: with one course the total row repeats it. */}}
@@ -26,7 +26,7 @@
         {{ $hasCo := and (ne $co "") (ne (lower $co) "not stated on the record") }}
 
         {{ $n = add $n 1 }}
-        {{ if and (ne $role "") $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
+        {{ if and (ne $role "") (not (hasPrefix (lower $role) "not ")) $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
         {{ if ne (trim (.branch | default "") " ") "" }}{{ $br = add $br 1 }}{{ end }}
       {{ end }}
       {{ $tp = add $tp $n }}{{ $tcd = add $tcd $cd }}{{ $tbr = add $tbr $br }}
@@ -35,7 +35,7 @@
 <div class="summary">
   <p class="summary-tile"><span class="summary-n">{{ $tp }}</span><strong>Profiles</strong><span class="muted">All courses</span></p>
   <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tcd) $tp }}%{{ else }}–{{ end }}</span><strong>Career details</strong><span class="muted">{{ $tcd }} of {{ $tp }} profiles</span></p>
-  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tbr) $tp }}%{{ else }}–{{ end }}</span><strong>Branch on record</strong><span class="muted">{{ $tbr }} of {{ $tp }} profiles, from JIIT's own batch list</span></p>
+  <p class="summary-tile"><span class="summary-n">{{ if $tp }}{{ div (mul 100 $tbr) $tp }}%{{ else }}–{{ end }}</span><strong>Branch on record</strong><span class="muted">{{ $tbr }} of {{ $tp }} profiles</span></p>
 </div>
 
 <div class="table-scroll">
@@ -62,7 +62,7 @@
         {{ $hasCo := and (ne $co "") (ne (lower $co) "not stated on the record") }}
 
         {{ $n = add $n 1 }}
-        {{ if and (ne $role "") $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
+        {{ if and (ne $role "") (not (hasPrefix (lower $role) "not ")) $hasCo $dated }}{{ $cd = add $cd 1 }}{{ end }}
         {{ if ne (trim (.branch | default "") " ") "" }}{{ $br = add $br 1 }}{{ end }}
       {{ end }}
       <tr>
@@ -89,7 +89,7 @@
 <section class="stats-notes">
   <h2 class="section-title">What counts as complete</h2>
   <p><strong>Career details:</strong> a record counts when it carries a current role, an employer and at least one position with dates. A record missing any of the three is counted as not yet complete.</p>
-  <p><strong>Branch on record:</strong> every record in the batch carries a branch. Where a person's own entry does not give one, it comes from JIIT's own list of the batch, so this reads 100%.</p>
+  <p><strong>Branch on record:</strong> the record names a branch. It comes from the person's own profile where that says, and otherwise from JIIT's own list of the batch.</p>
   <p>Every number here counts records, not positions, and every figure is counted from the records each time the page is built. The <a href="{{ "data-notes/" | relURL }}">data notes</a> explain how to fix a record.</p>
 </section>
 {{ end }}
