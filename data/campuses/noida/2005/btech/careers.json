@@ -13521,7 +13521,7 @@
   {
    "name": "Shachi Shukla",
    "status": "confirmed",
-   "url": "https://linkedin.com/in/shachi-shukla",
+   "url": "https://www.linkedin.com/in/shachi-shukla/",
    "branch": "Electronics and Communication",
    "current": {
     "co": "TVAM by Titiksha",
@@ -13554,6 +13554,14 @@
     },
     {
      "kind": "work",
+     "co": "Wipro",
+     "qual": "SSE",
+     "field": "",
+     "from": "2010-07",
+     "to": "2010-10"
+    },
+    {
+     "kind": "work",
      "co": "Polaris Consulting & Services Ltd",
      "qual": "Associate Consultant",
      "field": "",
@@ -13567,6 +13575,15 @@
      "field": "",
      "from": "2022",
      "to": "2024",
+     "source": "profile"
+    },
+    {
+     "kind": "education",
+     "co": "GGIC Bareilly",
+     "qual": "",
+     "field": "",
+     "from": "1993",
+     "to": "2000",
      "source": "profile"
     },
     {
@@ -13723,7 +13740,7 @@
   {
    "name": "Valy Kumar Dwivdei",
    "status": "confirmed",
-   "url": "https://linkedin.com/in/valy-dwivedi",
+   "url": "https://www.linkedin.com/in/valy-dwivedi/",
    "branch": "Information Technology",
    "current": {
     "co": "REI",
@@ -13875,7 +13892,7 @@
   {
    "name": "Ved Praveen Arya",
    "status": "confirmed",
-   "url": "https://linkedin.com/in/parecejiit",
+   "url": "https://www.linkedin.com/in/parecejiit/",
    "branch": "Electronics and Communication",
    "current": {
     "co": "Galaxy",

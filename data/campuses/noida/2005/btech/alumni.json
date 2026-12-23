@@ -5360,15 +5360,19 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/shachi-shukla",
+  "profile_url": "https://www.linkedin.com/in/shachi-shukla/",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 17.8079,
   "lng": 74.5932,
   "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026 from a public copy of their LinkedIn profile; the profile itself has not been read yet. The current role, the company, the city, and the positions and schools below come from that copy. The branch and the degree line are the institute record's.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/shachi-shukla/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -5376,10 +5380,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-23T10:52:26+05:30",
+  "updated_at": "2026-12-23T11:00:50+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Shashank Gupta",
@@ -6232,15 +6236,19 @@
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/valy-dwivedi",
+  "profile_url": "https://www.linkedin.com/in/valy-dwivedi/",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 47.6144,
   "lng": -122.1923,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026 from a public copy of their LinkedIn profile; the profile itself has not been read yet. The current role, the company, the city, and the positions and schools below come from that copy. The branch and the degree line are the institute record's.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile shows the name as Valy Dwivedi; the row keeps the name JIIT's record gives.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/valy-dwivedi/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6248,10 +6256,10 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-23T10:52:26+05:30",
+  "updated_at": "2026-12-23T11:00:50+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Vani",
@@ -6418,15 +6426,19 @@
   "branch": "Electronics and Communication",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/parecejiit",
+  "profile_url": "https://www.linkedin.com/in/parecejiit/",
   "photo_url": "",
   "photo_source": "profile-link",
   "lat": 40.7128,
   "lng": -74.006,
   "region_pin": true,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026 from a public copy of their LinkedIn profile; the profile itself has not been read yet. The current role, the company, the city, and the positions and schools below come from that copy. The branch and the degree line are the institute record's.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile shows the name as Ved Parveen Arya; the row keeps the spelling JIIT's record gives.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/parecejiit/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -6434,10 +6446,10 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-23T10:52:26+05:30",
+  "updated_at": "2026-12-23T11:00:50+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
+  "last_source": "Their public LinkedIn profile"
  },
  {
   "name": "Vibhas Kumar",
