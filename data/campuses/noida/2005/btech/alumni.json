@@ -9118,7 +9118,7 @@
   {
     "id": "gssi1j9ta4",
     "name": "Kingshuk Dutta",
-    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. No LinkedIn profile or photo is on record, and the network card does not carry a branch.",
+    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. The network card does not carry a branch; the branch comes from their LinkedIn profile.",
     "name_inferred": false,
     "role": "Director (Identity and Access Management - Cyber Security)",
     "company": "HCA Healthcare - India",
@@ -9128,18 +9128,22 @@
     "branch_source": "profile",
     "branch_label": "Electronics and communication",
     "branch_group": "Electronics and Electrical",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "profile_url": "https://www.linkedin.com/in/kingshukdutta/",
+    "photo_url": "/photos/gssi1j9ta4.jpg",
+    "photo_source": "licdn",
     "lat": 17.4065,
     "lng": 78.4772,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies.",
+    "no_profile": false,
+    "caveat": "The batch comes from JIIT's alumni network card. Branch, current role and work history come from their LinkedIn profile, which reads B.Tech in Electronics and Communication, 2001 to 2005; the 2005 placement page lists them in the same branch, placed with HCL Technologies. The coordinates are the city of their current role, Hyderabad, not a home address.",
     "sources": [
       {
         "label": "JIIT alumni network card",
         "url": "https://jiit.almaconnect.com/profiles/kingshuk-dutta-2"
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/kingshukdutta/"
       }
     ],
     "career_status": "record",
