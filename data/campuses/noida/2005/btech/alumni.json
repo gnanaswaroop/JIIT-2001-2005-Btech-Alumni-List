@@ -6903,57 +6903,148 @@
   "last_source": ""
  },
   {
-    "id": "4xemqkksqc",
+    "id": "gjain2021",
     "name": "Gaurav Jain",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Infosys",
-    "location": "Not stated on the record",
+    "role": "ServiceNow Architect",
+    "company": "Proximus Group",
+    "location": "Bengaluru, Karnataka, India",
     "branch": "Information Technology",
     "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Information Technology as placed with Infosys. No profile or photo is on record; there is no address on the record.",
+    "branch_source": "profile",
+    "profile_url": "https://www.linkedin.com/in/gjain2021/",
+    "photo_url": "/photos/gjain2021.jpg",
+    "photo_source": "licdn",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "region_pin": false,
+    "no_profile": false,
+    "caveat": "Combined from the Education and Experience subpages. The education graduation years were not exposed in the shared page text, so those entries carry no dates. The coordinates are the city of his current role, Bengaluru, not a home address.",
     "sources": [
       {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+        "label": "LinkedIn profile, experience",
+        "url": "https://www.linkedin.com/in/gjain2021/details/experience/?locale=en-US"
+      },
+      {
+        "label": "LinkedIn profile, education",
+        "url": "https://www.linkedin.com/in/gjain2021/details/education/?locale=en-US"
       }
     ],
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Proximus Group",
+      "from": "2026-01"
+    },
     "timeline": [
       {
-        "kind": "record",
-        "co": "Infosys",
-        "qual": "",
+        "kind": "work",
+        "co": "Proximus Group",
+        "qual": "ServiceNow Architect",
         "field": "",
+        "from": "2026-01",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys",
+        "qual": "Principal- Communications, Media and Technology",
+        "field": "",
+        "from": "2024-09",
+        "to": "2026-01"
+      },
+      {
+        "kind": "work",
+        "co": "Exotel",
+        "qual": "Associate Director of Product",
+        "field": "",
+        "from": "2023-04",
+        "to": "2024-07"
+      },
+      {
+        "kind": "work",
+        "co": "Exotel",
+        "qual": "Senior Product Manager",
+        "field": "",
+        "from": "2022-04",
+        "to": "2023-03"
+      },
+      {
+        "kind": "work",
+        "co": "BT",
+        "qual": "Senior Solutions Architect",
+        "field": "",
+        "from": "2016-10",
+        "to": "2022-04"
+      },
+      {
+        "kind": "work",
+        "co": "BT",
+        "qual": "Solutions Design professional",
+        "field": "",
+        "from": "2013-10",
+        "to": "2016-09"
+      },
+      {
+        "kind": "work",
+        "co": "HARMAN International",
+        "qual": "Solutions Architect",
+        "field": "",
+        "from": "2012-08",
+        "to": "2013-09"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys",
+        "qual": "Senior Consultant",
+        "field": "",
+        "from": "2008-10",
+        "to": "2012-07"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys",
+        "qual": "Solution Designer",
+        "field": "",
+        "from": "2005-10",
+        "to": "2008-09"
+      },
+      {
+        "kind": "education",
+        "co": "Indian Institute of Management Ahmedabad",
+        "qual": "PGDM, Masters in Management Studies",
+        "field": "Business Administration and Management, General",
         "from": "",
-        "to": ""
+        "to": "",
+        "source": "profile"
       },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
         "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
+        "from": "",
+        "to": "",
         "source": "record",
         "closing": true
+      },
+      {
+        "kind": "education",
+        "co": "Mahanagar Boys Inter College, Lucknow",
+        "qual": "Higher Secondary",
+        "field": "",
+        "from": "",
+        "to": "",
+        "source": "profile"
       }
     ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": ""
- },
+    "updated_at": "2026-12-23T14:15:00+05:30",
+    "status": "verified",
+    "status_label": "Verified",
+    "last_source": "https://www.linkedin.com/in/gjain2021/details/experience/?locale=en-US"
+  },
   {
     "id": "9g8cqognyb",
     "name": "Gaurav Kumar Gupta",
