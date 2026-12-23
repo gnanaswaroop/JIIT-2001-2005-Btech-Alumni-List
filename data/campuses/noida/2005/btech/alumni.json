@@ -11997,8 +11997,8 @@
     "name": "Prabhat Mishra",
     "name_note": "The profile displays the name as Prabhat M. Their education is filed under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one; it is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there.",
     "name_inferred": false,
-    "role": "Not stated on the record",
-    "company": "Lowe's",
+    "role": "Director, Software Engineering | Search | Agentic",
+    "company": "Lowe's Companies, Inc.",
     "location": "Charlotte, North Carolina, United States",
     "branch": "Electronics and Communication",
     "branch_manual": "",
@@ -12020,12 +12020,15 @@
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
     "career_status": "confirmed",
-    "current": { "co": "Lowe's", "from": "2021-07" },
+    "current": {
+      "co": "Lowe's Companies, Inc.",
+      "from": "2021-07"
+    },
     "timeline": [
       {
         "kind": "work",
-        "co": "Lowe's",
-        "qual": "",
+        "co": "Lowe's Companies, Inc.",
+        "qual": "Director, Software Engineering | Search | Agentic",
         "field": "",
         "from": "2021-07",
         "to": "now"
@@ -12033,7 +12036,7 @@
       {
         "kind": "work",
         "co": "Publicis Sapient",
-        "qual": "",
+        "qual": "Senior Manager, Software Engineering | Search | Retail | E-Commerce",
         "field": "",
         "from": "2018-01",
         "to": "2021-07"
@@ -12041,7 +12044,7 @@
       {
         "kind": "work",
         "co": "Publicis Sapient",
-        "qual": "",
+        "qual": "Manager, Software Engineering | Search | Retail | E-Commerce",
         "field": "",
         "from": "2013-01",
         "to": "2018-01"
@@ -12049,7 +12052,7 @@
       {
         "kind": "work",
         "co": "Sapient",
-        "qual": "",
+        "qual": "Senior Software Engineer | Search and Browse",
         "field": "",
         "from": "2009-01",
         "to": "2013-01"
@@ -12057,7 +12060,7 @@
       {
         "kind": "work",
         "co": "SapientNitro",
-        "qual": "",
+        "qual": "Software Engineer",
         "field": "",
         "from": "2006-01",
         "to": "2008-12"
@@ -12074,8 +12077,8 @@
       }
     ],
   "updated_at": "2026-12-23T17:29:07+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": "LinkedIn profile"
  },
   {
