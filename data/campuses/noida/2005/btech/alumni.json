@@ -1933,12 +1933,16 @@
   "profile_url": "https://linkedin.com/in/chhavi-agarwal-3831667",
   "photo_url": "",
   "photo_source": "profile-link",
-  "lat": 28.4595,
-  "lng": 77.0266,
+  "lat": 0.0,
+  "lng": 0.0,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 and does not name a field. JIIT's own list of the 2001-2005 batch gives this name and this branch. Current role, company and city are read from the same public profile on 23 December 2026, and the positions and schools below come from the same read. No photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company and the city, and the positions and schools below. The profile states a Jaypee B.Tech for 2001 - 2005 without naming a field, so the branch and the degree line are JIIT's own record. No photo is on record.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://linkedin.com/in/chhavi-agarwal-3831667"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -1946,11 +1950,11 @@
   ],
   "branch_label": "Electronics and Communication",
   "branch_group": "Electronics and Electrical",
-  "updated_at": "2026-12-23T02:31:59+05:30",
+  "updated_at": "2026-12-23T09:36:00+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
- },
+  "last_source": "Their public LinkedIn profile"
+},
  {
   "name": "Chirag Gupta",
   "name_note": "",
