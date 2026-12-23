@@ -3038,8 +3038,8 @@
     "branch_manual": "",
     "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/itsankur",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "photo_url": "/photos/84q1e2x302.jpg",
+    "photo_source": "licdn",
     "lat": 50.9375,
     "lng": 6.9603,
     "region_pin": false,
@@ -3147,7 +3147,7 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T15:57:41+05:30",
+  "updated_at": "2026-12-23T18:03:30+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
@@ -5878,61 +5878,91 @@
   "last_source": ""
  },
   {
-    "id": "h4d16z9m2v",
-    "name": "Deepshika Goel",
-    "name_note": "Their LinkedIn profile spells the name Deepshikha Goel; this row keeps the placement page's spelling, Deepshika, so its address does not change.",
-    "name_inferred": false,
-    "role": "",
-    "company": "Satyam",
-    "location": "Not stated on the record",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": false,
-    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with Satyam. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role or work history yet, and no photo, so those stay blank rather than guessed.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      },
-      {
-        "label": "LinkedIn profile",
-        "url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/"
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "Satyam",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "h4d16z9m2v",
+  "name": "Deepshikha Goel",
+  "name_note": "Their LinkedIn profile spells the name Deepshikha Goel; the row takes the profile's spelling, and /noida/2005/persons/deepshika-goel/ redirects here.",
+  "name_inferred": false,
+  "role": "Lead Principal Application Software Engineer",
+  "company": "Oracle",
+  "location": "Melbourne, Victoria, Australia",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own campus placement page for the 2005 batch, which lists this student under Electronics and Communication as placed with Satyam. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "out_of_date_note": "2005 record, not current",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Oracle",
+    "from": "2021-01"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Sr Principal Application Engineer",
+      "field": "",
+      "from": "2021-01",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Principal Application Engineer",
+      "field": "General ledger",
+      "from": "2019-04",
+      "to": "2021-01"
+    },
+    {
+      "kind": "work",
+      "co": "Oracle",
+      "qual": "Project leader",
+      "field": "General Ledger EBS (FSG, MassAllocation)",
+      "from": "2017-06",
+      "to": "2019-04"
+    },
+    {
+      "kind": "work",
+      "co": "Satyam Computer Services Ltd",
+      "qual": "Software Engineer",
+      "field": "",
+      "from": "2005-08",
+      "to": "2008-06"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:57:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/deepshikha-goel-1802bb1b/",
+  "lat": -37.8136,
+  "lng": 144.9631,
+  "region_pin": false
+},
   {
     "id": "yxx19l4mjw",
     "name": "Deepti Sharma",
@@ -8379,48 +8409,107 @@
   "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
  },
   {
-    "id": "e61avyhfy3",
-    "name": "Hiren Nagar",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
-    "branch": "Information Technology",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Information Technology",
-    "branch_group": "Information Technology",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Information Technology",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+  "id": "e61avyhfy3",
+  "name": "Hiren Nagar",
+  "name_note": "Their LinkedIn profile displays the name as Hiren 'Neil' Nagar; the row keeps Hiren Nagar so its address does not change.",
+  "name_inferred": false,
+  "role": "Member",
+  "company": "Untap Your Sales Potential",
+  "location": "Brooklyn, New York, United States",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "https://www.linkedin.com/in/neil-nagar-007/",
+  "photo_url": "/photos/e61avyhfy3.jpg",
+  "photo_source": "licdn",
+  "no_profile": false,
+  "caveat": "",
+  "sources": [
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/neil-nagar-007/"
+    }
+  ],
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "career_status": "confirmed",
+  "current": {
+    "co": "Untap Your Sales Potential",
+    "from": "2026-06"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Untap Your Sales Potential",
+      "qual": "Member",
+      "field": "",
+      "from": "2026-06",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Mphasis Silverline",
+      "qual": "GTM (JPMC, Morgan Stanley)",
+      "field": "",
+      "from": "2024-03",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Slalom",
+      "qual": "Practice Leader (Senior Principal)",
+      "field": "",
+      "from": "2022-06",
+      "to": "2024-03"
+    },
+    {
+      "kind": "work",
+      "co": "Salesforce",
+      "qual": "Enterprise Account Executive",
+      "field": "",
+      "from": "2016-02",
+      "to": "2022-06"
+    },
+    {
+      "kind": "work",
+      "co": "Deloitte Consulting",
+      "qual": "Corporate Strategy, Financial Services",
+      "field": "",
+      "from": "2011-05",
+      "to": "2016-02"
+    },
+    {
+      "kind": "education",
+      "co": "Illinois State University",
+      "qual": "Masters of Science",
+      "field": "Management Information Systems, General",
+      "from": "",
+      "to": "",
+      "source": "profile"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Computer Science",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:54:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/neil-nagar-007/",
+  "lat": 40.6782,
+  "lng": -73.9442,
+  "region_pin": false
+},
   {
     "id": "3wkrfokub8",
     "name": "Isha Jain",
@@ -8554,106 +8643,110 @@
   "last_source": ""
  },
   {
-    "id": "xzjhisxe0e",
-    "name": "Jatin Bindra",
-    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
-    "name_inferred": false,
-    "role": "Digital Quality Manager",
-    "company": "flynas",
-    "location": "Bangalore, India",
-    "branch": "Computer Science",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "branch_label": "Computer Science",
-    "branch_group": "Computer Science",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "lat": 12.9629,
-    "lng": 77.5775,
-    "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
-    "sources": [
-      {
-        "label": "JIIT alumni network card",
-        "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
-      },
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "career_status": "record",
-    "current": {
-      "co": "flynas",
-      "from": "2023-01"
+  "id": "xzjhisxe0e",
+  "name": "Jatin Bindra",
+  "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
+  "name_inferred": false,
+  "role": "Digital Quality Manager",
+  "company": "flynas",
+  "location": "Bengaluru, Karnataka, India",
+  "branch": "Computer Science",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "branch_label": "Computer Science",
+  "branch_group": "Computer Science",
+  "profile_url": "https://www.linkedin.com/in/jatin-bindra/",
+  "photo_url": "/photos/xzjhisxe0e.jpg",
+  "photo_source": "licdn",
+  "lat": 12.9629,
+  "lng": 77.5775,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science; the profile states no branch. The career above comes from their LinkedIn profile.",
+  "sources": [
+    {
+      "label": "JIIT alumni network card",
+      "url": "https://jiit.almaconnect.com/profiles/jatin-bindra-4"
     },
-    "timeline": [
-      {
-        "kind": "work",
-        "co": "flynas",
-        "qual": "Digital Quality Manager",
-        "field": "",
-        "from": "2023-01",
-        "to": "now"
-      },
-      {
-        "kind": "work",
-        "co": "Broadcom",
-        "qual": "QA and Performance Test Manager",
-        "field": "",
-        "from": "2018-11",
-        "to": "2023-01"
-      },
-      {
-        "kind": "work",
-        "co": "CA Technologies",
-        "qual": "Manager Software Quality Assurance",
-        "field": "",
-        "from": "2015-07",
-        "to": "2018-10"
-      },
-      {
-        "kind": "work",
-        "co": "CA Technologies",
-        "qual": "Principal Software Engineer",
-        "field": "",
-        "from": "2011-10",
-        "to": "2015-06"
-      },
-      {
-        "kind": "work",
-        "co": "Arcot Systems",
-        "qual": "Senior Software Test Engineer",
-        "field": "",
-        "from": "2008-04",
-        "to": "2011-09"
-      },
-      {
-        "kind": "work",
-        "co": "Aztecsoft",
-        "qual": "Software Test Engineer",
-        "field": "",
-        "from": "2005-11",
-        "to": "2008-03"
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/jatin-bindra/"
+    }
+  ],
+  "career_status": "confirmed",
+  "current": {
+    "co": "flynas",
+    "from": "2023-01"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "flynas",
+      "qual": "Digital Quality Manager",
+      "field": "",
+      "from": "2023-01",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Broadcom Inc.",
+      "qual": "QA and Performance Test Manager",
+      "field": "",
+      "from": "2018-11",
+      "to": "2023-01"
+    },
+    {
+      "kind": "work",
+      "co": "CA Technologies",
+      "qual": "Manager Software Quality Assurance",
+      "field": "",
+      "from": "2015-07",
+      "to": "2018-10"
+    },
+    {
+      "kind": "work",
+      "co": "CA Technologies",
+      "qual": "Principal Software Engineer",
+      "field": "",
+      "from": "2011-10",
+      "to": "2015-06"
+    },
+    {
+      "kind": "work",
+      "co": "Arcot Systems",
+      "qual": "Senior Software Test Engineer",
+      "field": "",
+      "from": "2008-04",
+      "to": "2011-09"
+    },
+    {
+      "kind": "work",
+      "co": "Aztecsoft",
+      "qual": "Software Test Engineer",
+      "field": "",
+      "from": "2005-11",
+      "to": "2008-03"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Computer Science",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:58:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/jatin-bindra/"
+},
   {
     "id": "a8jqgbfm4q",
     "name": "Jaya Jha",
@@ -8901,57 +8994,107 @@
   "last_source": ""
  },
   {
-    "id": "3fgiy4z1k9",
-    "name": "Jyoti Gupta",
-    "name_note": "",
-    "name_inferred": false,
-    "role": "",
-    "company": "HCL Comnet, Noida",
-    "location": "Not stated on the record",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. No profile or photo is on record; there is no address on the record.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      }
-    ],
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "HCL Comnet Limited",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electronics and Communication",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
- },
+  "id": "3fgiy4z1k9",
+  "name": "Jyoti Gupta",
+  "name_note": "",
+  "name_inferred": false,
+  "role": "Lead Software Engineer",
+  "company": "CareFirst BlueCross BlueShield",
+  "location": "Fairfax, Virginia, United States",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "profile_url": "https://www.linkedin.com/in/jyoti-gupta-2841a016/",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with HCL Comnet, Noida. The career above comes from their LinkedIn profile, which begins at Thomson Reuters in 2006.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/jyoti-gupta-2841a016/"
+    }
+  ],
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "out_of_date_note": "2005 record, not current",
+  "career_status": "confirmed",
+  "current": {
+    "co": "CareFirst BlueCross BlueShield",
+    "from": "2023-09"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "CareFirst BlueCross BlueShield",
+      "qual": "Lead Software Engineer",
+      "field": "",
+      "from": "2023-09",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Leidos",
+      "qual": "Senior Software Developer",
+      "field": "",
+      "from": "2016-08",
+      "to": "2023-09"
+    },
+    {
+      "kind": "work",
+      "co": "Lockheed Martin",
+      "qual": "Business Appl Prgrmr Sr",
+      "field": "",
+      "from": "2010-10",
+      "to": "2016-08"
+    },
+    {
+      "kind": "work",
+      "co": "Vanguard",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2010-03",
+      "to": "2010-10"
+    },
+    {
+      "kind": "work",
+      "co": "Glaxo Smith Cline",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2009-01",
+      "to": "2010-03"
+    },
+    {
+      "kind": "work",
+      "co": "Thomson Reuters",
+      "qual": "Software Developer",
+      "field": "",
+      "from": "2006-03",
+      "to": "2009-01"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electronics and Communication",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T17:55:00+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/jyoti-gupta-2841a016/",
+  "lat": 38.8462,
+  "lng": -77.3064,
+  "region_pin": false
+},
   {
     "id": "rfnq8mue68",
     "name": "Jyoti Saini",
