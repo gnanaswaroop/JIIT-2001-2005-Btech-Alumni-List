@@ -536,46 +536,127 @@
   {
     "id": "2z2jm30ujg",
     "name": "Abhishek Kumar Singh",
-    "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Computer Science.",
+    "name_note": "A separate person on JIIT's list of the 2001-2005 batch, which carries this name twice under Computer Science. The profile this row links to carries the name Abhishek Singh.",
     "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
-    "location": "Not stated on the record",
-    "branch": "Computer Science",
+    "role": "AI Consultant",
+    "company": "Gyrus AI",
+    "location": "Bengaluru, Karnataka, India",
+    "branch": "Computer Science & Engineering",
     "branch_manual": "",
-    "branch_source": "institution",
+    "branch_source": "profile",
     "profile_url": "https://www.linkedin.com/in/abhi8080/",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "photo_url": "/photos/2z2jm30ujg.jpg",
+    "photo_source": "licdn",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "region_pin": false,
     "no_profile": false,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. A LinkedIn profile is on the record; nothing else about the career is.",
-    "sources": [
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      }
-    ],
-    "branch_label": "Computer Science",
+    "caveat": "",
+    "sources": [],
+    "branch_label": "Computer Science & Engineering",
     "branch_group": "Computer Science",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Gyrus AI",
+      "from": "2022-01"
+    },
     "timeline": [
+      {
+        "kind": "work",
+        "co": "Gyrus AI",
+        "qual": "AI Consultant",
+        "field": "",
+        "from": "2022-01",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "beingAI",
+        "qual": "AI Consultant",
+        "field": "",
+        "from": "2021-03",
+        "to": "2022-01"
+      },
+      {
+        "kind": "work",
+        "co": "Gyrus AI",
+        "qual": "Staff Engineer",
+        "field": "",
+        "from": "2018-04",
+        "to": "2020-09"
+      },
+      {
+        "kind": "work",
+        "co": "Freelancer",
+        "qual": "Indivisual contributor",
+        "field": "",
+        "from": "2016-01",
+        "to": "2018-01"
+      },
+      {
+        "kind": "work",
+        "co": "various start-ups",
+        "qual": "Software Engineer",
+        "field": "",
+        "from": "2013-08",
+        "to": "2015"
+      },
+      {
+        "kind": "work",
+        "co": "Sony",
+        "qual": "Consultant: Compiler and tools",
+        "field": "",
+        "from": "2012-11",
+        "to": "2013-07"
+      },
+      {
+        "kind": "work",
+        "co": "Texas Instruments",
+        "qual": "Consultant",
+        "field": "",
+        "from": "2012",
+        "to": "2012"
+      },
+      {
+        "kind": "work",
+        "co": "Huawei",
+        "qual": "Software Engineer",
+        "field": "",
+        "from": "2010-12",
+        "to": "2011-07"
+      },
+      {
+        "kind": "work",
+        "co": "Juniper Networks",
+        "qual": "Tools Development Engineer",
+        "field": "",
+        "from": "2007-05",
+        "to": "2010-12"
+      },
+      {
+        "kind": "work",
+        "co": "HCL Technologies",
+        "qual": "Software Engineer",
+        "field": "",
+        "from": "2006-04",
+        "to": "2007-04"
+      },
       {
         "kind": "education",
         "co": "Jaypee Institute of Information Technology",
         "qual": "B.Tech",
-        "field": "Computer Science",
+        "field": "Computer Science & Engineering",
         "from": "2001",
         "to": "2005",
         "source": "record",
         "closing": true
       }
     ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "out_of_date",
-  "status_label": "Out of date",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
- },
+    "updated_at": "2026-12-23T13:26:00+05:30",
+    "status": "verified",
+    "status_label": "Verified",
+    "last_source": ""
+  },
   {
     "id": "j4ybfuj27m",
     "name": "Abhishek Santosh Gupta",
