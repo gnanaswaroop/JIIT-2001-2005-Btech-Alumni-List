@@ -3946,15 +3946,19 @@
   "branch": "Information Technology",
   "branch_manual": "",
   "branch_source": "institution",
-  "profile_url": "https://linkedin.com/in/jashanparikh",
-  "photo_url": "",
-  "photo_source": "profile-link",
-  "lat": 47.6765,
-  "lng": -122.2071,
+  "profile_url": "https://www.linkedin.com/in/jashanparikh/",
+  "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHByjlwc3YEBg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1517748186513?e=1799884800&v=beta&t=BVb2Pzht1NgI3Sa3O-9TN7Cb_dg2-QOeWm96-LVevxM",
+  "photo_source": "licdn",
+  "lat": 0.0,
+  "lng": 0.0,
   "region_pin": false,
   "no_profile": false,
-  "caveat": "Found on 22 December 2026: their public LinkedIn profile states a Jaypee B.Tech for 2001 - 2005 in Information Technology. JIIT's own list of the 2001-2005 batch gives this name and this branch. Current role, company and city are read from the same public profile on 23 December 2026, and the positions and schools below come from the same read. No photo is on record.",
+  "caveat": "Read from their public LinkedIn profile on 23 December 2026: the current role, the company, the city, and the positions and schools below. The profile puts the degree at Jaypee University of Information Technology (JUIT), not JIIT Noida; the row is here because JIIT's own list of the 2001-2005 batch carries this name and this branch. A photo is recorded from the profile.",
   "sources": [
+   {
+    "label": "Their public LinkedIn profile",
+    "url": "https://www.linkedin.com/in/jashanparikh/"
+   },
    {
     "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
     "url": null
@@ -3962,11 +3966,11 @@
   ],
   "branch_label": "Information Technology",
   "branch_group": "Information Technology",
-  "updated_at": "2026-12-23T02:31:59+05:30",
+  "updated_at": "2026-12-23T09:48:00+05:30",
   "status": "verified",
   "status_label": "Verified",
-  "last_source": ""
- },
+  "last_source": "Their public LinkedIn profile"
+},
  {
   "name": "Partha Pratim Nayak",
   "name_note": "",

@@ -13148,7 +13148,7 @@
   {
    "name": "Parikh Jashan Shirish",
    "status": "confirmed",
-   "url": "https://linkedin.com/in/jashanparikh",
+   "url": "https://www.linkedin.com/in/jashanparikh/",
    "branch": "Information Technology",
    "current": {
     "co": "Amazon",
@@ -13173,6 +13173,14 @@
     },
     {
      "kind": "work",
+     "co": "Amadeus",
+     "qual": "Software Development Engineer",
+     "field": "",
+     "from": "2011-08",
+     "to": "2015-10"
+    },
+    {
+     "kind": "work",
      "co": "Schneider Electric",
      "qual": "Software Developer",
      "field": "",
@@ -13188,10 +13196,18 @@
      "to": "2011-04"
     },
     {
+     "kind": "work",
+     "co": "Toggle Text",
+     "qual": "Software Developer",
+     "field": "",
+     "from": "2008-01",
+     "to": "2008-10"
+    },
+    {
      "kind": "education",
      "co": "University of Melbourne",
-     "qual": "Master of Engineering",
-     "field": "Distributed Computing",
+     "qual": "Master of Engineering in Distributed Computing",
+     "field": "Computer Science",
      "from": "2006",
      "to": "2008",
      "source": "profile"
