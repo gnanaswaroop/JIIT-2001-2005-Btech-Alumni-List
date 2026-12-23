@@ -19222,19 +19222,19 @@
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/vijayanand-chokkapu-5695413/",
     "photo_url": "",
     "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Accenture. A public copy of a profile under this name gives a Jaypee B.Tech, Software Development Engineer III at Amazon from October 2015 and Seattle, after Bloomberg from 2008. The copy renders its education dates wrongly (December 2026), so the row rests on the work history and the placement record, and no profile URL is published here.",
+    "no_profile": false,
+    "caveat": "The 2005 placement page lists this student under Computer Science as placed with Accenture. Their LinkedIn profile is now on record here and is the primary source for their career from here on; the role, employer and city the row carries come from a public copy of that profile whose education dates render wrongly, so the row rests on the work history and the placement record rather than on those dates. No work history entries are on file yet.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
       },
       {
-        "label": "Public copy of their LinkedIn profile (ContactOut)",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/vijayanand-chokkapu-5695413/"
       }
     ],
     "branch_label": "Computer Science",
@@ -19242,7 +19242,7 @@
     "lat": 47.6062,
     "lng": -122.3321,
     "region_pin": false,
-    "career_status": "record",
+    "career_status": "confirmed",
     "current": null,
     "timeline": [
       {
