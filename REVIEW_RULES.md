@@ -31,7 +31,7 @@ If such data is already on a branch, do not quote it in a comment. Name the file
 
 Items 1 and 2 are allowed only when the owner agreed first in an issue.
 
-1. Any new package manifest, lock file, submodule, theme, Hugo module, vendored or minified file, or binary.
+1. Any new package manifest, lock file, submodule, theme, Hugo module, vendored or minified file, or binary, other than one row photo as `CONTRIBUTING.md` describes.
 2. A new third-party script, frame, stylesheet, font or tracking pixel, or a network request to another host.
 3. `eval`, `new Function`, `document.write`, decoded or obfuscated strings, or unescaped data put into the page.
 4. Changes from anyone but the owner to `.github/`, `scripts/`, these rule files, or any file an AI tool takes instructions from (`.coderabbit*`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.claude/` and the like).

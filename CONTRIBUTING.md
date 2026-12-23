@@ -42,9 +42,13 @@ Leave a date empty when it is not known. Never guess a month or a day.
 - Personal email addresses
 - Dates of birth, government ID numbers, family details or anything else not needed for an alumni directory
 - Links to people-finder or contact-scraping services
-- Images or other files about a person in your pull request; give the photo link, and the maintainers copy it to `static/photos/`
+- Images or other files about a person in your pull request, other than a single row photo as described below; otherwise give the photo link, and the maintainers copy it to `static/photos/`
 
 This also applies to the pull request title, description, comments and commit messages.
+
+## Row photos
+
+A row photo may be committed with the row, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. The file must really be a JPEG, PNG, GIF or WebP image, not merely named like one, and under 512 KB. One photo per pull request: a second binary, a photo no row points at, a file named after no row, a row pointing somewhere else, or an oversized file is still refused by the check. A contributor without write access to the repository still sends the photo link instead, and a maintainer commits it.
 
 ## Dependencies and code
 

@@ -133,6 +133,70 @@ def is_binary(old, new, path):
     return counts.startswith("-\t-") and not TEXT_FILE.search(path)
 
 
+# A row photo is the one binary a pull request may carry, because the site serves
+# photos from its own files. It has to be named after the row that points at it.
+PHOTO_PATH = re.compile(r"^static/photos/([^/]+)\.(?:jpe?g|png|webp|gif)$", re.I)
+PHOTO_URL = re.compile(r"^/photos/[^/]+$")
+PHOTO_MAX = 512 * 1024
+
+
+def git_bytes(ref, path):
+    """The file's bytes, for looking at an image's first bytes."""
+    return subprocess.run(["git", "--literal-pathspecs", "-c", "core.quotepath=off", "show", f"{ref}:{path}"],
+                          check=True, capture_output=True).stdout
+
+
+def looks_like_image(data):
+    """A real JPEG, PNG, GIF or WebP, read from its magic bytes."""
+    if data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return True
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return True
+    return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+
+
+def row_photos(head):
+    """Row id to photo_url across every people file at HEAD."""
+    photos = {}
+    for path in git("ls-tree", "-r", "--name-only", head, "data").splitlines():
+        if not path.endswith("alumni.json"):
+            continue
+        try:
+            rows = json.loads(git("show", f"{head}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            if isinstance(row, dict) and row.get("id"):
+                photos[str(row["id"])] = str(row.get("photo_url") or "")
+    return photos
+
+
+def photo_exception(head, binaries):
+    """The one row photo this pull request may carry, or nothing.
+
+    The owner's rule, set on 23 December 2026: a photo is committed to the site,
+    as static/photos/<row id>.<ext>, with that row's photo_url pointing at exactly
+    /photos/<same file name>. It must really be an image and under 512 KB, and a
+    pull request carries one: a second binary is refused as before.
+    """
+    if len(binaries) != 1:
+        return set()
+    path = binaries[0]
+    match = PHOTO_PATH.match(path)
+    if not match:
+        return set()
+    name = match.group(0).rsplit("/", 1)[-1]
+    try:
+        data = git_bytes(head, path)
+    except subprocess.CalledProcessError:
+        return set()
+    if len(data) >= PHOTO_MAX or not looks_like_image(data):
+        return set()
+    if row_photos(head).get(name.rsplit(".", 1)[0]) != f"/photos/{name}":
+        return set()
+    return {path}
+
+
 def history_findings(base, head):
     """Something added and removed again inside the branch is still in its history."""
     for commit in git("rev-list", f"{base}..{head}").split():
@@ -239,6 +303,8 @@ def main():
     soft = warned if author in (OWNER, "dependabot[bot]") else blocked
     # NUL-separated, so a quote or tab in a file name cannot hide the file.
     status = git("diff", "--name-status", "--no-renames", "-z", base, head).split("\0")
+    changed = [path for kind, path in zip(status[::2], status[1::2]) if kind != "D"]
+    photos = photo_exception(head, [path for path in changed if is_binary(base, head, path)])
     for kind, path in zip(status[::2], status[1::2]):
         if PROTECTED.search(path):
             soft.append((path, 0, "change to workflows, scripts or review rules"))
@@ -247,8 +313,17 @@ def main():
         if DEPENDENCY.search(path):
             soft.append((path, 0, "new dependency or third-party code"))
         if is_binary(base, head, path):
-            soft.append((path, 0, "binary file"))
+            if path not in photos:
+                soft.append((path, 0, "binary file"))
             continue
+        if PHOTO_PATH.match(path) and path not in photos:
+            # Git reads a text file as text whatever it is called, so a file that is
+            # served as a photo is checked for its bytes too.
+            try:
+                if not looks_like_image(git_bytes(head, path)):
+                    blocked.append((path, 0, "photo is not an image"))
+            except subprocess.CalledProcessError:
+                pass
         blocked += [(path, 0, rule) for rule in text_findings(path)]
         lines = list(added_lines(base, head, path))
         # An instruction can be wrapped over several lines to slip past a line match.
@@ -276,6 +351,8 @@ def main():
     for path, number, rule, commit in history_findings(base, head):
         if rule in ("binary file", "new dependency or third-party code") and author == OWNER:
             warned.append((path, number, f"{rule} in commit {commit}"))
+        elif rule == "binary file" and path in photos:
+            continue
         elif (path, rule) not in current:
             blocked.append((path, number, f"{rule} in the history, commit {commit}"))
 
