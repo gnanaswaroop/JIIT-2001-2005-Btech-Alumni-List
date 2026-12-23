@@ -194,18 +194,18 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .kicker { margin: 0 0 10px; font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); }
 .eyebrow { margin: 0; font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 h1, .section-title, .year, .summary-n { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; }
-h1 { margin: 0 0 14px; font-size: var(--fs-title); line-height: 1.1; }
+h1 { margin: 0 0 14px; font-size: var(--fs-title); line-height: 1.1; text-wrap: balance; }
 h1.display { font-size: var(--fs-hero); line-height: 1.12; }
-.section-title { margin: 0; font-size: var(--fs-section); line-height: 1.2; }
+.section-title { margin: 0; font-size: var(--fs-section); line-height: 1.2; text-wrap: balance; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 36px 0 16px; }
-.lede { margin: 0 0 22px; max-width: 34em; font-size: var(--fs-body); color: var(--ink-3); }
+.lede { margin: 0 0 22px; max-width: 34em; font-size: var(--fs-body); color: var(--ink-3); text-wrap: pretty; }
 .head { margin-bottom: 24px; }
 .head-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
 .head-actions { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
 .counts { margin: 0; font-size: var(--fs-body); color: var(--ink-3); }
 .no-js-note { display: none; }
 html:not(.js) .no-js-note { display: block; }
-.note { margin: 6px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
+.note { margin: 6px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); text-wrap: pretty; }
 .crumbs { margin: 0 0 18px; font-size: var(--fs-caption); }
 .crumbs a { text-decoration: none; }
 .crumbs [aria-current] { font-weight: 600; }
@@ -227,7 +227,6 @@ html:not(.js) .no-js-note { display: block; }
 .tile h3 a { color: var(--ink); text-decoration: none; }
 .tile p.year { margin: 0; }
 .tile-body p { margin: 4px 0 0; font-size: var(--fs-body); color: var(--ink-3); }
-.tile-body .tile-rule { font-size: var(--fs-caption); }
 .batches { margin-top: 16px; }
 .notice { margin: 18px 0 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--raised); font-size: var(--fs-caption); color: var(--ink-3); }
 .back-link { margin: 0 0 18px; }
@@ -651,6 +650,12 @@ html.card-open, html.card-open body { overflow: hidden; }
 .edit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .edit-status { margin: 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-3); }
 .review-note { width: 100%; min-height: 56px; padding: 9px 12px; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); resize: vertical; }
+@media (max-width: 759px) {
+  /* Under 16px, iOS zooms the page when a field is tapped, so every text field a
+     phone can reach is at least that: the two filters, the review fields, the
+     correction note, and the map's own find box. */
+  .search, .select, .edit-field .search, .edit-field .select, .review-note, .map-find input { font-size: 16px; }
+}
 .review-bar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 16px; background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--r-lg); }
 .review-bar p { margin: 0; font-size: var(--fs-caption); color: var(--ink-2); }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -673,7 +678,11 @@ html.card-open, html.card-open body { overflow: hidden; }
 /* Narrow screens. */
 @media (max-width: 759px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* The batch tile wraps on a phone: the text stays beside the year and the
+     button drops to a row of its own, instead of landing on the text. */
   .tile { flex-wrap: wrap; gap: 14px; padding: 16px; }
+  .tile-batch .tile-body { flex: 1 1 0; }
+  .tile-batch .btn { flex: 1 1 100%; }
   .summary { grid-template-columns: minmax(0, 1fr); }
   .edit-open { min-height: 44px; }
   .edit-fields { grid-template-columns: minmax(0, 1fr); }
