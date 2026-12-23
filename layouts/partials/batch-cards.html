@@ -14,8 +14,7 @@
     <p class="year" aria-hidden="true">{{ $y }}</p>
     <div class="tile-body">
       <h3><a href="{{ printf "%s/%s/" $cid $y | relURL }}">Batch of {{ $y }}</a></h3>
-      <p>{{ range $cid3, $c := $b }}{{ if ne $cid3 "meta" }}<a href="{{ printf "%s/%s/%s/" $cid $y $cid3 | relURL }}">{{ $c.course.label }}</a>, {{ end }}{{ end }}{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }}, updated {{ $b.meta.updated_short }}</p>
-      <p class="tile-rule">{{ $b.meta.rule }}</p>
+      <p>{{ range $cid3, $c := $b }}{{ if ne $cid3 "meta" }}<a href="{{ printf "%s/%s/%s/" $cid $y $cid3 | relURL }}">{{ $c.course.label }}</a>, {{ end }}{{ end }}{{ $n }} {{ if eq $n 1 }}alumnus{{ else }}alumni{{ end }}, updated {{ (time.AsTime $b.meta.updated_iso).Format "2 January 2006" }}</p>
     </div>
     <a class="btn" href="{{ printf "%s/%s/" $cid $y | relURL }}">Open directory <span aria-hidden="true">&rarr;</span></a>
   </article>
