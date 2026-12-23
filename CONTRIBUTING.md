@@ -48,7 +48,11 @@ This also applies to the pull request title, description, comments and commit me
 
 ## Row photos
 
-A row photo may be committed with the row, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. The file must really be a JPEG, PNG, GIF or WebP image, not merely named like one, and under 512 KB. One photo per pull request: a second binary, a photo no row points at, a file named after no row, a row pointing somewhere else, or an oversized file is still refused by the check. A contributor without write access to the repository still sends the photo link instead, and a maintainer commits it.
+A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Whoever prepares the row may commit it, and a contributor without write access still sends the link for a maintainer to commit. This is not a general licence to commit binaries.
+
+What the check proves about the file, and no more: that it is a complete image by its own structure — a JPEG's segment chain and end marker, a PNG's header and end marker, a GIF's screen descriptor and trailer, or a WebP's canvas — between 64 and 2048 pixels on each side, and under 512 KB. The pixels are not decoded, so a file that passes can still be a poor photograph.
+
+What the exception does not allow, and the check refuses: a second binary in the same pull request; a photo no row points at; a file named after no row; a row pointing somewhere else; a file over the size limit or outside those dimensions; replacing a photo already on the site, which is a change to an existing photo rather than a new row photo; or any other binary, in the pull request or in its commit history.
 
 ## Dependencies and code
 

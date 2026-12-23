@@ -138,6 +138,8 @@ def is_binary(old, new, path):
 PHOTO_PATH = re.compile(r"^static/photos/([^/]+)\.(?:jpe?g|png|webp|gif)$", re.I)
 PHOTO_URL = re.compile(r"^/photos/[^/]+$")
 PHOTO_MAX = 512 * 1024
+PHOTO_MIN = 64
+PHOTO_MAX_SIDE = 2048
 
 
 def git_bytes(ref, path):
@@ -146,13 +148,61 @@ def git_bytes(ref, path):
                           check=True, capture_output=True).stdout
 
 
-def looks_like_image(data):
-    """A real JPEG, PNG, GIF or WebP, read from its magic bytes."""
-    if data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG\r\n\x1a\n"):
-        return True
+def image_shape(data):
+    """The picture's kind and size, read from its own structure.
+
+    This parses the container: a JPEG's segment chain and its end marker, a PNG's
+    signature, IHDR and IEND, a GIF's screen descriptor and trailer, a WebP's RIFF
+    header and canvas. It does not decode the pixels, so it proves the file is
+    structurally a complete image of a stated size, not that every pixel is valid.
+    """
+    if data.startswith(b"\xff\xd8\xff"):
+        if not data.rstrip(b"\x00").endswith(b"\xff\xd9"):
+            return None
+        i = 2
+        while i < len(data) - 3:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            if marker in (0xD9, 0xDA):
+                break
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if length < 2 or i + 2 + length > len(data):
+                return None
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                height = int.from_bytes(data[i + 5:i + 7], "big")
+                width = int.from_bytes(data[i + 7:i + 9], "big")
+                return ("jpeg", width, height)
+            i += 2 + length
+        return None
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        if len(data) < 33 or data[12:16] != b"IHDR" or not data.rstrip(b"\x00").endswith(b"IEND\xaeB`\x82"):
+            return None
+        width = int.from_bytes(data[16:20], "big")
+        height = int.from_bytes(data[20:24], "big")
+        return ("png", width, height)
     if data.startswith((b"GIF87a", b"GIF89a")):
-        return True
-    return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+        if not data.rstrip(b"\x00").endswith(b"\x3b"):
+            return None
+        width = int.from_bytes(data[6:8], "little")
+        height = int.from_bytes(data[8:10], "little")
+        return ("gif", width, height)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        if int.from_bytes(data[4:8], "little") + 8 > len(data) + 1:
+            return None
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            width = 1 + int.from_bytes(data[24:27], "little")
+            height = 1 + int.from_bytes(data[27:30], "little")
+            return ("webp", width, height)
+        if chunk == b"VP8L" and len(data) >= 25 and data[20] == 0x2F:
+            bits = int.from_bytes(data[21:25], "little")
+            return ("webp", (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
 
 
 def row_photos(head):
@@ -171,17 +221,20 @@ def row_photos(head):
     return photos
 
 
-def photo_exception(head, binaries):
+def photo_exception(head, binaries, added):
     """The one row photo this pull request may carry, or nothing.
 
     The owner's rule, set on 23 December 2026: a photo is committed to the site,
     as static/photos/<row id>.<ext>, with that row's photo_url pointing at exactly
-    /photos/<same file name>. It must really be an image and under 512 KB, and a
-    pull request carries one: a second binary is refused as before.
+    /photos/<same file name>. It must be a complete image of a sane size and under
+    512 KB, and a pull request carries one new photo: a second binary, or a file
+    that replaces a photo already on the site, is refused as before.
     """
     if len(binaries) != 1:
         return set()
     path = binaries[0]
+    if path not in added:
+        return set()
     match = PHOTO_PATH.match(path)
     if not match:
         return set()
@@ -190,7 +243,10 @@ def photo_exception(head, binaries):
         data = git_bytes(head, path)
     except subprocess.CalledProcessError:
         return set()
-    if len(data) >= PHOTO_MAX or not looks_like_image(data):
+    if len(data) >= PHOTO_MAX:
+        return set()
+    shape = image_shape(data)
+    if not shape or not (PHOTO_MIN <= shape[1] <= PHOTO_MAX_SIDE and PHOTO_MIN <= shape[2] <= PHOTO_MAX_SIDE):
         return set()
     if row_photos(head).get(name.rsplit(".", 1)[0]) != f"/photos/{name}":
         return set()
@@ -304,7 +360,8 @@ def main():
     # NUL-separated, so a quote or tab in a file name cannot hide the file.
     status = git("diff", "--name-status", "--no-renames", "-z", base, head).split("\0")
     changed = [path for kind, path in zip(status[::2], status[1::2]) if kind != "D"]
-    photos = photo_exception(head, [path for path in changed if is_binary(base, head, path)])
+    added = {path for kind, path in zip(status[::2], status[1::2]) if kind == "A"}
+    photos = photo_exception(head, [path for path in changed if is_binary(base, head, path)], added)
     for kind, path in zip(status[::2], status[1::2]):
         if PROTECTED.search(path):
             soft.append((path, 0, "change to workflows, scripts or review rules"))
@@ -320,8 +377,8 @@ def main():
             # Git reads a text file as text whatever it is called, so a file that is
             # served as a photo is checked for its bytes too.
             try:
-                if not looks_like_image(git_bytes(head, path)):
-                    blocked.append((path, 0, "photo is not an image"))
+                if not image_shape(git_bytes(head, path)):
+                    blocked.append((path, 0, "photo is not a complete image"))
             except subprocess.CalledProcessError:
                 pass
         blocked += [(path, 0, rule) for rule in text_findings(path)]

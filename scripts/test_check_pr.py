@@ -18,8 +18,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKER = os.path.join(HERE, "check_pr.py")
 PEOPLE = "data/campuses/noida/2005/btech/alumni.json"
 
-JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 900
-BIG_JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * (600 * 1024)
+def jpeg(width=200, height=200, padding=200):
+    """A structurally complete JPEG: SOI, a JFIF APP0, a frame header, EOI."""
+    app0 = b"\xff\xe0" + (16).to_bytes(2, "big") + b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"
+    sof = b"\xff\xc0" + (11).to_bytes(2, "big") + b"\x08" + height.to_bytes(2, "big") + width.to_bytes(2, "big") + b"\x01\x01\x11\x00"
+    return b"\xff\xd8" + app0 + sof + b"\x00" * padding + b"\xff\xd9"
+
+
+def png(width=200, height=200):
+    """A structurally complete PNG: signature, IHDR, IEND. The chunk CRCs are not checked."""
+    body = width.to_bytes(4, "big") + height.to_bytes(4, "big") + b"\x08\x02\x00\x00\x00"
+    return (b"\x89PNG\r\n\x1a\n" + (13).to_bytes(4, "big") + b"IHDR" + body + b"\x00\x00\x00\x00"
+            + (0).to_bytes(4, "big") + b"IEND\xaeB`\x82")
+
+
+JPEG = jpeg()
+BIG_JPEG = jpeg(padding=600 * 1024)
+TINY_JPEG = jpeg(width=32, height=32)
+TRUNCATED = jpeg()[:-2]
 TEXT = b"this is not an image, whatever it is called" * 10
 
 
@@ -38,7 +54,7 @@ def git(repo, *args, **env):
     return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True, env=settings)
 
 
-def build(rows, change):
+def build(rows, change, base_files=None):
     """A repository at base, then one commit that applies change, and the two shas."""
     repo = tempfile.mkdtemp(prefix="checkpr-")
     git(repo, "init", "-q")
@@ -48,6 +64,11 @@ def build(rows, change):
         json.dump(rows, handle, indent=2)
     with open(os.path.join(repo, "static", "photos", ".gitkeep"), "w", encoding="utf-8") as handle:
         handle.write("")
+    for path, data in (base_files or {}).items():
+        full = os.path.join(repo, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "wb") as handle:
+            handle.write(data)
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "base")
     base = git(repo, "rev-parse", "HEAD").stdout.decode().strip()
@@ -80,8 +101,8 @@ def blocking(out):
     return [line for line in out.splitlines() if line.startswith("::error")]
 
 
-def case(name, rows, change, want_blocking):
-    repo, base, head = build(rows, change)
+def case(name, rows, change, want_blocking, base_files=None):
+    repo, base, head = build(rows, change, base_files)
     try:
         code, out = check(repo, base, head)
     finally:
@@ -132,6 +153,31 @@ def main():
         return {"static/photos/abc123.jpg": JPEG, "static/photos/def456.jpg": JPEG}
 
     results.append(case("two binaries in one pull request", [row("abc123"), row("def456")], two_photos, True))
+
+    def replaced(changed, repo):
+        changed[0]["photo_url"] = "/photos/abc123.jpg"
+        return {"static/photos/abc123.jpg": jpeg(width=200, height=200, padding=400)}
+
+    results.append(case("replaces a photo already on the site", [row("abc123", "/photos/abc123.jpg")], replaced, True,
+                        {"static/photos/abc123.jpg": jpeg(padding=300)}))
+
+    def tiny(changed, repo):
+        changed[0]["photo_url"] = "/photos/abc123.jpg"
+        return {"static/photos/abc123.jpg": TINY_JPEG}
+
+    results.append(case("photo 32 px across", [row("abc123")], tiny, True))
+
+    def truncated(changed, repo):
+        changed[0]["photo_url"] = "/photos/abc123.jpg"
+        return {"static/photos/abc123.jpg": TRUNCATED}
+
+    results.append(case("JPEG with no end marker", [row("abc123")], truncated, True))
+
+    def png_photo(changed, repo):
+        changed[0]["photo_url"] = "/photos/abc123.png"
+        return {"static/photos/abc123.png": png()}
+
+    results.append(case("a PNG row photo", [row("abc123")], png_photo, False))
 
     def other_binary(changed, repo):
         return {"static/other.bin": JPEG}
