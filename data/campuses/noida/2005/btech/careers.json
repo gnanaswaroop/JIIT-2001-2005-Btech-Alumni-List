@@ -13669,7 +13669,7 @@
   },
   {
    "name": "Vaibhav Srivastava",
-   "status": "record",
+   "status": "confirmed",
    "url": "https://linkedin.com/in/vaibhav-srivastava-ab675818",
    "branch": "Information Technology",
    "current": null,
@@ -13841,6 +13841,25 @@
      "field": "",
      "from": "2007-01",
      "to": "now"
+    },
+    {
+     "kind": "education",
+     "co": "New Jersey Institute of Technology",
+     "qual": "MS",
+     "field": "Computer Science",
+     "from": "2005",
+     "to": "2006",
+     "source": "profile"
+    },
+    {
+     "kind": "education",
+     "co": "Jaypee Institute of Information Technology",
+     "qual": "B.Tech",
+     "field": "Electronics and Communication",
+     "from": "2001",
+     "to": "2005",
+     "source": "record",
+     "closing": true
     }
    ]
   },
