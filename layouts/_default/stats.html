@@ -17,14 +17,8 @@
     {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
       {{ $n := 0 }}{{ $cc := 0 }}{{ $cn := 0 }}{{ $bc := 0 }}{{ $bn := 0 }}
       {{ range $c.alumni }}
-        {{/* The career entry: matched by profile URL first, then by name, as the person page does. */}}
-        {{ $st := "" }}
-        {{ $url := .profile_url }}
-        {{ range $c.careers.people }}{{ if and $url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $url))) }}{{ $st = .status }}{{ end }}{{ end }}
-        {{ if not $st }}{{ $name := .name }}{{ range $c.careers.people }}{{ if eq .name $name }}{{ $st = .status }}{{ end }}{{ end }}{{ end }}
-
         {{ $n = add $n 1 }}
-        {{ if eq $st "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
+        {{ if eq .career_status "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
         {{ if or (eq .branch_source "profile") (eq .branch_source "owner") }}{{ $bc = add $bc 1 }}{{ else }}{{ $bn = add $bn 1 }}{{ end }}
       {{ end }}
       {{ $tp = add $tp $n }}{{ $tcc = add $tcc $cc }}{{ $tcn = add $tcn $cn }}{{ $tbc = add $tbc $bc }}{{ $tbn = add $tbn $bn }}
@@ -52,14 +46,8 @@
     {{ range $cid, $c := $b }}{{ if ne $cid "meta" }}
       {{ $n := 0 }}{{ $cc := 0 }}{{ $cn := 0 }}{{ $bc := 0 }}{{ $bn := 0 }}
       {{ range $c.alumni }}
-        {{/* The career entry: matched by profile URL first, then by name, as the person page does. */}}
-        {{ $st := "" }}
-        {{ $url := .profile_url }}
-        {{ range $c.careers.people }}{{ if and $url .url (eq (lower (strings.TrimSuffix "/" .url)) (lower (strings.TrimSuffix "/" $url))) }}{{ $st = .status }}{{ end }}{{ end }}
-        {{ if not $st }}{{ $name := .name }}{{ range $c.careers.people }}{{ if eq .name $name }}{{ $st = .status }}{{ end }}{{ end }}{{ end }}
-
         {{ $n = add $n 1 }}
-        {{ if eq $st "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
+        {{ if eq .career_status "confirmed" }}{{ $cc = add $cc 1 }}{{ else }}{{ $cn = add $cn 1 }}{{ end }}
         {{ if or (eq .branch_source "profile") (eq .branch_source "owner") }}{{ $bc = add $bc 1 }}{{ else }}{{ $bn = add $bn 1 }}{{ end }}
       {{ end }}
       <tr>
