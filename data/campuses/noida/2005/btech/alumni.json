@@ -4135,15 +4135,19 @@
     "branch": "Information Technology",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own list of the 2001-2005 batch gives this name and this branch. No public profile, photo or city is on record, so the row carries none.",
+    "profile_url": "https://www.linkedin.com/in/aradhika-sinha-81985416/",
+    "photo_url": "/photos/hzf39ktz17.jpg",
+    "photo_source": "licdn",
+    "no_profile": false,
+    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role, employer or city yet, so those stay blank rather than guessed.",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/aradhika-sinha-81985416/"
       }
     ],
     "branch_label": "Information Technology",
