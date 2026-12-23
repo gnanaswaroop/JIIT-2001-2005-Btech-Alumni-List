@@ -5338,109 +5338,109 @@
   "last_source": ""
  },
   {
-    "id": "3kjazi21y9",
-    "name": "C. Ravi Kiran",
-    "name_note": "Their profile displays the name Ravikiran Chittum; the batch record carries them as C. Ravi Kiran. The two rows were the same man and are now one.",
-    "name_inferred": false,
-    "role": "Sr. Manager, Development Operations",
-    "company": "Semtech",
-    "location": "Los Angeles, California, United States",
-    "branch": "Electrical, Electronics and Communications Engineering",
-    "branch_manual": "",
-    "branch_source": "profile",
-    "profile_url": "https://linkedin.com/in/ravikiranc",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": false,
-    "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Electrical Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Hughes Escorts, Gurgaon. Merged from a duplicate row filed under Ravikiran Chittum: both carried the same employers and the same months (HCL 2005-02 to 2006-01, Cognizant 2006-01 to 2012-09, Semtech from 2012-09), and the stored profile resolves to one name.",
-    "sources": [
-      {
-        "label": "JIIT campus placement page, 2005 batch (archived)",
-        "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
-      },
-      {
-        "label": "LinkedIn profile",
-        "url": "https://linkedin.com/in/ravikiranc"
-      }
-    ],
-    "branch_label": "Electrical, Electronics and Communications Engineering",
-    "branch_group": "Electronics and Electrical",
-    "lat": 34.0522,
-    "lng": -118.2437,
-    "region_pin": false,
-    "also_known_as": [
-      "Ravikiran Chittum"
-    ],
-    "career_status": "confirmed",
-    "current": {
-      "co": "Semtech",
-      "from": "2024-08"
+  "id": "3kjazi21y9",
+  "name": "Ravikiran Chittum",
+  "name_note": "Their profile displays the name Ravikiran Chittum, and the batch record carried them as C. Ravi Kiran; the two rows were the same person and are now one. The row took the profile's name on 23 December 2026 and /noida/2005/persons/c-ravi-kiran/ redirects here.",
+  "name_inferred": false,
+  "role": "Sr. Manager, Development Operations",
+  "company": "Semtech",
+  "location": "Los Angeles, California, United States",
+  "branch": "Electrical, Electronics and Communications Engineering",
+  "branch_manual": "",
+  "branch_source": "profile",
+  "profile_url": "https://linkedin.com/in/ravikiranc",
+  "photo_url": "",
+  "photo_source": "profile-link",
+  "no_profile": false,
+  "caveat": "Branch from their own LinkedIn profile: the education section reads \"Bachelor of Technology (B.Tech.) Electrical Electronics and Communications Engineering at Jaypee University of Information Technology 2001 - 2005\". The 2005 placement page lists them as placed with Hughes Escorts, Gurgaon. Merged from a duplicate row filed under Ravikiran Chittum: both carried the same employers and the same months (HCL 2005-02 to 2006-01, Cognizant 2006-01 to 2012-09, Semtech from 2012-09), and the stored profile resolves to one name.",
+  "sources": [
+    {
+      "label": "JIIT campus placement page, 2005 batch (archived)",
+      "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
     },
-    "timeline": [
-      {
-        "kind": "work",
-        "co": "Semtech",
-        "qual": "Sr. Manager, Development Operations",
-        "field": "",
-        "from": "2024-08",
-        "to": "now"
-      },
-      {
-        "kind": "work",
-        "co": "Semtech",
-        "qual": "Senior SAP Developer",
-        "field": "",
-        "from": "2012-09",
-        "to": "2024-09"
-      },
-      {
-        "kind": "work",
-        "co": "City National Bank",
-        "qual": "Cognizant Consultant",
-        "field": "",
-        "from": "2007-01",
-        "to": "2008-01"
-      },
-      {
-        "kind": "work",
-        "co": "Cognizant",
-        "qual": "Principal Consultant - ERP",
-        "field": "",
-        "from": "2006-01",
-        "to": "2012-09"
-      },
-      {
-        "kind": "work",
-        "co": "Cognizant",
-        "qual": "Senior Consultant ERP",
-        "field": "",
-        "from": "2006-01",
-        "to": "2012-05"
-      },
-      {
-        "kind": "work",
-        "co": "HCLTech",
-        "qual": "Member Technical Staff",
-        "field": "",
-        "from": "2005-02",
-        "to": "2006-01"
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "Electrical Electronics and Communications Engineering",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
+    {
+      "label": "LinkedIn profile",
+      "url": "https://linkedin.com/in/ravikiranc"
+    }
+  ],
+  "branch_label": "Electrical, Electronics and Communications Engineering",
+  "branch_group": "Electronics and Electrical",
+  "lat": 34.0522,
+  "lng": -118.2437,
+  "region_pin": false,
+  "also_known_as": [
+    "Ravikiran Chittum"
+  ],
+  "career_status": "confirmed",
+  "current": {
+    "co": "Semtech",
+    "from": "2024-08"
+  },
+  "timeline": [
+    {
+      "kind": "work",
+      "co": "Semtech",
+      "qual": "Sr. Manager, Development Operations",
+      "field": "",
+      "from": "2024-08",
+      "to": "now"
+    },
+    {
+      "kind": "work",
+      "co": "Semtech",
+      "qual": "Senior SAP Developer",
+      "field": "",
+      "from": "2012-09",
+      "to": "2024-09"
+    },
+    {
+      "kind": "work",
+      "co": "City National Bank",
+      "qual": "Cognizant Consultant",
+      "field": "",
+      "from": "2007-01",
+      "to": "2008-01"
+    },
+    {
+      "kind": "work",
+      "co": "Cognizant",
+      "qual": "Principal Consultant - ERP",
+      "field": "",
+      "from": "2006-01",
+      "to": "2012-09"
+    },
+    {
+      "kind": "work",
+      "co": "Cognizant",
+      "qual": "Senior Consultant ERP",
+      "field": "",
+      "from": "2006-01",
+      "to": "2012-05"
+    },
+    {
+      "kind": "work",
+      "co": "HCLTech",
+      "qual": "Member Technical Staff",
+      "field": "",
+      "from": "2005-02",
+      "to": "2006-01"
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "Electrical Electronics and Communications Engineering",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T18:10:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": ""
- },
+},
   {
     "id": "gyi0q2yklc",
     "name": "Chaitanya Ravi",
@@ -5551,67 +5551,67 @@
   "last_source": ""
  },
   {
-    "id": "mft7t867c3",
-    "name": "Charuni Srivastava",
-    "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. Their LinkedIn profile is in the name Charuni Verma, the surname they use now; the row keeps the alumni card's Charuni Srivastava so its address does not change.",
-    "name_inferred": false,
-    "role": "Associate Operation Manager",
-    "company": "Cognizant",
-    "location": "Bangalore, India",
-    "branch": "Electronics and Communication",
-    "branch_manual": "",
-    "branch_source": "institution",
-    "branch_label": "Electronics and Communication",
-    "branch_group": "Electronics and Electrical",
-    "profile_url": "https://www.linkedin.com/in/charuni-verma-01884916/",
-    "photo_url": "/photos/mft7t867c3.jpg",
-    "photo_source": "licdn",
-    "lat": 12.9629,
-    "lng": 77.5775,
-    "region_pin": false,
-    "no_profile": false,
-    "caveat": "The batch comes from JIIT's alumni network card. The branch is from JIIT's own list of the 2001-2005 batch, which carries them as Charuni Verma under Electronics and Communication. Their LinkedIn profile is now on record here and is the source for their career from here on; the role and employer the row carries, Associate Operation Manager at Cognizant, come from the earlier record, and no work history is on file.",
-    "sources": [
-      {
-        "label": "JIIT alumni network card",
-        "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
-      },
-      {
-        "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
-        "url": null
-      },
-      {
-        "label": "LinkedIn profile",
-        "url": "https://www.linkedin.com/in/charuni-verma-01884916/"
-      }
-    ],
-    "career_status": "record",
-    "current": null,
-    "timeline": [
-      {
-        "kind": "record",
-        "co": "Cognizant Technology Solutions",
-        "qual": "",
-        "field": "",
-        "from": "",
-        "to": ""
-      },
-      {
-        "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
-        "qual": "B.Tech",
-        "field": "",
-        "from": "2001",
-        "to": "2005",
-        "source": "record",
-        "closing": true
-      }
-    ],
-  "updated_at": "2026-12-23T17:20:21+05:30",
+  "id": "mft7t867c3",
+  "name": "Charuni Verma",
+  "name_note": "Their LinkedIn profile is in the name Charuni Verma, the surname they use now. The row carried Charuni Srivastava, the name JIIT's own alumni network gives, until it took the profile's name on 23 December 2026; /noida/2005/persons/charuni-srivastava/ redirects here.",
+  "name_inferred": false,
+  "role": "Associate Operation Manager",
+  "company": "Cognizant",
+  "location": "Bangalore, India",
+  "branch": "Electronics and Communication",
+  "branch_manual": "",
+  "branch_source": "institution",
+  "branch_label": "Electronics and Communication",
+  "branch_group": "Electronics and Electrical",
+  "profile_url": "https://www.linkedin.com/in/charuni-verma-01884916/",
+  "photo_url": "/photos/mft7t867c3.jpg",
+  "photo_source": "licdn",
+  "lat": 12.9629,
+  "lng": 77.5775,
+  "region_pin": false,
+  "no_profile": false,
+  "caveat": "The batch comes from JIIT's alumni network card. The branch is from JIIT's own list of the 2001-2005 batch, which carries them as Charuni Verma under Electronics and Communication. Their LinkedIn profile is now on record here and is the source for their career from here on; the role and employer the row carries, Associate Operation Manager at Cognizant, come from the earlier record, and no work history is on file.",
+  "sources": [
+    {
+      "label": "JIIT alumni network card",
+      "url": "https://jiit.almaconnect.com/profiles/charuni-srivastava-1"
+    },
+    {
+      "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
+      "url": null
+    },
+    {
+      "label": "LinkedIn profile",
+      "url": "https://www.linkedin.com/in/charuni-verma-01884916/"
+    }
+  ],
+  "career_status": "record",
+  "current": null,
+  "timeline": [
+    {
+      "kind": "record",
+      "co": "Cognizant Technology Solutions",
+      "qual": "",
+      "field": "",
+      "from": "",
+      "to": ""
+    },
+    {
+      "kind": "education",
+      "co": "Jaypee Institute of Information Technology",
+      "qual": "B.Tech",
+      "field": "",
+      "from": "2001",
+      "to": "2005",
+      "source": "record",
+      "closing": true
+    }
+  ],
+  "updated_at": "2026-12-23T18:10:00+05:30",
   "status": "verified",
   "status_label": "Verified",
   "last_source": "LinkedIn profile"
- },
+},
   {
     "id": "hm16ncw83e",
     "name": "Chhavi Agarwal",
