@@ -92,7 +92,7 @@ def all_history(path):
     for sha, when, old, new in history(beside(path, OLD_CAREERS)):
         commits.setdefault(sha, (sha, when, beside(old, name), beside(new, name)))
     # in Git's ancestor-first order: a commit's clock can be earlier than its parent's
-    order = {sha: i for i, sha in enumerate(git("rev-list", "--topo-order", "--reverse", "HEAD").split())}
+    order = {sha: i for i, sha in enumerate(git("rev-list", "--date-order", "--reverse", "HEAD").split())}
     return sorted(commits.values(), key=lambda c: order[c[0]])
 
 
