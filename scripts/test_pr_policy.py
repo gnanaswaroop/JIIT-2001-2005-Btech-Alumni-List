@@ -272,6 +272,25 @@ class Decide(unittest.TestCase):
         for who in ("unknown", "known"):
             self.assertEqual(pr_bot.decide(who, False, True, policy("code", code_files=["a.html"]))[0], "owner")
 
+    def test_the_coding_agent_merges_styling_and_page_text_on_green(self):
+        for files in (["assets/css/main.css"], ["content/about.md"], ["DESIGN-SYSTEM.md", "assets/css/main.css"]):
+            with self.subTest(files=files):
+                self.assertEqual(pr_bot.decide("known", False, True, policy("code", code_files=files))[0], "merge")
+                self.assertEqual(pr_bot.decide("unknown", False, True, policy("code", code_files=files))[0], "owner")
+
+    def test_the_coding_agent_still_needs_the_owner_for_anything_riskier(self):
+        for files in (["layouts/partials/head.html"], ["assets/js/search.js"], ["package.json"],
+                      ["assets/css/main.css", "assets/js/app.js"], ["static/site.webmanifest"],
+                      ["tests/e2e/home.spec.js"], ["assets/css/../js/x.css"], ["content/../layouts/a.md"]):
+            with self.subTest(files=files):
+                self.assertEqual(pr_bot.decide("known", False, True, policy("code", code_files=files))[0], "owner")
+
+    def test_problems_or_a_blocked_pattern_check_stop_the_coding_agent_too(self):
+        css = policy("code", code_files=["assets/css/main.css"], problems=["a commit is authored as the owner"])
+        self.assertEqual(pr_bot.decide("known", False, True, css)[0], "owner")
+        self.assertEqual(pr_bot.decide("known", False, False, policy("code", code_files=["assets/css/main.css"]))[0],
+                         "blocked")
+
     def test_pattern_block_stops_everyone(self):
         for who in ("unknown", "known", "owner"):
             self.assertEqual(pr_bot.decide(who, False, False, policy())[0], "blocked")

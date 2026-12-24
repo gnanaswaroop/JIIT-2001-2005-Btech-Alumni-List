@@ -69,12 +69,21 @@ def decide(who, draft, pattern_ok, policy):
         return "merge", ["opened by the owner: merges once every check is green"]
     if policy["category"] == "code":
         files = policy["code_files"]
+        if who == "known" and not policy["problems"] and all(LOW_RISK.match(f) and not LOW_RISK_EXCLUDED.search(f) for f in files):
+            return "merge", ["styling or page text only, from the owner's coding agent: merges once every check is green"]
         reasons = ["changes code or config, so the owner decides: " + ", ".join(files[:8])
                    + (" and more" if len(files) > 8 else "")]
         return "owner", reasons + list(policy["problems"])
     if policy["problems"]:
         return "changes", list(policy["problems"])
     return "merge", ["data only and every fixed check is clean: merges once CI is green"]
+
+
+# Low-risk files that the owner's coding agent may merge on green checks: stylesheets
+# and Markdown pages. Templates, JavaScript, scripts, tests, dependencies, workflows
+# and the review setup stay with the owner, and so does anything from an unknown account.
+LOW_RISK = re.compile(r"^(?:assets/css/[A-Za-z0-9_./-]+\.css|content/[A-Za-z0-9_./-]+\.md|[A-Za-z0-9_-]+\.md)$")
+LOW_RISK_EXCLUDED = re.compile(r"(?:^|/)\.\.?(?:/|$)")
 
 
 PROTECTED_RULE = "change to workflows, scripts or review rules"
