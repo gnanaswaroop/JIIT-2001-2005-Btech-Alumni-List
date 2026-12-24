@@ -54,6 +54,10 @@ What the check proves about the file, and no more: that it is a complete image b
 
 What the exception does not allow, and the check refuses: a second binary in the same pull request; a photo no row points at; a file named after no row; a row pointing somewhere else; a file over the size limit or outside those dimensions; replacing a photo already on the site, which is a change to an existing photo rather than a new row photo; or any other binary, in the pull request or in its commit history.
 
+## Layout, spacing and type
+
+The site's spacing scale, type scale, grid, breakpoints, motion and control states are specified in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md), with the numbers and where each came from. A layout change that needs a value outside that document should say why in its pull request. `python3 scripts/check_design_tokens.py` reports values that bypass the scale.
+
 ## Dependencies and code
 
 The site is plain Hugo, CSS and one JavaScript file, with no package manager. Keep it that way. Pull requests that add packages, submodules, themes, vendored or minified code, third-party scripts, frames or stylesheets, trackers, or new GitHub Actions are not accepted without the owner agreeing first in an issue. Any of these could be used to compromise the site or its visitors.
