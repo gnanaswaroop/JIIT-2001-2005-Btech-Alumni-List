@@ -1421,10 +1421,13 @@ function initFixInfo(root) {
             if (value) now.push('  ' + field[1] + ': ' + value);
         });
         if (!now.length) now.push('  (nothing recorded yet)');
+        // A row that already carries a profile link has nothing to gain from being
+        // asked for one, so the ask is only in the draft when the row has none.
+        var wantsProfile = !(link.getAttribute('data-fix-profile') || '').trim();
         var body = 'Correction for this row in the JIIT alumni directories.\n\n' +
             'Row: ' + name + '\n' +
             'Page: ' + page + '\n\n' +
-            'LinkedIn profile link, if you have one: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.\n\n' +
+            (wantsProfile ? 'LinkedIn profile link, if you have one: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.\n\n' : '') +
             'Now on the page:\n' + now.join('\n') + '\n\n' +
             'Should say:\n' +
             '  Role:\n' +
@@ -1529,8 +1532,12 @@ function initPersonEdit() {
     fields.appendChild(control('Company', 'Company', section.getAttribute('data-company') || '', text()));
     fields.appendChild(control('Location', 'Location', section.getAttribute('data-location') || '', text()));
     fields.appendChild(control('Branch', 'Branch', section.getAttribute('data-branch') || '', pick));
-    var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
-    form.appendChild(lead);
+    // The ask belongs here, and only on a row that has no profile link yet: a row
+    // that already carries one is not asked for it again.
+    if (!(section.getAttribute('data-profile') || '').trim()) {
+        var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
+        form.appendChild(lead);
+    }
     form.appendChild(fields);
 
     var note = element('textarea', 'review-note');
@@ -1914,8 +1921,10 @@ initLightbox(document);
         fields.appendChild(field('Company', 'Company', box.getAttribute('data-company'), input()));
         fields.appendChild(field('Location', 'Location', box.getAttribute('data-location'), input()));
         fields.appendChild(field('Branch', 'Branch', row.getAttribute('data-branch') || '', pick));
-        var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
-        form.appendChild(lead);
+        if (!(box.getAttribute('data-profile') || '').trim()) {
+            var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
+            form.appendChild(lead);
+        }
         form.appendChild(fields);
 
         var note = element('textarea', 'review-note');
