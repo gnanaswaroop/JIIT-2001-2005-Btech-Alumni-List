@@ -344,6 +344,7 @@ def act():
     # The gate: every CI check green and, with Gemini on, its review of this commit
     # in with nothing marked high or critical.
     started, deadline = time.time(), time.time() + WAIT_SECONDS
+    gemini_note = ""
     while True:
         state, detail = check_state(head, env.get("GITHUB_RUN_ID", ""))
         if state == "green" and gemini_on:
@@ -353,7 +354,10 @@ def act():
                 api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
                 requested = True
             if state == "wait" and time.time() - started > GEMINI_WAIT:
-                state, detail = "red", "Gemini Code Assist did not review this commit within 15 minutes"
+                # Gemini is a gate only when it answers: without its review the merge goes ahead
+                # on the other checks, and the hourly Claude review reads it afterwards.
+                state, detail = "green", ""
+                gemini_note = "Gemini Code Assist did not review within 15 minutes, so it merged on the other checks"
         if state != "wait" or time.time() > deadline:
             break
         time.sleep(30)
@@ -384,7 +388,8 @@ def act():
         return 0
     # A merge made with the Actions token starts no other workflow, so start the deploy.
     api("POST", "actions/workflows/hugo.yml/dispatches", {"ref": pr["base"]["ref"]})
-    upsert_comment(number, render(decision, "merged, and the site deploy was started"))
+    upsert_comment(number, render(decision, "merged, and the site deploy was started"
+                                  + (f" ({gemini_note})" if gemini_note else "")))
     return 0
 
 
