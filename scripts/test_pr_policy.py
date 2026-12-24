@@ -76,9 +76,16 @@ class ReviewerRouting(unittest.TestCase):
         self.assertFalse(pr_bot.wants_coderabbit(policy("code", code_files=["assets/css/main.css"])))
         self.assertFalse(pr_bot.wants_coderabbit(policy("data")))
 
-    def test_gemini_for_every_code_change_but_not_data(self):
+    def test_gemini_for_every_pull_request_asked_only_if_it_has_not_reviewed(self):
         self.assertTrue(pr_bot.wants_gemini(policy("code", code_files=["assets/css/main.css"])))
-        self.assertFalse(pr_bot.wants_gemini(policy("data")))
+        self.assertTrue(pr_bot.wants_gemini(policy("data")))
+
+        def api(method, path, body=None, ok=None):
+            return 200, [{"user": {"login": pr_bot.GEMINI_BOT}}] if "reviews" in path else []
+        with mock.patch.object(pr_bot, "api", api):
+            self.assertTrue(pr_bot.gemini_reviewed(5, []))
+        with mock.patch.object(pr_bot, "api", lambda *a, **k: (200, [])):
+            self.assertFalse(pr_bot.gemini_reviewed(5, [{"user": {"login": "someone"}}]))
 
 
 class AgentAddresses(unittest.TestCase):

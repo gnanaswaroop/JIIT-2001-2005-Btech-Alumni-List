@@ -77,8 +77,20 @@ def wants_coderabbit(policy):
 
 
 def wants_gemini(policy):
-    """Gemini Code Assist reviews every change outside the data."""
-    return policy["category"] == "code"
+    """Gemini Code Assist reviews every pull request, data included. It is free
+    and does not hold up a merge."""
+    return True
+
+
+GEMINI_BOT = "gemini-code-assist[bot]"
+
+
+def gemini_reviewed(number, comments):
+    """The app reviews new pull requests by itself; ask only if it has not."""
+    if any((c.get("user") or {}).get("login") == GEMINI_BOT for c in comments or []):
+        return True
+    _, reviews = api("GET", f"pulls/{number}/reviews?per_page=100")
+    return any((r.get("user") or {}).get("login") == GEMINI_BOT for r in reviews or [])
 
 
 def text_hash(title, body):
@@ -126,10 +138,10 @@ def assess():
         "category": policy["category"], "action": action, "reasons": reasons,
         "rows": policy.get("rows", {}),
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
-        # Gemini Code Assist reviews every change outside the data. CodeRabbit, on a free plan
-        # that limits how often it reviews, is asked as well only for the riskiest changes.
+        # Gemini Code Assist reviews every pull request. CodeRabbit, on a free plan that
+        # limits how often it reviews, is asked as well only for the riskiest changes.
         "coderabbit": wants_coderabbit(policy) and check.returncode == 0 and not pr.get("draft"),
-        "gemini": wants_gemini(policy) and check.returncode == 0 and not pr.get("draft"),
+        "gemini": wants_gemini(policy) and not pr.get("draft"),
     }
     encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
     if out:
@@ -283,7 +295,8 @@ def act():
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
     # Gemini Code Assist, once the owner has installed its app and set the repository
     # variable GEMINI_REVIEW to on.
-    if decision.get("gemini") and env.get("GEMINI_REVIEW") == "on" and not asked("/gemini review"):
+    if (decision.get("gemini") and env.get("GEMINI_REVIEW") == "on" and not asked("/gemini review")
+            and not gemini_reviewed(number, comments)):
         api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
     if action != "merge":
         return 0
