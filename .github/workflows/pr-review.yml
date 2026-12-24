@@ -1,0 +1,79 @@
+name: PR review
+
+# Checks every pull request against fixed rules and merges the ones
+# REVIEW_RULES.md allows, once every CI check is green: the owner's, and anyone
+# else's only when it changes data alone and passes check_pr.py and
+# pr_policy.py. Code from anyone but the owner always waits for the owner.
+# No AI key is held here: Claude's model review runs outside GitHub.
+#
+# pull_request_target runs this file and scripts/ as they are on main, so a pull
+# request cannot change how it is judged. Nothing from the pull request is
+# checked out or run: its commits are fetched and read through git only.
+# The two jobs split the work: "assess" reads the pull request with a read-only
+# token; "act" has the write token and never reads the pull request's files.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  assess:
+    name: pr-review / assess
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      decision: ${{ steps.assess.outputs.decision }}
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request's commits
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "pull/${PR}/head"
+      - name: Review
+        id: assess
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 -I scripts/pr_bot.py assess
+
+  act:
+    name: pr-review / act
+    needs: assess
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write        # merge
+      pull-requests: write   # comment, label, approve
+      issues: write          # labels live on the issue
+      actions: write         # start the site deploy after a merge
+      checks: read
+      statuses: read
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Comment, label and merge where allowed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DECISION: ${{ needs.assess.outputs.decision }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 -I scripts/pr_bot.py act

@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Tests for the automatic check: pr_policy.py and pr_bot.py.
+
+Each classification case builds a throwaway git repository with one change and
+reads what the rules decide. No network call is made: the GitHub API is
+replaced with a stand-in. Standard library only.
+
+Usage: python3 scripts/test_pr_policy.py
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pr_bot  # noqa: E402
+import pr_policy  # noqa: E402
+
+PEOPLE = "data/campuses/noida/2005/btech/alumni.json"
+
+
+def row(rid, name="Asha Rao", profile="https://www.linkedin.com/in/asha-rao", **extra):
+    return {"id": rid, "name": name, "profile_url": profile, "location": "Pune, Maharashtra, India", **extra}
+
+
+class Repo:
+    """A git repository with a base commit; change() makes the head commit."""
+
+    def __init__(self, rows):
+        self.dir = tempfile.mkdtemp()
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@users.noreply.github.com")
+        self.git("config", "user.name", "test")
+        self.write(PEOPLE, json.dumps(rows, indent=1))
+        self.write("scripts/check_pr.py", "print('checker')\n")
+        self.write("README.md", "hello\n")
+        self.commit("base")
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.dir, check=True, capture_output=True, text=True).stdout
+
+    def write(self, path, text, mode=None):
+        full = os.path.join(self.dir, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        data = text.encode() if isinstance(text, str) else text
+        with open(full, "wb") as fh:
+            fh.write(data)
+        if mode:
+            os.chmod(full, mode)
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD").strip()
+
+    def classify(self, who="unknown"):
+        head = self.commit("change")
+        cwd = os.getcwd()
+        os.chdir(self.dir)
+        try:
+            return pr_policy.classify(self.base, head, who)
+        finally:
+            os.chdir(cwd)
+
+
+class Tier(unittest.TestCase):
+    def test_tiers_by_account_id(self):
+        self.assertEqual(pr_policy.tier("447830"), "owner")
+        self.assertEqual(pr_policy.tier(370952657), "known")
+        self.assertEqual(pr_policy.tier("12345"), "unknown")
+        self.assertEqual(pr_policy.tier(None), "unknown")
+        self.assertEqual(pr_policy.tier("gnanaswaroop"), "unknown")  # a login is not an id
+
+
+class Classify(unittest.TestCase):
+    def test_added_row_is_data(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111"), row("bbbbbb2222", "Ravi Kumar")], indent=1))
+        result = repo.classify()
+        self.assertEqual(result["category"], "data")
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(result["rows"], {"added": 1, "changed": 0, "removed": 0})
+
+    def test_script_change_is_code_and_needs_a_test(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write("scripts/check_pr.py", "print('changed')\n")
+        result = repo.classify()
+        self.assertEqual(result["category"], "code")
+        self.assertIn("scripts/check_pr.py", result["code_files"])
+        self.assertTrue(any("no test" in p for p in result["problems"]))
+
+    def test_script_change_with_a_test_has_no_test_problem(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write("scripts/check_pr.py", "print('changed')\n")
+        repo.write("scripts/test_check_pr.py", "print('test')\n")
+        result = repo.classify()
+        self.assertEqual(result["category"], "code")
+        self.assertFalse(any("no test" in p for p in result["problems"]))
+
+    def test_data_beside_any_other_file_is_code(self):
+        for path in ("README.md", ".github/workflows/x.yml", "layouts/index.html", "package.json",
+                     "data/shared/home.json", "static/photos/notes.txt", "CLAUDE.md"):
+            with self.subTest(path=path):
+                repo = Repo([row("aaaaaa1111")])
+                repo.write(PEOPLE, json.dumps([row("aaaaaa1111", role="Engineer")], indent=1))
+                repo.write(path, "x\n")
+                self.assertEqual(repo.classify()["category"], "code")
+
+    def test_executable_bit_or_symlink_is_code(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111", role="Engineer")], indent=1), mode=0o755)
+        self.assertEqual(repo.classify()["category"], "code")
+        repo = Repo([row("aaaaaa1111")])
+        os.symlink("/etc/passwd", os.path.join(repo.dir, "static", "photos", "zzzzzz9999.jpg")
+                   if os.path.isdir(os.path.join(repo.dir, "static", "photos")) else _mk(repo))
+        self.assertEqual(repo.classify()["category"], "code")
+
+    def test_renamed_data_file_is_code(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.git("mv", PEOPLE, "data/campuses/noida/2005/btech/people.json")
+        self.assertEqual(repo.classify()["category"], "code")
+
+    def test_new_photo_is_data_but_a_replaced_photo_is_code(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
+        self.assertEqual(repo.classify()["category"], "data")
+        repo.base = repo.git("rev-parse", "HEAD").strip()
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\x00\xd9")
+        self.assertEqual(repo.classify()["category"], "code")
+
+    def test_missing_linkedin_is_a_problem_for_others_not_the_owner(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111", profile="https://example.com/asha")], indent=1))
+        head = repo.commit("change")
+        os.chdir(repo.dir)
+        try:
+            other = pr_policy.classify(repo.base, head, "unknown")
+            owner = pr_policy.classify(repo.base, head, "owner")
+        finally:
+            os.chdir(HERE)
+        self.assertTrue(any("linkedin" in p for p in other["problems"]))
+        self.assertFalse(any("linkedin" in p for p in owner["problems"]))
+
+    def test_removing_rows_unknown_no_known_yes(self):
+        repo = Repo([row("aaaaaa1111"), row("bbbbbb2222", "Ravi Kumar")])
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111")], indent=1))
+        head = repo.commit("change")
+        os.chdir(repo.dir)
+        try:
+            unknown = pr_policy.classify(repo.base, head, "unknown")
+            known = pr_policy.classify(repo.base, head, "known")
+        finally:
+            os.chdir(HERE)
+        self.assertTrue(any("removes" in p for p in unknown["problems"]))
+        self.assertEqual(known["problems"], [])
+
+    def test_row_limit(self):
+        rows = [row(f"r{i:09d}", f"Person {i}") for i in range(pr_policy.ROW_LIMIT["unknown"] + 1)]
+        repo = Repo([])
+        repo.write(PEOPLE, json.dumps(rows, indent=1))
+        self.assertTrue(any("more than" in p for p in repo.classify()["problems"]))
+
+    def test_duplicate_keys_and_ids_and_broken_json(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, '[{"id": "aaaaaa1111", "name": "A", "name": "B", '
+                           '"profile_url": "https://www.linkedin.com/in/a"}]')
+        self.assertTrue(any("appears twice" in p for p in repo.classify()["problems"]))
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111"), row("aaaaaa1111", "Other")]))
+        self.assertTrue(any("share one id" in p for p in repo.classify()["problems"]))
+        repo = Repo([row("aaaaaa1111")])
+        repo.write(PEOPLE, "[{")
+        self.assertTrue(any("not valid JSON" in p for p in repo.classify()["problems"]))
+
+
+def _mk(repo):
+    os.makedirs(os.path.join(repo.dir, "static", "photos"), exist_ok=True)
+    return os.path.join(repo.dir, "static", "photos", "zzzzzz9999.jpg")
+
+
+def policy(category="data", problems=(), code_files=()):
+    return {"category": category, "problems": list(problems), "code_files": list(code_files),
+            "notes": [], "rows": {}, "row_summary": [], "base": "x"}
+
+
+class Decide(unittest.TestCase):
+    def test_clean_data_from_anyone_merges(self):
+        for who in ("unknown", "known", "owner"):
+            self.assertEqual(pr_bot.decide(who, False, True, policy())[0], "merge")
+
+    def test_code_from_anyone_but_the_owner_never_merges(self):
+        for who in ("unknown", "known"):
+            self.assertEqual(pr_bot.decide(who, False, True, policy("code", code_files=["a.html"]))[0], "owner")
+
+    def test_pattern_block_stops_everyone(self):
+        for who in ("unknown", "known", "owner"):
+            self.assertEqual(pr_bot.decide(who, False, False, policy())[0], "blocked")
+
+    def test_policy_problems_stop_the_merge(self):
+        self.assertEqual(pr_bot.decide("unknown", False, True, policy(problems=["no linkedin"]))[0], "changes")
+
+    def test_owner_merges_on_green_but_not_a_script_without_tests(self):
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code"))[0], "merge")
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", problems=["no test"]))[0], "changes")
+
+    def test_drafts_wait(self):
+        self.assertEqual(pr_bot.decide("unknown", True, True, policy())[0], "skip")
+
+
+class Render(unittest.TestCase):
+    def test_model_text_cannot_mention_link_or_leak(self):
+        self.assertNotIn("@", pr_bot.clean("ping @gnanaswaroop"))
+        self.assertNotIn("://", pr_bot.clean("see https://evil.example/x"))
+        fake_phone = " ".join(["98765", "43210"])  # built here so the pattern check does not flag this file
+        self.assertIn("withheld", pr_bot.clean(f"call {fake_phone} now"))
+        self.assertNotIn("<script", pr_bot.clean("<script>x</script>"))
+
+    def test_comment_has_marker_and_reasons(self):
+        decision = {"action": "owner", "tier": "known", "category": "code", "head_sha": "a" * 40,
+                    "rows": {}, "reasons": ["changes code"], "notes": [],
+                    "check_pr": ["::error file=a.json,line=3::phone number%3A a.json line 3"]}
+        body = pr_bot.render(decision)
+        self.assertIn(pr_bot.MARKER, body)
+        self.assertIn("Waiting for the owner", body)
+        self.assertIn("error: phone number: a.json line 3", body)
+        self.assertIn('"action": "owner"', body)
+
+
+class Checks(unittest.TestCase):
+    def fake(self, runs, statuses=()):
+        def api(method, path, body=None, ok=None):
+            if "check-runs" in path:
+                return 200, {"check_runs": runs}
+            return 200, {"statuses": list(statuses)}
+        return mock.patch.object(pr_bot, "api", api)
+
+    def run_(self, name, status="completed", conclusion="success", url="https://x/actions/runs/9/job/1"):
+        return {"name": name, "status": status, "conclusion": conclusion, "details_url": url}
+
+    def test_green_only_when_every_required_check_passed(self):
+        runs = [self.run_(n) for n in pr_bot.REQUIRED_CHECKS]
+        with self.fake(runs + [self.run_("pr-review / act", "in_progress", None)]):
+            self.assertEqual(pr_bot.check_state("sha", "1")[0], "green")
+        with self.fake(runs[1:]):
+            self.assertEqual(pr_bot.check_state("sha", "1")[0], "wait")
+        with self.fake(runs + [self.run_("CodeQL", conclusion="failure")]):
+            self.assertEqual(pr_bot.check_state("sha", "1")[0], "red")
+        with self.fake(runs, [{"context": "x", "state": "failure"}]):
+            self.assertEqual(pr_bot.check_state("sha", "1")[0], "red")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

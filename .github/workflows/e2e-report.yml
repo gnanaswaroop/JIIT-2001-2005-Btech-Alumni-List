@@ -1,0 +1,37 @@
+name: End-to-end report
+
+# Posts the end-to-end test results on the pull request they ran for. The tests
+# run on the pull request's own code with a read-only token and cannot comment;
+# this runs from main once they finish, reads only the summary they saved, and
+# keeps one comment on the pull request up to date.
+on:
+  workflow_run:
+    workflows: ["End-to-end tests"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  report:
+    name: e2e-report
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read          # read the test run's saved summary
+      pull-requests: write   # comment
+      issues: write
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Post the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: python3 -I scripts/e2e_report.py

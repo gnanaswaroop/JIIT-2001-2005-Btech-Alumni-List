@@ -16,7 +16,7 @@ import unicodedata
 from decimal import Decimal
 
 OWNER = "gnanaswaroop"
-TRUSTED = {OWNER, "instinct-agent-swaroop"}
+TRUSTED = {OWNER}
 
 URL = re.compile(r"https?://[^\s\"'<>)]+")
 DIGIT_HOSTS = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:linkedin\.com|licdn\.com|web\.archive\.org)/")
@@ -462,7 +462,7 @@ def main():
             line = f" line {number}" if number else ""
             print(f"::{label} {at}::{escape(f'{rule}: {shown}{line}')}")
     if author and author not in TRUSTED:
-        print("::notice::Author is not on the trusted list: merge by hand only, never automatically.")
+        print("::notice::Author is not trusted: only a data-only pull request can merge without the owner.")
     print(f"{len(set(blocked))} blocking, {len(set(warned))} to look at")
     return 1 if blocked else 0
 

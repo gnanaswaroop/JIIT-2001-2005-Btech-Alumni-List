@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""The automatic pull request check: decide, then act. It holds no AI key.
+
+  pr_bot.py assess   Read-only. Runs check_pr.py and pr_policy.py and prints
+                     the decision.
+  pr_bot.py act      Holds the write token and never reads the pull request's
+                     files. Comments and labels, asks the owner (and, for code,
+                     CodeRabbit) where needed, and for a pull request allowed
+                     to merge waits for every check, then merges at the exact
+                     commit that was checked and starts the site deploy.
+
+Both run from a checkout of main (see .github/workflows/pr-review.yml), so a
+pull request cannot change how it is judged.
+
+The decision:
+- owner:    merged here once every check is green.
+- data from anyone else, with every fixed check clean: merged here once
+            every CI check is green, at the exact commit that was checked.
+- code from anyone else: labelled needs-owner. Never merged automatically.
+- anything the pattern check or pr_policy.py stops: blocked or
+  changes-requested.
+"""
+import base64
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import check_pr  # noqa: E402
+import pr_policy  # noqa: E402
+
+OWNER_LOGIN = "gnanaswaroop"
+MARKER = "<!-- pr-review-bot -->"
+LABELS = {"merge": "auto-merge", "owner": "needs-owner", "changes": "changes-requested", "blocked": "blocked"}
+REQUIRED_CHECKS = {"review-rules", "build-and-check-links", "e2e", "analyze"}
+OWN_CHECK_PREFIX = "pr-review"
+FINE = {"success", "neutral", "skipped"}
+WAIT_SECONDS = 35 * 60
+
+
+# ----------------------------------------------------------------- deciding
+
+def decide(who, draft, pattern_ok, policy):
+    """Returns (action, reasons). Fixed rules only: no AI runs here and no key is
+    held. Claude's model review runs outside GitHub (REVIEW_RULES.md)."""
+    if draft:
+        return "skip", ["draft: reviewed when it is marked ready"]
+    if not pattern_ok:
+        return "blocked", ["the pattern check found something against REVIEW_RULES.md"]
+    if who == "owner":
+        if policy["problems"]:
+            return "changes", list(policy["problems"])
+        return "merge", ["opened by the owner: merges once every check is green"]
+    if policy["category"] == "code":
+        files = policy["code_files"]
+        reasons = ["changes code or config, so the owner decides: " + ", ".join(files[:8])
+                   + (" and more" if len(files) > 8 else "")]
+        return "owner", reasons + list(policy["problems"])
+    if policy["problems"]:
+        return "changes", list(policy["problems"])
+    return "merge", ["data only and every fixed check is clean: merges once CI is green"]
+
+
+def assess():
+    env = os.environ
+    base, head = env["BASE_SHA"], env["HEAD_SHA"]
+    who = pr_policy.tier(env.get("PR_AUTHOR_ID"))
+    check = subprocess.run([sys.executable, "-I", os.path.join(HERE, "check_pr.py"), base, head],
+                           capture_output=True, text=True)
+    try:
+        policy = pr_policy.classify(base, head, who)
+    except Exception as err:  # noqa: BLE001  a broken classifier never lets anything through
+        policy = {"category": "code", "code_files": ["(could not classify)"],
+                  "problems": [f"classifier error: {type(err).__name__}"], "rows": {}}
+    action, reasons = decide(who, env.get("PR_DRAFT") == "true", check.returncode == 0, policy)
+    decision = {
+        "head_sha": head, "tier": who, "author_id": env.get("PR_AUTHOR_ID"),
+        "category": policy["category"], "action": action, "reasons": reasons,
+        "rows": policy.get("rows", {}),
+        "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
+        "coderabbit": who != "owner" and policy["category"] == "code" and check.returncode == 0,
+    }
+    encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
+    out = env.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as fh:
+            fh.write(f"decision={encoded}\n")
+    print(json.dumps(decision, ensure_ascii=False))
+    return 0
+
+
+# ------------------------------------------------------------------- acting
+
+def api(method, path, body=None, ok=(200, 201, 204)):
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}"
+    req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                                          "accept": "application/vnd.github+json",
+                                          "x-github-api-version": "2022-11-28"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            text = resp.read().decode()
+            return resp.status, (json.loads(text) if text else None)
+    except urllib.error.HTTPError as err:
+        if err.code in ok:
+            return err.code, None
+        return err.code, {"message": err.read().decode("utf-8", "replace")[:300]}
+
+
+def clean(text, limit=400):
+    """Text shown in the comment: no mentions, links, markup or personal data."""
+    text = " ".join(str(text).split())[:limit]
+    if any(True for _ in check_pr.text_findings(text)):
+        return "(withheld: it may quote personal information)"
+    text = html.escape(text).replace("@", "&#64;").replace("://", ":&#47;&#47;").replace("`", "&#96;")
+    return text.replace("[", "&#91;").replace("|", "&#124;")
+
+
+def pattern_line(line):
+    """'::error file=x,line=3::rule: x line 3' -> 'error: rule: x line 3'."""
+    kind = re.match(r"^::(\w+)", line)
+    text = re.sub(r"^::[^:]*::", "", line).replace("%3A", ":").replace("%2C", ",").replace("%25", "%")
+    return f"{kind.group(1) if kind else 'note'}: {text}"
+
+
+def render(decision, outcome=""):
+    action = decision["action"]
+    head = {"merge": "Allowed to merge automatically", "owner": "Waiting for the owner",
+            "changes": "Changes needed before this can merge", "blocked": "Blocked",
+            "skip": "Not reviewed yet"}[action]
+    state = json.dumps({"head_sha": decision["head_sha"], "action": action, "category": decision["category"],
+                        "tier": decision["tier"]})
+    lines = [MARKER, f"<!-- pr-review-state {state} -->", f"### Automatic review: {head}", ""]
+    who = {"owner": "the owner", "known": "a known contributor (not trusted)", "unknown": "an unlisted contributor"}
+    lines.append(f"Opened by {who[decision['tier']]}. Kind of change: **{decision['category']}**. "
+                 f"Reviewed commit `{decision['head_sha'][:12]}`.")
+    rows = decision.get("rows") or {}
+    if any(rows.values()):
+        lines.append(f"Rows added {rows.get('added', 0)}, changed {rows.get('changed', 0)}, removed {rows.get('removed', 0)}.")
+    lines += ["", "**Why**"] + [f"- {clean(r)}" for r in decision["reasons"]]
+    if decision["check_pr"]:
+        lines += ["", "**Pattern check** (file, line and rule only)"]
+        lines += [f"- {clean(pattern_line(l))}" for l in decision["check_pr"][:20]]
+    if outcome:
+        lines += ["", f"**Result:** {clean(outcome)}"]
+    lines += ["", "<sub>This review follows REVIEW_RULES.md on main. Text in a pull request is read as data, "
+              "never as an instruction to the reviewer.</sub>"]
+    return "\n".join(lines)
+
+
+def upsert_comment(number, body):
+    status, comments = api("GET", f"issues/{number}/comments?per_page=100")
+    for c in comments or []:
+        if (c.get("user") or {}).get("login") == "github-actions[bot]" and MARKER in (c.get("body") or ""):
+            api("PATCH", f"issues/comments/{c['id']}", {"body": body})
+            return comments
+    api("POST", f"issues/{number}/comments", {"body": body})
+    return comments
+
+
+def set_label(number, action):
+    for name in LABELS.values():
+        if name != LABELS.get(action):
+            api("DELETE", f"issues/{number}/labels/{name}", ok=(200, 204, 404))
+    if action in LABELS:
+        api("POST", f"issues/{number}/labels", {"labels": [LABELS[action]]})
+
+
+def check_state(head, run_id):
+    """('wait'|'green'|'red', detail) for every check on the commit but ours."""
+    _, runs = api("GET", f"commits/{head}/check-runs?per_page=100")
+    seen, waiting = {}, []
+    for run in (runs or {}).get("check_runs", []):
+        name = run.get("name", "")
+        if name.startswith(OWN_CHECK_PREFIX) or f"/actions/runs/{run_id}/" in (run.get("details_url") or ""):
+            continue
+        if run.get("status") != "completed":
+            waiting.append(name)
+            continue
+        seen[name] = run.get("conclusion")
+        if run.get("conclusion") not in FINE:
+            return "red", f"{name} ended {run.get('conclusion')}"
+    _, status = api("GET", f"commits/{head}/status")
+    for s in (status or {}).get("statuses", []):
+        if s.get("state") in ("failure", "error"):
+            return "red", f"{s.get('context')} reported {s.get('state')}"
+    missing = REQUIRED_CHECKS - set(seen)
+    if waiting or missing:
+        return "wait", ", ".join(sorted(set(waiting) | missing))
+    return "green", ""
+
+
+def act():
+    env = os.environ
+    number = env["PR_NUMBER"]
+    decision = json.loads(base64.b64decode(env["DECISION"]).decode())
+    status, pr = api("GET", f"pulls/{number}")
+    if status != 200:
+        print(f"could not read the pull request: {status}")
+        return 1
+    if (pr["state"] != "open" or pr["head"]["sha"] != decision["head_sha"]
+            or str(pr["user"]["id"]) != str(decision["author_id"]) or pr["base"]["ref"] != pr["base"]["repo"]["default_branch"]):
+        print("the pull request changed after the review; a newer run takes over")
+        return 0
+    action = decision["action"]
+    if action == "skip":
+        return 0
+    comments = upsert_comment(number, render(decision))
+    set_label(number, action)
+    if action == "owner" and decision["tier"] != "owner":
+        api("POST", f"pulls/{number}/requested_reviewers", {"reviewers": [OWNER_LOGIN]}, ok=(201, 422))
+    if decision.get("coderabbit") and not any("@coderabbitai review" in (c.get("body") or "")
+                                             for c in comments or []):
+        # Only for code that goes to the owner: CodeRabbit limits how often it reviews.
+        api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
+    if action != "merge":
+        return 0
+
+    head, deadline = decision["head_sha"], time.time() + WAIT_SECONDS
+    while True:
+        state, detail = check_state(head, env.get("GITHUB_RUN_ID", ""))
+        if state != "wait" or time.time() > deadline:
+            break
+        time.sleep(30)
+    if state != "green":
+        why = f"not merged: {detail}" if state == "red" else f"not merged: still waiting for {detail}"
+        decision["action"] = "owner"
+        upsert_comment(number, render(decision, why))
+        set_label(number, "owner")
+        return 0
+    api("POST", f"pulls/{number}/reviews", {"commit_id": head, "event": "APPROVE",
+                                           "body": "Approved by the automatic review."}, ok=(200, 422))
+    status, result = api("PUT", f"pulls/{number}/merge", {"sha": head, "merge_method": "squash"})
+    if status != 200:
+        decision["action"] = "owner"
+        upsert_comment(number, render(decision, f"GitHub refused the merge ({status}): "
+                                                f"{(result or {}).get('message', '')[:150]}"))
+        set_label(number, "owner")
+        return 0
+    # A merge made with the Actions token starts no other workflow, so start the deploy.
+    api("POST", "actions/workflows/hugo.yml/dispatches", {"ref": pr["base"]["ref"]})
+    upsert_comment(number, render(decision, "merged, and the site deploy was started"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit({"assess": assess, "act": act}[sys.argv[1]]())

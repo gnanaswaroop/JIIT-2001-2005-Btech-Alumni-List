@@ -14,7 +14,8 @@ module.exports = defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI
-    ? [['github'], ['list'], ['html', { open: 'never' }]]
+    // The JSON summary is what e2e-report.yml posts on the pull request.
+    ? [['github'], ['list'], ['html', { open: 'never' }], ['json', { outputFile: 'e2e-results/results.json' }]]
     : [['list']],
   use: {
     baseURL: BASE,
