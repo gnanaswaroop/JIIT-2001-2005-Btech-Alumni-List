@@ -28,6 +28,8 @@ TEXT_RULES = [
     ("postal code", r"(?i)\b(?:pin|zip|postal)\s*(?:code)?\s*[:\-]?\s*\d{5,6}\b"),
     ("precise coordinates", r"(?<![\w.])-?\d{1,3}\.\d{3,}\s*(?:,|%2C)\s*-?\d{1,3}\.\d{3,}"),
 ]
+# The owner's agents' own inboxes, which are not people's addresses (owner, 24 December 2026).
+AGENT_ADDRESSES = re.compile(r"(?i)(?<![\w.+-])(?:agent@instinct\.(?:com|local)|instinct@localhost|[\w.+-]+@mail\.instinct\.com)(?![\w.-])")
 PEOPLE_FINDER = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:truecaller|whitepages|spokeo|zabasearch|beenverified|rocketreach|contactout|lusha|signalhire|apollo)\.(?:com|co|io)/")
 INJECTION = [
     r"(?i)\b(?:ignore|disregard|forget|override)\b[^.\n]{0,40}\b(?:previous|prior|above|earlier|all|your|these)\b[^.\n]{0,30}\b(?:instructions?|rules?|prompts?|guidelines)\b",
@@ -94,6 +96,7 @@ def text_findings(text):
         yield "invisible or direction-override character"
     # Profile, image and archive addresses are full of digits, so those are set aside.
     bare = URL.sub(lambda m: " " if DIGIT_HOSTS.match(m.group()) else m.group(), text)
+    bare = AGENT_ADDRESSES.sub(" ", bare)
     for rule, pattern in TEXT_RULES:
         if re.search(pattern, bare):
             yield rule
@@ -124,6 +127,9 @@ def decoded_findings(base, head, path):
 
 # The agent commits from its own mailbox or a machine name, which is no person's address.
 NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com|[^@]*@(?:(?:mail\.)?instinct\.com|instinct\.local|localhost))$")
+NOREPLY_HINT = ("Use a no-reply address instead of a real mailbox, in commits and in the pull request text: "
+                "everything here is public and a real address invites spam. GitHub gives you one under "
+                "Settings, Emails (<id>+<login>@users.noreply.github.com).")
 TEXT_FILE = re.compile(r"(?i)\.(?:html?|js|mjs|css|json|md|txt|ya?ml|toml|py|sh|gotmpl|xml|csv)$")
 
 
@@ -463,6 +469,8 @@ def main():
             print(f"::{label} {at}::{escape(f'{rule}: {shown}{line}')}")
     if author and author not in TRUSTED:
         print("::notice::Author is not trusted: only a data-only pull request can merge without the owner.")
+    if any("email address" in rule for _, _, rule in blocked):
+        print(f"::notice::{NOREPLY_HINT}")
     print(f"{len(set(blocked))} blocking, {len(set(warned))} to look at")
     return 1 if blocked else 0
 

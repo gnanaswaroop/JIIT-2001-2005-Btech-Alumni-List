@@ -68,6 +68,70 @@ class Repo:
             os.chdir(cwd)
 
 
+class ReviewerRouting(unittest.TestCase):
+    def test_coderabbit_only_for_scripts_workflows_rules_and_dependencies(self):
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=["scripts/x.py"])))
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=[".github/workflows/a.yml"])))
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=["package.json"])))
+        self.assertFalse(pr_bot.wants_coderabbit(policy("code", code_files=["assets/css/main.css"])))
+        self.assertFalse(pr_bot.wants_coderabbit(policy("data")))
+
+    def test_gemini_for_every_pull_request_asked_only_if_it_has_not_reviewed(self):
+        self.assertTrue(pr_bot.wants_gemini(policy("code", code_files=["assets/css/main.css"])))
+        self.assertTrue(pr_bot.wants_gemini(policy("data")))
+
+
+    def fake_gemini(self, reviews, comments):
+        def api(method, path, body=None, ok=None):
+            return 200, (reviews if "/reviews" in path else comments)
+        return mock.patch.object(pr_bot, "api", api)
+
+    def test_gemini_gate(self):
+        bot = {"login": pr_bot.GEMINI_BOT}
+        with self.fake_gemini([], []):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "wait")
+        with self.fake_gemini([{"id": 1, "user": bot, "commit_id": "old"}], []):
+            state, _, before = pr_bot.gemini_state(5, "h")
+            self.assertEqual((state, before), ("wait", True))
+        review = [{"id": 2, "user": bot, "commit_id": "h", "body": "Summary"}]
+        medium = {"user": bot, "pull_request_review_id": 2,
+                  "body": "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg) tidy"}
+        high = {"user": bot, "pull_request_review_id": 2,
+                "body": "![high](https://www.gstatic.com/codereviewagent/high-priority.svg) bug"}
+        fake_high = {"user": {"login": "someone"}, "pull_request_review_id": 2, "body": "![critical]"}
+        with self.fake_gemini(review, [medium, fake_high]):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "green")
+        with self.fake_gemini(review, [medium, high]):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "red")
+
+
+class AgentAddresses(unittest.TestCase):
+    def test_the_agents_inboxes_are_not_flagged_but_other_addresses_are(self):
+        import check_pr
+        for text in ("kept Instinct Agent <agent@instinct.com> as author", "agent@instinct.local",
+                     "x@mail.instinct.com"):
+            self.assertNotIn("email address", list(check_pr.text_findings(text)), text)
+        at = "@"  # joined here so the pattern check does not flag this test file
+        for text in (f"mail someone{at}example.com", f"evilagent{at}instinct.com.example.org", f"bob{at}instinct.com"):
+            self.assertIn("email address", list(check_pr.text_findings(text)), text)
+
+
+class OwnerIdentity(unittest.TestCase):
+    def test_commits_as_the_owner_are_flagged_unless_the_owner_opened_it(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.git("config", "user.email", "447830+gnanaswaroop@users.noreply.github.com")
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111", role="Engineer")], indent=1))
+        head = repo.commit("change")
+        os.chdir(repo.dir)
+        try:
+            other = pr_policy.classify(repo.base, head, "known")
+            owner = pr_policy.classify(repo.base, head, "owner")
+        finally:
+            os.chdir(HERE)
+        self.assertTrue(any("as the owner" in p for p in other["problems"]))
+        self.assertFalse(any("as the owner" in p for p in owner["problems"]))
+
+
 class Tier(unittest.TestCase):
     def test_tiers_by_account_id(self):
         self.assertEqual(pr_policy.tier("447830"), "owner")
@@ -204,9 +268,19 @@ class Decide(unittest.TestCase):
     def test_policy_problems_stop_the_merge(self):
         self.assertEqual(pr_bot.decide("unknown", False, True, policy(problems=["no linkedin"]))[0], "changes")
 
+    def test_review_setup_changes_always_go_to_the_owner_by_hand(self):
+        for path in (".gemini/styleguide.md", ".gemini/config.yaml", "REVIEW_RULES.md", ".github/workflows/pr-review.yml",
+                     "scripts/check_pr.py", ".github/CODEOWNERS", ".coderabbit.yaml", "CLAUDE.md"):
+            for who in ("owner", "known", "unknown"):
+                with self.subTest(path=path, who=who):
+                    action, reasons = pr_bot.decide(who, False, True, policy("code", code_files=[path]))
+                    self.assertEqual(action, "owner")
+                    self.assertIn("reviewed", reasons[0])
+
     def test_owner_merges_on_green_but_not_a_script_without_tests(self):
-        self.assertEqual(pr_bot.decide("owner", False, True, policy("code"))[0], "merge")
-        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", problems=["no test"]))[0], "changes")
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", code_files=["layouts/a.html"]))[0], "merge")
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", code_files=["layouts/a.html"],
+                                                                     problems=["no test"]))[0], "changes")
 
     def test_drafts_wait(self):
         self.assertEqual(pr_bot.decide("unknown", True, True, policy())[0], "skip")
@@ -231,6 +305,16 @@ class Render(unittest.TestCase):
         self.assertIn('"action": "owner"', body)
 
 
+class NoReplyHint(unittest.TestCase):
+    def test_an_email_finding_tells_the_author_to_use_a_noreply_address(self):
+        decision = {"action": "blocked", "tier": "known", "category": "code", "head_sha": "c" * 40, "rows": {},
+                    "reasons": ["pattern check"], "check_pr": ["::error ::email address: PR_BODY line 68"]}
+        body = pr_bot.render(decision)
+        self.assertIn("no-reply address", body)
+        decision["check_pr"] = ["::error ::phone number: a.json"]
+        self.assertNotIn("no-reply address", pr_bot.render(decision))
+
+
 class Checks(unittest.TestCase):
     def fake(self, runs, statuses=()):
         def api(method, path, body=None, ok=None):
@@ -252,6 +336,31 @@ class Checks(unittest.TestCase):
             self.assertEqual(pr_bot.check_state("sha", "1")[0], "red")
         with self.fake(runs, [{"context": "x", "state": "failure"}]):
             self.assertEqual(pr_bot.check_state("sha", "1")[0], "red")
+
+
+class Lookup(unittest.TestCase):
+    def test_find_pr_by_head_commit_and_status(self):
+        prs = [{"number": 7, "head": {"sha": "abc"}}, {"number": 9, "head": {"sha": "def"}}]
+        calls = []
+
+        def api(method, path, body=None, ok=None):
+            calls.append((method, path, body))
+            if path.startswith("pulls?") and "page=1" in path:
+                return 200, prs
+            return 200, []
+        with mock.patch.object(pr_bot, "api", api):
+            self.assertEqual(pr_bot.find_pr("def")["number"], 9)
+            self.assertIsNone(pr_bot.find_pr("zzz"))
+            pr_bot.set_status("def", "blocked")
+            pr_bot.set_status("def", "skip")
+        posted = [c for c in calls if c[0] == "POST"]
+        self.assertEqual(len(posted), 1)
+        self.assertEqual(posted[0][2]["state"], "failure")
+        self.assertEqual(posted[0][2]["context"], "pr-review")
+
+    def test_text_hash_changes_with_the_description(self):
+        self.assertNotEqual(pr_bot.text_hash("t", "a"), pr_bot.text_hash("t", "b"))
+        self.assertNotEqual(pr_bot.text_hash("t\0", ""), pr_bot.text_hash("t", "\0"))
 
 
 if __name__ == "__main__":

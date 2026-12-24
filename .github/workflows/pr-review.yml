@@ -6,29 +6,35 @@ name: PR review
 # pr_policy.py. Code from anyone but the owner always waits for the owner.
 # No AI key is held here: Claude's model review runs outside GitHub.
 #
-# pull_request_target runs this file and scripts/ as they are on main, so a pull
-# request cannot change how it is judged. Nothing from the pull request is
-# checked out or run: its commits are fetched and read through git only.
-# The two jobs split the work: "assess" reads the pull request with a read-only
-# token; "act" has the write token and never reads the pull request's files.
+# It starts when "PR build and link check" finishes for a pull request. A
+# workflow_run runs this file and scripts/ as they are on main, so a pull request
+# cannot change how it is judged, and it works for pull requests from forks.
+# (pull_request_target never started in this repository: every run ended in a
+# startup failure.) Nothing from the pull request is checked out or run: its
+# commits are fetched and read through git only, and the pull request is looked
+# up by the commit the build ran on.
+# The two jobs split the work: "assess" reads with a read-only token; "act" has
+# the write token and never reads the pull request's files.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_run:
+    workflows: ["PR build and link check"]
+    types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: pr-review-${{ github.event.pull_request.number }}
+  group: pr-review-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
   assess:
     name: pr-review / assess
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       decision: ${{ steps.assess.outputs.decision }}
     steps:
@@ -37,25 +43,17 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Fetch the pull request's commits
-        env:
-          PR: ${{ github.event.pull_request.number }}
-        run: git fetch --no-tags origin "pull/${PR}/head"
       - name: Review
         id: assess
         env:
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_DRAFT: ${{ github.event.pull_request.draft }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python3 -I scripts/pr_bot.py assess
 
   act:
     name: pr-review / act
     needs: assess
+    if: needs.assess.outputs.decision != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -64,7 +62,7 @@ jobs:
       issues: write          # labels live on the issue
       actions: write         # start the site deploy after a merge
       checks: read
-      statuses: read
+      statuses: write        # the pr-review status branch protection can require
     steps:
       - name: Checkout the base branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -75,5 +73,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DECISION: ${{ needs.assess.outputs.decision }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GEMINI_REVIEW: ${{ vars.GEMINI_REVIEW }}
         run: python3 -I scripts/pr_bot.py act
