@@ -15,7 +15,7 @@ Converts a LinkedIn profile (either the currently open tab or a provided linkedi
 ## Instructions
 
 1. Avoid unnecessary navigation when already on the profile page.
-   - If the active browser tab is already on the requested linkedin.com/in/... URL, do NOT reload or use automated clicking/browsing across the site. Instead, rely directly on the page content after scrolling down (plus the HTML source or AJAX response data) to prevent LinkedIn automation detection.
+   - If the active browser tab is already on the requested linkedin.com/in/... URL, do NOT reload or use automated clicking/browsing across the site. Instead, rely directly on the page content after scrolling down (plus the HTML source or AJAX response data).
    - Only navigate to the provided LinkedIn profile URL if you are not already on that profile page.
    - If no URL was provided and you are not on a linkedin.com/in/... page, ask the user for the LinkedIn profile URL or ask them to open the profile tab.
 
