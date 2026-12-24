@@ -70,6 +70,17 @@ def decide(who, draft, pattern_ok, policy):
     return "merge", ["data only and every fixed check is clean: merges once CI is green"]
 
 
+def wants_coderabbit(policy):
+    """Scripts, workflows, review rules, AI instruction files and dependencies."""
+    return policy["category"] == "code" and any(
+        check_pr.PROTECTED.search(path) or check_pr.DEPENDENCY.search(path) for path in policy.get("code_files", []))
+
+
+def wants_gemini(policy):
+    """Gemini Code Assist reviews every change outside the data."""
+    return policy["category"] == "code"
+
+
 def text_hash(title, body):
     return hashlib.sha256(json.dumps([title, body]).encode()).hexdigest()
 
@@ -115,8 +126,10 @@ def assess():
         "category": policy["category"], "action": action, "reasons": reasons,
         "rows": policy.get("rows", {}),
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
-        # Best effort, for every change outside the data: CodeRabbit limits how often it reviews.
-        "coderabbit": policy["category"] == "code" and check.returncode == 0 and not pr.get("draft"),
+        # Gemini Code Assist reviews every change outside the data. CodeRabbit, on a free plan
+        # that limits how often it reviews, is asked as well only for the riskiest changes.
+        "coderabbit": wants_coderabbit(policy) and check.returncode == 0 and not pr.get("draft"),
+        "gemini": wants_gemini(policy) and check.returncode == 0 and not pr.get("draft"),
     }
     encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
     if out:
@@ -265,9 +278,13 @@ def act():
     set_status(decision["head_sha"], action)
     if action == "owner" and decision["tier"] != "owner":
         api("POST", f"pulls/{number}/requested_reviewers", {"reviewers": [OWNER_LOGIN]}, ok=(201, 422))
-    if decision.get("coderabbit") and not any("@coderabbitai review" in (c.get("body") or "")
-                                             for c in comments or []):
+    asked = lambda text: any(text in (c.get("body") or "") for c in comments or [])
+    if decision.get("coderabbit") and not asked("@coderabbitai review"):
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
+    # Gemini Code Assist, once the owner has installed its app and set the repository
+    # variable GEMINI_REVIEW to on.
+    if decision.get("gemini") and env.get("GEMINI_REVIEW") == "on" and not asked("/gemini review"):
+        api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
     if action != "merge":
         return 0
 

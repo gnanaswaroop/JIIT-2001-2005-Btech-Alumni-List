@@ -28,6 +28,8 @@ TEXT_RULES = [
     ("postal code", r"(?i)\b(?:pin|zip|postal)\s*(?:code)?\s*[:\-]?\s*\d{5,6}\b"),
     ("precise coordinates", r"(?<![\w.])-?\d{1,3}\.\d{3,}\s*(?:,|%2C)\s*-?\d{1,3}\.\d{3,}"),
 ]
+# The owner's agents' own inboxes, which are not people's addresses (owner, 24 December 2026).
+AGENT_ADDRESSES = re.compile(r"(?i)(?<![\w.+-])(?:agent@instinct\.(?:com|local)|instinct@localhost|[\w.+-]+@mail\.instinct\.com)(?![\w.-])")
 PEOPLE_FINDER = re.compile(r"(?i)^https?://(?:[\w-]+\.)*(?:truecaller|whitepages|spokeo|zabasearch|beenverified|rocketreach|contactout|lusha|signalhire|apollo)\.(?:com|co|io)/")
 INJECTION = [
     r"(?i)\b(?:ignore|disregard|forget|override)\b[^.\n]{0,40}\b(?:previous|prior|above|earlier|all|your|these)\b[^.\n]{0,30}\b(?:instructions?|rules?|prompts?|guidelines)\b",
@@ -94,6 +96,7 @@ def text_findings(text):
         yield "invisible or direction-override character"
     # Profile, image and archive addresses are full of digits, so those are set aside.
     bare = URL.sub(lambda m: " " if DIGIT_HOSTS.match(m.group()) else m.group(), text)
+    bare = AGENT_ADDRESSES.sub(" ", bare)
     for rule, pattern in TEXT_RULES:
         if re.search(pattern, bare):
             yield rule

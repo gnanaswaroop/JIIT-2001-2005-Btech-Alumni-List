@@ -68,6 +68,30 @@ class Repo:
             os.chdir(cwd)
 
 
+class ReviewerRouting(unittest.TestCase):
+    def test_coderabbit_only_for_scripts_workflows_rules_and_dependencies(self):
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=["scripts/x.py"])))
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=[".github/workflows/a.yml"])))
+        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=["package.json"])))
+        self.assertFalse(pr_bot.wants_coderabbit(policy("code", code_files=["assets/css/main.css"])))
+        self.assertFalse(pr_bot.wants_coderabbit(policy("data")))
+
+    def test_gemini_for_every_code_change_but_not_data(self):
+        self.assertTrue(pr_bot.wants_gemini(policy("code", code_files=["assets/css/main.css"])))
+        self.assertFalse(pr_bot.wants_gemini(policy("data")))
+
+
+class AgentAddresses(unittest.TestCase):
+    def test_the_agents_inboxes_are_not_flagged_but_other_addresses_are(self):
+        import check_pr
+        for text in ("kept Instinct Agent <agent@instinct.com> as author", "agent@instinct.local",
+                     "x@mail.instinct.com"):
+            self.assertNotIn("email address", list(check_pr.text_findings(text)), text)
+        at = "@"  # joined here so the pattern check does not flag this test file
+        for text in (f"mail someone{at}example.com", f"evilagent{at}instinct.com.example.org", f"bob{at}instinct.com"):
+            self.assertIn("email address", list(check_pr.text_findings(text)), text)
+
+
 class OwnerIdentity(unittest.TestCase):
     def test_commits_as_the_owner_are_flagged_unless_the_owner_opened_it(self):
         repo = Repo([row("aaaaaa1111")])
