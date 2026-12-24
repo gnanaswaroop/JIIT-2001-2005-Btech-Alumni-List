@@ -1424,13 +1424,14 @@ function initFixInfo(root) {
         var body = 'Correction for this row in the JIIT alumni directories.\n\n' +
             'Row: ' + name + '\n' +
             'Page: ' + page + '\n\n' +
+            'LinkedIn profile link, if you have one: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.\n\n' +
             'Now on the page:\n' + now.join('\n') + '\n\n' +
             'Should say:\n' +
             '  Role:\n' +
             '  Company:\n' +
             '  Location:\n' +
             '  Anything else:\n\n' +
-            'A LinkedIn profile link is the most useful thing to send. Anything else is fine too: a company page, a screenshot, or a sentence in your own words. There is no format to follow.\n\n' +
+            'Anything else is fine too: a company page, a screenshot, or a sentence in your own words. There is no format to follow.\n\n' +
             'Send as many corrections as you like in one message, and you can come back to this page any time for more.';
         var subject = 'Correction for ' + name;
         link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -1521,11 +1522,15 @@ function initPersonEdit() {
         pick.appendChild(option);
     });
 
+    // The profile link leads: it is the one thing that makes a row verifiable, and
+    // the photo can come from it, so it is asked for first rather than last.
+    fields.appendChild(control('LinkedIn profile', 'Profile', section.getAttribute('data-profile') || '', text('linkedin.com/in/…')));
     fields.appendChild(control('Role', 'Role', section.getAttribute('data-role') || '', text()));
     fields.appendChild(control('Company', 'Company', section.getAttribute('data-company') || '', text()));
     fields.appendChild(control('Location', 'Location', section.getAttribute('data-location') || '', text()));
     fields.appendChild(control('Branch', 'Branch', section.getAttribute('data-branch') || '', pick));
-    fields.appendChild(control('LinkedIn profile', 'Profile', section.getAttribute('data-profile') || '', text('linkedin.com/in/…')));
+    var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
+    form.appendChild(lead);
     form.appendChild(fields);
 
     var note = element('textarea', 'review-note');
@@ -1902,11 +1907,15 @@ initLightbox(document);
             pick.appendChild(option);
         });
 
+        // Profile first, for the same reason as on the person page: it is the one
+        // field that makes the row verifiable, and the photo can come from it.
+        fields.appendChild(field('LinkedIn profile', 'Profile', box.getAttribute('data-profile'), input('linkedin.com/in/…')));
         fields.appendChild(field('Role', 'Role', box.getAttribute('data-role'), input()));
         fields.appendChild(field('Company', 'Company', box.getAttribute('data-company'), input()));
         fields.appendChild(field('Location', 'Location', box.getAttribute('data-location'), input()));
         fields.appendChild(field('Branch', 'Branch', row.getAttribute('data-branch') || '', pick));
-        fields.appendChild(field('LinkedIn profile', 'Profile', box.getAttribute('data-profile'), input('linkedin.com/in/…')));
+        var lead = element('p', 'edit-lead', 'Start with your LinkedIn profile link: it is the most useful thing to send, it is enough on its own, and we can take your photo from it.');
+        form.appendChild(lead);
         form.appendChild(fields);
 
         var note = element('textarea', 'review-note');

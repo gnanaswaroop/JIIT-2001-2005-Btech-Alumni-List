@@ -27,7 +27,7 @@ It does not publish contact details, and it does not guess. Where the record is 
 
 ## When something is wrong
 
-Use **Fix this info** on a person page to open a draft in your own mail app. The pencil on a row in the directory opens a short form first: change what is wrong, then choose **Open email**. Either way the draft is addressed to the maintainer, with the row's details already in it. Nothing is saved on this site. If no mail app opens, the same message is put on the page with the address to send it to, ready to copy.
+Use **Fix this info** on a person page to open a draft in your own mail app. The pencil on a row in the directory opens a short form first: change what is wrong, then choose **Open email**. Either way the draft is addressed to the maintainer, with the row's details already in it, and it asks first for your LinkedIn profile link, which is the most useful thing to send: it is enough on its own, and the photo can come from it. Nothing is saved on this site. If no mail app opens, the same message is put on the page with the address to send it to, ready to copy.
 
 You can ask for a correction, for a photo to be taken down, or for a row to be removed. Messages go only to the maintainer.
 
