@@ -268,9 +268,19 @@ class Decide(unittest.TestCase):
     def test_policy_problems_stop_the_merge(self):
         self.assertEqual(pr_bot.decide("unknown", False, True, policy(problems=["no linkedin"]))[0], "changes")
 
+    def test_review_setup_changes_always_go_to_the_owner_by_hand(self):
+        for path in (".gemini/styleguide.md", ".gemini/config.yaml", "REVIEW_RULES.md", ".github/workflows/pr-review.yml",
+                     "scripts/check_pr.py", ".github/CODEOWNERS", ".coderabbit.yaml", "CLAUDE.md"):
+            for who in ("owner", "known", "unknown"):
+                with self.subTest(path=path, who=who):
+                    action, reasons = pr_bot.decide(who, False, True, policy("code", code_files=[path]))
+                    self.assertEqual(action, "owner")
+                    self.assertIn("reviewed", reasons[0])
+
     def test_owner_merges_on_green_but_not_a_script_without_tests(self):
-        self.assertEqual(pr_bot.decide("owner", False, True, policy("code"))[0], "merge")
-        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", problems=["no test"]))[0], "changes")
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", code_files=["layouts/a.html"]))[0], "merge")
+        self.assertEqual(pr_bot.decide("owner", False, True, policy("code", code_files=["layouts/a.html"],
+                                                                     problems=["no test"]))[0], "changes")
 
     def test_drafts_wait(self):
         self.assertEqual(pr_bot.decide("unknown", True, True, policy())[0], "skip")

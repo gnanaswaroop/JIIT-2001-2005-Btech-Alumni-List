@@ -56,6 +56,13 @@ def decide(who, draft, pattern_ok, policy):
         return "skip", ["draft: reviewed when it is marked ready"]
     if not pattern_ok:
         return "blocked", ["the pattern check found something against REVIEW_RULES.md"]
+    setup = review_setup_files(policy)
+    if setup:
+        # The review's own rules, prompts and workflows: the owner reviews these by hand,
+        # whoever opened the pull request, so that no change can rewrite its own review.
+        reasons = ["changes how pull requests are reviewed, so the owner reviews it by hand: "
+                   + ", ".join(setup[:8]) + (" and more" if len(setup) > 8 else "")]
+        return "owner", reasons + list(policy["problems"])
     if who == "owner":
         if policy["problems"]:
             return "changes", list(policy["problems"])
@@ -68,6 +75,12 @@ def decide(who, draft, pattern_ok, policy):
     if policy["problems"]:
         return "changes", list(policy["problems"])
     return "merge", ["data only and every fixed check is clean: merges once CI is green"]
+
+
+def review_setup_files(policy):
+    """Files that decide how pull requests are reviewed: workflows, scripts/, the rule
+    files, CODEOWNERS, and every AI reviewer's instructions (.gemini/, .coderabbit*...)."""
+    return [p for p in policy.get("code_files", []) if check_pr.PROTECTED.search(p)]
 
 
 def wants_coderabbit(policy):
