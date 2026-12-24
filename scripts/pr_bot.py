@@ -9,8 +9,9 @@
                      to merge waits for every check, then merges at the exact
                      commit that was checked and starts the site deploy.
 
-Both run from a checkout of main (see .github/workflows/pr-review.yml), so a
-pull request cannot change how it is judged.
+Both run from a checkout of main, started by a workflow_run event once the PR
+build check finishes (see .github/workflows/pr-review.yml), so a pull request
+cannot change how it is judged. "act" also sets the pr-review commit status.
 
 The decision:
 - owner:    merged here once every check is green.
@@ -21,6 +22,7 @@ The decision:
   changes-requested.
 """
 import base64
+import hashlib
 import html
 import json
 import os
@@ -39,7 +41,7 @@ import pr_policy  # noqa: E402
 OWNER_LOGIN = "gnanaswaroop"
 MARKER = "<!-- pr-review-bot -->"
 LABELS = {"merge": "auto-merge", "owner": "needs-owner", "changes": "changes-requested", "blocked": "blocked"}
-REQUIRED_CHECKS = {"review-rules", "build-and-check-links", "e2e", "analyze"}
+REQUIRED_CHECKS = {"build-and-check-links", "e2e", "analyze"}
 OWN_CHECK_PREFIX = "pr-review"
 FINE = {"success", "neutral", "skipped"}
 WAIT_SECONDS = 35 * 60
@@ -68,27 +70,55 @@ def decide(who, draft, pattern_ok, policy):
     return "merge", ["data only and every fixed check is clean: merges once CI is green"]
 
 
+def text_hash(title, body):
+    return hashlib.sha256(json.dumps([title, body]).encode()).hexdigest()
+
+
+def find_pr(head_sha):
+    """The open pull request whose head is this commit, or None."""
+    for page in range(1, 6):
+        _, prs = api("GET", f"pulls?state=open&per_page=100&page={page}")
+        if not prs:
+            return None
+        for pr in prs:
+            if pr["head"]["sha"] == head_sha:
+                return pr
+    return None
+
+
 def assess():
+    """Runs after the PR build check finishes (a workflow_run event, which the
+    GitHub token can act on even for a fork). The pull request is looked up by
+    the commit the build ran on, so nothing from the event's own text is used."""
     env = os.environ
-    base, head = env["BASE_SHA"], env["HEAD_SHA"]
-    who = pr_policy.tier(env.get("PR_AUTHOR_ID"))
+    pr = find_pr(env["HEAD_SHA"])
+    out = env.get("GITHUB_OUTPUT")
+    if not pr or pr["user"]["login"] == "dependabot[bot]":
+        print("no open pull request to review at this commit")
+        return 0
+    number, head, base = pr["number"], pr["head"]["sha"], pr["base"]["sha"]
+    subprocess.run(["git", "fetch", "--no-tags", "-q", "origin", f"pull/{number}/head"], check=True)
+    title, body = pr.get("title") or "", pr.get("body") or ""
+    who = pr_policy.tier(pr["user"]["id"])
     check = subprocess.run([sys.executable, "-I", os.path.join(HERE, "check_pr.py"), base, head],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True,
+                           env={**env, "PR_AUTHOR": pr["user"]["login"], "PR_TITLE": title, "PR_BODY": body})
     try:
         policy = pr_policy.classify(base, head, who)
     except Exception as err:  # noqa: BLE001  a broken classifier never lets anything through
         policy = {"category": "code", "code_files": ["(could not classify)"],
                   "problems": [f"classifier error: {type(err).__name__}"], "rows": {}}
-    action, reasons = decide(who, env.get("PR_DRAFT") == "true", check.returncode == 0, policy)
+    action, reasons = decide(who, bool(pr.get("draft")), check.returncode == 0, policy)
     decision = {
-        "head_sha": head, "tier": who, "author_id": env.get("PR_AUTHOR_ID"),
+        "number": number, "head_sha": head, "tier": who, "author_id": pr["user"]["id"],
+        "text_hash": text_hash(title, body),
         "category": policy["category"], "action": action, "reasons": reasons,
         "rows": policy.get("rows", {}),
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
-        "coderabbit": who != "owner" and policy["category"] == "code" and check.returncode == 0,
+        # Best effort, for every change outside the data: CodeRabbit limits how often it reviews.
+        "coderabbit": policy["category"] == "code" and check.returncode == 0 and not pr.get("draft"),
     }
     encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
-    out = env.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as fh:
             fh.write(f"decision={encoded}\n")
@@ -173,6 +203,20 @@ def set_label(number, action):
         api("POST", f"issues/{number}/labels", {"labels": [LABELS[action]]})
 
 
+STATUS_CONTEXT = "pr-review"
+
+
+def set_status(head, action):
+    """A commit status branch protection can require: success when the rules
+    allow the change (to merge here, or for the owner to decide), failure when
+    they stop it."""
+    state = {"merge": "success", "owner": "success", "changes": "failure", "blocked": "failure"}.get(action)
+    if state:
+        api("POST", f"statuses/{head}", {"state": state, "context": STATUS_CONTEXT,
+                                       "description": {"merge": "Allowed to merge", "owner": "Waiting for the owner",
+                                                       "changes": "Changes needed", "blocked": "Blocked"}[action]})
+
+
 def check_state(head, run_id):
     """('wait'|'green'|'red', detail) for every check on the commit but ours."""
     _, runs = api("GET", f"commits/{head}/check-runs?per_page=100")
@@ -189,7 +233,7 @@ def check_state(head, run_id):
             return "red", f"{name} ended {run.get('conclusion')}"
     _, status = api("GET", f"commits/{head}/status")
     for s in (status or {}).get("statuses", []):
-        if s.get("state") in ("failure", "error"):
+        if s.get("context") != STATUS_CONTEXT and s.get("state") in ("failure", "error"):
             return "red", f"{s.get('context')} reported {s.get('state')}"
     missing = REQUIRED_CHECKS - set(seen)
     if waiting or missing:
@@ -199,8 +243,10 @@ def check_state(head, run_id):
 
 def act():
     env = os.environ
-    number = env["PR_NUMBER"]
+    if not env.get("DECISION"):
+        return 0
     decision = json.loads(base64.b64decode(env["DECISION"]).decode())
+    number = decision["number"]
     status, pr = api("GET", f"pulls/{number}")
     if status != 200:
         print(f"could not read the pull request: {status}")
@@ -214,11 +260,11 @@ def act():
         return 0
     comments = upsert_comment(number, render(decision))
     set_label(number, action)
+    set_status(decision["head_sha"], action)
     if action == "owner" and decision["tier"] != "owner":
         api("POST", f"pulls/{number}/requested_reviewers", {"reviewers": [OWNER_LOGIN]}, ok=(201, 422))
     if decision.get("coderabbit") and not any("@coderabbitai review" in (c.get("body") or "")
                                              for c in comments or []):
-        # Only for code that goes to the owner: CodeRabbit limits how often it reviews.
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
     if action != "merge":
         return 0
@@ -229,6 +275,13 @@ def act():
         if state != "wait" or time.time() > deadline:
             break
         time.sleep(30)
+        _, now = api("GET", f"pulls/{number}")
+        if not now or now["head"]["sha"] != head or now["state"] != "open":
+            print("the pull request moved on; a newer run takes over")
+            return 0
+    _, now = api("GET", f"pulls/{number}")
+    if now and text_hash(now.get("title") or "", now.get("body") or "") != decision["text_hash"]:
+        state, detail = "red", "the title or description changed after the check; push a commit to check it again"
     if state != "green":
         why = f"not merged: {detail}" if state == "red" else f"not merged: still waiting for {detail}"
         decision["action"] = "owner"

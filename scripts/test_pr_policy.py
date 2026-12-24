@@ -254,5 +254,30 @@ class Checks(unittest.TestCase):
             self.assertEqual(pr_bot.check_state("sha", "1")[0], "red")
 
 
+class Lookup(unittest.TestCase):
+    def test_find_pr_by_head_commit_and_status(self):
+        prs = [{"number": 7, "head": {"sha": "abc"}}, {"number": 9, "head": {"sha": "def"}}]
+        calls = []
+
+        def api(method, path, body=None, ok=None):
+            calls.append((method, path, body))
+            if path.startswith("pulls?") and "page=1" in path:
+                return 200, prs
+            return 200, []
+        with mock.patch.object(pr_bot, "api", api):
+            self.assertEqual(pr_bot.find_pr("def")["number"], 9)
+            self.assertIsNone(pr_bot.find_pr("zzz"))
+            pr_bot.set_status("def", "blocked")
+            pr_bot.set_status("def", "skip")
+        posted = [c for c in calls if c[0] == "POST"]
+        self.assertEqual(len(posted), 1)
+        self.assertEqual(posted[0][2]["state"], "failure")
+        self.assertEqual(posted[0][2]["context"], "pr-review")
+
+    def test_text_hash_changes_with_the_description(self):
+        self.assertNotEqual(pr_bot.text_hash("t", "a"), pr_bot.text_hash("t", "b"))
+        self.assertNotEqual(pr_bot.text_hash("t\0", ""), pr_bot.text_hash("t", "\0"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
