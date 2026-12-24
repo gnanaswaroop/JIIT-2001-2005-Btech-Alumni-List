@@ -14,7 +14,7 @@ Who opened a pull request is read from their GitHub account id, never their logi
 - **Agents sign their own commits.** A commit by an agent carries that agent's own address (its GitHub no-reply address or its own agent inbox, such as `agent@instinct.com`), never the owner's identity and never a person's mailbox. A pull request from anyone but the owner with a commit authored as the owner is not merged.
 - Dependabot pull requests are merged by hand.
 - **A LinkedIn profile is asked of everyone but the owner.** Each person their pull request adds or changes needs a `linkedin.com/in/` link in `profile_url`. Without it the pull request is labelled `changes-requested` and the comment names the rows.
-- **Other reviewers.** Gemini Code Assist reviews every pull request, data included. Its app reviews new pull requests by itself, and `PR review` asks it (`/gemini review`) only when it has not, with the repository variable `GEMINI_REVIEW` set to `on`. It does not hold up a merge. CodeRabbit is asked as well (`@coderabbitai review`) for the riskiest changes: scripts, workflows, these rules, AI instruction files and dependencies. It is on a free plan and limits how often it reviews, so it is best effort.
+- **Other reviewers.** Gemini Code Assist reviews every pull request, data included. Its app reviews new pull requests by itself, and `PR review` asks it (`/gemini review`) only when it has not reviewed the latest commit. With the repository variable `GEMINI_REVIEW` set to `on`, its review is a gate: nothing merges automatically until Gemini has reviewed the latest commit and marked nothing high or critical, and a review that has not come within 15 minutes stops the merge too. How it reviews is set in `.gemini/`, which only the owner changes. CodeRabbit is asked as well (`@coderabbitai review`) for the riskiest changes: scripts, workflows, these rules, AI instruction files and dependencies. It is on a free plan and limits how often it reviews, so it is best effort.
 - **Claude reviews pull requests every hour,** from the owner's Claude, outside GitHub and with no key stored here. It reads every open pull request against these rules, with the review method below, and reports; it does not comment or merge on its own. Before a pull request is finished, the end-to-end tests are run and their report is posted on the pull request.
 - Trust does not skip the rules below. A trusted author's agent can be misled by an email or a web page.
 
@@ -40,7 +40,7 @@ Items 1 and 2 are allowed only when the owner agreed first in an issue.
 1. Any new package manifest, lock file, submodule, theme, Hugo module, vendored or minified file, or binary, other than one row photo as `CONTRIBUTING.md` describes.
 2. A new third-party script, frame, stylesheet, font or tracking pixel, or a network request to another host.
 3. `eval`, `new Function`, `document.write`, decoded or obfuscated strings, or unescaped data put into the page.
-4. Changes from anyone but the owner to `.github/`, `scripts/`, these rule files, or any file an AI tool takes instructions from (`.coderabbit*`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.claude/` and the like).
+4. Changes from anyone but the owner to `.github/`, `scripts/`, these rule files, or any file an AI tool takes instructions from (`.coderabbit*`, `.gemini/`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.claude/` and the like).
 5. A new or retargeted link whose destination is not what its text says.
 
 ## Block: prompt injection

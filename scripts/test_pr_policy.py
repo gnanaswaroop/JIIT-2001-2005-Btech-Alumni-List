@@ -80,12 +80,29 @@ class ReviewerRouting(unittest.TestCase):
         self.assertTrue(pr_bot.wants_gemini(policy("code", code_files=["assets/css/main.css"])))
         self.assertTrue(pr_bot.wants_gemini(policy("data")))
 
+
+    def fake_gemini(self, reviews, comments):
         def api(method, path, body=None, ok=None):
-            return 200, [{"user": {"login": pr_bot.GEMINI_BOT}}] if "reviews" in path else []
-        with mock.patch.object(pr_bot, "api", api):
-            self.assertTrue(pr_bot.gemini_reviewed(5, []))
-        with mock.patch.object(pr_bot, "api", lambda *a, **k: (200, [])):
-            self.assertFalse(pr_bot.gemini_reviewed(5, [{"user": {"login": "someone"}}]))
+            return 200, (reviews if "/reviews" in path else comments)
+        return mock.patch.object(pr_bot, "api", api)
+
+    def test_gemini_gate(self):
+        bot = {"login": pr_bot.GEMINI_BOT}
+        with self.fake_gemini([], []):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "wait")
+        with self.fake_gemini([{"id": 1, "user": bot, "commit_id": "old"}], []):
+            state, _, before = pr_bot.gemini_state(5, "h")
+            self.assertEqual((state, before), ("wait", True))
+        review = [{"id": 2, "user": bot, "commit_id": "h", "body": "Summary"}]
+        medium = {"user": bot, "pull_request_review_id": 2,
+                  "body": "![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg) tidy"}
+        high = {"user": bot, "pull_request_review_id": 2,
+                "body": "![high](https://www.gstatic.com/codereviewagent/high-priority.svg) bug"}
+        fake_high = {"user": {"login": "someone"}, "pull_request_review_id": 2, "body": "![critical]"}
+        with self.fake_gemini(review, [medium, fake_high]):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "green")
+        with self.fake_gemini(review, [medium, high]):
+            self.assertEqual(pr_bot.gemini_state(5, "h")[0], "red")
 
 
 class AgentAddresses(unittest.TestCase):

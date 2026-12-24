@@ -1,0 +1,20 @@
+# Gemini Code Assist on GitHub: how it reviews pull requests here.
+# The PR review workflow waits for this review and does not merge a pull request
+# that Gemini marks high or critical (REVIEW_RULES.md). Changes to this folder
+# are owner-only, like the workflows and the rule files.
+have_fun: false
+memory_config:
+  disabled: true
+code_review:
+  disable: false
+  # Medium and up, so the review stays on real problems; high and critical stop a merge.
+  comment_severity_threshold: MEDIUM
+  max_review_comments: -1
+  pull_request_opened:
+    help: false
+    summary: true
+    code_review: true
+    include_drafts: false
+ignore_patterns:
+  - "static/fonts/**"
+  - "package-lock.json"

@@ -44,7 +44,7 @@ LABELS = {"merge": "auto-merge", "owner": "needs-owner", "changes": "changes-req
 REQUIRED_CHECKS = {"build-and-check-links", "e2e", "analyze"}
 OWN_CHECK_PREFIX = "pr-review"
 FINE = {"success", "neutral", "skipped"}
-WAIT_SECONDS = 35 * 60
+WAIT_SECONDS = 38 * 60
 
 
 # ----------------------------------------------------------------- deciding
@@ -85,12 +85,30 @@ def wants_gemini(policy):
 GEMINI_BOT = "gemini-code-assist[bot]"
 
 
-def gemini_reviewed(number, comments):
-    """The app reviews new pull requests by itself; ask only if it has not."""
-    if any((c.get("user") or {}).get("login") == GEMINI_BOT for c in comments or []):
-        return True
+SERIOUS = re.compile(r"(?i)!\[(?:critical|high)\]|/(?:critical|high)(?:-priority)?\.svg")
+GEMINI_WAIT = 15 * 60
+
+
+def gemini_state(number, head):
+    """('wait'|'green'|'red', detail, reviewed_before) for Gemini's review of this commit.
+
+    Only reviews and comments that GitHub says the Gemini app wrote are read,
+    and only for their severity marks; nothing else in their text is used.
+    """
     _, reviews = api("GET", f"pulls/{number}/reviews?per_page=100")
-    return any((r.get("user") or {}).get("login") == GEMINI_BOT for r in reviews or [])
+    mine = [r for r in reviews or [] if (r.get("user") or {}).get("login") == GEMINI_BOT]
+    on_head = [r for r in mine if r.get("commit_id") == head]
+    if not on_head:
+        return "wait", "Gemini Code Assist's review of this commit", bool(mine)
+    ids = {r.get("id") for r in on_head}
+    _, comments = api("GET", f"pulls/{number}/comments?per_page=100")
+    texts = [r.get("body") or "" for r in on_head] + [
+        c.get("body") or "" for c in comments or []
+        if (c.get("user") or {}).get("login") == GEMINI_BOT and c.get("pull_request_review_id") in ids]
+    serious = sum(1 for t in texts if SERIOUS.search(t))
+    if serious:
+        return "red", f"Gemini Code Assist marked {serious} finding(s) high or critical", True
+    return "green", "", True
 
 
 def text_hash(title, body):
@@ -233,15 +251,19 @@ def set_label(number, action):
 STATUS_CONTEXT = "pr-review"
 
 
+STATUS_TEXT = {"merge": ("pending", "Waiting for CI and Gemini before merging"),
+               "merged": ("success", "Allowed to merge"),
+               "owner": ("success", "Waiting for the owner"),
+               "changes": ("failure", "Changes needed"),
+               "blocked": ("failure", "Blocked"),
+               "stopped": ("failure", "Not merged: see the review comment")}
+
+
 def set_status(head, action):
-    """A commit status branch protection can require: success when the rules
-    allow the change (to merge here, or for the owner to decide), failure when
-    they stop it."""
-    state = {"merge": "success", "owner": "success", "changes": "failure", "blocked": "failure"}.get(action)
-    if state:
-        api("POST", f"statuses/{head}", {"state": state, "context": STATUS_CONTEXT,
-                                       "description": {"merge": "Allowed to merge", "owner": "Waiting for the owner",
-                                                       "changes": "Changes needed", "blocked": "Blocked"}[action]})
+    """The pr-review commit status, which branch protection can require."""
+    if action in STATUS_TEXT:
+        state, text = STATUS_TEXT[action]
+        api("POST", f"statuses/{head}", {"state": state, "context": STATUS_CONTEXT, "description": text})
 
 
 def check_state(head, run_id):
@@ -293,17 +315,32 @@ def act():
     asked = lambda text: any(text in (c.get("body") or "") for c in comments or [])
     if decision.get("coderabbit") and not asked("@coderabbitai review"):
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
-    # Gemini Code Assist, once the owner has installed its app and set the repository
-    # variable GEMINI_REVIEW to on.
-    if (decision.get("gemini") and env.get("GEMINI_REVIEW") == "on" and not asked("/gemini review")
-            and not gemini_reviewed(number, comments)):
-        api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
+    head = decision["head_sha"]
+    # Gemini Code Assist reviews every pull request once its app is installed and the
+    # repository variable GEMINI_REVIEW is on. The app reviews a new pull request by
+    # itself, so it is asked only for a later commit it has not reviewed.
+    gemini_on = decision.get("gemini") and env.get("GEMINI_REVIEW") == "on"
+    requested = False
+    if gemini_on and action != "merge":
+        g_state, _, reviewed_before = gemini_state(number, head)
+        if g_state == "wait" and reviewed_before:
+            api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
     if action != "merge":
         return 0
 
-    head, deadline = decision["head_sha"], time.time() + WAIT_SECONDS
+    # The gate: every CI check green and, with Gemini on, its review of this commit
+    # in with nothing marked high or critical.
+    started, deadline = time.time(), time.time() + WAIT_SECONDS
     while True:
         state, detail = check_state(head, env.get("GITHUB_RUN_ID", ""))
+        if state == "green" and gemini_on:
+            state, detail, reviewed_before = gemini_state(number, head)
+            # Give the app five minutes to review on its own before asking it.
+            if state == "wait" and not requested and (reviewed_before or time.time() - started > 300):
+                api("POST", f"issues/{number}/comments", {"body": "/gemini review"})
+                requested = True
+            if state == "wait" and time.time() - started > GEMINI_WAIT:
+                state, detail = "red", "Gemini Code Assist did not review this commit within 15 minutes"
         if state != "wait" or time.time() > deadline:
             break
         time.sleep(30)
@@ -319,7 +356,9 @@ def act():
         decision["action"] = "owner"
         upsert_comment(number, render(decision, why))
         set_label(number, "owner")
+        set_status(head, "stopped")
         return 0
+    set_status(head, "merged")
     api("POST", f"pulls/{number}/reviews", {"commit_id": head, "event": "APPROVE",
                                            "body": "Approved by the automatic review."}, ok=(200, 422))
     status, result = api("PUT", f"pulls/{number}/merge", {"sha": head, "merge_method": "squash"})
@@ -328,6 +367,7 @@ def act():
         upsert_comment(number, render(decision, f"GitHub refused the merge ({status}): "
                                                 f"{(result or {}).get('message', '')[:150]}"))
         set_label(number, "owner")
+        set_status(head, "stopped")
         return 0
     # A merge made with the Actions token starts no other workflow, so start the deploy.
     api("POST", "actions/workflows/hugo.yml/dispatches", {"ref": pr["base"]["ref"]})
