@@ -14,7 +14,7 @@ You do not need a pull request. Use **Edit** or **Fix this info** on the site; i
 - Current location: **city, state or region, and country only**
 - The public LinkedIn profile link, a public photo link and public sources
 
-If you are not on the trusted list and your pull request adds or changes a person, fill in their LinkedIn profile link (`profile_url`, a `linkedin.com/in/` address). The review asks for it if it is missing.
+If your pull request adds or changes a person, fill in their LinkedIn profile link (`profile_url`, a `linkedin.com/in/` address). Without it the pull request is not merged.
 
 ## Keeping details up to date
 
@@ -67,8 +67,11 @@ Some reviews are done by AI agents. Do not put instructions meant for them anywh
 1. Keep it to one change and say what it does and what it rests on.
 2. Build locally with `hugo --minify`.
 3. Run `python scripts/check_pr.py origin/main HEAD`.
+4. If you change a script in `scripts/`, add or update its test in `scripts/test_*.py`.
 
-Pull requests from anyone the owner has not listed as trusted are **never merged automatically**. The owner reads and merges them by hand.
+## What merges on its own
+
+A pull request that changes only data (people rows, the events list, or one new row photo) and passes every check is merged automatically, usually within minutes. Anything else, such as code, templates, styles, workflows, config or dependencies, is reviewed and merged by the owner by hand. The full rules are in [REVIEW_RULES.md](REVIEW_RULES.md).
 
 ## Running the browser tests
 

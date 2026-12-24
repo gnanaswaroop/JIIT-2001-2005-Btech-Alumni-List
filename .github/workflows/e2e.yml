@@ -41,6 +41,14 @@ jobs:
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
         run: npx playwright test
+      - name: Save the summary for the pull request comment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: e2e-results/results.json
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Upload the report
         if: failure()
         uses: actions/upload-artifact@v4
