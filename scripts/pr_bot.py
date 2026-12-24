@@ -77,6 +77,15 @@ def decide(who, draft, pattern_ok, policy):
     return "merge", ["data only and every fixed check is clean: merges once CI is green"]
 
 
+PROTECTED_RULE = "change to workflows, scripts or review rules"
+
+
+def only_protected_paths(check_output):
+    """True when every blocking finding is a change to a protected path."""
+    errors = [line for line in check_output.splitlines() if line.startswith("::error")]
+    return bool(errors) and all(PROTECTED_RULE in line for line in errors)
+
+
 def review_setup_files(policy):
     """Files that decide how pull requests are reviewed: workflows, scripts/, the rule
     files, CODEOWNERS, and every AI reviewer's instructions (.gemini/, .coderabbit*...)."""
@@ -162,7 +171,10 @@ def assess():
     except Exception as err:  # noqa: BLE001  a broken classifier never lets anything through
         policy = {"category": "code", "code_files": ["(could not classify)"],
                   "problems": [f"classifier error: {type(err).__name__}"], "rows": {}}
-    action, reasons = decide(who, bool(pr.get("draft")), check.returncode == 0, policy)
+    # A change to a protected path is the owner's call, not a fault: when that is all the
+    # pattern check found, the review-setup rule below sends it to the owner instead.
+    pattern_ok = check.returncode == 0 or only_protected_paths(check.stdout)
+    action, reasons = decide(who, bool(pr.get("draft")), pattern_ok, policy)
     decision = {
         "number": number, "head_sha": head, "tier": who, "author_id": pr["user"]["id"],
         "text_hash": text_hash(title, body),
@@ -171,7 +183,7 @@ def assess():
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
         # Gemini Code Assist reviews every pull request. CodeRabbit, on a free plan that
         # limits how often it reviews, is asked as well only for the riskiest changes.
-        "coderabbit": wants_coderabbit(policy) and check.returncode == 0 and not pr.get("draft"),
+        "coderabbit": wants_coderabbit(policy) and pattern_ok and not pr.get("draft"),
         "gemini": wants_gemini(policy) and not pr.get("draft"),
     }
     encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
