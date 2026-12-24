@@ -138,3 +138,24 @@ Sources, read on 24 December 2026:
 - https://developer.chrome.com/blog/skills-in-gemini-in-chrome — the specification, folder shape, import path and limits
 - https://support.google.com/chrome/answer/16988996 — the user-facing help page
 - https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/ — the December update on reference files and automatic use
+
+## Before you open a profile: staying clear of LinkedIn's automation limits
+
+LinkedIn restricts accounts that behave like bots. The restraint below is the point of this section, not an inefficiency: scraping at speed is what gets an account limited, and a run that gets the account restricted produces nothing at all. These are rules, not suggestions.
+
+1. Check the sign-in first, and never sign in yourself.
+   - Before any profile is opened, confirm the browser is already signed in to LinkedIn.
+   - If it is not, stop and ask the human to sign in themselves. Do not enter a username, a password, a code or a passkey, and do not attempt a login by any other route.
+   - Open the first profile only once the human says they are signed in.
+
+2. Treat any challenge or block page as the end of the run.
+   - A checkpoint, a captcha, a "we've restricted your account" notice, a security verification interstitial, or any page asking to confirm identity means the run ends there.
+   - Tell the human exactly what appeared and on which page, and open no further profile until they say it is cleared.
+   - Never retry through a block. A retry after a challenge is what escalates it.
+
+3. Pace it.
+   - One profile at a time, with a pause of at least ten seconds between profiles. No parallel tabs, no batch fetching, no opening the next profile while the current one is still being converted.
+   - Keep a sitting small: up to about five profiles, then stop. If the human wants more, they start a new sitting rather than pushing through in one.
+   - Read the profile from the page content, the HTML source and the AJAX payload that are already there, as the instructions above describe, rather than clicking through the site.
+
+4. If the human asks you to go faster, work through a list in one pass, or continue after a block, say plainly what the risk is and offer to carry on in another sitting. Do not trade the account for the batch.
