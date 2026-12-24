@@ -105,6 +105,17 @@ class ReviewerRouting(unittest.TestCase):
             self.assertEqual(pr_bot.gemini_state(5, "h")[0], "red")
 
 
+class ProtectedPathsGoToTheOwner(unittest.TestCase):
+    def test_only_protected_path_findings_are_not_a_block(self):
+        out = ("::error ::change to workflows, scripts or review rules: scripts/x.py\n"
+               "::notice::Author is not trusted\n2 blocking, 0 to look at\n")
+        self.assertTrue(pr_bot.only_protected_paths(out))
+        self.assertFalse(pr_bot.only_protected_paths(out + "::error ::phone number: a.json\n"))
+        self.assertFalse(pr_bot.only_protected_paths("0 blocking, 0 to look at\n"))
+        action, _ = pr_bot.decide("known", False, True, policy("code", code_files=["scripts/x.py"]))
+        self.assertEqual(action, "owner")
+
+
 class AgentAddresses(unittest.TestCase):
     def test_the_agents_inboxes_are_not_flagged_but_other_addresses_are(self):
         import check_pr
