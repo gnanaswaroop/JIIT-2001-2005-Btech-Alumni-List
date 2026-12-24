@@ -1815,7 +1815,7 @@
     "name": "Amit Kumar",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. They are a different person from Amit Kumar Sinha, who is on this list from their own profile.",
     "name_inferred": false,
-    "role": "Private Cloud Lead",
+    "role": "Infrastructure Technical Architect",
     "company": "Kings College London",
     "location": "London, United Kingdom",
     "branch": "Computer Science",
@@ -1823,14 +1823,14 @@
     "branch_source": "profile",
     "branch_label": "Computer Science",
     "branch_group": "Computer Science",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "profile_url": "https://www.linkedin.com/in/amit0kumar/",
+    "photo_url": "/photos/kr4l8mknik.jpg",
+    "photo_source": "licdn",
     "lat": 51.5074,
     "lng": -0.1278,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here stays as the card has it.",
+    "no_profile": false,
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here now follows the profile.",
     "sources": [
       {
         "label": "JIIT alumni network card",
@@ -1846,7 +1846,7 @@
       {
         "kind": "work",
         "co": "King's College London",
-        "qual": "Private Cloud Lead",
+        "qual": "Infrastructure Technical Architect",
         "field": "",
         "from": "2019-07",
         "to": "now"
@@ -1886,9 +1886,9 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "updated_at": "2026-12-24T18:43:08+05:30",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": ""
  },
   {
