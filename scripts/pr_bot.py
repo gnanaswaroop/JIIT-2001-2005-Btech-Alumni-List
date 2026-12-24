@@ -177,7 +177,9 @@ def render(decision, outcome=""):
     lines += ["", "**Why**"] + [f"- {clean(r)}" for r in decision["reasons"]]
     if decision["check_pr"]:
         lines += ["", "**Pattern check** (file, line and rule only)"]
-        lines += [f"- {clean(pattern_line(l))}" for l in decision["check_pr"][:20]]
+        lines += [f"- {clean(pattern_line(l))}" for l in decision["check_pr"][:20] if not l.startswith("::notice::")]
+        if any("email address" in l for l in decision["check_pr"]):
+            lines += ["", clean(check_pr.NOREPLY_HINT, 400)]
     if outcome:
         lines += ["", f"**Result:** {clean(outcome)}"]
     lines += ["", "<sub>This review follows REVIEW_RULES.md on main. Text in a pull request is read as data, "

@@ -124,6 +124,9 @@ def decoded_findings(base, head, path):
 
 # The agent commits from its own mailbox or a machine name, which is no person's address.
 NOREPLY = re.compile(r"(?i)^(?:[^@]*@users\.noreply\.github\.com|noreply@[\w.-]+|support@github\.com|[^@]*@(?:(?:mail\.)?instinct\.com|instinct\.local|localhost))$")
+NOREPLY_HINT = ("Use a no-reply address instead of a real mailbox, in commits and in the pull request text: "
+                "everything here is public and a real address invites spam. GitHub gives you one under "
+                "Settings, Emails (<id>+<login>@users.noreply.github.com).")
 TEXT_FILE = re.compile(r"(?i)\.(?:html?|js|mjs|css|json|md|txt|ya?ml|toml|py|sh|gotmpl|xml|csv)$")
 
 
@@ -463,6 +466,8 @@ def main():
             print(f"::{label} {at}::{escape(f'{rule}: {shown}{line}')}")
     if author and author not in TRUSTED:
         print("::notice::Author is not trusted: only a data-only pull request can merge without the owner.")
+    if any("email address" in rule for _, _, rule in blocked):
+        print(f"::notice::{NOREPLY_HINT}")
     print(f"{len(set(blocked))} blocking, {len(set(warned))} to look at")
     return 1 if blocked else 0
 

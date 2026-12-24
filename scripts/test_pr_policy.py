@@ -231,6 +231,16 @@ class Render(unittest.TestCase):
         self.assertIn('"action": "owner"', body)
 
 
+class NoReplyHint(unittest.TestCase):
+    def test_an_email_finding_tells_the_author_to_use_a_noreply_address(self):
+        decision = {"action": "blocked", "tier": "known", "category": "code", "head_sha": "c" * 40, "rows": {},
+                    "reasons": ["pattern check"], "check_pr": ["::error ::email address: PR_BODY line 68"]}
+        body = pr_bot.render(decision)
+        self.assertIn("no-reply address", body)
+        decision["check_pr"] = ["::error ::phone number: a.json"]
+        self.assertNotIn("no-reply address", pr_bot.render(decision))
+
+
 class Checks(unittest.TestCase):
     def fake(self, runs, statuses=()):
         def api(method, path, body=None, ok=None):
