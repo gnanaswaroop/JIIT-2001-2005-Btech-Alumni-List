@@ -1055,6 +1055,6 @@ body.home main.wrap { flex: 1 0 auto; }
   body.home .section-head { margin-top: 16px; }
   body.home .tile { padding-top: 18px; padding-bottom: 18px; }
   body.home .notice { padding-top: 12px; padding-bottom: 12px; }
-  body.home .site-footer { margin-top: 16px; }
+  body.home .site-footer { margin-top: 12px; }
 }
 
