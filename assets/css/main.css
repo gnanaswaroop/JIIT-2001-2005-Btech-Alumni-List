@@ -1026,3 +1026,35 @@ button.events-day:is(:active, .is-touch-pressed):not([aria-pressed="true"]) { bo
 /* The map card's role and company lines wrap instead of being cut off, so the
    company name survives on a phone. */
 .map-card-line.map-card-career { white-space: normal; text-overflow: clip; }
+
+/* ---- Home: fill the screen when the content fits -------------------------
+   The home page is the one page meant to sit inside a single laptop screen.
+   Its content is 668px tall at 1440 and the page was 910, because the vertical
+   spacing between the blocks is fixed rather than proportional. These rules
+   are scoped to body.home, so no other page moves, and they touch only
+   vertical rhythm: no type size and no spacing scale changes.
+
+   The viewport is a flex column so that, when the content does fit, the footer
+   sits on the bottom edge instead of floating above blank background. The
+   trims below only run at desktop widths; at 1024 and above they bring the
+   page under the viewport at 1440x800, 1440x900 and 1024x768, and at 820px
+   tall or less they take the last 28px so a 800px-tall window still fits.
+   Below 1024 wide the content itself is taller than the screen, so nothing is
+   trimmed there: that scroll is the page being longer than the window. */
+body.home { min-height: 100vh; display: flex; flex-direction: column; }
+body.home main.wrap { flex: 1 0 auto; }
+@media (min-width: 1024px) {
+  body.home main.wrap { padding-top: 18px; }
+  body.home .hero { margin-top: 0; }
+  body.home .section-head { margin-top: 24px; margin-bottom: 12px; }
+  body.home .tile { margin-bottom: 8px; }
+  body.home .notice { margin-top: 12px; }
+  body.home .site-footer { margin-top: 24px; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  body.home .section-head { margin-top: 16px; }
+  body.home .tile { padding-top: 18px; padding-bottom: 18px; }
+  body.home .notice { padding-top: 12px; padding-bottom: 12px; }
+  body.home .site-footer { margin-top: 16px; }
+}
+
