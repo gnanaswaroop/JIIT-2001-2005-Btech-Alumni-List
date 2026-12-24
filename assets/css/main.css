@@ -771,7 +771,7 @@ html.card-open, html.card-open body { overflow: hidden; }
       "edit edit edit edit";
     column-gap: var(--sp-8);
     row-gap: 1px;
-    padding: var(--sp-8) var(--sp-12);
+    padding: var(--sp-8) var(--sp-16);
     align-items: center;
   }
   /* The wrapper and its text column stop being boxes, so the name, the status,
@@ -799,7 +799,7 @@ html.card-open, html.card-open body { overflow: hidden; }
   /* On a phone the LinkedIn badge leaves the controls line and sits at the row's
      top right, where it is the first thing read after the name and does not share
      a line with the pencil. Its target is 44 by 40 from the row's own top edge. */
-  .row .row-out { gap: 0; position: absolute; top: var(--sp-8); right: var(--sp-12); }
+  .row .row-out { gap: 0; position: absolute; top: var(--sp-8); right: var(--sp-16); }
   .row .row-out::after { content: ""; position: absolute; inset: -9px -12px -15px -16px; }
   /* The name stops short of the badge so a long one cannot run under it. */
   .name { padding-right: var(--sp-24); }

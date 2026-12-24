@@ -233,7 +233,7 @@ Each component's numbers, so the same job looks the same everywhere.
 
 **Chips, badges, pills.** 44px tall as a control on a phone, 32px on a wide screen, `--r-pill`, 12px text, 600 weight, 11px horizontal padding, 1px `--control-line`. A badge is a square-cornered tag: `--r-sm`, 4px horizontal padding, uppercase at 12px.
 
-**List row.** One row rhythm at every width. Phone: 12px horizontal and 10px vertical padding, 30px photo, 9px column gap, name 15px, branch/role/place 12px, the row itself is the link. Wide: 4 columns, 18px horizontal and 15px vertical padding, 34px photo, 14px gap, the same type sizes. Row dividers are 1px `--hairline`; the last row has none. Hover is `--page`; press is `--raised`.
+**List row.** One row rhythm at every width, and the row's own horizontal padding is the page's 16px step at every width, so a name lines up with the breadcrumb above the list and the card text beside it. Phone: 16px horizontal and 8px vertical padding, 30px photo, 8px column gap, name 15px, branch/role/place 12px, the row itself is the link. Wide: 4 columns, 16px horizontal and 16px vertical padding, 34px photo, 12px column gap, the same type sizes. Row dividers are 1px `--hairline`; the last row has none. Hover is `--page`; press is `--raised`.
 
 **Person header.** 28px padding, `--r-lg`, `--raised` background. Photo 76px with `--r-lg`; at 640px and below, 56px with `--r-photo-narrow` and 16px padding. Name at `--fs-name` (28px compact), branch and details at 15px. The close button is 44px on a phone, 40px with a 44px target on a wide screen, 10px from the corner.
 
