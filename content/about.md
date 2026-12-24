@@ -28,7 +28,7 @@ Where the record is thin, the page says so instead of guessing. "Unconfirmed" on
 
 ## Getting something fixed
 
-Use **Fix this info** on any person page. It opens a mail with that row's details already filled in, and a LinkedIn link is the most useful thing to send.
+Use **Fix this info** on any person page. It opens a mail with that row's details already filled in. The most useful thing to send is your LinkedIn profile link: it is enough on its own, and the photo can come from it.
 
 You can ask for a correction, for a photo to be taken down, or for a row to be removed. Messages go only to the maintainer.
 

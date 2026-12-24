@@ -340,7 +340,7 @@ test('Edit on a row opens that person page with the fields ready', async ({ page
   await expect(page.locator('#person-edit .edit-form')).toBeVisible();
   await expect(page.locator('h1')).toContainText(name.split(' ')[0]);
   const focused = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-key'));
-  expect(focused, 'the first field has the focus').toBe('Role');
+  expect(focused, 'the profile field comes first and has the focus').toBe('Profile');
 });
 
 for (const width of [1440, 360]) {
