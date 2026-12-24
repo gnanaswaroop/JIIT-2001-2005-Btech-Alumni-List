@@ -1815,7 +1815,7 @@
     "name": "Amit Kumar",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005. They are a different person from Amit Kumar Sinha, who is on this list from their own profile.",
     "name_inferred": false,
-    "role": "Infrastructure Architect",
+    "role": "Infrastructure Technical Architect",
     "company": "Kings College London",
     "location": "London, United Kingdom",
     "branch": "Computer Science",
@@ -1830,7 +1830,7 @@
     "lng": -0.1278,
     "region_pin": false,
     "no_profile": false,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here stays as the card has it.",
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. Branch from a public copy of their profile, which lists a B.Tech in Computer Science at Jaypee with no years against it. The same copy gives Infrastructure Technical Architect at King's College London from November 2026, against the Private Cloud Lead title on JIIT's card; the title here now follows the profile.",
     "sources": [
       {
         "label": "JIIT alumni network card",
@@ -1846,7 +1846,7 @@
       {
         "kind": "work",
         "co": "King's College London",
-        "qual": "Private Cloud Lead",
+        "qual": "Infrastructure Technical Architect",
         "field": "",
         "from": "2019-07",
         "to": "now"
