@@ -68,6 +68,22 @@ class Repo:
             os.chdir(cwd)
 
 
+class OwnerIdentity(unittest.TestCase):
+    def test_commits_as_the_owner_are_flagged_unless_the_owner_opened_it(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.git("config", "user.email", "447830+gnanaswaroop@users.noreply.github.com")
+        repo.write(PEOPLE, json.dumps([row("aaaaaa1111", role="Engineer")], indent=1))
+        head = repo.commit("change")
+        os.chdir(repo.dir)
+        try:
+            other = pr_policy.classify(repo.base, head, "known")
+            owner = pr_policy.classify(repo.base, head, "owner")
+        finally:
+            os.chdir(HERE)
+        self.assertTrue(any("as the owner" in p for p in other["problems"]))
+        self.assertFalse(any("as the owner" in p for p in owner["problems"]))
+
+
 class Tier(unittest.TestCase):
     def test_tiers_by_account_id(self):
         self.assertEqual(pr_policy.tier("447830"), "owner")

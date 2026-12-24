@@ -33,6 +33,7 @@ import subprocess
 import sys
 
 OWNER_ID = 447830                  # gnanaswaroop
+OWNER_EMAILS = {"447830+gnanaswaroop@users.noreply.github.com"}
 KNOWN_IDS = {370952657}            # instinct-agent-swaroop
 
 PEOPLE = re.compile(r"^data/campuses/[a-z0-9-]+/\d{4}/[a-z0-9-]+/alumni\.json$")
@@ -132,6 +133,13 @@ def classify(base, head, who):
         if photo and status == "A":
             continue
         code.append(path)
+
+    if who != "owner":
+        # An agent signs its own commits: never the owner's identity.
+        # Merge commits are left out: the owner pressing "Update branch" is fine.
+        authors = set(git("log", "--no-merges", "--format=%ae", f"{base}..{head}").split())
+        if authors & OWNER_EMAILS:
+            problems.append("a commit is authored as the owner; use your own no-reply address")
 
     scripts = [p for _, _, _, p in files if SCRIPT.match(p)]
     tests = [p for _, _, _, p in files if SCRIPT_TEST.match(p)]
