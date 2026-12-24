@@ -111,3 +111,30 @@ Converts a LinkedIn profile (either the currently open tab or a provided linkedi
   "last_source": ""
 }
 ```
+
+## Using this skill in Gemini in Chrome
+
+Chrome supports the open `SKILL.md` format from **Chrome 157**, rolling out gradually, and it can import a skill written for another tool. The source for each step below is listed at the end.
+
+**Get it in.**
+
+1. In Chrome's three-dot menu, choose **Extensions and skills** → **Manage skills**, or type `chrome://skills` in the address bar.
+2. On that page click **Create** → **Upload file**, then select this `SKILL.md` file, the skill's folder, or a zip of it.
+3. Chrome scans the skill when it is saved or imported. Fields it does not use are dropped on import (the documentation gives `license` as the example).
+
+**Run it.**
+
+- Type `/` in the Ask Gemini box, or click the plus sign (`+`), and pick the skill; the same list is in the chat menu.
+- While a response is generating, the side panel shows the skill's name.
+- The skill works on the tab you are on: it reads the active tab's content and applies these instructions to it, which is why the profile page has to be open.
+
+**Reference files.** A skill can carry files beside `SKILL.md` — `.md`, `.html` and structured text templates, plus `.pdf`, `.csv` and `.txt` — and Gemini can use them as context. This skill needs none, but a schema copy or a style guide could sit beside it. Scripts and code files are not supported: a skill that contains a `.js` or `.py` file cannot be uploaded.
+
+**Automatic use.** Gemini in Chrome can apply a saved skill on its own when it judges the page and the request fit. That can be turned on or off for each skill in Chrome settings, and Gemini asks for confirmation before sensitive actions such as sending an email. Chrome supports up to 100 active skills at a time.
+
+**Availability.** Skills are rolling out gradually, so they may not have reached you yet; you need the latest Chrome and a language and region where Gemini in Chrome is available. **On managed or Enterprise accounts, skills are not available unless your organization's administrator has enabled the feature.** The exact click path above is as the documentation states it today and is version-dependent: if your Chrome shows a different label, the documentation's own wording is the reference, not this paragraph.
+
+Sources, read on 24 December 2026:
+- https://developer.chrome.com/blog/skills-in-gemini-in-chrome — the specification, folder shape, import path and limits
+- https://support.google.com/chrome/answer/16988996 — the user-facing help page
+- https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/ — the December update on reference files and automatic use
