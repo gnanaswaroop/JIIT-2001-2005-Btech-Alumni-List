@@ -15699,14 +15699,14 @@
     "branch_source": "institution",
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
+    "profile_url": "https://www.linkedin.com/in/sandeepPant22",
+    "photo_url": "/photos/4x953ua8dd.jpg",
+    "photo_source": "licdn",
     "lat": -33.8678,
     "lng": 151.21,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication.",
+    "no_profile": false,
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication. The profile link was confirmed by the list's owner on 25 December 2026; the profile's education section reads Jaypee University of Information Technology, 2001-08 to 2005-06. The photo is the one LinkedIn returns for this profile, read through LinkedViewer on 25 December 2026 and stored in the repository.",
     "sources": [
       {
         "label": "JIIT alumni network card",
@@ -15715,6 +15715,10 @@
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/sandeepPant22"
       }
     ],
     "career_status": "record",
@@ -15783,9 +15787,9 @@
       }
     ],
   "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "okp2fumnpl",
