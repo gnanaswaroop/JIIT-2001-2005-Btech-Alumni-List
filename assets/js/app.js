@@ -1718,6 +1718,31 @@ function closeLightbox() {
 
 initLightbox(document);
 
+// The page-not-found list: every word typed must appear in a person's line, so
+// "ravi cognizant" finds one person. Without JavaScript the full list still shows.
+function initFind(root) {
+    var input = root.querySelector('#find-person');
+    if (!input) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('.find-item'));
+    var count = root.querySelector('#find-count');
+    var empty = root.querySelector('#find-empty');
+    function update() {
+        var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        items.forEach(function (item) {
+            var text = item.getAttribute('data-find') || '';
+            var match = words.every(function (word) { return text.indexOf(word) !== -1; });
+            item.hidden = !match;
+            if (match) shown++;
+        });
+        count.textContent = words.length ? 'Showing ' + shown + ' of ' + items.length : items.length + ' people';
+        empty.hidden = shown !== 0;
+    }
+    input.addEventListener('input', update);
+    update();
+}
+initFind(document);
+
 // A person's card opens over the list instead of replacing it: the list keeps
 // its filters, its letter jump and its scroll position, so closing returns to
 // exactly the place you left. The person's own URL still works on its own for
