@@ -75,7 +75,7 @@ Some reviews are done by AI agents. Do not put instructions meant for them anywh
 
 ## What merges on its own
 
-A pull request that changes only data (people rows, the events list, or one row photo added, replaced or deleted) and passes every check is merged once Claude has reviewed it, usually within the hour. Anything else, such as code, templates, styles, workflows, config or dependencies, is reviewed and merged by the owner by hand. The full rules are in [REVIEW_RULES.md](REVIEW_RULES.md).
+A pull request that changes only data (people rows, the events list, or one row photo added, replaced or deleted) and passes every check, with no review comments left on it, is merged automatically, usually within minutes. Anything else, such as code, templates, styles, workflows, config or dependencies, is reviewed and merged by the owner by hand. The full rules are in [REVIEW_RULES.md](REVIEW_RULES.md).
 
 ## Running the browser tests
 

@@ -143,6 +143,23 @@ def gemini_state(number, head):
     return "green", "", True
 
 
+def review_comments(number):
+    """'' when no reviewer has left comments, or a short description of what they left.
+
+    Reviews and inline comments by any account count, apart from this workflow's own.
+    Only their count and state are read, never their text.
+    """
+    _, reviews = api("GET", f"pulls/{number}/reviews?per_page=100")
+    _, inline = api("GET", f"pulls/{number}/comments?per_page=100")
+    mine = lambda item: (item.get("user") or {}).get("login") == "github-actions[bot]"
+    asked = [r for r in reviews or [] if not mine(r) and (r.get("state") == "CHANGES_REQUESTED"
+                                                          or (r.get("state") == "COMMENTED" and (r.get("body") or "").strip()))]
+    notes = [c for c in inline or [] if not mine(c)]
+    if not asked and not notes:
+        return ""
+    return f"{len(asked) + len(notes)} review comment(s) left on it"
+
+
 def text_hash(title, body):
     return hashlib.sha256(json.dumps([title, body]).encode()).hexdigest()
 
@@ -241,7 +258,7 @@ def render(decision, outcome=""):
     action = decision["action"]
     head = {"merge": "Allowed to merge automatically", "owner": "Waiting for the owner",
             "changes": "Changes needed before this can merge", "blocked": "Blocked",
-            "skip": "Not reviewed yet", "review": "Checks passed: waiting for Claude's review"}[action]
+            "skip": "Not reviewed yet", "review": "Checks passed: review comments to read first"}[action]
     state = json.dumps({"head_sha": decision["head_sha"], "action": action, "category": decision["category"],
                         "tier": decision["tier"]})
     lines = [MARKER, f"<!-- pr-review-state {state} -->", f"### Automatic review: {head}", ""]
@@ -285,8 +302,8 @@ def set_label(number, action):
 STATUS_CONTEXT = "pr-review"
 
 
-STATUS_TEXT = {"merge": ("pending", "Waiting for CI before Claude's review"),
-               "review": ("success", "Checks passed; Claude reviews before merging"),
+STATUS_TEXT = {"merge": ("pending", "Waiting for CI before merging"),
+               "review": ("success", "Checks passed; review comments to read before merging"),
                "merged": ("success", "Allowed to merge"),
                "owner": ("success", "Waiting for the owner"),
                "changes": ("failure", "Changes needed"),
@@ -398,13 +415,30 @@ def act():
         set_label(number, "owner")
         set_status(head, "stopped")
         return 0
-    # Every check is green. Claude reviews the pull request itself before anything
-    # merges: the bot never merges, it hands the pull request over with a passing check.
-    decision["action"] = "review"
-    upsert_comment(number, render(decision, "every check passed; Claude reviews it and merges it if the review is clean"
+    # Every check is green. It merges only if no reviewer has left comments on it;
+    # otherwise Claude reads them first. Claude's hourly review reads every merge after.
+    comments_left = review_comments(number)
+    if comments_left:
+        decision["action"] = "review"
+        upsert_comment(number, render(decision, f"not merged: {comments_left}, so Claude reads them first"))
+        set_label(number, "review")
+        set_status(head, "review")
+        return 0
+    set_status(head, "merged")
+    api("POST", f"pulls/{number}/reviews", {"commit_id": head, "event": "APPROVE",
+                                           "body": "Approved by the automatic review."}, ok=(200, 422))
+    status, result = api("PUT", f"pulls/{number}/merge", {"sha": head, "merge_method": "squash"})
+    if status != 200:
+        decision["action"] = "owner"
+        upsert_comment(number, render(decision, f"GitHub refused the merge ({status}): "
+                                                f"{(result or {}).get('message', '')[:150]}"))
+        set_label(number, "owner")
+        set_status(head, "stopped")
+        return 0
+    # A merge made with the Actions token starts no other workflow, so start the deploy.
+    api("POST", "actions/workflows/hugo.yml/dispatches", {"ref": pr["base"]["ref"]})
+    upsert_comment(number, render(decision, "merged, and the site deploy was started"
                                   + (f" ({gemini_note})" if gemini_note else "")))
-    set_label(number, "review")
-    set_status(head, "review")
     return 0
 
 

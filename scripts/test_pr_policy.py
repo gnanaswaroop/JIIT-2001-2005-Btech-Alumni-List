@@ -116,10 +116,10 @@ class ProtectedPathsGoToTheOwner(unittest.TestCase):
         self.assertEqual(action, "owner")
 
 
-class ClaudeReviewsBeforeMerge(unittest.TestCase):
+class MergeOnGreenWithoutReviewComments(unittest.TestCase):
     HEAD = "h" * 40
 
-    def run_act(self, checks):
+    def run_act(self, checks, reviews=(), inline=()):
         decision = {"number": 7, "head_sha": self.HEAD, "author_id": 1, "tier": "unknown", "category": "data",
                     "action": "merge", "reasons": ["data only"], "rows": {}, "check_pr": [],
                     "text_hash": pr_bot.text_hash("t", "b"), "coderabbit": False, "gemini": False}
@@ -130,6 +130,10 @@ class ClaudeReviewsBeforeMerge(unittest.TestCase):
             if path == "pulls/7":
                 return 200, {"state": "open", "title": "t", "body": "b", "head": {"sha": self.HEAD}, "user": {"id": 1},
                              "base": {"ref": "main", "repo": {"default_branch": "main"}}}
+            if path.startswith("pulls/7/reviews"):
+                return 200, list(reviews)
+            if path.startswith("pulls/7/comments"):
+                return 200, list(inline)
             return 200, []
         env = {"DECISION": __import__("base64").b64encode(json.dumps(decision).encode()).decode(), "GEMINI_REVIEW": ""}
         with mock.patch.object(pr_bot, "api", api), mock.patch.dict(os.environ, env), \
@@ -137,16 +141,30 @@ class ClaudeReviewsBeforeMerge(unittest.TestCase):
             pr_bot.act()
         return calls
 
-    def test_green_checks_hand_it_to_claude_and_never_merge(self):
-        calls = self.run_act(("green", ""))
-        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
-        self.assertFalse(any(b and b.get("event") == "APPROVE" for _, _, b in calls))
+    def merged(self, calls):
+        return any(m == "PUT" and p == "pulls/7/merge" for m, p, _ in calls)
+
+    def test_green_with_no_review_comments_merges(self):
+        self.assertTrue(self.merged(self.run_act(("green", ""))))
+
+    def test_a_review_asking_for_changes_holds_it(self):
+        calls = self.run_act(("green", ""), reviews=[{"user": {"login": "coderabbitai[bot]"}, "state": "CHANGES_REQUESTED"}])
+        self.assertFalse(self.merged(calls))
         self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-review"]} for _, p, b in calls))
-        self.assertTrue(any(p.startswith("statuses/") and b["state"] == "success" for _, p, b in calls if b))
+
+    def test_an_inline_comment_or_a_commented_review_holds_it(self):
+        self.assertFalse(self.merged(self.run_act(("green", ""), inline=[{"user": {"login": "someone"}}])))
+        self.assertFalse(self.merged(self.run_act(("green", ""), reviews=[
+            {"user": {"login": "someone"}, "state": "COMMENTED", "body": "Is this the right photo?"}])))
+
+    def test_an_approval_or_the_workflows_own_review_does_not_hold_it(self):
+        self.assertTrue(self.merged(self.run_act(("green", ""), reviews=[
+            {"user": {"login": "someone"}, "state": "APPROVED", "body": ""},
+            {"user": {"login": "github-actions[bot]"}, "state": "COMMENTED", "body": "x"}])))
 
     def test_red_checks_go_to_the_owner(self):
         calls = self.run_act(("red", "e2e ended failure"))
-        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
+        self.assertFalse(self.merged(calls))
         self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-owner"]} for _, p, b in calls))
 
 
