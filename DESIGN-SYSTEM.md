@@ -36,7 +36,7 @@ Apple wins every question of usability and accessibility: target sizes, contrast
 | Motion | 120ms for a press, 160ms for an overlay, and nothing at all under `prefers-reduced-motion: reduce` |
 | Focus ring | 2px solid accent, 2px offset, 2px inset inside menus |
 | Control height | 44px minimum; 48px for full-width menu rows |
-| Smallest text | 12px; 11px only on the map's pin labels |
+| Smallest text | 12px |
 | Text contrast | 4.5:1 for text up to 17px, 3:1 above it |
 | Reflow | no horizontal scrolling at 320px, and no fixed widths that assume more |
 
