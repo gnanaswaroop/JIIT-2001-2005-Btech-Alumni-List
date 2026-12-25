@@ -12400,6 +12400,9 @@
     "id": "91q33urpuh",
     "name": "Piyusha Sachdeva",
     "name_note": "",
+    "also_known_as": [
+      "Piyusha Kapoor"
+    ],
     "name_inferred": false,
     "role": "Senior Manager, Professional Services",
     "company": "Medallia",
@@ -12407,14 +12410,14 @@
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "profile",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/piyusach/",
     "photo_url": "",
     "photo_source": "profile-link",
     "lat": 37.3541,
     "lng": -121.9552,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "The year line here comes from a mirror listing of their LinkedIn profile, not from a profile page I could open: no LinkedIn profile link was found for them. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
+    "no_profile": false,
+    "caveat": "The year line here comes from a mirror listing of their LinkedIn profile, not from a profile page I could open. The profile link on the row was supplied later and has not been opened. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
     "sources": [
       {
         "label": "Alumnius listing",
@@ -12499,7 +12502,7 @@
   "updated_at": "2026-12-21T19:54:04+05:30",
   "status": "unverified",
   "status_label": "Not verified",
-  "last_source": ""
+  "last_source": "osint"
  },
   {
     "id": "9yu9e5zip7",
@@ -19614,9 +19617,9 @@
       }
     ],
   "updated_at": "2026-12-23T11:10:01+05:30",
-  "status": "verified",
-  "status_label": "Verified",
-  "last_source": ""
+  "status": "unverified",
+  "status_label": "Not verified",
+  "last_source": "osint"
  },
   {
     "id": "x0zmvhnh0d",
@@ -19803,9 +19806,9 @@
       }
     ],
   "updated_at": "2026-12-23T17:08:33+05:30",
-  "status": "verified",
-  "status_label": "Verified",
-  "last_source": "LinkedIn profile"
+  "status": "unverified",
+  "status_label": "Not verified",
+  "last_source": "osint"
  },
   {
     "id": "322zbdjqwu",
@@ -19982,21 +19985,21 @@
     "name": "Vineet Bhardwaj",
     "name_note": "JIIT's own alumni network records them as B.Tech at Jaypee Institute of Information Technology, Noida, 2001 - 2005.",
     "name_inferred": false,
-    "role": "Associate Business Consultant",
-    "company": "Mastek",
+    "role": "BA Manager",
+    "company": "EY",
     "location": "New Delhi, India",
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
     "branch_label": "Computer Science",
     "branch_group": "Computer Science",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/vineetbhardwaj-ba",
     "photo_url": "",
     "photo_source": "profile-link",
     "lat": 28.6139,
     "lng": 77.209,
     "region_pin": false,
-    "no_profile": true,
+    "no_profile": false,
     "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
     "sources": [
       {
@@ -20033,7 +20036,7 @@
   "updated_at": "2026-12-22T15:00:53+05:30",
   "status": "unverified",
   "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "last_source": "osint"
  },
   {
     "id": "u2803d2sqx",
