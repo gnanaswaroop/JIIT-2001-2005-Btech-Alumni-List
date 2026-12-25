@@ -29,6 +29,9 @@ jobs:
         run: |
           wget -O "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+      - name: Install Pillow
+        # The thumbnail script and its tests need it; the runner image does not ship it.
+        run: python3 -m pip install --quiet pillow==13.0.0
       - name: Run the script tests
         # Every scripts/test_*.py, standard library only. Read-only token, no secrets.
         run: |
@@ -37,6 +40,8 @@ jobs:
             python3 -I "$t"
             echo "::endgroup::"
           done
+      - name: Generate row thumbnails
+        run: python3 scripts/make_thumbs.py
       - name: Build with Hugo
         run: hugo --minify --baseURL "$BASE_URL"
       - name: Check internal links in the built site

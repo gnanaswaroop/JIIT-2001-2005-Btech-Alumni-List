@@ -25,7 +25,7 @@ module.exports = defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: `hugo --quiet --minify -b ${BASE}/ -d .e2e-site && node tests/e2e/serve.js .e2e-site ${PORT}`,
+    command: `python3 scripts/make_thumbs.py && hugo --quiet --minify -b ${BASE}/ -d .e2e-site && node tests/e2e/serve.js .e2e-site ${PORT}`,
     url: BASE,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
