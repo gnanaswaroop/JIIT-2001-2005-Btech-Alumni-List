@@ -15011,15 +15011,19 @@
     "branch": "Electronics and Communication",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
-    "photo_url": "",
-    "photo_source": "profile-link",
-    "no_profile": true,
-    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists Birlasoft. No profile or photo is on record; there is no address on the record.",
+    "profile_url": "https://www.linkedin.com/in/ravisolanki",
+    "photo_url": "/photos/1sbs2gdxca.jpg",
+    "photo_source": "licdn",
+    "no_profile": false,
+    "caveat": "Institution-side record: JIIT's own campus placement page for the 2005 batch lists this student under Electronics and Communication as placed with vCustomer. The same page also lists Birlasoft. The profile link was confirmed by the list's owner on 25 December 2026. The photo is the one LinkedIn returns for this profile, read through LinkedViewer on 25 December 2026 and stored in the repository.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/ravisolanki"
       }
     ],
     "branch_label": "Electronics and Communication",
@@ -15127,9 +15131,9 @@
       }
     ],
   "updated_at": "2026-12-21T11:20:24+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "2jz7tavk2i",
