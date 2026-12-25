@@ -12417,7 +12417,7 @@
     "lng": -121.9552,
     "region_pin": false,
     "no_profile": false,
-    "caveat": "The year line here comes from a mirror listing of their LinkedIn profile, not from a profile page I could open. The profile link on the row was supplied later and has not been opened. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
+    "caveat": "The year line here comes from a mirror listing of their LinkedIn profile, not from a profile page I could open. The profile link on the row was supplied later and was confirmed as theirs by a classmate on 25 December 2026. The mirror records Jaypee University of Information Technology, 2001-2005, B.Tech Computer Science, UnitedHealth Group in Santa Clara, and InterraIT before that.",
     "sources": [
       {
         "label": "Alumnius listing",
@@ -12753,8 +12753,8 @@
     "lat": 39.8283,
     "lng": -98.5795,
     "region_pin": true,
-    "no_profile": true,
-    "caveat": "JIIT states this degree and role itself, on its alumni page and on its Computer Science department page, rather than a profile they filled in. No LinkedIn profile or photo is on record, so this row shows initials and links to the institute's pages instead.",
+    "no_profile": false,
+    "caveat": "JIIT states this degree and role itself, on its alumni page and on its Computer Science department page, rather than a profile they filled in. The LinkedIn profile on the row was confirmed as theirs by a classmate on 25 December 2026. No photo is on record, so this row shows initials.",
     "sources": [
       {
         "label": "JIIT alumni page",
@@ -14505,8 +14505,8 @@
     "lat": 12.9629,
     "lng": 77.5775,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication.",
+    "no_profile": false,
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Electronics and Communication. The LinkedIn profile on the row was confirmed as theirs by a classmate on 25 December 2026.",
     "sources": [
       {
         "label": "JIIT alumni network card",
@@ -20000,7 +20000,7 @@
     "lng": 77.209,
     "region_pin": false,
     "no_profile": false,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science.",
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Computer Science. The LinkedIn profile on the row was confirmed as theirs by a classmate on 25 December 2026.",
     "sources": [
       {
         "label": "JIIT alumni network card",
