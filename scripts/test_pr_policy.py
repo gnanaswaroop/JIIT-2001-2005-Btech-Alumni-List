@@ -116,52 +116,13 @@ class ProtectedPathsGoToTheOwner(unittest.TestCase):
         self.assertEqual(action, "owner")
 
 
-class CodeRabbitGate(unittest.TestCase):
+class ClaudeReviewsBeforeMerge(unittest.TestCase):
     HEAD = "h" * 40
 
-    def fake(self, reviews=(), comments=()):
-        def api(method, path, body=None, ok=None):
-            if path.startswith("pulls/7/reviews"):
-                return 200, list(reviews)
-            if path.startswith("issues/7/comments"):
-                return 200, list(comments)
-            return 200, []
-        return api
-
-    def state(self, **kw):
-        with mock.patch.object(pr_bot, "api", self.fake(**kw)):
-            return pr_bot.coderabbit_state(7, self.HEAD, "2026-12-25T00:00:00Z")[0]
-
-    def review(self, body, commit=None, login="coderabbitai[bot]"):
-        return {"user": {"login": login}, "commit_id": commit or self.HEAD, "body": body}
-
-    def test_no_review_yet_waits(self):
-        self.assertEqual(self.state(), "wait")
-
-    def test_a_clean_review_of_this_commit_passes(self):
-        self.assertEqual(self.state(reviews=[self.review("Actionable comments posted: 0")]), "green")
-        self.assertEqual(self.state(reviews=[self.review("Looks good")]), "green")
-
-    def test_actionable_comments_stop_the_merge(self):
-        self.assertEqual(self.state(reviews=[self.review("**Actionable comments posted: 2**")]), "red")
-
-    def test_a_review_of_an_older_commit_or_by_someone_else_does_not_count(self):
-        self.assertEqual(self.state(reviews=[self.review("ok", commit="o" * 40)]), "wait")
-        self.assertEqual(self.state(reviews=[self.review("Actionable comments posted: 0", login="mallory")]), "wait")
-
-    def test_a_rate_limit_notice_hands_the_review_to_claude(self):
-        notice = {"user": {"login": "coderabbitai[bot]"}, "updated_at": "2026-12-25T01:00:00Z",
-                  "body": "Rate limit exceeded, please wait"}
-        self.assertEqual(self.state(comments=[notice]), "unavailable")
-        old = dict(notice, updated_at="2026-12-24T01:00:00Z")
-        self.assertEqual(self.state(comments=[old]), "wait")
-        forged = dict(notice, user={"login": "mallory"})
-        self.assertEqual(self.state(comments=[forged]), "wait")
-
-    def run_act(self, review_state):
+    def run_act(self, checks):
         decision = {"number": 7, "head_sha": self.HEAD, "author_id": 1, "tier": "unknown", "category": "data",
                     "action": "merge", "reasons": ["data only"], "rows": {}, "check_pr": [],
-                    "text_hash": pr_bot.text_hash("t", "b"), "coderabbit": True, "gemini": False}
+                    "text_hash": pr_bot.text_hash("t", "b"), "coderabbit": False, "gemini": False}
         calls = []
 
         def api(method, path, body=None, ok=None):
@@ -172,27 +133,21 @@ class CodeRabbitGate(unittest.TestCase):
             return 200, []
         env = {"DECISION": __import__("base64").b64encode(json.dumps(decision).encode()).decode(), "GEMINI_REVIEW": ""}
         with mock.patch.object(pr_bot, "api", api), mock.patch.dict(os.environ, env), \
-                mock.patch.object(pr_bot, "check_state", lambda *a: ("green", "")), \
-                mock.patch.object(pr_bot, "coderabbit_state", lambda *a: review_state):
+                mock.patch.object(pr_bot, "check_state", lambda *a: checks), mock.patch.object(pr_bot.time, "sleep"):
             pr_bot.act()
         return calls
 
-    def test_no_code_review_means_no_merge(self):
-        calls = self.run_act(("unavailable", "CodeRabbit is rate limited"))
-        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
-        self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-review"]} for _, p, b in calls))
-
-    def test_findings_from_the_code_review_stop_the_merge(self):
-        calls = self.run_act(("red", "CodeRabbit posted 1 actionable comment(s)"))
-        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
-
-    def test_a_clean_code_review_lets_it_merge(self):
+    def test_green_checks_hand_it_to_claude_and_never_merge(self):
         calls = self.run_act(("green", ""))
-        self.assertTrue(any(m == "PUT" and p == "pulls/7/merge" for m, p, _ in calls))
+        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
+        self.assertFalse(any(b and b.get("event") == "APPROVE" for _, _, b in calls))
+        self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-review"]} for _, p, b in calls))
+        self.assertTrue(any(p.startswith("statuses/") and b["state"] == "success" for _, p, b in calls if b))
 
-    def test_every_mergeable_pull_request_asks_coderabbit(self):
-        self.assertTrue(pr_bot.wants_coderabbit(policy("code", code_files=["scripts/x.py"])))
-        self.assertFalse(pr_bot.wants_coderabbit(policy()))  # data is asked through the merge rule
+    def test_red_checks_go_to_the_owner(self):
+        calls = self.run_act(("red", "e2e ended failure"))
+        self.assertFalse(any(m == "PUT" and "merge" in p for m, p, _ in calls))
+        self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-owner"]} for _, p, b in calls))
 
 
 class AgentAddresses(unittest.TestCase):

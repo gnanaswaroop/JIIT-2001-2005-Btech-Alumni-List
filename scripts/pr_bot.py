@@ -143,35 +143,6 @@ def gemini_state(number, head):
     return "green", "", True
 
 
-CODERABBIT_BOT = "coderabbitai[bot]"
-CODERABBIT_WAIT = 20 * 60
-ACTIONABLE = re.compile(r"(?i)actionable comments posted:\s*(\d+)")
-RATE_LIMITED = re.compile(r"(?i)rate limit")
-
-
-def coderabbit_state(number, head, since):
-    """('wait'|'green'|'red'|'unavailable', detail) for CodeRabbit's review of this commit.
-
-    Only reviews and comments that GitHub says the CodeRabbit app wrote are read, and
-    only for its count of actionable comments or its rate-limit notice.
-    """
-    _, reviews = api("GET", f"pulls/{number}/reviews?per_page=100")
-    on_head = [r for r in reviews or [] if (r.get("user") or {}).get("login") == CODERABBIT_BOT
-               and r.get("commit_id") == head]
-    for review in on_head:
-        found = ACTIONABLE.search(review.get("body") or "")
-        if found and int(found.group(1)) > 0:
-            return "red", f"CodeRabbit posted {found.group(1)} actionable comment(s)"
-    if on_head:
-        return "green", ""
-    _, comments = api("GET", f"issues/{number}/comments?per_page=100")
-    for c in comments or []:
-        if ((c.get("user") or {}).get("login") == CODERABBIT_BOT and (c.get("updated_at") or "") >= since
-                and RATE_LIMITED.search(c.get("body") or "")):
-            return "unavailable", "CodeRabbit is rate limited"
-    return "wait", "CodeRabbit's review of this commit"
-
-
 def text_hash(title, body):
     return hashlib.sha256(json.dumps([title, body]).encode()).hexdigest()
 
@@ -220,9 +191,8 @@ def assess():
         "category": policy["category"], "action": action, "reasons": reasons,
         "rows": policy.get("rows", {}),
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
-        # Every pull request that may merge on its own is reviewed by CodeRabbit first,
-        # and the riskiest changes that go to the owner are reviewed by it as well.
-        "coderabbit": (wants_coderabbit(policy) or action == "merge") and pattern_ok and not pr.get("draft"),
+        # CodeRabbit, on a free plan, is asked as a second opinion on the riskiest changes.
+        "coderabbit": wants_coderabbit(policy) and pattern_ok and not pr.get("draft"),
         "gemini": wants_gemini(policy) and not pr.get("draft"),
     }
     encoded = base64.b64encode(json.dumps(decision, ensure_ascii=False).encode()).decode()
@@ -271,7 +241,7 @@ def render(decision, outcome=""):
     action = decision["action"]
     head = {"merge": "Allowed to merge automatically", "owner": "Waiting for the owner",
             "changes": "Changes needed before this can merge", "blocked": "Blocked",
-            "skip": "Not reviewed yet", "review": "Waiting for a code review"}[action]
+            "skip": "Not reviewed yet", "review": "Checks passed: waiting for Claude's review"}[action]
     state = json.dumps({"head_sha": decision["head_sha"], "action": action, "category": decision["category"],
                         "tier": decision["tier"]})
     lines = [MARKER, f"<!-- pr-review-state {state} -->", f"### Automatic review: {head}", ""]
@@ -315,8 +285,8 @@ def set_label(number, action):
 STATUS_CONTEXT = "pr-review"
 
 
-STATUS_TEXT = {"merge": ("pending", "Waiting for CI and a code review before merging"),
-               "review": ("pending", "Waiting for Claude's code review"),
+STATUS_TEXT = {"merge": ("pending", "Waiting for CI before Claude's review"),
+               "review": ("success", "Checks passed; Claude reviews before merging"),
                "merged": ("success", "Allowed to merge"),
                "owner": ("success", "Waiting for the owner"),
                "changes": ("failure", "Changes needed"),
@@ -379,10 +349,8 @@ def act():
         api("POST", f"pulls/{number}/requested_reviewers", {"reviewers": [OWNER_LOGIN]}, ok=(201, 422))
     asked = lambda text: any(text in (c.get("body") or "") for c in comments or [])
     head = decision["head_sha"]
-    # A pull request that may merge on its own is asked again for each new commit,
-    # because its merge waits for a review of that commit.
-    if decision.get("coderabbit") and (not asked("@coderabbitai review") or (
-            action == "merge" and coderabbit_state(number, head, "9999")[0] == "wait")):
+    # CodeRabbit is asked as a second opinion; its review does not gate the merge.
+    if decision.get("coderabbit") and not asked("@coderabbitai review"):
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
     # Gemini Code Assist reviews every pull request once its app is installed and the
     # repository variable GEMINI_REVIEW is on. The app reviews a new pull request by
@@ -399,17 +367,9 @@ def act():
     # The gate: every CI check green and, with Gemini on, its review of this commit
     # in with nothing marked high or critical.
     started, deadline = time.time(), time.time() + WAIT_SECONDS
-    since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started - 120))
-    gemini_note, green_at = "", None
+    gemini_note = ""
     while True:
         state, detail = check_state(head, env.get("GITHUB_RUN_ID", ""))
-        if state == "green":
-            # Every automatic merge waits for a code review of this commit: CodeRabbit's,
-            # or, when it is rate limited or silent, Claude's review outside GitHub.
-            green_at = green_at or time.time()
-            state, detail = coderabbit_state(number, head, since)
-            if state == "wait" and (time.time() - green_at > CODERABBIT_WAIT or time.time() > deadline):
-                state, detail = "unavailable", "CodeRabbit did not review within 20 minutes"
         if state == "green" and gemini_on:
             state, detail, reviewed_before = gemini_state(number, head)
             # Give the app five minutes to review on its own before asking it.
@@ -431,13 +391,6 @@ def act():
     _, now = api("GET", f"pulls/{number}")
     if now and text_hash(now.get("title") or "", now.get("body") or "") != decision["text_hash"]:
         state, detail = "red", "the title or description changed after the check; push a commit to check it again"
-    if state == "unavailable":
-        decision["action"] = "review"
-        upsert_comment(number, render(decision, f"not merged yet: {detail}, so Claude reviews it "
-                                                "and merges it if the review is clean"))
-        set_label(number, "review")
-        set_status(head, "review")
-        return 0
     if state != "green":
         why = f"not merged: {detail}" if state == "red" else f"not merged: still waiting for {detail}"
         decision["action"] = "owner"
@@ -445,21 +398,13 @@ def act():
         set_label(number, "owner")
         set_status(head, "stopped")
         return 0
-    set_status(head, "merged")
-    api("POST", f"pulls/{number}/reviews", {"commit_id": head, "event": "APPROVE",
-                                           "body": "Approved by the automatic review."}, ok=(200, 422))
-    status, result = api("PUT", f"pulls/{number}/merge", {"sha": head, "merge_method": "squash"})
-    if status != 200:
-        decision["action"] = "owner"
-        upsert_comment(number, render(decision, f"GitHub refused the merge ({status}): "
-                                                f"{(result or {}).get('message', '')[:150]}"))
-        set_label(number, "owner")
-        set_status(head, "stopped")
-        return 0
-    # A merge made with the Actions token starts no other workflow, so start the deploy.
-    api("POST", "actions/workflows/hugo.yml/dispatches", {"ref": pr["base"]["ref"]})
-    upsert_comment(number, render(decision, "merged, and the site deploy was started"
+    # Every check is green. Claude reviews the pull request itself before anything
+    # merges: the bot never merges, it hands the pull request over with a passing check.
+    decision["action"] = "review"
+    upsert_comment(number, render(decision, "every check passed; Claude reviews it and merges it if the review is clean"
                                   + (f" ({gemini_note})" if gemini_note else "")))
+    set_label(number, "review")
+    set_status(head, "review")
     return 0
 
 
