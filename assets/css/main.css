@@ -123,7 +123,7 @@
     --rust: #e08a70;
     --land-img: url({{ .dark }});
     --map-water: #0e1511;
-    --warn-border: #7a6435;
+    --warn-border: #876f3c;
     --warn-bg: #2b2415;
     --warn-ink: #e0c68a;
     --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.55);
@@ -158,7 +158,7 @@
     --rust: #e08a70;
     --land-img: url({{ .dark }});
     --map-water: #0e1511;
-    --warn-border: #7a6435;
+    --warn-border: #876f3c;
     --warn-bg: #2b2415;
     --warn-ink: #e0c68a;
     --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.55);
@@ -334,7 +334,7 @@ html:not(.js) .no-js-note { display: block; }
 .map-found-name { display: block; font-weight: 600; }
 .map-found-place { display: block; color: var(--ink-3); }
 /* A pin's own name, once the map is deep enough for the pins to have separated. */
-.map-pin-label { position: absolute; left: 50%; top: calc(100% - var(--sp-8)); transform: translateX(-50%); padding: 1px var(--sp-4); font-size: 11px; line-height: 1.35; white-space: nowrap; color: var(--ink); background: var(--page); border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--hairline); pointer-events: none; }
+.map-pin-label { position: absolute; left: 50%; top: calc(100% - var(--sp-8)); transform: translateX(-50%); padding: 1px var(--sp-4); font-size: var(--fs-caption); line-height: 1.35; white-space: nowrap; color: var(--ink); background: var(--page); border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--hairline); pointer-events: none; }
 /* The person picked from the list keeps a rust ring while their pin is centred. */
 /* An open pin card takes the list's place, so neither covers the other. */
 .map-block:has(.map-card:not([hidden])) .map-found { display: none; }
@@ -350,10 +350,10 @@ html:not(.js) .no-js-note { display: block; }
   .map-block.is-full .map-find input { height: 36px; font-size: 16px; }
 }
 .map-zoom { position: absolute; right: var(--sp-8); bottom: var(--sp-8); display: flex; gap: var(--sp-4); }
-.map-zoom button { min-width: 32px; height: 32px; padding: 0 var(--sp-8); font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
+.map-zoom button { min-width: var(--target-min); height: var(--target-min); padding: 0 var(--sp-8); font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
 .map-zoom button:disabled { color: var(--ink-3); cursor: default; }
 /* Full screen: the map takes the viewport, the page behind it stays put. */
-.map-full-toggle { position: absolute; right: var(--sp-8); top: var(--sp-8); z-index: 6; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
+.map-full-toggle { position: absolute; right: var(--sp-8); top: var(--sp-8); z-index: 6; width: var(--target-min); height: var(--target-min); display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--ink); background: var(--page); border: 1px solid var(--control-line); border-radius: var(--r-md); cursor: pointer; }
 .map-full-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .map-full-toggle svg { display: block; }
 .map-full-toggle .icon-close { display: none; }
@@ -586,6 +586,10 @@ html.map-full-open .split-map { position: static; }
 /* The image fills its tile exactly: it was 34px inside a 30px button on a phone,
    so it spilled past the circle and the face sat low and right of centre. */
 .row-avatar .photo-button > img.avatar { display: block; border-radius: inherit; object-fit: cover; object-position: 50% 50%; }
+/* The tile keeps the size it is drawn. The tap target around it reaches the
+   44px floor, the same way the map pin's does: it grows into the 8px column gap
+   beside the tile, so it stops short of the name it sits next to. */
+.row-avatar .photo-button::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--target-min); height: var(--target-min); transform: translate(-50%, -50%); border-radius: var(--r-md); }
 .person-head .photo-button::before { font-size: var(--fs-body); }
 /* The hero is a tile, so its button, its placeholder and its focus ring are too. */
 .person-head .photo-button { border-radius: var(--profile-photo-radius); }
@@ -1102,7 +1106,7 @@ button.events-day:is(:active, .is-touch-pressed):not([aria-pressed="true"]) { bo
 body.home { min-height: 100vh; display: flex; flex-direction: column; }
 body.home main.wrap { flex: 1 0 auto; }
 @media (min-width: 1024px) {
-  body.home main.wrap { padding-top: 18px; }
+  body.home main.wrap { padding-top: var(--sp-16); }
   body.home .hero { margin-top: 0; }
   body.home .section-head { margin-top: 24px; margin-bottom: 12px; }
   body.home .tile { margin-bottom: 8px; }
@@ -1111,7 +1115,7 @@ body.home main.wrap { flex: 1 0 auto; }
 }
 @media (min-width: 1024px) and (max-height: 820px) {
   body.home .section-head { margin-top: 16px; }
-  body.home .tile { padding-top: 18px; padding-bottom: 18px; }
+  body.home .tile { padding-top: var(--sp-16); padding-bottom: var(--sp-16); }
   body.home .notice { padding-top: 12px; padding-bottom: 12px; }
   body.home .site-footer { margin-top: 12px; }
 }
