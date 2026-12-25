@@ -116,6 +116,58 @@ class ProtectedPathsGoToTheOwner(unittest.TestCase):
         self.assertEqual(action, "owner")
 
 
+class MergeOnGreenWithoutReviewComments(unittest.TestCase):
+    HEAD = "h" * 40
+
+    def run_act(self, checks, reviews=(), inline=()):
+        decision = {"number": 7, "head_sha": self.HEAD, "author_id": 1, "tier": "unknown", "category": "data",
+                    "action": "merge", "reasons": ["data only"], "rows": {}, "check_pr": [],
+                    "text_hash": pr_bot.text_hash("t", "b"), "coderabbit": False, "gemini": False}
+        calls = []
+
+        def api(method, path, body=None, ok=None):
+            calls.append((method, path, body))
+            if path == "pulls/7":
+                return 200, {"state": "open", "title": "t", "body": "b", "head": {"sha": self.HEAD}, "user": {"id": 1},
+                             "base": {"ref": "main", "repo": {"default_branch": "main"}}}
+            if path.startswith("pulls/7/reviews"):
+                return 200, list(reviews)
+            if path.startswith("pulls/7/comments"):
+                return 200, list(inline)
+            return 200, []
+        env = {"DECISION": __import__("base64").b64encode(json.dumps(decision).encode()).decode(), "GEMINI_REVIEW": ""}
+        with mock.patch.object(pr_bot, "api", api), mock.patch.dict(os.environ, env), \
+                mock.patch.object(pr_bot, "check_state", lambda *a: checks), mock.patch.object(pr_bot.time, "sleep"):
+            pr_bot.act()
+        return calls
+
+    def merged(self, calls):
+        return any(m == "PUT" and p == "pulls/7/merge" for m, p, _ in calls)
+
+    def test_green_with_no_review_comments_merges(self):
+        self.assertTrue(self.merged(self.run_act(("green", ""))))
+
+    def test_a_review_asking_for_changes_holds_it(self):
+        calls = self.run_act(("green", ""), reviews=[{"user": {"login": "coderabbitai[bot]"}, "state": "CHANGES_REQUESTED"}])
+        self.assertFalse(self.merged(calls))
+        self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-review"]} for _, p, b in calls))
+
+    def test_an_inline_comment_or_a_commented_review_holds_it(self):
+        self.assertFalse(self.merged(self.run_act(("green", ""), inline=[{"user": {"login": "someone"}}])))
+        self.assertFalse(self.merged(self.run_act(("green", ""), reviews=[
+            {"user": {"login": "someone"}, "state": "COMMENTED", "body": "Is this the right photo?"}])))
+
+    def test_an_approval_or_the_workflows_own_review_does_not_hold_it(self):
+        self.assertTrue(self.merged(self.run_act(("green", ""), reviews=[
+            {"user": {"login": "someone"}, "state": "APPROVED", "body": ""},
+            {"user": {"login": "github-actions[bot]"}, "state": "COMMENTED", "body": "x"}])))
+
+    def test_red_checks_go_to_the_owner(self):
+        calls = self.run_act(("red", "e2e ended failure"))
+        self.assertFalse(self.merged(calls))
+        self.assertTrue(any(p == "issues/7/labels" and b == {"labels": ["needs-owner"]} for _, p, b in calls))
+
+
 class AgentAddresses(unittest.TestCase):
     def test_the_agents_inboxes_are_not_flagged_but_other_addresses_are(self):
         import check_pr
@@ -200,13 +252,43 @@ class Classify(unittest.TestCase):
         repo.git("mv", PEOPLE, "data/campuses/noida/2005/btech/people.json")
         self.assertEqual(repo.classify()["category"], "code")
 
-    def test_new_photo_is_data_but_a_replaced_photo_is_code(self):
+    def test_new_and_replaced_photos_are_data(self):
         repo = Repo([row("aaaaaa1111")])
         repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
         self.assertEqual(repo.classify()["category"], "data")
         repo.base = repo.git("rev-parse", "HEAD").strip()
         repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\x00\xd9")
-        self.assertEqual(repo.classify()["category"], "code")
+        result = repo.classify()
+        self.assertEqual(result["category"], "data")
+        self.assertEqual(result["problems"], [])
+
+    def _with_photo(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
+        repo.base = repo.commit("photo")
+        return repo
+
+    def test_a_deleted_photo_is_data_for_the_agent_once_no_row_shows_it(self):
+        repo = self._with_photo()
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("known")
+        self.assertEqual(result["category"], "data")
+        self.assertEqual(result["problems"], [])
+
+    def test_an_unknown_account_cannot_delete_a_photo(self):
+        repo = self._with_photo()
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("unknown")
+        self.assertEqual(result["category"], "data")
+        self.assertTrue(any("deletes 1 row photos" in p for p in result["problems"]))
+
+    def test_deleting_a_photo_a_row_still_shows_is_a_problem(self):
+        repo = Repo([row("aaaaaa1111", photo_url="/photos/aaaaaa1111.jpg")])
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
+        repo.base = repo.commit("photo")
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("known")
+        self.assertTrue(any("still shows this photo" in p for p in result["problems"]))
 
     def test_missing_linkedin_is_a_problem_for_others_not_the_owner(self):
         repo = Repo([row("aaaaaa1111")])

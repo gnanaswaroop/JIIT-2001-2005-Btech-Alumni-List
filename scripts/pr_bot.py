@@ -40,7 +40,8 @@ import pr_policy  # noqa: E402
 
 OWNER_LOGIN = "gnanaswaroop"
 MARKER = "<!-- pr-review-bot -->"
-LABELS = {"merge": "auto-merge", "owner": "needs-owner", "changes": "changes-requested", "blocked": "blocked"}
+LABELS = {"merge": "auto-merge", "owner": "needs-owner", "changes": "changes-requested", "blocked": "blocked",
+          "review": "needs-review"}
 REQUIRED_CHECKS = {"build-and-check-links", "e2e", "analyze"}
 OWN_CHECK_PREFIX = "pr-review"
 FINE = {"success", "neutral", "skipped"}
@@ -142,6 +143,23 @@ def gemini_state(number, head):
     return "green", "", True
 
 
+def review_comments(number):
+    """'' when no reviewer has left comments, or a short description of what they left.
+
+    Reviews and inline comments by any account count, apart from this workflow's own.
+    Only their count and state are read, never their text.
+    """
+    _, reviews = api("GET", f"pulls/{number}/reviews?per_page=100")
+    _, inline = api("GET", f"pulls/{number}/comments?per_page=100")
+    mine = lambda item: (item.get("user") or {}).get("login") == "github-actions[bot]"
+    asked = [r for r in reviews or [] if not mine(r) and (r.get("state") == "CHANGES_REQUESTED"
+                                                          or (r.get("state") == "COMMENTED" and (r.get("body") or "").strip()))]
+    notes = [c for c in inline or [] if not mine(c)]
+    if not asked and not notes:
+        return ""
+    return f"{len(asked) + len(notes)} review comment(s) left on it"
+
+
 def text_hash(title, body):
     return hashlib.sha256(json.dumps([title, body]).encode()).hexdigest()
 
@@ -190,8 +208,7 @@ def assess():
         "category": policy["category"], "action": action, "reasons": reasons,
         "rows": policy.get("rows", {}),
         "check_pr": [line for line in check.stdout.splitlines() if line.startswith("::")][:40],
-        # Gemini Code Assist reviews every pull request. CodeRabbit, on a free plan that
-        # limits how often it reviews, is asked as well only for the riskiest changes.
+        # CodeRabbit, on a free plan, is asked as a second opinion on the riskiest changes.
         "coderabbit": wants_coderabbit(policy) and pattern_ok and not pr.get("draft"),
         "gemini": wants_gemini(policy) and not pr.get("draft"),
     }
@@ -241,7 +258,7 @@ def render(decision, outcome=""):
     action = decision["action"]
     head = {"merge": "Allowed to merge automatically", "owner": "Waiting for the owner",
             "changes": "Changes needed before this can merge", "blocked": "Blocked",
-            "skip": "Not reviewed yet"}[action]
+            "skip": "Not reviewed yet", "review": "Checks passed: review comments to read first"}[action]
     state = json.dumps({"head_sha": decision["head_sha"], "action": action, "category": decision["category"],
                         "tier": decision["tier"]})
     lines = [MARKER, f"<!-- pr-review-state {state} -->", f"### Automatic review: {head}", ""]
@@ -285,7 +302,8 @@ def set_label(number, action):
 STATUS_CONTEXT = "pr-review"
 
 
-STATUS_TEXT = {"merge": ("pending", "Waiting for CI and Gemini before merging"),
+STATUS_TEXT = {"merge": ("pending", "Waiting for CI before merging"),
+               "review": ("success", "Checks passed; review comments to read before merging"),
                "merged": ("success", "Allowed to merge"),
                "owner": ("success", "Waiting for the owner"),
                "changes": ("failure", "Changes needed"),
@@ -347,9 +365,10 @@ def act():
     if action == "owner" and decision["tier"] != "owner":
         api("POST", f"pulls/{number}/requested_reviewers", {"reviewers": [OWNER_LOGIN]}, ok=(201, 422))
     asked = lambda text: any(text in (c.get("body") or "") for c in comments or [])
+    head = decision["head_sha"]
+    # CodeRabbit is asked as a second opinion; its review does not gate the merge.
     if decision.get("coderabbit") and not asked("@coderabbitai review"):
         api("POST", f"issues/{number}/comments", {"body": "@coderabbitai review"})
-    head = decision["head_sha"]
     # Gemini Code Assist reviews every pull request once its app is installed and the
     # repository variable GEMINI_REVIEW is on. The app reviews a new pull request by
     # itself, so it is asked only for a later commit it has not reviewed.
@@ -395,6 +414,15 @@ def act():
         upsert_comment(number, render(decision, why))
         set_label(number, "owner")
         set_status(head, "stopped")
+        return 0
+    # Every check is green. It merges only if no reviewer has left comments on it;
+    # otherwise Claude reads them first. Claude's hourly review reads every merge after.
+    comments_left = review_comments(number)
+    if comments_left:
+        decision["action"] = "review"
+        upsert_comment(number, render(decision, f"not merged: {comments_left}, so Claude reads them first"))
+        set_label(number, "review")
+        set_status(head, "review")
         return 0
     set_status(head, "merged")
     api("POST", f"pulls/{number}/reviews", {"commit_id": head, "event": "APPROVE",

@@ -158,7 +158,7 @@ def main():
         changed[0]["photo_url"] = "/photos/abc123.jpg"
         return {"static/photos/abc123.jpg": jpeg(width=200, height=200, padding=400)}
 
-    results.append(case("replaces a photo already on the site", [row("abc123", "/photos/abc123.jpg")], replaced, True,
+    results.append(case("replaces a photo already on the site", [row("abc123", "/photos/abc123.jpg")], replaced, False,
                         {"static/photos/abc123.jpg": jpeg(padding=300)}))
 
     def tiny(changed, repo):
