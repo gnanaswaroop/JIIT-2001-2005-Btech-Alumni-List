@@ -8,7 +8,12 @@ one. The full photo stays where it is for the lightbox and the person page.
 Idempotent: a thumbnail is rewritten only when the full photo is newer, so the
 script can run on every build without touching the tree.
 
+    pip install pillow==13.0.0   # the version the three workflows pin
     python3 scripts/make_thumbs.py
+
+Pillow 13 is the current stable and supports Python 3.11 to 3.15, which covers
+the 3.14 the GitHub runners ship; it dropped Python 3.10, so a machine on 3.10
+needs Pillow 12 to run this.
 """
 import os
 import sys

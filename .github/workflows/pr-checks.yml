@@ -31,7 +31,7 @@ jobs:
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
       - name: Install Pillow
         # The thumbnail script and its tests need it; the runner image does not ship it.
-        run: python3 -m pip install --quiet pillow
+        run: python3 -m pip install --quiet pillow==13.0.0
       - name: Run the script tests
         # Every scripts/test_*.py, standard library only. Read-only token, no secrets.
         run: |

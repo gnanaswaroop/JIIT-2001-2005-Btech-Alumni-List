@@ -39,7 +39,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Install Pillow
         # The site build now generates row thumbnails first.
-        run: python3 -m pip install --quiet pillow
+        run: python3 -m pip install --quiet pillow==13.0.0
       - name: Run the end-to-end tests
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

@@ -40,7 +40,7 @@ jobs:
         # The list draws a photo at 30-34px, so it serves a 96px and a 192px copy
         # instead of the full file. Generated, never committed: see .gitignore.
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow==13.0.0
           python3 scripts/make_thumbs.py
       - name: Build with Hugo
         env:
