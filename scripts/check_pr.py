@@ -272,14 +272,14 @@ def photo_exception(head, binaries, added):
     The owner's rule, set on 23 December 2026: a photo is committed to the site,
     as static/photos/<row id>.<ext>, with that row's photo_url pointing at exactly
     /photos/<same file name>. It must be a complete image of a sane size and under
-    512 KB, and a pull request carries one new photo: a second binary, or a file
-    that replaces a photo already on the site, is refused as before.
+    512 KB, and a pull request carries one photo, new or replacing the row's
+    current one (the owner's rule of 25 December 2026): a second binary is
+    refused as before. Deleting a photo carries no binary and is judged by
+    scripts/pr_policy.py.
     """
     if len(binaries) != 1:
         return set()
     path = binaries[0]
-    if path not in added:
-        return set()
     match = PHOTO_PATH.match(path)
     if not match:
         return set()

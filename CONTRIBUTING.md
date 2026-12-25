@@ -48,11 +48,11 @@ This also applies to the pull request title, description, comments and commit me
 
 ## Row photos
 
-A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Anyone may include it in their pull request, or send the link instead. Remove camera and location metadata first; a photo that carries any is refused. A row whose photo points to an outside address, or to a file that is not in the repository, gets a warning. This is not a general licence to commit binaries.
+A row photo may be committed with the row it belongs to, as `static/photos/<row id>.jpg`, where `<row id>` is that row's `id` field and the row's `photo_url` is `/photos/<row id>.jpg`. Anyone may include it in their pull request, or send the link instead. Remove camera and location metadata first; a photo that carries any is refused. A row whose photo points to an outside address, or to a file that is not in the repository, gets a warning. The same goes for replacing a row's current photo with a better one, under the same name. A photo may also be deleted, once no row points at it any more; only the owner and the owner's coding agent may delete photos. This is not a general licence to commit binaries.
 
 What the check proves about the file, and no more: that it is a complete image by its own structure — a JPEG's segment chain and end marker, a PNG's header and end marker, a GIF's screen descriptor and trailer, or a WebP's canvas — between 64 and 2048 pixels on each side, and under 512 KB. The pixels are not decoded, so a file that passes can still be a poor photograph.
 
-What the exception does not allow, and the check refuses: a second binary in the same pull request; a photo no row points at; a file named after no row; a row pointing somewhere else; a file over the size limit or outside those dimensions; replacing a photo already on the site, which is a change to an existing photo rather than a new row photo; or any other binary, in the pull request or in its commit history.
+What the exception does not allow, and the check refuses: a second binary in the same pull request; a photo no row points at; a file named after no row; a row pointing somewhere else; a file over the size limit or outside those dimensions; or any other binary, in the pull request or in its commit history.
 
 ## Layout, spacing and type
 
@@ -75,7 +75,7 @@ Some reviews are done by AI agents. Do not put instructions meant for them anywh
 
 ## What merges on its own
 
-A pull request that changes only data (people rows, the events list, or one new row photo) and passes every check is merged automatically, usually within minutes. Anything else, such as code, templates, styles, workflows, config or dependencies, is reviewed and merged by the owner by hand. The full rules are in [REVIEW_RULES.md](REVIEW_RULES.md).
+A pull request that changes only data (people rows, the events list, or one row photo added, replaced or deleted) and passes every check is merged automatically, usually within minutes. Anything else, such as code, templates, styles, workflows, config or dependencies, is reviewed and merged by the owner by hand. The full rules are in [REVIEW_RULES.md](REVIEW_RULES.md).
 
 ## Running the browser tests
 

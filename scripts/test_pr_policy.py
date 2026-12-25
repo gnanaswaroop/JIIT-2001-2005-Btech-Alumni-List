@@ -200,13 +200,43 @@ class Classify(unittest.TestCase):
         repo.git("mv", PEOPLE, "data/campuses/noida/2005/btech/people.json")
         self.assertEqual(repo.classify()["category"], "code")
 
-    def test_new_photo_is_data_but_a_replaced_photo_is_code(self):
+    def test_new_and_replaced_photos_are_data(self):
         repo = Repo([row("aaaaaa1111")])
         repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
         self.assertEqual(repo.classify()["category"], "data")
         repo.base = repo.git("rev-parse", "HEAD").strip()
         repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\x00\xd9")
-        self.assertEqual(repo.classify()["category"], "code")
+        result = repo.classify()
+        self.assertEqual(result["category"], "data")
+        self.assertEqual(result["problems"], [])
+
+    def _with_photo(self):
+        repo = Repo([row("aaaaaa1111")])
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
+        repo.base = repo.commit("photo")
+        return repo
+
+    def test_a_deleted_photo_is_data_for_the_agent_once_no_row_shows_it(self):
+        repo = self._with_photo()
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("known")
+        self.assertEqual(result["category"], "data")
+        self.assertEqual(result["problems"], [])
+
+    def test_an_unknown_account_cannot_delete_a_photo(self):
+        repo = self._with_photo()
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("unknown")
+        self.assertEqual(result["category"], "data")
+        self.assertTrue(any("deletes 1 row photos" in p for p in result["problems"]))
+
+    def test_deleting_a_photo_a_row_still_shows_is_a_problem(self):
+        repo = Repo([row("aaaaaa1111", photo_url="/photos/aaaaaa1111.jpg")])
+        repo.write("static/photos/aaaaaa1111.jpg", b"\xff\xd8\xff\xd9")
+        repo.base = repo.commit("photo")
+        repo.git("rm", "-q", "static/photos/aaaaaa1111.jpg")
+        result = repo.classify("known")
+        self.assertTrue(any("still shows this photo" in p for p in result["problems"]))
 
     def test_missing_linkedin_is_a_problem_for_others_not_the_owner(self):
         repo = Repo([row("aaaaaa1111")])

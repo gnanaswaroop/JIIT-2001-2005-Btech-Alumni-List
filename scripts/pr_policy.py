@@ -19,7 +19,8 @@ someone else, an id cannot):
 What it changes:
 
 - data:  only people rows (data/campuses/**/alumni.json), the events list
-         (data/events.json) and new row photos (static/photos/<row id>.<ext>).
+         (data/events.json) and row photos (static/photos/<row id>.<ext>),
+         added, replaced or deleted.
          For anyone but the owner, this is the only kind that can merge
          without the owner.
 - code:  anything else, including scripts, workflows, templates, styles,
@@ -121,7 +122,11 @@ def classify(base, head, who):
     rows = {"added": 0, "changed": 0, "removed": 0}
     summary = []
 
+    deleted_photos = []
     for status, old_mode, new_mode, path in files:
+        if status == "D" and old_mode == "100644" and PHOTO.match(path):
+            deleted_photos.append(path)
+            continue
         if status not in "AM" or new_mode != "100644" or (status == "M" and old_mode != "100644"):
             code.append(path)
             continue
@@ -130,7 +135,7 @@ def classify(base, head, who):
                 code.append(path)
             continue
         photo = PHOTO.match(path)
-        if photo and status == "A":
+        if photo:
             continue
         code.append(path)
 
@@ -185,10 +190,31 @@ def classify(base, head, who):
             problems.append(f"adds or changes {rows['added'] + rows['changed']} rows, more than {ROW_LIMIT[who]}")
         if rows["removed"] and who == "unknown":
             problems.append(f"removes {rows['removed']} existing rows")
+    if deleted_photos:
+        if who == "unknown":
+            problems.append(f"deletes {len(deleted_photos)} row photos")
+        pointed = set(row_photo_urls(head))
+        for path in deleted_photos:
+            if "/photos/" + path.rsplit("/", 1)[-1] in pointed:
+                problems.append(f"{path}: a row still shows this photo; clear its photo_url in the same pull request")
     if not any(rows.values()) and not any(PHOTO.match(p) for _, _, _, p in files):
         notes.append("changes no row")
     return {"category": "data", "code_files": [], "problems": problems, "notes": notes,
             "rows": rows, "row_summary": summary, "base": base}
+
+
+def row_photo_urls(head):
+    """Every photo_url that a people file at HEAD points at."""
+    for path in git("ls-tree", "-r", "--name-only", head, "data/campuses").splitlines():
+        if not PEOPLE.match(path):
+            continue
+        try:
+            rows = load(head, path) or []
+        except ValueError:
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            if isinstance(row, dict) and row.get("photo_url"):
+                yield str(row["photo_url"])
 
 
 def main():
