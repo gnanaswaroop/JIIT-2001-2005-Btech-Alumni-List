@@ -36,6 +36,12 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
+      - name: Generate row thumbnails
+        # The list draws a photo at 30-34px, so it serves a 96px and a 192px copy
+        # instead of the full file. Generated, never committed: see .gitignore.
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/make_thumbs.py
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

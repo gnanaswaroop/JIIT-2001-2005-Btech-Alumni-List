@@ -1698,7 +1698,7 @@ function openLightbox(button) {
     var thumb = button.querySelector('img');
     if (!thumb || !thumb.complete || !thumb.naturalWidth) return;
     if (!lightbox.box) buildLightbox();
-    lightbox.image.src = thumb.currentSrc || thumb.src;
+    lightbox.image.src = button.getAttribute('data-full') || thumb.currentSrc || thumb.src;
     lightbox.image.alt = button.getAttribute('data-lightbox-alt') || '';
     lightbox.opener = button;
     lightbox.box.hidden = false;
