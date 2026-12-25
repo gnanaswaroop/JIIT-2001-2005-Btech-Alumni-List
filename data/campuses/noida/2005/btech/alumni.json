@@ -6717,14 +6717,14 @@
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/rjainusc",
     "photo_url": "",
     "photo_source": "profile-link",
     "lat": 39.8283,
     "lng": -98.5795,
     "region_pin": true,
-    "no_profile": true,
-    "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists them as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries them. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, but its public view shows no education or Jaypee line, so it is not recorded as their profile. They are counted here on that old copy alone, and this caveat stays on the row. JIIT's own list of the 2001-2005 batch carries Rishabh Jain under Computer Science, which is the first record that dates the name to this batch.",
+    "no_profile": false,
+    "caveat": "Unconfirmed source: the only record is an old copy of JIIT's alumni table, which lists them as 2005 with a PhD in computational neuroscience at USC. The institute's current alumni page no longer carries them. A third-party directory (CareerGuide, on its JIIT Noida page) lists a Dr. Rishabh Jain with a PhD in computational neuroscience among JIIT Noida alumni, which places the name at the institute but does not date the degree or tie it to the 2005 batch. A Seattle profile, 'Rishabh Jain, PhD', matches the field and has USC ties, They are counted here on that old copy alone, and this caveat stays on the row. JIIT's own list of the 2001-2005 batch carries Rishabh Jain under Computer Science, which is the first record that dates the name to this batch. The profile link was confirmed by the list's owner on 25 December 2026. The profile carries no display picture, so the row has none.",
     "sources": [
       {
         "label": "JIIT alumni page (current, does not list them)",
@@ -6737,6 +6737,10 @@
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/rjainusc"
       }
     ],
     "branch_label": "Computer Science",
@@ -6764,9 +6768,9 @@
       }
     ],
   "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "sx3p47wsja",
@@ -8273,14 +8277,14 @@
     "branch_source": "institution",
     "branch_label": "Information Technology",
     "branch_group": "Information Technology",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/rawathe",
     "photo_url": "",
     "photo_source": "profile-link",
     "lat": -33.8688,
     "lng": 151.2093,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
+    "no_profile": false,
+    "caveat": "Institution-side record: the batch comes from JIIT's alumni network card, not from a profile. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology. The profile link was confirmed by the list's owner on 25 December 2026. The profile carries no display picture, so the row has none.",
     "sources": [
       {
         "label": "JIIT alumni network card",
@@ -8289,6 +8293,10 @@
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/rawathe"
       }
     ],
     "career_status": "record",
@@ -8365,9 +8373,9 @@
       }
     ],
   "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
   "id": "e61avyhfy3",
