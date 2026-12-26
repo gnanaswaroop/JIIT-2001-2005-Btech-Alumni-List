@@ -1,7 +1,7 @@
 # This must match where the site is served. The custom domain serves the site at the root.
 baseURL = "https://jiitalumni.com/"
 languageCode = "en-gb"
-title = "JIIT alumni directories"
+title = "JIIT Alumni"
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
 
