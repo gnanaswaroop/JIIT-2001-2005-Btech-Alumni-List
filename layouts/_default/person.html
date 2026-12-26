@@ -47,7 +47,6 @@
     {{ if $p.profile_url }}{{ partial "linkedin.html" (dict "url" $p.profile_url) }}{{ end }}
     <button type="button" class="share" data-share data-share-url="{{ .Permalink }}" data-share-title="{{ $p.name }} · {{ $b.meta.title }}" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
     {{/* The edit form below opens here, with the LinkedIn profile field first. */}}<a class="share editprofile" href="?edit=1#person-edit"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-edit"/></svg><span>Edit profile</span></a>
-    {{/* Every profile can be corrected, verified or not: the control is the way into a correction, not a warning about this one. */}}<a class="share fixinfo" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ with $p.branch_group }}{{ partial "branch-label.html" . }}{{ end }}" data-fix-page="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $p.slug | absURL | replaceRE "^http://" "https://" }}" data-fix-profile="{{ $p.profile_url }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M11.1 2.5l2.4 2.4M2.9 13.1l.6-2.7 6.4-6.4a1.3 1.3 0 0 1 1.8 0l.9.9a1.3 1.3 0 0 1 0 1.8L6.2 13.1l-2.7.6z"/></svg><span>Email a correction</span></a>
   </p>
   {{/* The directory's Edit link arrives here with ?edit=1, and the fields open on that.
        The values are the ones the page shows, so the form starts from what it says. */}}
@@ -56,7 +55,12 @@
     data-branch="{{ $p.branch_group }}" data-profile="{{ $p.profile_url }}" data-batch="{{ $b.meta.title }}"
     data-back="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}"
     data-branches="{{ delimit (partial "branch-names.html" $people) "|" }}"
-    data-branch-labels="{{ partial "branch-label-pairs.html" (partial "branch-names.html" $people) }}"></section>
+    data-branch-labels="{{ partial "branch-label-pairs.html" (partial "branch-names.html" $people) }}">
+    {{/* The way in is the form above. This line is for anyone who would rather write
+         the correction freely in their own mail app: it opens the same draft it always
+         did, and it sits under the form so it is not a second control beside it. */}}
+    <p class="edit-or"><a class="edit-or-link" data-fix-info data-fix-name="{{ $p.name }}" data-fix-role="{{ $role }}" data-fix-company="{{ $company }}" data-fix-location="{{ $location }}" data-fix-branch="{{ with $p.branch_group }}{{ partial "branch-label.html" . }}{{ end }}" data-fix-page="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $p.slug | absURL | replaceRE "^http://" "https://" }}" data-fix-profile="{{ $p.profile_url }}">or email a correction</a></p>
+  </section>
 
   
   {{ $tl := $career.timeline }}

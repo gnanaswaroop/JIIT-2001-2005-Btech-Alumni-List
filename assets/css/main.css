@@ -706,6 +706,8 @@ html.card-open, html.card-open body { overflow: hidden; }
 /* The correction form on a person's page, where the directory's Edit link lands. */
 .person-edit { margin: var(--sp-16) 0 var(--sp-4); padding: var(--sp-16) var(--sp-16); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md); }
 .person-edit[hidden] { display: none; }
+.edit-or { margin: var(--sp-12) 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
+.edit-or-link { color: inherit; }
 .person-edit .edit-form { margin-top: 0; }
 
 /* When no mail app answers a mail link, the composed message is put on the page

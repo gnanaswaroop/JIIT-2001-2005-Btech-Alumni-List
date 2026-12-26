@@ -262,7 +262,7 @@ test('the map card gives the role and the company a line each', async ({ page })
 // The directory's edit panel and the correction mail. Both were reported from a
 // window around 800px wide on a machine with no mail app, so the panel has to
 // hold its own space in the list and the message has to be reachable without one.
-test('Fix this offers the message to copy when no mail app answers', async ({ page }) => {
+test('the correction message is reachable without a mail app, from the card and its form', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/noida/2005/');
   const row = page.locator('#list .row:visible').first();
@@ -272,14 +272,18 @@ test('Fix this offers the message to copy when no mail app answers', async ({ pa
   else await row.locator('.branch, .branch-short').first().click();
   const card = page.locator('#person-card:not([hidden])');
   await expect(card).toBeVisible();
-  const fix = card.locator('[data-fix-info]').first();
+  // The card is the person's article, so its Edit control has to lead to their page.
+  await card.locator('.editprofile').click();
+  await expect(page).toHaveURL(/\/persons\/[^/]+\/\?edit=1/);
+  await expect(page.locator('#person-edit .edit-form')).toBeVisible();
+  const fix = page.locator('#person-edit .edit-or [data-fix-info]').first();
   await expect(fix).toBeVisible();
   const href = await fix.getAttribute('href');
   const address = href.match(/^mailto:([^?]+)/)[1];
   const name = (await fix.getAttribute('data-fix-name')).trim();
   // Nothing takes a mailto: in this browser, so the page has to show the message.
   await fix.click();
-  const fallback = card.locator('.fix-fallback');
+  const fallback = page.locator('.fix-fallback');
   await expect(fallback).toBeVisible({ timeout: 8000 });
   await expect(fallback).toContainText(address);
   const composed = await fallback.locator('.fix-fallback-text').inputValue();
@@ -292,8 +296,8 @@ test('Fix this offers the message to copy when no mail app answers', async ({ pa
 test('the copy fallback can be asked for without waiting on the detection', async ({ page }) => {
   await page.goto('/noida/2005/');
   const href = await page.locator('.row-more').first().getAttribute('href');
-  await page.goto(href);
-  const fix = page.locator('[data-fix-info]').first();
+  await page.goto(href + '?edit=1');
+  const fix = page.locator('#person-edit .edit-or [data-fix-info]').first();
   const address = (await fix.getAttribute('href')).match(/^mailto:([^?]+)/)[1];
   // The control is only there once the correction link has been used.
   await fix.click();
