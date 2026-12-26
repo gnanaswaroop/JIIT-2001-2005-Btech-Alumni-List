@@ -1512,8 +1512,8 @@
     "name": "Akhilesh Jaiswal",
     "name_note": "Their profile files this B.Tech under LinkedIn's Jaypee University of Information Technology page rather than the JIIT Noida one. It is counted as JIIT Noida because that university opened at Waknaghat in 2002, so a 2001-2005 batch could not have been there. A second profile, linkedin.com/in/akhilesh-jaiswal-a8763415, shows the same degree and years from Bhopal. The profile recorded here is the one the placement list and the batch record support, so the second is not listed.",
     "name_inferred": false,
-    "role": "Not stated on the record",
-    "company": "Not stated on the record",
+    "role": "Consultant",
+    "company": "HCLTech",
     "location": "Hyderabad, Telangana, India",
     "branch": "Electronics and Communication",
     "branch_manual": "",
@@ -1525,16 +1525,27 @@
     "lng": 78.4772,
     "region_pin": false,
     "no_profile": false,
-    "caveat": "",
+    "caveat": "JIIT's own batch record and the 2005 placement list give this name and this branch. The LinkedIn profile on record, read through Social Fetch on 26 December 2026, states the current role: Consultant at HCLTech since June 2023, and the location Hyderabad, which the row already showed. No photo is on record, so the row keeps initials.",
     "sources": [],
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
     "career_status": "confirmed",
-    "current": null,
+    "current": {
+      "co": "HCLTech",
+      "from": "2023-06"
+    },
     "timeline": [
       {
+        "kind": "work",
+        "co": "HCLTech",
+        "qual": "Consultant",
+        "field": "",
+        "from": "2023-06",
+        "to": "now"
+      },
+      {
         "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
+        "co": "Jaypee University of Information Technology",
         "qual": "B tech",
         "field": "ECE",
         "from": "2001",
@@ -1543,9 +1554,9 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T19:54:04+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "updated_at": "2026-12-26T14:33:33+05:30",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": ""
  },
   {
