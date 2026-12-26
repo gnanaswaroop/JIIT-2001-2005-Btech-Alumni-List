@@ -2895,15 +2895,18 @@
     "name_inferred": false,
     "role": "",
     "company": "Not stated on the record",
-    "location": "Not stated on the record",
+    "location": "Switzerland",
     "branch": "Electronics and Communication",
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/ankur-gupta-7325942/",
     "photo_url": "/photos/humhn0kzog.jpg",
     "photo_source": "licdn",
+    "lat": 46.8182,
+    "lng": 8.2275,
+    "region_pin": true,
     "no_profile": false,
-    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role, employer or city yet, so those stay blank rather than guessed.",
+    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch. The LinkedIn profile on record states Switzerland, which is the location shown here. Its headline and job history sit behind LinkedIn's sign-in, so the row carries no role, employer or city and none is guessed.",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
@@ -2930,10 +2933,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-22T15:00:53+05:30",
+  "updated_at": "2026-12-26T13:08:52+05:30",
   "status": "unverified",
   "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "last_source": ""
  },
   {
     "id": "kyezqcjgkd",
