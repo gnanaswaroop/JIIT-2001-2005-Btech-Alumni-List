@@ -129,7 +129,7 @@ test('the profile header keeps the identity together and changes photo size at 6
 test.describe('events', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
 
-  test('the Events menu link opens the calendar and a month can be browsed', async ({ page }) => {
+  test('the Events menu link opens the list, and each event carries its date', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-31T20:00:00Z'));
     await page.goto('/');
     await page.locator('.menu-toggle').click();
@@ -137,12 +137,11 @@ test.describe('events', () => {
     await expect(page.getByRole('heading', { name: 'Alumni events' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Past events' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
-    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('1');
-    await page.getByRole('button', { name: 'Previous month' }).click();
-    await expect(page.getByRole('heading', { name: 'December 2026' })).toBeVisible();
-    await page.getByRole('button', { name: 'Next month' }).click();
-    await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+    // The list is the page: no month grid, and the date sits in the row itself.
+    await expect(page.locator('.events-calendar')).toHaveCount(0);
+    const past = page.locator('[data-events-list="past"] li').first();
+    await expect(past).toBeVisible();
+    await expect(past.locator('.events-date')).toHaveText(/\d{1,2} [A-Z][a-z]+ \d{4}/);
   });
 
   // Nobody touches the tab here: only the midnight timer can move the event.
@@ -153,14 +152,12 @@ test.describe('events', () => {
     const past = page.locator('[data-events-list="past"]');
     await expect(upcoming.locator('li')).toHaveCount(1);
     await expect(past).toBeHidden();
-    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('19');
 
     await page.clock.fastForward('03:00'); // 00:01 on 20 December in India
 
     await expect(past.locator('li')).toHaveCount(1);
     await expect(upcoming).toBeHidden();
     await expect(page.locator('[data-events-list="all"]')).toBeHidden();
-    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
   });
 
   test('a tab that comes back after midnight catches up too', async ({ page }) => {
@@ -176,7 +173,6 @@ test.describe('events', () => {
 
     await expect(past.locator('li')).toHaveCount(1);
     await expect(upcoming).toBeHidden();
-    await expect(page.locator('.events-day[aria-current="date"]')).toHaveText('20');
   });
 });
 
