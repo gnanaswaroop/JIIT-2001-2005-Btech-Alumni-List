@@ -40,6 +40,9 @@
     </div>
   </header>
 
+  {{/* This page draws the edit icon, and the sprite that defines it was only
+       loaded for the layouts that draw rows, so the pencil came out blank. */}}
+  {{ partial "icon-sprite.html" . }}
   <p class="person-actions">
     {{ if $p.profile_url }}{{ partial "linkedin.html" (dict "url" $p.profile_url) }}{{ end }}
     <button type="button" class="share" data-share data-share-url="{{ .Permalink }}" data-share-title="{{ $p.name }} · {{ $b.meta.title }}" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
