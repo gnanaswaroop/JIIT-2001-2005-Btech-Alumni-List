@@ -1587,6 +1587,10 @@ function initPersonEdit() {
     }
 
     section.appendChild(form);
+    // The write-freely line belongs under the form it is an alternative to, not
+    // beside the form's own buttons.
+    var orElse = section.querySelector('.edit-or');
+    if (orElse) section.appendChild(orElse);
     section.hidden = false;
     var first = form.querySelector('input, select');
     if (first) first.focus();
@@ -1756,8 +1760,12 @@ initFind(document);
     var opener = null;
     var pushed = false;
 
-    function fill(html) {
+    function fill(html, href) {
         body.innerHTML = html;
+        // The card is the person's own article lifted onto the list page, so its
+        // "?edit=1" would open the list's own URL and no form. Point it at them.
+        var edit = body.querySelector('.editprofile');
+        if (edit && href) edit.setAttribute('href', href.split('?')[0] + '?edit=1#person-edit');
         initShare(body);
         initFixInfo(body);
         initLightbox(body);
@@ -1769,7 +1777,7 @@ initFind(document);
         modal.hidden = false;
         document.documentElement.classList.add('card-open');
         if (cache[href]) {
-            fill(cache[href]);
+            fill(cache[href], href);
             return;
         }
         body.innerHTML = '<p class="card-loading">Loading…</p>';
@@ -1781,7 +1789,7 @@ initFind(document);
             var article = doc.querySelector('article.person');
             if (!article) throw new Error('no card');
             cache[href] = article.outerHTML;
-            if (!modal.hidden) fill(cache[href]);
+            if (!modal.hidden) fill(cache[href], href);
         }).catch(function () {
             window.location.href = href;
         });
