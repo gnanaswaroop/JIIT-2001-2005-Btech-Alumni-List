@@ -3,8 +3,9 @@
 {{ $cam := index site.Data.campuses $p.campus }}
 {{ $b := index $cam $p.batch }}
 {{ $c := index $b $p.course }}
-{{ $people := slice }}
-{{ range $cid, $cc := $b }}{{ if ne $cid "meta" }}{{ range $cc.alumni }}{{ $people = $people | append . }}{{ end }}{{ end }}{{ end }}
+{{/* The same list the batch page builds, so the slug, the order and the course
+     labels all match what the reader saw on the list. */}}
+{{ $people := partial "batch-people.html" $b }}
 {{/* The row carries its own career history. */}}
 {{ $career := dict "current" $p.current "timeline" $p.timeline }}
 {{/* The stale note belongs to the row's headline. When the headline already names the company of the job running now, it is current and the note would contradict it. */}}
@@ -15,6 +16,10 @@
 {{ with $career.current }}{{ with .co }}{{ $nowCo = . }}{{ end }}{{ end }}
 {{ if not $nowCo }}{{ range $career.timeline }}{{ if and (eq .kind "work") (eq .to "now") }}{{ $nowCo = .co }}{{ end }}{{ end }}{{ end }}
 {{ $headerCurrent := and $nowCo $p.company (eq $nowCo $p.company) }}
+{{/* The list's order, published once, so a filtered Next can follow what the
+     reader actually sees. The file is only fetched when a filter is in play. */}}
+{{ $orderFile := resources.FromString "data/people-order.json" (partial "people-order.html" (dict "campus" $p.campus "batch" $p.batch "people" $people) | jsonify) }}
+{{ $orderFile.Publish }}
 {{ partial "crumbs.html" (slice (dict "label" "All batches" "url" site.BaseURL) (dict "label" $cam.campus.label "url" (printf "%s/" $p.campus | relURL)) (dict "label" $p.batch "url" (printf "%s/%s/" $p.campus $p.batch | relURL)) (dict "label" "Profile")) }}
 <article class="person">
   <a class="card-close" href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}" data-card-close aria-label="Close and return to the list"><svg class="card-close-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 2L10 10M10 2L2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
@@ -48,6 +53,21 @@
     <button type="button" class="share" data-share data-share-url="{{ .Permalink }}" data-share-title="{{ $p.name }} · {{ $b.meta.title }}" data-share-text="{{ $p.name }}{{ with $role }} · {{ . }}{{ end }}{{ with $company }} · {{ . }}{{ end }}{{ with $location }} · {{ . }}{{ end }}"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="3.6" r="2.1"/><circle cx="4" cy="8" r="2.1"/><circle cx="12" cy="12.4" r="2.1"/><path d="M5.9 6.9 10.1 4.6M5.9 9.1l4.2 2.3"/></g></svg><span>Share</span></button>
     {{/* The edit form below opens here, with the LinkedIn profile field first. */}}<a class="share editprofile" href="?edit=1#person-edit"><svg class="share-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-edit"/></svg><span>Edit profile</span></a>
   </p>
+  {{/* Moving between profiles without going back to the list every time. Back returns
+       to the list at this row, filters and all; Next moves to the next profile in the
+       order the list shows. Both are plain links, so they work before any script runs. */}}
+  {{ $idx := -1 }}
+  {{ range $i, $person := $people }}{{ if eq $person.slug $p.slug }}{{ $idx = $i }}{{ end }}{{ end }}
+  {{ $nextPerson := "" }}
+  {{ if and (ge $idx 0) (lt $idx (sub (len $people) 1)) }}{{ $nextPerson = index $people (add $idx 1) }}{{ end }}
+  <nav class="person-nav" aria-label="Move between profiles" data-person-nav>
+    <a class="nav-step nav-back" href="{{ printf "%s/%s/" $p.campus $p.batch | relURL }}#p-{{ $p.slug }}" data-nav-back><span aria-hidden="true">&larr;</span> Back to the list</a>
+    {{ if $nextPerson }}
+    <a class="nav-step nav-next" href="{{ printf "%s/%s/persons/%s/" $p.campus $p.batch $nextPerson.slug | relURL }}" data-nav-next aria-label="Next profile: {{ $nextPerson.name }}">Next <span aria-hidden="true">&rarr;</span></a>
+    {{ else }}
+    <span class="nav-step nav-next is-disabled" data-nav-next-disabled aria-disabled="true">Next <span aria-hidden="true">&rarr;</span></span>
+    {{ end }}
+  </nav>
   {{/* The directory's Edit link arrives here with ?edit=1, and the fields open on that.
        The values are the ones the page shows, so the form starts from what it says. */}}
   <section class="person-edit" id="person-edit" hidden
