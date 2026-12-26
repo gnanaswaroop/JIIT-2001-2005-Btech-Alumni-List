@@ -71,8 +71,10 @@
   {{- $branchCode := "" }}
   {{- with $.Params.branch_group }}{{ $branchCode = index (site.Data.shared.branch_codes | default dict) . | default "" }}{{ end }}
   {{- $campusPlace := "" }}
+  {{- $campusName := "" }}
   {{- with $cam.campus }}
     {{- with .title_place }}{{ $campusPlace = . }}{{ else }}{{ $campusPlace = .label }}{{ end }}
+    {{- with .name }}{{ $campusName = . }}{{ else }}{{ $campusName = .label }}{{ end }}
   {{- end }}
   {{- $head := $.Params.name }}
   {{- with $campusPlace }}{{ $head = printf "%s - %s" $head . }}{{ end }}
@@ -102,8 +104,10 @@
          it can open the profile, and the search result already carries the site.
          A shape that comes out short gets one steady sentence rather than being
          left thin. */ -}}
+  {{- $hasWork := false }}
+  {{- range $.Params.timeline }}{{ if eq .kind "work" }}{{ $hasWork = true }}{{ end }}{{ end }}
   {{- if $job }}
-    {{- $long := printf "%s studied %s at Jaypee Institute of Information Technology, Noida, graduating in %s. %s." $.Params.name $branchText $batch $job }}
+    {{- $long := printf "%s studied %s at %s, graduating in %s. %s." $.Params.name $branchText $campusName $batch $job }}
     {{- $short := printf "%s, %s %s, %s. %s." $.Params.name $cam.campus.label $batch $branchText $job }}
     {{- $bare := printf "%s, %s %s. %s." $.Params.name $cam.campus.label $batch $job }}
     {{- $steady := " Career and education from public profiles." }}
@@ -112,12 +116,19 @@
     {{- if le (strings.RuneCount $long) 160 }}{{ $pageDesc = $long }}
     {{- else if le (strings.RuneCount $short) 160 }}{{ $pageDesc = $short }}
     {{- else }}{{ $pageDesc = $bare }}{{ end }}
-  {{- else if $.Params.profile_url }}
+  {{- else if and $.Params.profile_url $hasWork }}
+    {{- /* Only a row that actually carries positions says it has a job history. A
+           link on its own proves nothing about what is on the profile. */ -}}
     {{- $base := printf "%s, %s %s, %s." $.Params.name $cam.campus.label $batch $branchText }}
     {{- $rest := " Job history on record from a public profile; no current role is listed." }}
     {{- $full := printf "%s%s" $base $rest }}
     {{- if le (strings.RuneCount $full) 160 }}{{ $pageDesc = $full }}
     {{- else }}{{ $pageDesc = printf "%s, %s %s.%s" $.Params.name $cam.campus.label $batch $rest }}{{ end }}
+  {{- else if $.Params.profile_url }}
+    {{- /* A link with nothing on it yet: say that, rather than claiming a history. */ -}}
+    {{- $linkOnly := printf "%s, %s %s, %s. A profile is on record; no position is listed." $.Params.name $cam.campus.label $batch $branchText }}
+    {{- if lt (strings.RuneCount $linkOnly) 120 }}{{ $linkOnly = printf "%s Career and education from public profiles." $linkOnly }}{{ end }}
+    {{- $pageDesc = $linkOnly }}
   {{- else }}
     {{- $recordOnly := printf "%s is on the %s %s batch list under %s. No public profile is on record, so this entry is marked out of date." $.Params.name $cam.campus.label $batch $branchText }}
     {{- if le (strings.RuneCount $recordOnly) 160 }}{{ $pageDesc = $recordOnly }}
