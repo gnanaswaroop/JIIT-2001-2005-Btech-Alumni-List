@@ -14529,40 +14529,108 @@
     "name": "Raj Mohanty",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Infosys",
-    "location": "Not stated on the record",
+    "role": "Senior Product Manager",
+    "company": "ICE Mortgage Technology",
+    "location": "San Francisco Bay Area",
     "branch": "Electronics and Communications Engineering",
     "branch_manual": "",
     "branch_source": "profile",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/raj-mohanty/",
     "photo_url": "",
     "photo_source": "profile-link",
     "no_profile": false,
-    "caveat": "Branch from a public copy of their LinkedIn profile, which is not a URL published here: it reads \"Jaypee University of Information Technology, Bachelor of Technology (B.Tech.), Electronics and Communications Engineering, January 2001 to January 2005\". The 2005 placement page lists them as placed with Infosys.",
+    "caveat": "Read from their LinkedIn profile, https://www.linkedin.com/in/raj-mohanty/, through Bridgly on 27 December 2026: the current role, every dated position back to Infosys in 2005, and both degrees. The branch comes from the same profile, which reads Electronics and Communications Engineering, January 2001 to January 2005. The 2005 placement page lists them as placed with Infosys, which matches the first role. The profile gives two Cognizant roles with overlapping dates (2011-01 to 2013-12 and 2010-01 to 2011-12); the dates are the profile's own and are not adjusted here.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
         "url": "https://web.archive.org/web/20060411181931/http://www.jiit.ac.in:80/jiit/files/student_placement.htm"
       },
       {
-        "label": "Public copy of their LinkedIn profile",
-        "url": null
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/raj-mohanty/"
       }
     ],
     "branch_label": "Electronics and Communications Engineering",
     "branch_group": "Electronics and Electrical",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
+    "out_of_date_note": "",
+    "career_status": "confirmed",
+    "current": {
+      "co": "ICE Mortgage Technology",
+      "from": "2020-09"
+    },
     "timeline": [
       {
-        "kind": "record",
-        "co": "Infosys",
-        "qual": "",
+        "kind": "work",
+        "co": "ICE Mortgage Technology",
+        "qual": "Senior Product Manager",
         "field": "",
-        "from": "",
-        "to": ""
+        "from": "2020-09",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Ellie Mae",
+        "qual": "Product Manager",
+        "field": "",
+        "from": "2017-08",
+        "to": "2020-09"
+      },
+      {
+        "kind": "work",
+        "co": "Cognizant",
+        "qual": "Lead Business Architect (for Centene Corporation)",
+        "field": "",
+        "from": "2013-01",
+        "to": "2017-12"
+      },
+      {
+        "kind": "work",
+        "co": "Cognizant",
+        "qual": "Lead Business Architect (for Cognizant)",
+        "field": "",
+        "from": "2012-01",
+        "to": "2013-12"
+      },
+      {
+        "kind": "work",
+        "co": "Cognizant",
+        "qual": "Senior Business Analyst (for TD Bank)",
+        "field": "",
+        "from": "2011-01",
+        "to": "2013-12"
+      },
+      {
+        "kind": "work",
+        "co": "Cognizant",
+        "qual": "Senior Business Analyst (for AMEX)",
+        "field": "",
+        "from": "2010-01",
+        "to": "2011-12"
+      },
+      {
+        "kind": "work",
+        "co": "Oracle",
+        "qual": "Quality Assurance Engineer",
+        "field": "",
+        "from": "2007-07",
+        "to": "2008-06"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys",
+        "qual": "Software Engineer",
+        "field": "",
+        "from": "2005-10",
+        "to": "2007-07"
+      },
+      {
+        "kind": "education",
+        "co": "Xavier Institute of Management",
+        "qual": "MBA",
+        "field": "Marketing, systems",
+        "from": "2008",
+        "to": "2010",
+        "source": "profile"
       },
       {
         "kind": "education",
@@ -14575,10 +14643,10 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": ""
+  "updated_at": "2026-12-27T00:08:18+05:30",
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "https://www.linkedin.com/in/raj-mohanty/"
  },
   {
     "id": "qp5obrvzz4",
