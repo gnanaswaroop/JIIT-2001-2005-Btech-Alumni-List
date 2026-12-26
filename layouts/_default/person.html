@@ -149,6 +149,10 @@
     {{ end }}
   </section>
 
+  {{/* Who else is nearby: the same city, branch and year, from this batch. The keys
+       the match uses live in the partial, so widening it later is a change there. */}}
+  {{ partial "nearby.html" (dict "person" $p "people" (partialCached "batch-people.html" $b $p.batch) "batch" $p.batch) }}
+
   {{ $srcLabel := "LinkedIn" }}{{ $srcURL := $p.profile_url }}
   {{ if not $p.profile_url }}{{ with index $p.sources 0 }}{{ $srcLabel = .label }}{{ $srcURL = .url }}{{ end }}{{ end }}
   {{ with $p.last_source }}{{ range $p.sources }}{{ if or (eq .label $p.last_source) (eq .url $p.last_source) }}{{ $srcLabel = .label | default .url }}{{ $srcURL = .url }}{{ end }}{{ end }}{{ end }}

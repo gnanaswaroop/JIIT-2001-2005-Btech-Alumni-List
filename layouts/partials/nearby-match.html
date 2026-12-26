@@ -1,0 +1,20 @@
+{{- /* Whether a candidate belongs in "Who else is nearby".
+       .keys lists what has to match: any of "city", "branch" or "batch". Widening the
+       list is the whole change when the section should reach further; nothing else
+       about the section moves. A field that was never recorded matches nothing, so a
+       blank city or branch never puts two people together. */ -}}
+{{- $p := .person -}}
+{{- $c := .cand -}}
+{{- $ok := true -}}
+{{- range .keys -}}
+  {{- if eq . "city" -}}
+    {{- if or (eq $p.cityKey "") (ne $p.cityKey $c.cityKey) -}}{{- $ok = false -}}{{- end -}}
+  {{- else if eq . "branch" -}}
+    {{- if or (eq $p.branch_group "") (ne $p.branch_group $c.branch_group) -}}{{- $ok = false -}}{{- end -}}
+  {{- else if eq . "batch" -}}
+    {{- if ne (printf "%v" $p.batch) (printf "%v" $c.batch) -}}{{- $ok = false -}}{{- end -}}
+  {{- else -}}
+    {{- errorf "nearby-match: no such key %q; use city, branch or batch" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ok -}}
