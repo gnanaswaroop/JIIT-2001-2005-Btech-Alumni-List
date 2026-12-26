@@ -24,4 +24,23 @@
   {{- end -}}
   {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
 {{- end -}}
+{{- /* The home page is a directory of batches; the events page is a list of dated
+       events. Both said only "this is a WebSite" before, which tells a search
+       engine nothing about what is on the page. */ -}}
+{{- if $page.IsHome -}}
+  {{- $batches := partialCached "batch-list.html" $page "batches" -}}
+  {{- $parts := slice -}}
+  {{- range $batches -}}
+    {{- $parts = $parts | append (dict "@type" "CollectionPage" "name" (printf "%s %s alumni" .label .year) "url" (printf "%s%s" $home .url)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "CollectionPage" "url" $home "name" $page.Title "description" (default site.Params.description $page.Params.description) "hasPart" $parts) -}}
+{{- else if eq $page.Layout "events" -}}
+  {{- $items := slice -}}
+  {{- range $i, $e := site.Data.events -}}
+    {{- $items = $items | append (dict "@type" "Event" "name" .title "startDate" .start "url" (printf "%s#event-%s" $url .id) "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "location" (dict "@type" "Place" "name" .location)) -}}
+  {{- end -}}
+  {{- with $items -}}
+    {{- $graph = $graph | append (dict "@type" "ItemList" "url" $url "name" $page.Title "itemListElement" .) -}}
+  {{- end -}}
+{{- end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
