@@ -1,6 +1,16 @@
 // Shared between the list and the map, so both narrow to the same people.
 var JIIT = { filter: { query: '', branch: '', stale: '', keys: null } };
 
+// The list's filter as a query string, so a profile opened from the list can carry it
+// and Back can land on the same filtered list.
+JIIT.listQuery = function () {
+    var parts = [];
+    if (JIIT.filter.query) parts.push('q=' + encodeURIComponent(JIIT.filter.query));
+    if (JIIT.filter.branch) parts.push('branch=' + encodeURIComponent(JIIT.filter.branch));
+    if (JIIT.filter.stale) parts.push('stale=' + encodeURIComponent(JIIT.filter.stale));
+    return parts.length ? '?' + parts.join('&') : '';
+};
+
 // Search and branch alone: this is what the map draws.
 JIIT.matchesSearch = function (text, branchValue, staleValue) {
     var query = JIIT.filter.query;
@@ -1769,6 +1779,7 @@ initFind(document);
         initShare(body);
         initFixInfo(body);
         initLightbox(body);
+        JIIT.personNav(body);
         var close = body.querySelector('[data-card-close]');
         if (close && close.focus) close.focus();
     }
@@ -1800,8 +1811,11 @@ initFind(document);
         if (!modal.hidden) return;
         opener = document.activeElement;
         pushed = true;
-        history.pushState({ card: href }, '', href);
-        load(href);
+        // The filter travels with the card, so Back returns to the same filtered list
+        // and the card's Next knows which people the reader is looking at.
+        var target = href + JIIT.listQuery();
+        history.pushState({ card: target }, '', target);
+        load(target);
     }
 
     function closeCard(fromHistory) {
@@ -2306,5 +2320,92 @@ initFind(document);
     });
     menu.addEventListener('focusout', function (event) {
         if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) close();
+    });
+})();
+
+// Back and Next on a profile: Back returns to the list at the row he left, Next moves
+// to the next profile in the order the list shows. The markup is a pair of real links,
+// so this only carries the filter and corrects the order; it runs on the page and again
+// each time a profile is opened as a card over the list.
+JIIT.personNav = function (root) {
+    var nav = (root || document).querySelector('[data-person-nav]');
+    if (!nav || nav.getAttribute('data-nav-ready')) return;
+    nav.setAttribute('data-nav-ready', '1');
+    var search = window.location.search || '';
+    var back = nav.querySelector('[data-nav-back]');
+    if (back && search) {
+        // The row anchor has to stay last: a query after the # is part of the fragment.
+        var parts = back.getAttribute('href').split('#');
+        back.setAttribute('href', parts[0] + search + (parts[1] ? '#' + parts[1] : ''));
+    }
+    var params = new URLSearchParams(search);
+    var query = (params.get('q') || '').trim().toLowerCase();
+    var branch = params.get('branch') || '';
+    var stale = params.get('stale') || '';
+    if (!query && !branch && !stale) return; // unfiltered: the order the page was built with is the list's order
+    var here = window.location.pathname;
+    fetch('/data/people-order.json').then(function (response) {
+        return response.ok ? response.json() : null;
+    }).then(function (list) {
+        if (!list) return;
+        var visible = list.filter(function (person) {
+            var matchesQuery = !query || (person.s || '').indexOf(query) !== -1;
+            var matchesBranch = !branch || (branch === '__none' ? (person.b || '') === '' : person.b === branch);
+            var matchesStale = !stale || (person.st || '') === stale;
+            return matchesQuery && matchesBranch && matchesStale;
+        });
+        var index = -1;
+        for (var i = 0; i < visible.length; i++) { if (visible[i].u === here) { index = i; break; } }
+        if (index === -1) return; // not in the filtered set: leave the built link alone rather than guess
+        var link = nav.querySelector('a[data-nav-next]');
+        if (index + 1 < visible.length) {
+            if (link) link.setAttribute('href', visible[index + 1].u + search);
+        } else if (link) {
+            // Built node by node rather than copied as markup: the step is two words and
+            // an arrow, and nothing here should ever be able to carry more than that.
+            var span = document.createElement('span');
+            span.className = 'nav-step nav-next is-disabled';
+            span.setAttribute('data-nav-next-disabled', '');
+            span.setAttribute('aria-disabled', 'true');
+            span.appendChild(document.createTextNode('Next '));
+            var arrow = document.createElement('span');
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '\u2192';
+            span.appendChild(arrow);
+            link.replaceWith(span);
+        }
+    }).catch(function () {});
+};
+
+document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    var t = event.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+    var nav = document.querySelector('[data-person-nav]');
+    if (!nav) return;
+    if (event.key === 'ArrowLeft') {
+        var back = nav.querySelector('[data-nav-back]');
+        if (back) { event.preventDefault(); window.location.href = back.getAttribute('href'); }
+    } else if (event.key === 'ArrowRight') {
+        var next = nav.querySelector('a[data-nav-next]');
+        if (next) { event.preventDefault(); window.location.href = next.getAttribute('href'); }
+    }
+});
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { JIIT.personNav(document); });
+} else {
+    JIIT.personNav(document);
+}
+
+// A profile opened from the list carries the list's filter with it, so Back lands on
+// the same filtered list and Next follows the same order.
+(function () {
+    // The list is not in the DOM when this file runs, so the check happens per click.
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('#list a.person-link, #list a.row-more') : null;
+        if (!link) return;
+        var query = JIIT.listQuery ? JIIT.listQuery() : window.location.search;
+        link.setAttribute('href', link.href.split('?')[0] + query);
     });
 })();
