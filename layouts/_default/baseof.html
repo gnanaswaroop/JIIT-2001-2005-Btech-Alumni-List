@@ -81,7 +81,10 @@
     {{- $pageDesc = strings.TrimSuffix " ·" $acc }}
   {{- end }}
 {{- end }}
-<title>{{ $pageTitle }}</title>
+{{/* One name for the site, in one place: the header brand, og:site_name and the
+     JSON-LD all read site.Title. A page title that does not carry it yet gets it
+     appended, so the name is in the tab and in a search result. */}}
+<title>{{ if in $pageTitle site.Title }}{{ $pageTitle }}{{ else }}{{ printf "%s · %s" $pageTitle site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $pageDesc }}">
 {{- if eq .Layout "review" }}
 <meta name="robots" content="noindex">
@@ -131,7 +134,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-inner">
-    <a class="brand" href="{{ site.BaseURL }}"><img class="brand-mark" src="{{ "favicon.svg" | relURL }}" alt="" width="25" height="25">JIIT Alumni</a>
+    <a class="brand" href="{{ site.BaseURL }}"><img class="brand-mark" src="{{ "favicon.svg" | relURL }}" alt="" width="25" height="25">{{ site.Title }}</a>
     {{- /* The header's own menu. A native details element, so with scripts off it
            still opens and every link in it is reachable; the script only adds
            Escape and a click outside. */ -}}
@@ -154,7 +157,7 @@
 </main>
 <footer class="site-footer">
   <div class="site-inner">
-    <p class="brand-foot">JIIT Alumni <span aria-hidden="true">&middot;</span> An unofficial, independent directory.</p>
+    <p class="brand-foot">{{ site.Title }} <span aria-hidden="true">&middot;</span> An unofficial, independent directory.</p>
   </div>
 </footer>
 {{- /* The icons the rows repeat: only the two layouts that draw rows ask for them. */ -}}
