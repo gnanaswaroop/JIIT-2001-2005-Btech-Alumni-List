@@ -6,23 +6,6 @@
     <p>{{ .Description }}</p>
   </header>
   <div class="events-layout">
-    <section class="events-calendar" aria-labelledby="calendar-heading" data-events-calendar hidden>
-      <p class="eyebrow" id="calendar-heading">Calendar</p>
-      <div class="events-month-controls">
-        <button class="btn btn-ghost" type="button" data-events-month-step="-1" aria-label="Previous month">&larr;</button>
-        <h2 class="section-title" data-events-month aria-live="polite"></h2>
-        <button class="btn btn-ghost" type="button" data-events-month-step="1" aria-label="Next month">&rarr;</button>
-      </div>
-      <table class="events-table" aria-label="Calendar dates">
-        <thead><tr>
-          {{ range slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" }}
-          <th scope="col" aria-label="{{ . }}">{{ substr . 0 3 }}</th>
-          {{ end }}
-        </tr></thead>
-        <tbody data-events-days></tbody>
-      </table>
-      <div class="events-calendar-note" data-events-selection aria-live="polite"></div>
-    </section>
     <div class="events-agenda">
       {{/* The build may be days old, so only the script, which knows today, says what is upcoming. */}}
       {{ partial "events-list.html" (dict "heading" "All events" "id" "all" "empty" "No events are listed yet." "items" (sort site.Data.events "start" "desc")) }}

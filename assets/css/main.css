@@ -1056,22 +1056,8 @@ html.card-open, html.card-open body { overflow: hidden; }
 .events-header h1 { margin: 0 0 var(--sp-8); font: 500 var(--fs-hero)/1.05 var(--font-display); letter-spacing: -0.035em; }
 .events-header p { margin: 0; color: var(--ink-2); }
 .events-layout { display: grid; align-items: start; gap: var(--sp-16); }
-.events-calendar, .events-list { min-width: 0; border: 1px solid var(--hairline); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-12); }
-.events-month-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--sp-8); margin: var(--sp-10) 0 var(--sp-12); text-align: center; }
-.events-month-controls .btn { min-height: var(--target-min); padding: 0; }
-.events-month-controls .section-title, .events-list .section-title { margin: 0; }
-.events-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
-.events-table th { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-3); padding: 0 0 var(--sp-6); }
-.events-table td { height: 46px; padding: 0; border-top: 1px solid var(--hairline); }
-.events-day { display: inline-grid; place-items: center; position: relative; width: 100%; min-height: var(--target-min); padding: 0; border: 1px solid transparent; border-radius: var(--r-md); background: transparent; color: var(--ink); font: inherit; }
-button.events-day { cursor: pointer; border-color: var(--control-line); background: var(--raised); font-weight: 600; }
-.events-day[aria-current="date"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
-.events-day[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.events-list { min-width: 0; border: 1px solid var(--hairline); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-12); }
 .events-list[hidden] { display: none; }
-@media (hover: hover) { button.events-day:hover:not([aria-pressed="true"]) { border-color: var(--accent); } }
-button.events-day:is(:active, .is-touch-pressed):not([aria-pressed="true"]) { border-color: var(--accent); background: var(--surface); }
-.events-calendar-note { margin: var(--sp-10) 0 0; color: var(--ink-3); font-size: var(--fs-caption); }
-.events-calendar-note p, .events-calendar-note ul { margin: 0; }
 .events-agenda { display: grid; gap: var(--sp-16); }
 .events-empty { margin: var(--sp-6) 0 0; color: var(--ink-3); }
 .events-items { margin: var(--sp-10) 0 0; padding: 0; list-style: none; }
@@ -1081,8 +1067,7 @@ button.events-day:is(:active, .is-touch-pressed):not([aria-pressed="true"]) { bo
 .events-items h3 { font-size: var(--fs-body); }
 .events-date { color: var(--ink-3); font-size: var(--fs-caption); }
 @media (min-width: 760px) {
-  .events-layout:has(.events-calendar:not([hidden])) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .events-calendar, .events-list { padding: var(--sp-20); }
+  .events-list { padding: var(--sp-20); }
 }
 
 /* The map card's role and company lines wrap instead of being cut off, so the
