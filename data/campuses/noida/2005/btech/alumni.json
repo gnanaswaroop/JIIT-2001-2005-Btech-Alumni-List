@@ -15308,14 +15308,14 @@
     "branch": "Information Technology",
     "branch_manual": "",
     "branch_source": "institution",
-    "profile_url": "",
+    "profile_url": "https://www.linkedin.com/in/rohitrawat1031",
     "photo_url": "",
     "photo_source": "profile-link",
     "lat": 40.3916,
     "lng": -111.8508,
     "region_pin": false,
-    "no_profile": true,
-    "caveat": "The profile link on record was a different man: it shows a DIT University degree from 2001 to 2005 and a University of Texas at Dallas master's, not Jaypee. That link has been cleared. What is left is the 2005 batch record and a public copy of a profile under this name, which gives a Jaypee B.Tech from 2001 to 2005, Staff Software Development Engineer in Test at Ancestry from March 2018, and Lehi, Utah. No profile URL is published here, so the row rests on the name, the batch and that copy. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
+    "no_profile": false,
+    "caveat": "The profile link on record was a different man: it shows a DIT University degree from 2001 to 2005 and a University of Texas at Dallas master's, not Jaypee. That link has been cleared. What is left is the 2005 batch record and a public copy of a profile under this name, which gives a Jaypee B.Tech from 2001 to 2005, Staff Software Development Engineer in Test at Ancestry from March 2018, and Lehi, Utah. Until 26 December 2026 no profile URL was published here, so the row rested on the name, the batch and that copy. The profile link was added on 26 December 2026 from a correction submitted for this row and confirmed by the list's owner the same day. That profile labels its campus as the Waknaghat Jaypee university rather than JIIT Noida; the owner ruled that the two are the same institution for this purpose, so the difference is recorded here and is not treated as a mismatch. The branch is from JIIT's own list of the 2001-2005 batch, which puts them under Information Technology.",
     "sources": [
       {
         "label": "Batch record",
@@ -15328,6 +15328,10 @@
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
         "url": null
+      },
+      {
+        "label": "LinkedIn profile",
+        "url": "https://www.linkedin.com/in/rohitrawat1031"
       }
     ],
     "branch_label": "Information Technology",
@@ -15347,9 +15351,9 @@
       }
     ],
   "updated_at": "2026-12-22T15:00:53+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
-  "last_source": "JIIT's list of the 2001-2005 batch, name and branch (official record)"
+  "status": "verified",
+  "status_label": "Verified",
+  "last_source": "LinkedIn profile"
  },
   {
     "id": "vq94evlf3o",
