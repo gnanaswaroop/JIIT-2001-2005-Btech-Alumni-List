@@ -1,6 +1,18 @@
 {
   "label": "JIIT Noida",
   "name": "Jaypee Institute of Information Technology, Noida",
-  "aliases": ["JIIT", "JIIT Noida", "Jaypee Institute of Information Technology", "Jaypee Noida", "JIIT Sector 62"],
-  "slugs": ["jiit", "jiit-noida", "jaypee-noida", "jaypee-institute-of-information-technology"]
+  "aliases": [
+    "JIIT",
+    "JIIT Noida",
+    "Jaypee Institute of Information Technology",
+    "Jaypee Noida",
+    "JIIT Sector 62"
+  ],
+  "slugs": [
+    "jiit",
+    "jiit-noida",
+    "jaypee-noida",
+    "jaypee-institute-of-information-technology"
+  ],
+  "title_place": "JIIT Noida"
 }
