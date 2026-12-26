@@ -5,6 +5,7 @@
      the year cannot be written in one spot and drift in another. */}}
 {{ $batches := partialCached "batch-list.html" . "batches" }}
 {{ $selection := index $batches 0 }}
+{{ $campuses := slice }}{{ range $batches }}{{ $campuses = $campuses | append .campus }}{{ end }}{{ $campuses = uniq $campuses }}
 {{/* The map summary is built from every batch and published as its own file,
      /data/summary.json, outside /map/, whose files are cached for a year
      because their names change with their content. The map below is drawn from that file, not from the
@@ -22,7 +23,6 @@
     {{ with $selection }}{{ $h1 = printf "%s %s alumni, by career and city" .label .year }}{{ end }}
     <h1 class="display">{{ $h1 }}</h1>
     <p class="lede">{{ $home.intro }}</p>
-    <p><a class="btn" href="{{ $selection.url | relURL }}" aria-label="Open the batch: {{ $selection.label }} {{ $selection.year }}">Open the batch <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <figure class="atlas">
     <figcaption class="atlas-head"><span>Where people are</span><span>{{ $summary.counts.pinned }} of {{ $summary.counts.people }} people</span></figcaption>
@@ -31,5 +31,19 @@
   </figure>
 </section>
 
+<div class="section-head" id="browse">
+  <h2 class="section-title">Browse by campus</h2>
+  <p class="eyebrow">{{ printf "%02d" (len $campuses) }} {{ if eq (len $campuses) 1 }}campus{{ else }}campuses{{ end }}</p>
+</div>
+{{ range $batches }}
+    <article class="tile">
+      <p class="year">{{ .year }}</p>
+      <div class="tile-body">
+        <h3><a href="{{ printf "%s/" .campus | relURL }}">{{ .label }}</a></h3>
+        <p>{{ .count }} alumni</p>
+      </div>
+      <a class="arrow-link" href="{{ .url | relURL }}" aria-label="Browse {{ .label }} {{ .year }}">Browse <span aria-hidden="true">&rarr;</span></a>
+    </article>
+{{ end }}
 <p class="notice">{{ $home.unofficial }} See the <a href="https://www.jiit.ac.in/">official website of Jaypee Institute of Information Technology</a>.</p>
 {{ end }}
