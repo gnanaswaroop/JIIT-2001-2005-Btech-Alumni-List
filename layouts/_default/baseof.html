@@ -11,6 +11,9 @@
 {{- $cam := dict }}{{ with .Params.campus }}{{ $cam = index site.Data.campuses . }}{{ end }}
 {{- $b := dict }}{{ with $batch }}{{ $b = index $cam . }}{{ end }}
 {{- $pageTitle := site.Title }}
+{{- /* Set when a page has built its whole title itself and the site name must
+       not be appended after it. */ -}}
+{{- $titleLocked := false }}
 {{- $pageDesc := site.Params.description }}
 {{- if and .IsPage (not .Params.batch) }}
   {{- with .Title }}{{ $pageTitle = printf "%s · %s" . site.Title }}{{ end }}
@@ -57,34 +60,88 @@
 {{- end }}
 {{- with .Params.slug }}
   {{- $pageTitle = printf "%s · %s" $.Params.name $b.meta.title }}
-  {{- $shareTitle = printf "%s · %s" $.Params.name $b.meta.title }}
-  {{- $bits := slice }}
-  {{- with $.Params.role }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
-  {{- with $.Params.company }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
-  {{- with $.Params.location }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $bits = $bits | append . }}{{ end }}{{ end }}
-  {{- $shareText = delimit $bits " · " }}
-  {{- with $.Params.branch_group }}{{ $shareText = printf "%s. %s, from a public profile." $shareText (partial "branch-label.html" .) }}{{ end }}
   {{- $shareImage = printf "preview/%s/%s/%s.png" $.Params.campus $.Params.batch $.Params.slug | absURL | replaceRE "^http://" "https://" }}
   {{- $shareAlt = printf "%s, %s" $.Params.name $b.meta.rule }}
-  {{- /* The name and the batch only: with the employer in it a title ran past 120
-         characters, and a search result cuts it long before that. The employer is
-         still in the description and on the page. */ -}}
-  {{- $pageTitle = printf "%s · %s %s alumni" $.Params.name $cam.campus.label $batch }}
-  {{- $descBits := cond (eq $shareText "") (printf "%s alumnus profile." $batch) (strings.TrimSuffix "." $shareText) }}
-  {{- $pageDesc = printf "%s, %s %s. %s" $.Params.name $cam.campus.label $batch $descBits }}
-  {{- if gt (len $pageDesc) 160 }}
-    {{- $acc := printf "%s, %s %s." $.Params.name $cam.campus.label $batch }}
-    {{- range (split (strings.TrimSuffix "." $shareText) " · ") }}
-      {{- $try := printf "%s %s ·" $acc . }}
-      {{- if le (len $try) 159 }}{{ $acc = $try }}{{ end }}
+  {{- /* A person's title is built from the facts that stay put when someone
+         changes job: name, city, branch, batch, and the directory's own word for
+         who is on it. Each part goes in only while the whole title fits the 60
+         characters a search result shows, so the branch falls back to its short
+         last word goes. The description still uses the person's city, cut to its
+         first part ("Hyderabad, Telangana, India" is Hyderabad), because a
+         description is allowed to change; the title is not. */ -}}
+  {{- $place := "" }}
+  {{- with $.Params.location }}
+    {{- if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}
+      {{- $place = index (split . ",") 0 | strings.TrimSpace }}
+      {{- $place = replaceRE "^Greater " "" $place }}
+      {{- $place = replaceRE " (Metropolitan Area|Metroplex|Area|Region)$" "" $place }}
     {{- end }}
-    {{- $pageDesc = strings.TrimSuffix " ·" $acc }}
   {{- end }}
+  {{- $branchText := $.Params.branch_label }}
+  {{- if not $branchText }}{{ $branchText = $.Params.branch }}{{ end }}
+  {{- $branchCode := "" }}
+  {{- with $.Params.branch_group }}{{ $branchCode = index (site.Data.shared.branch_codes | default dict) . | default "" }}{{ end }}
+  {{- /* The place in the title is the campus, not the person: a person moves, a
+         campus does not, so the title stays put when someone changes city. The
+         campus city comes from the campus data, so a second campus brings its own
+         city with it. */ -}}
+  {{- $campusCity := "" }}
+  {{- with $cam.campus }}
+    {{- $parts := split .name "," }}
+    {{- $campusCity = index $parts (sub (len $parts) 1) | strings.TrimSpace }}
+    {{- with .city }}{{ $campusCity = . }}{{ end }}
+  {{- end }}
+  {{- $head := $.Params.name }}
+  {{- with $campusCity }}{{ $head = printf "%s - %s" $head . }}{{ end }}
+  {{- /* The branch is always its short code: three or four letters, the same shape
+         on every page, and the full branch name is spelled out in the description
+         below. */ -}}
+  {{- $full := "" }}
+  {{- if $branchCode }}{{ $full = printf "%s - %s - %s - Alumni" $head $branchCode $batch }}
+  {{- else }}{{ $full = printf "%s - %s - Alumni" $head $batch }}{{ end }}
+  {{- if le (strings.RuneCount $full) 60 }}{{ $pageTitle = $full }}
+  {{- else }}{{ $pageTitle = strings.TrimSuffix " - Alumni" $full }}{{ end }}
+  {{- $shareTitle = $pageTitle }}
+  {{- $titleLocked = true }}
+  {{- /* Three description shapes, one per kind of row. Each leads with the facts
+         that do not move (name, branch, batch, city) and only then says what the
+         person does now, so a job change rewrites the tail and not the opening.
+         A row with no profile on record says so instead of claiming one. */ -}}
+  {{- $role := "" }}
+  {{- with $.Params.role }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $role = index (split . " (") 0 | strings.TrimSpace }}{{ end }}{{ end }}
+  {{- $co := "" }}
+  {{- with $.Params.company }}{{ if not (or (hasPrefix . "Not stated") (hasPrefix . "Not shown") (hasPrefix . "Not named")) }}{{ $co = . }}{{ end }}{{ end }}
+  {{- $job := "" }}
+  {{- if and $role $co }}{{ $job = printf "%s at %s" $role $co }}
+  {{- else if $role }}{{ $job = $role }}
+  {{- else if $co }}{{ $job = printf "Employed at %s" $co }}{{ end }}
+  {{- $where := "" }}{{ with $place }}{{ $where = printf ", in %s" . }}{{ end }}
+  {{- if $job }}
+    {{- $long := printf "%s studied %s at Jaypee Institute of Information Technology, Noida, graduating in %s. %s%s." $.Params.name $branchText $batch $job $where }}
+    {{- $short := printf "%s, %s %s, %s. %s%s." $.Params.name $cam.campus.label $batch $branchText $job $where }}
+    {{- $longBare := printf "%s studied %s at Jaypee Institute of Information Technology, Noida, graduating in %s. %s." $.Params.name $branchText $batch $job }}
+    {{- $shortBare := printf "%s, %s %s. %s." $.Params.name $cam.campus.label $batch $job }}
+    {{- if le (strings.RuneCount $long) 160 }}{{ $pageDesc = $long }}
+    {{- else if le (strings.RuneCount $short) 160 }}{{ $pageDesc = $short }}
+    {{- else if le (strings.RuneCount $longBare) 160 }}{{ $pageDesc = $longBare }}
+    {{- else }}{{ $pageDesc = $shortBare }}{{ end }}
+  {{- else if $.Params.profile_url }}
+    {{- $base := printf "%s, %s %s, %s." $.Params.name $cam.campus.label $batch $branchText }}
+    {{- $rest := " Job history on record from a public profile; no current role is listed." }}
+    {{- $withPlace := printf "%s Based in %s.%s" $base $place $rest }}
+    {{- $bare := printf "%s%s" $base $rest }}
+    {{- if le (strings.RuneCount $withPlace) 160 }}{{ $pageDesc = $withPlace }}{{ else }}{{ $pageDesc = $bare }}{{ end }}
+  {{- else }}
+    {{- $recordOnly := printf "%s is on the %s %s batch list under %s. No public profile is on record, so this entry is marked out of date." $.Params.name $cam.campus.label $batch $branchText }}
+    {{- if le (strings.RuneCount $recordOnly) 160 }}{{ $pageDesc = $recordOnly }}
+    {{- else }}{{ $pageDesc = printf "%s is on the %s %s batch list under %s. No public profile is on record, so this entry is out of date." $.Params.name $cam.campus.label $batch $branchText }}{{ end }}
+  {{- end }}
+  {{- $shareText = $pageDesc }}
 {{- end }}
 {{/* One name for the site, in one place: the header brand, og:site_name and the
      JSON-LD all read site.Title. A page title that does not carry it yet gets it
      appended, so the name is in the tab and in a search result. */}}
-<title>{{ if in $pageTitle site.Title }}{{ $pageTitle }}{{ else }}{{ printf "%s · %s" $pageTitle site.Title }}{{ end }}</title>
+<title>{{ if $titleLocked }}{{ $pageTitle }}{{ else if in $pageTitle site.Title }}{{ $pageTitle }}{{ else }}{{ printf "%s · %s" $pageTitle site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $pageDesc }}">
 {{- if eq .Layout "review" }}
 <meta name="robots" content="noindex">
