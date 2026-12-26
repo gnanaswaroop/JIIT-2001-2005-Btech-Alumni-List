@@ -1,0 +1,17 @@
+{{- /* The city a location string belongs to, as one key that two rows can share.
+       A location the map's own metro table knows becomes its metro name, so the two
+       spellings of Bengaluru are one city; anything else is the part before the first
+       comma, which is the city in every location the list records. A location that was
+       never recorded has no key, so it never matches another row: an empty field is
+       not a place. */ -}}
+{{- $loc := . | default "" -}}
+{{- $key := "" -}}
+{{- if $loc -}}
+  {{- if not (findRE `^(Not stated|Not shown|Not named)` $loc) -}}
+    {{- $key = index site.Data.shared.metro $loc | default "" -}}
+    {{- if not $key -}}
+      {{- $key = trim (index (split $loc ",") 0) " " -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $key -}}

@@ -1,0 +1,42 @@
+{{- /* Who else is nearby: the people on this list who share the page's city, branch
+       and year. The keys the match uses are named in one place, so widening it later
+       is a change to that list and not to this section. Nothing is drawn when nobody
+       matches, and nobody is matched on a field that was never recorded. */ -}}
+{{- $p := .person -}}
+{{- $batch := .batch -}}
+{{- $limit := .limit | default 6 -}}
+{{- $keys := .keys | default (slice "city" "branch" "batch") -}}
+{{- $loc := $p.location | default "" -}}
+{{- $me := dict "id" $p.id "cityKey" (partialCached "city-key.html" $loc $loc) "branch_group" ($p.branch_group | default "") "batch" $batch -}}
+{{- $hits := slice -}}
+{{- range .people -}}
+  {{- if ne .id $me.id -}}
+    {{- $cloc := .location | default "" -}}
+    {{- $cand := merge . (dict "cityKey" (partialCached "city-key.html" $cloc $cloc) "batch" $batch) -}}
+    {{- if partial "nearby-match.html" (dict "person" $me "cand" $cand "keys" $keys) -}}
+      {{- $hits = $hits | append $cand -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $hits -}}
+  {{- $hits = sort . "name" -}}
+  {{- $shown := first $limit $hits -}}
+  {{- $rest := sub (len $hits) (len $shown) -}}
+  {{- $city := $me.cityKey -}}
+  <section class="nearby-block" aria-labelledby="nearby-title">
+    <h2 class="section-title" id="nearby-title">Who else is nearby</h2>
+    <p class="nearby-note">Same city, same branch and same year, from this list.</p>
+    <ul class="nearby">
+      {{- range $shown }}
+      {{- $url := printf "%s/%s/persons/%s/" $p.campus $batch .slug | relURL }}
+      {{- $role := .role }}{{ $company := .company }}
+      {{- if or (hasPrefix $role "Not stated") (hasPrefix $role "Not shown") (hasPrefix $role "Not named") }}{{ $role = "" }}{{ end }}
+      {{- if or (hasPrefix $company "Not stated") (hasPrefix $company "Not shown") (hasPrefix $company "Not named") }}{{ $company = "" }}{{ end }}
+      <li class="nearby-person"><a class="nearby-name" href="{{ $url }}">{{ .name }}</a>{{ with $role }}<span class="nearby-what">{{ . }}{{ with $company }}, {{ . }}{{ end }}</span>{{ else }}{{ with $company }}<span class="nearby-what">{{ . }}</span>{{ end }}{{ end }}</li>
+      {{- end }}
+    </ul>
+    {{- if gt $rest 0 }}
+    <p class="nearby-more">{{ $rest }} more {{ if eq $rest 1 }}person{{ else }}people{{ end }} in {{ $city }}.</p>
+    {{- end }}
+  </section>
+{{- end -}}

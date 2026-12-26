@@ -649,6 +649,18 @@ html.card-open, html.card-open body { overflow: hidden; }
 /* The timeline as a ruled card: dates on the left, what happened on the right. */
 .career-block { margin: var(--sp-28) 0 0; border: 0; padding: 0; }
 .career-h.section-title { margin: 0 0 var(--sp-12); font-family: var(--font-display); font-size: var(--fs-section); font-weight: 500; letter-spacing: -0.015em; text-transform: none; color: var(--ink); }
+
+/* Who else is nearby: the same ruled card as the timeline, one line per person. */
+.nearby-block { margin: var(--sp-28) 0 0; }
+.nearby-block .section-title { margin: 0 0 var(--sp-6); }
+.nearby-note { margin: 0 0 var(--sp-12); font-size: var(--fs-caption); color: var(--ink-3); }
+.nearby { list-style: none; margin: 0; padding: 0; border: 1px solid var(--hairline); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.nearby-person { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-10); padding: var(--sp-12) var(--sp-20); border-bottom: 1px solid var(--hairline); font-size: var(--fs-body); }
+.nearby-person:last-child { border-bottom: 0; }
+.nearby-name { color: var(--ink); font-weight: 600; text-decoration: none; }
+.nearby-name:hover { text-decoration: underline; }
+.nearby-what { color: var(--ink-2); font-size: var(--fs-caption); }
+.nearby-more { margin: var(--sp-10) 0 0; font-size: var(--fs-caption); color: var(--ink-3); }
 .career { border: 1px solid var(--hairline); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
 .career-stop { grid-template-columns: 160px minmax(0, 1fr); padding: var(--sp-16) var(--sp-20); border-bottom: 1px solid var(--hairline); }
 .career-stop:last-child { border-bottom: 0; }
