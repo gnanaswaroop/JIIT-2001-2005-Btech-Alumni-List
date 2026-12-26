@@ -1398,7 +1398,7 @@ function tryMail(href, subject, body, said, home) {
     }, 1200);
 }
 
-// "Fix this info": opens a correction mail to Instinct with the row's details
+// "Email a correction": opens a correction mail to Instinct with the row's details
 // already filled in, so the sender only has to say what should change.
 function initFixInfo(root) {
     var links = Array.prototype.slice.call(root.querySelectorAll('[data-fix-info]'));
