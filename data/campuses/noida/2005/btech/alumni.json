@@ -3286,15 +3286,18 @@
     "name_inferred": false,
     "role": "",
     "company": "Infogain",
-    "location": "Not stated on the record",
+    "location": "Greater Melbourne Area",
     "branch": "Computer Science",
     "branch_manual": "",
     "branch_source": "institution",
     "profile_url": "https://www.linkedin.com/in/anshumanjohri/",
     "photo_url": "",
     "photo_source": "profile-link",
+    "lat": -37.8136,
+    "lng": 144.9631,
+    "region_pin": true,
     "no_profile": false,
-    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. Their LinkedIn profile is now on record here and is the source for their career from here on; the row carries no role or work history yet, and no photo, so those stay blank rather than guessed.",
+    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. The LinkedIn profile on record states Greater Melbourne Area, which is the location shown here. Its headline and job history sit behind LinkedIn's sign-in, so the row carries no role, no work history and no photo, and none is guessed.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -3330,7 +3333,7 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-21T00:58:32+05:30",
+  "updated_at": "2026-12-26T13:11:49+05:30",
   "status": "unverified",
   "status_label": "Not verified",
   "last_source": ""
