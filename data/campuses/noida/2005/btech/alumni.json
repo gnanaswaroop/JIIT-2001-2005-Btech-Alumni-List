@@ -2893,8 +2893,8 @@
     "name": "Ankur Gupta",
     "name_note": "",
     "name_inferred": false,
-    "role": "",
-    "company": "Not stated on the record",
+    "role": "Senior Director Operations AI & Digital",
+    "company": "Philip Morris International",
     "location": "Switzerland",
     "branch": "Electronics and Communication",
     "branch_manual": "",
@@ -2906,7 +2906,7 @@
     "lng": 8.2275,
     "region_pin": true,
     "no_profile": false,
-    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch. The LinkedIn profile on record states Switzerland, which is the location shown here. Its headline and job history sit behind LinkedIn's sign-in, so the row carries no role, employer or city and none is guessed.",
+    "caveat": "JIIT's own list of the 2001-2005 batch gives this name and this branch only. Everything about the career here is the LinkedIn profile's, read through Social Fetch on 26 December 2026: the current role at Philip Morris International from August 2026, the twelve jobs below it back to 2005, and the location Switzerland. The 2005 placement record names no employer for this row, so nothing here rests on it.",
     "sources": [
       {
         "label": "JIIT's list of the 2001-2005 batch, name and branch (official record)",
@@ -2919,12 +2919,119 @@
     ],
     "branch_label": "Electronics and Communication",
     "branch_group": "Electronics and Electrical",
-    "career_status": "record",
-    "current": null,
+    "career_status": "confirmed",
+    "current": {
+      "co": "Philip Morris International",
+      "from": "2026-08"
+    },
     "timeline": [
       {
+        "kind": "work",
+        "co": "Philip Morris International",
+        "qual": "Senior Director Operations AI & Digital",
+        "field": "",
+        "from": "2026-08",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Philip Morris International",
+        "qual": "Director Strategy - Digital & Analytics",
+        "field": "",
+        "from": "2023-05",
+        "to": "2026-07"
+      },
+      {
+        "kind": "work",
+        "co": "Reckitt",
+        "qual": "Head of Tech & Digital - Supply & Sustainability",
+        "field": "",
+        "from": "2022-01",
+        "to": "2023-05"
+      },
+      {
+        "kind": "work",
+        "co": "Reckitt",
+        "qual": "Global IT Director - Supply R&D",
+        "field": "",
+        "from": "2021-01",
+        "to": "2022-03"
+      },
+      {
+        "kind": "work",
+        "co": "RB",
+        "qual": "IT Director - Sales Supply R&D",
+        "field": "",
+        "from": "2018-01",
+        "to": "2020-12"
+      },
+      {
+        "kind": "work",
+        "co": "RB",
+        "qual": "Regional IS Director - Russia, Ukraine & CIS",
+        "field": "",
+        "from": "2016-01",
+        "to": "2017-12"
+      },
+      {
+        "kind": "work",
+        "co": "RB",
+        "qual": "IS Manager - India",
+        "field": "",
+        "from": "2014-01",
+        "to": "2015-12"
+      },
+      {
+        "kind": "work",
+        "co": "Reckitt Benckiser",
+        "qual": "Senior Business Analyst",
+        "field": "",
+        "from": "2010-10",
+        "to": "2013-12"
+      },
+      {
+        "kind": "work",
+        "co": "Reckitt Benckiser",
+        "qual": "Business Analyst",
+        "field": "",
+        "from": "2009-03",
+        "to": "2010-11"
+      },
+      {
+        "kind": "work",
+        "co": "IBM",
+        "qual": "Consultant",
+        "field": "",
+        "from": "2006-10",
+        "to": "2009-03"
+      },
+      {
+        "kind": "work",
+        "co": "ITC Limited",
+        "qual": "Consultant from IBM",
+        "field": "",
+        "from": "2006-12",
+        "to": "2008-06"
+      },
+      {
+        "kind": "work",
+        "co": "HCL Technologies",
+        "qual": "Associate Consultant",
+        "field": "",
+        "from": "2005-05",
+        "to": "2006-10"
+      },
+      {
+        "kind": "work",
+        "co": "SAP Labs",
+        "qual": "Contractor",
+        "field": "",
+        "from": "2005",
+        "to": "2006"
+      },
+      {
         "kind": "education",
-        "co": "Jaypee Institute of Information Technology",
+        "co": "Jaypee University of Information Technology",
         "qual": "B.Tech",
         "field": "Electronics and Communication",
         "from": "2001",
@@ -2933,9 +3040,9 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-26T13:08:52+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "updated_at": "2026-12-26T13:23:51+05:30",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": ""
  },
   {
@@ -3284,8 +3391,8 @@
     "name": "Anshuman Johri",
     "name_note": "JIIT's 2005 placement page spells the surname Johari; the name here follows the profile, Johri. The old address, /noida/2005/persons/anshuman-johari/, redirects to this page.",
     "name_inferred": false,
-    "role": "",
-    "company": "Infogain",
+    "role": "Lead Consultant",
+    "company": "Infosys Australia",
     "location": "Greater Melbourne Area",
     "branch": "Computer Science",
     "branch_manual": "",
@@ -3297,7 +3404,7 @@
     "lng": 144.9631,
     "region_pin": true,
     "no_profile": false,
-    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain. The LinkedIn profile on record states Greater Melbourne Area, which is the location shown here. Its headline and job history sit behind LinkedIn's sign-in, so the row carries no role, no work history and no photo, and none is guessed.",
+    "caveat": "JIIT's own campus placement page for the 2005 batch lists this student under Computer Science as placed with Infogain; that line stays in the record as it was written. The LinkedIn profile, read through Social Fetch on 26 December 2026, shows Infosys from August 2005 and the current role as Lead Consultant at Infosys Australia with a concurrent contractor engagement at Telstra, both since April 2016, and the location Greater Melbourne Area. Where the two disagree the profile is used. No photo is on record, so the row keeps its initials.",
     "sources": [
       {
         "label": "JIIT campus placement page, 2005 batch (archived)",
@@ -3310,10 +3417,85 @@
     ],
     "branch_label": "Computer Science",
     "branch_group": "Computer Science",
-    "out_of_date_note": "2005 record, not current",
-    "career_status": "record",
-    "current": null,
+    "out_of_date_note": "",
+    "career_status": "confirmed",
+    "current": {
+      "co": "Infosys Australia",
+      "from": "2016-04"
+    },
     "timeline": [
+      {
+        "kind": "work",
+        "co": "Telstra",
+        "qual": "Lead Consultant for Telstra Digital Transformation program (Contractor)",
+        "field": "",
+        "from": "2016-04",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys Australia",
+        "qual": "Lead Consultant",
+        "field": "",
+        "from": "2016-04",
+        "to": "now"
+      },
+      {
+        "kind": "work",
+        "co": "Ambulance Victoria",
+        "qual": "Senior Business Analyst",
+        "field": "",
+        "from": "2013-10",
+        "to": "2016-03"
+      },
+      {
+        "kind": "work",
+        "co": "Optus",
+        "qual": "Business Process Consultant (Contractor)",
+        "field": "",
+        "from": "2013-07",
+        "to": "2013-10"
+      },
+      {
+        "kind": "work",
+        "co": "OBS Pty Ltd",
+        "qual": "BPA Consultant",
+        "field": "",
+        "from": "2013-07",
+        "to": "2013-10"
+      },
+      {
+        "kind": "work",
+        "co": "BT",
+        "qual": "Solution Architect, FTTP - British Telecom Openreach, UK (Contractor)",
+        "field": "",
+        "from": "2009-05",
+        "to": "2013-06"
+      },
+      {
+        "kind": "work",
+        "co": "BT",
+        "qual": "British Telecom - Openreach, UK (Contractor)",
+        "field": "",
+        "from": "2005-08",
+        "to": "2009-04"
+      },
+      {
+        "kind": "work",
+        "co": "Tech Mahindra",
+        "qual": "Solution Designer | Project Manager",
+        "field": "",
+        "from": "2009-05",
+        "to": "2013-06"
+      },
+      {
+        "kind": "work",
+        "co": "Infosys",
+        "qual": "Programmer Analyst (OSS Systems Designer)",
+        "field": "",
+        "from": "2005-08",
+        "to": "2009-04"
+      },
       {
         "kind": "record",
         "co": "Infogain",
@@ -3333,9 +3515,9 @@
         "closing": true
       }
     ],
-  "updated_at": "2026-12-26T13:11:49+05:30",
-  "status": "unverified",
-  "status_label": "Not verified",
+  "updated_at": "2026-12-26T13:23:54+05:30",
+  "status": "verified",
+  "status_label": "Verified",
   "last_source": ""
  },
   {
